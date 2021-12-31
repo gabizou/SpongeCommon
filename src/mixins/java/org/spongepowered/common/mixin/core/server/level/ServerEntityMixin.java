@@ -24,6 +24,7 @@
  */
 package org.spongepowered.common.mixin.core.server.level;
 
+import net.minecraft.server.level.ServerLevel;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
@@ -34,6 +35,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.common.accessor.world.entity.LivingEntityAccessor;
+import org.spongepowered.common.bridge.data.VanishableBridge;
 import org.spongepowered.common.bridge.server.level.ServerPlayerBridge;
 import org.spongepowered.common.entity.living.human.HumanEntity;
 
@@ -76,16 +78,17 @@ public abstract class ServerEntityMixin {
      * @param consumer The consumer (a method handle for EntityTracker#sendToAllTracking)
      * @param ci The callback info
      */
-//    @Inject(method = "<init>", at = @At("TAIL"))
-//    private void impl$wrapConsumer(ServerWorld world, Entity tracked, int update, boolean sendVelocity, Consumer<IPacket<?>> consumer, CallbackInfo ci) {
-//        this.packetConsumer = (packet)  -> {
-//            if (this.trackedEntity instanceof VanishableBridge) {
-//                if (!((VanishableBridge) this.trackedEntity).bridge$isVanished()) {
-//                    consumer.accept(packet);
-//                }
-//            }
-//        };
-//    }
+    @Inject(method = "<init>", at = @At("TAIL"))
+    private void impl$wrapConsumer(final ServerLevel serverLevel, final Entity entity, final int trackingRange,
+        final boolean trackMovementDeltas, final Consumer<Packet<?>> broadcaster, final CallbackInfo ci) {
+        this.broadcast = (packet)  -> {
+            if (this.entity instanceof VanishableBridge) {
+                if (!((VanishableBridge) this.entity).bridge$isVanished()) {
+                    broadcaster.accept(packet);
+                }
+            }
+        };
+    }
 
     @Inject(method = "removePairing", at = @At("RETURN"))
     private void impl$removeHumanFromPlayerClient(final ServerPlayer viewer, final CallbackInfo ci) {

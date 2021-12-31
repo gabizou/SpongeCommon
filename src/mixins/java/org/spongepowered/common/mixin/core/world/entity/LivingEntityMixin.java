@@ -26,6 +26,8 @@ package org.spongepowered.common.mixin.core.world.entity;
 
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.stats.Stats;
 import net.minecraft.util.Mth;
@@ -666,37 +668,39 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
     /**
      * @author gabizou - January 4th, 2016
      * @reason This allows invisiblity to ignore entity collisions.
-     /*
-    @Overwrite
-    public boolean canBeCollidedWith() {
-        return !(this.bridge$isVanished() && this.bridge$isUncollideable()) && !this.removed;
+     */
+    @Inject(method = "isPickable", at = @At("HEAD"), cancellable = true)
+    private void impl$ifVanishedDoNotPick(CallbackInfoReturnable<Boolean> cir) {
+        if (this.bridge$isVanished() && this.bridge$isVanishIgnoresCollision()) {
+            cir.setReturnValue(false);
+        }
     }
 
-    @Redirect(method = "updateFallState",
+    @Redirect(method = "checkFallDamage",
         at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/world/server/ServerWorld;spawnParticle(Lnet/minecraft/particles/IParticleData;DDDIDDDD)I"))
-    private int impl$vanishSpawnParticleForFallState(
-        final ServerWorld serverWorld, final IParticleData particleTypes, final double xCoord, final double yCoord,
-        final double zCoord, final int numberOfParticles, final double xOffset, final double yOffset,
-        final double zOffset, final double particleSpeed) {
+            target = "Lnet/minecraft/server/level/ServerLevel;sendParticles(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I"))
+    private <T extends ParticleOptions> int impl$vanishSpawnParticleForFallState(
+        ServerLevel serverLevel, T options, double xCoord, double yCoord, double zCoord, int numberOfParticles,
+        double xOffset,
+        double yOffset,
+        double zOffset,
+        double particleSpeed
+    ) {
         if (!this.bridge$isVanished()) {
-            return serverWorld.spawnParticle(particleTypes, xCoord, yCoord, zCoord, numberOfParticles, xOffset, yOffset, zOffset, particleSpeed);
+            return serverLevel.sendParticles(options, xCoord, yCoord, zCoord, numberOfParticles, xOffset, yOffset, zOffset, particleSpeed);
         }
         return 0;
     }
 
 
-    @Inject(method = "onItemUseFinish",
+    @Inject(method = "updatingUsingItem",
         at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/entity/LivingEntity;resetActiveHand()V"))
-    private void impl$updateHealthForUseFinish(final CallbackInfo ci) {
-        if (this instanceof ServerPlayerEntityBridge) {
-            ((ServerPlayerEntityBridge) this).bridge$refreshScaledHealth();
-        }
+            target = "Lnet/minecraft/world/entity/LivingEntity;stopUsingItem()V"))
+    protected void impl$updateHealthForUseFinish(final CallbackInfo ci) {
     }
 
     // Data delegated methods
-     */
+
     // Start implementation of UseItemstackEvent
 
     @Inject(method = "startUsingItem",

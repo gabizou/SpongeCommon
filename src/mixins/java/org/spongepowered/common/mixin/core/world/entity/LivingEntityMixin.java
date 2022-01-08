@@ -373,6 +373,14 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
         }
     }
 
+    @Redirect(
+        method = "canBeSeenByAnyone",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;isSpectator()Z")
+    )
+    private boolean impl$isSpectatorOrVanished(final LivingEntity thisEntity) {
+        return thisEntity.isSpectator() || (this.bridge$isVanished() && this.bridge$isVanishPreventsTargeting());
+    }
+
     @Redirect(method = "dropAllDeathLoot",
             at = @At(value = "INVOKE",
                     target = "Lnet/minecraft/world/entity/LivingEntity;dropEquipment()V"

@@ -113,6 +113,7 @@
         "world.entity.ai.goal.GoalMixin",
         "world.entity.ai.goal.GoalSelectorMixin",
         "world.entity.ai.goal.RunAroundLikeCrazyGoalMixin",
+        "world.entity.ai.targeting.TargetingConditionsMixin",
         "world.entity.animal.AnimalMixin",
         "world.entity.animal.Cat_CatRelaxOnOwnerGoalMixin",
         "world.entity.animal.OcelotMixin",
@@ -183,9 +184,8 @@
         "world.level.NaturalSpawner_SpawnStateMixin",
         "world.level.NaturalSpawnerMixin",
         "world.level.SavedDataMixin",
-        "world.ticks.LevelTicksMixin",
-        "world.ticks.ScheduledTickMixin",
         "world.level.biome.BiomeMixin",
+        "world.level.biome.BiomeSourceMixin",
         "world.level.block.BaseFireBlockMixin",
         "world.level.block.CactusBlockMixin",
         "world.level.block.CampfireBlockMixin",
@@ -214,6 +214,7 @@
         "world.level.block.state.BlockBehaviour_PropertiesMixin",
         "world.level.block.state.BlockStateMixin",
         "world.level.border.WorldBorderMixin",
+        "world.level.chunk.ChunkGeneratorMixin",
         "world.level.chunk.LevelChunkMixin",
         "world.level.dimension.DimensionTypeMixin",
         "world.level.dimension.LevelStemMixin",
@@ -234,8 +235,8 @@
         "world.scores.PlayerTeamMixin",
         "world.scores.ScoreboardMixin",
         "world.scores.ScoreMixin",
-        "world.level.biome.BiomeSourceMixin",
-        "world.level.chunk.ChunkGeneratorMixin"
+        "world.ticks.LevelTicksMixin",
+        "world.ticks.ScheduledTickMixin"
     ],
     "client": [
         "client.MinecraftMixin",

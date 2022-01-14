@@ -27,7 +27,9 @@ package org.spongepowered.api.effect.particle;
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.block.BlockState;
+import org.spongepowered.api.data.type.NotePitch;
 import org.spongepowered.api.effect.potion.PotionEffectType;
+import org.spongepowered.api.item.FireworkEffect;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
 import org.spongepowered.api.registry.DefaultedRegistryReference;
 import org.spongepowered.api.registry.Registry;
@@ -38,6 +40,8 @@ import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.api.util.Color;
 import org.spongepowered.api.util.Direction;
 import org.spongepowered.math.vector.Vector3d;
+
+import java.util.List;
 
 /**
  * An enumeration of all possible {@link ParticleOption}s in vanilla minecraft.
@@ -79,15 +83,15 @@ public final class ParticleOptions {
      */
     public static final DefaultedRegistryReference<ParticleOption<Direction>> DIRECTION = ParticleOptions.key(ResourceKey.sponge("direction"));
 
-//    /** TODO
-//     * This option will modify the color of a particle. The only vanilla
-//     * {@link ParticleType}s this option is applicable to is
-//     * {@link ParticleTypes#FIREWORKS}.
-//     *
-//     * <p>The {@link List} may never be empty. Or a {@link IllegalArgumentException}
-//     * will be thrown when applying.</p>
-//     */
-//    public static final Supplier<ParticleOption<List<FireworkEffect>>> FIREWORK_EFFECTS = Sponge.getRegistry().getCatalogRegistry().provideSupplier(ParticleOption.class, "firework_effects");
+    /** TODO
+     * This option will modify the color of a particle. The only vanilla
+     * {@link ParticleType}s this option is applicable to is
+     * {@link ParticleTypes#FIREWORK}.
+     *
+     * <p>The {@link List} may never be empty. Or a {@link IllegalArgumentException}
+     * will be thrown when applying.</p>
+     */
+    public static final DefaultedRegistryReference<ParticleOption<List<FireworkEffect>>> FIREWORK_EFFECTS = ParticleOptions.key(ResourceKey.sponge("firework_effects"));
 
     /**
      * This option will affect the appearance of a particle. The only vanilla
@@ -101,12 +105,12 @@ public final class ParticleOptions {
      */
     public static final DefaultedRegistryReference<ParticleOption<ItemStackSnapshot>> ITEM_STACK_SNAPSHOT = ParticleOptions.key(ResourceKey.sponge("item_stack_snapshot"));
 
-//    /** TODO
-//     * This option will affect the appearance of a particle. The only vanilla
-//     * {@link ParticleType} this option is applicable to is
-//     * {@link ParticleTypes#NOTE}.
-//     */
-//    public static final Supplier<ParticleOption<NotePitch>> NOTE = Sponge.getRegistry().getCatalogRegistry().provideSupplier(ParticleOption.class, "note");
+    /**
+     * This option will affect the appearance of a particle. The only vanilla
+     * {@link ParticleType} this option is applicable to is
+     * {@link ParticleTypes#NOTE}.
+     */
+    public static final DefaultedRegistryReference<ParticleOption<NotePitch>> NOTE = ParticleOptions.key(ResourceKey.sponge("note"));
 
     /**
      * This option will affect how all the particles are spread.

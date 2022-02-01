@@ -43,7 +43,6 @@ import org.spongepowered.test.LoadableModule;
 public class KeyTest implements LoadableModule {
 
     private final PluginContainer container;
-    private boolean print;
 
     @Inject
     public KeyTest(final PluginContainer container) {
@@ -51,8 +50,13 @@ public class KeyTest implements LoadableModule {
     }
 
     @Override
-    public void enable(CommandContext ctx) {
+    public void enable(final CommandContext ctx) {
         Sponge.eventManager().registerListeners(this.container, new HealthListener());
+    }
+
+    @Override
+    public void disable(final CommandContext ctx) {
+        Sponge.eventManager().unregisterListeners(this.container);
     }
 
     public static class HealthListener {
@@ -69,7 +73,8 @@ public class KeyTest implements LoadableModule {
                         .append(Component.text("/", NamedTextColor.DARK_GREEN))
                         .append(Component.text(20, NamedTextColor.GREEN))
                         .append(Component.text("]", NamedTextColor.GOLD))
-                        .append(Component.text(" Health changed cause: " + event.cause().all(), NamedTextColor.BLUE))
+                        .append(Component.text(" Health changed cause", NamedTextColor.BLUE)
+                            .hoverEvent(Component.text(event.cause().all().toString())))
                         .build()
                     ));
         }

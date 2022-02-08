@@ -24,12 +24,15 @@
  */
 package org.spongepowered.common.world.volume.buffer.biome;
 
+import net.minecraft.data.BuiltinRegistries;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.Sponge;
+import org.spongepowered.api.registry.RegistryReference;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.api.world.biome.Biome;
 import org.spongepowered.api.world.biome.Biomes;
 import org.spongepowered.api.world.schematic.Palette;
+import org.spongepowered.api.world.schematic.PaletteTypes;
 import org.spongepowered.api.world.volume.biome.BiomeVolume;
 import org.spongepowered.api.world.volume.stream.StreamOptions;
 import org.spongepowered.api.world.volume.stream.VolumeElement;
@@ -52,15 +55,37 @@ public final class ByteArrayMutableBiomeBuffer extends AbstractBiomeBuffer imple
 
     private final byte[] biomes;
     private final Palette.Mutable<Biome, Biome> palette;
+    private final RegistryReference<Biome> defaultBiome;
+
+    public ByteArrayMutableBiomeBuffer(final Vector3i start, final Vector3i size) {
+        this(
+            PaletteTypes.BIOME_PALETTE.get().create(Sponge.server().registry(RegistryTypes.BIOME)),
+            start,
+            size
+        );
+    }
 
     public ByteArrayMutableBiomeBuffer(final Palette<Biome, Biome> palette, final Vector3i start, final Vector3i size) {
         this(palette, new byte[size.x() * size.y() * size.z()], start, size);
     }
 
-    public ByteArrayMutableBiomeBuffer(final Palette<Biome, Biome> palette, final byte[] biomes, final Vector3i start, final Vector3i size) {
+    public ByteArrayMutableBiomeBuffer(
+        final Palette<Biome, Biome> palette, final byte[] biomes, final Vector3i start, final Vector3i size
+    ) {
         super(start, size);
         this.biomes = biomes;
         this.palette = palette.asMutable(Sponge.game());
+        this.defaultBiome = Biomes.OCEAN;
+    }
+
+    public ByteArrayMutableBiomeBuffer(
+        final Palette<Biome, Biome> palette, final RegistryReference<Biome> defaultBiome,
+        final Vector3i start, final Vector3i size
+    ) {
+        super(start, size);
+        this.biomes = new byte[size.x() * size.y() * size.z()];
+        this.palette = palette.asMutable(Sponge.game());
+        this.defaultBiome = defaultBiome;
     }
 
     @Override
@@ -77,7 +102,7 @@ public final class ByteArrayMutableBiomeBuffer extends AbstractBiomeBuffer imple
 
         final byte biomeId = this.biomes[this.getIndex(x, y, z)];
         return this.palette.get(biomeId & 255, Sponge.server())
-            .orElseGet(() -> Biomes.OCEAN.get(Sponge.server())
+            .orElseGet(() -> this.defaultBiome.get(Sponge.server())
             );
     }
 
@@ -94,7 +119,7 @@ public final class ByteArrayMutableBiomeBuffer extends AbstractBiomeBuffer imple
         }
         final ByteArrayMutableBiomeBuffer that = (ByteArrayMutableBiomeBuffer) o;
         return Arrays.equals(this.biomes, that.biomes) &&
-               this.palette.equals(that.palette);
+            this.palette.equals(that.palette);
     }
 
     @Override
@@ -127,7 +152,7 @@ public final class ByteArrayMutableBiomeBuffer extends AbstractBiomeBuffer imple
                         return this.palette.get(biomeId & 255, Sponge.server())
                             .orElseGet(() -> Sponge.server()
                                 .registry(RegistryTypes.BIOME)
-                                .value(Biomes.OCEAN)
+                                .value(this.defaultBiome)
                             );
                     }, new Vector3d(x, y, z)))
                 ).flatMap(Function.identity())
@@ -137,5 +162,9 @@ public final class ByteArrayMutableBiomeBuffer extends AbstractBiomeBuffer imple
 
     public Palette.Mutable<Biome, Biome> getPalette() {
         return this.palette;
+    }
+
+    public byte[] backingData() {
+        return this.biomes.clone();
     }
 }

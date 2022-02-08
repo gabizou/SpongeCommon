@@ -162,6 +162,7 @@
         "world.entity.projectile.ThrownEggMixin",
         "world.entity.projectile.ThrownEnderpearlMixin",
         "world.entity.projectile.WitherSkullMixin",
+        "world.entity.raid.RaidMixin",
         "world.entity.vehicle.AbstractMinecartContainerMixin",
         "world.entity.vehicle.AbstractMinecartMixin",
         "world.entity.vehicle.BoatMixin",

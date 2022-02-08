@@ -40,6 +40,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.common.bridge.server.TickTaskBridge;
 import org.spongepowered.common.event.tracking.CauseTrackerCrashHandler;
 import org.spongepowered.common.event.tracking.PhaseContext;
+import org.spongepowered.common.event.tracking.PhasePrinter;
 import org.spongepowered.common.event.tracking.PhaseTracker;
 import org.spongepowered.common.event.tracking.phase.plugin.PluginPhase;
 import org.spongepowered.common.event.tracking.phase.tick.TickPhase;
@@ -121,12 +122,23 @@ public abstract class MinecraftServerMixin_Tracker extends BlockableEventLoopMix
     )
     @SuppressWarnings("unchecked")
     private void tracker$wrapAndPerformContextSwitch(final ReentrantBlockableEventLoop<?> thisServer, final Runnable runnable) {
-        try (final PhaseContext<@NonNull ?> context = PluginPhase.State.DELAYED_TASK.createPhaseContext(PhaseTracker.SERVER)
-            .source(runnable)
-            .setDelayedContextPopulator(((TickTaskBridge) runnable).bridge$getFrameModifier().orElse(null))
-        ) {
-            context.buildAndSwitch();
-            super.shadow$doRunTask(runnable);
+        try {
+            try (final PhaseContext<@NonNull ?> context = PluginPhase.State.DELAYED_TASK.createPhaseContext(
+                    PhaseTracker.SERVER)
+                .source(runnable)
+                .setDelayedContextPopulator(((TickTaskBridge) runnable).bridge$getFrameModifier().orElse(null))
+            ) {
+                context.buildAndSwitch();
+                super.shadow$doRunTask(runnable);
+            }
+        } catch (final Exception e) {
+            PhasePrinter.printMessageWithCaughtException(
+                PhaseTracker.getInstance(), "Debugging", "failed to debug", e);
+            throw e;
+        } catch (final Error e) {
+            PhasePrinter.printMessageWithCaughtException(
+                PhaseTracker.getInstance(), "Debugging", "Got an error during debugging", e);
+            throw e;
         }
     }
 

@@ -26,6 +26,7 @@ package org.spongepowered.common.world.volume.buffer.biome;
 
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.Sponge;
+import org.spongepowered.api.registry.RegistryReference;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.api.world.biome.Biome;
 import org.spongepowered.api.world.biome.Biomes;
@@ -53,17 +54,32 @@ public final class ByteArrayImmutableBiomeBuffer extends AbstractBiomeBuffer imp
 
     private final byte[] biomes;
     private final Palette<Biome, Biome> palette;
+    private final RegistryReference<Biome> defaultBiome;
+
+    public ByteArrayImmutableBiomeBuffer(
+        final Palette<Biome, Biome> palette,
+        final Vector3i start, final Vector3i size,
+        final byte[] biomes,
+        final RegistryReference<Biome> defaultBiome
+    ) {
+        super(start, size);
+        this.biomes = biomes;
+        this.palette = palette;
+        this.defaultBiome = defaultBiome;
+    }
 
     public ByteArrayImmutableBiomeBuffer(final Palette<Biome, Biome> palette, final byte[] biomes, final Vector3i start, final Vector3i size) {
         super(start, size);
         this.biomes = biomes.clone();
         this.palette = palette;
+        this.defaultBiome = Biomes.OCEAN;
     }
 
     private ByteArrayImmutableBiomeBuffer(final Palette<Biome, Biome> palette, final Vector3i start, final Vector3i size, final byte[] biomes) {
         super(start, size);
         this.biomes = biomes;
         this.palette = palette;
+        this.defaultBiome = Biomes.OCEAN;
     }
 
     @Override
@@ -72,7 +88,7 @@ public final class ByteArrayImmutableBiomeBuffer extends AbstractBiomeBuffer imp
         return this.palette.get(this.biomes[this.getIndex(x, y, z)], Sponge.server())
             .orElseGet(Sponge.server()
                 .registry(RegistryTypes.BIOME)
-                .value(Biomes.OCEAN)
+                .value(this.defaultBiome)
             );
     }
 
@@ -127,7 +143,7 @@ public final class ByteArrayImmutableBiomeBuffer extends AbstractBiomeBuffer imp
                         return this.palette.get(biomeId & 255, Sponge.server())
                             .orElseGet(Sponge.server()
                                 .registry(RegistryTypes.BIOME)
-                                .value(Biomes.OCEAN)
+                                .value(this.defaultBiome)
                             );
                     }, new Vector3d(x, y, z)))
                 ).flatMap(Function.identity())

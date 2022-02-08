@@ -24,13 +24,23 @@
  */
 package org.spongepowered.api.world.volume.biome;
 
+import org.spongepowered.api.Sponge;
+import org.spongepowered.api.block.BlockState;
+import org.spongepowered.api.block.BlockType;
+import org.spongepowered.api.block.BlockTypes;
+import org.spongepowered.api.registry.RegistryReference;
+import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.api.util.PositionOutOfBoundsException;
 import org.spongepowered.api.world.biome.Biome;
+import org.spongepowered.api.world.biome.Biomes;
+import org.spongepowered.api.world.schematic.Palette;
+import org.spongepowered.api.world.schematic.PaletteTypes;
 import org.spongepowered.api.world.volume.ImmutableVolume;
 import org.spongepowered.api.world.volume.MutableVolume;
 import org.spongepowered.api.world.volume.UnmodifiableVolume;
 import org.spongepowered.api.world.volume.Volume;
 import org.spongepowered.api.world.volume.block.BlockVolume;
+import org.spongepowered.api.world.volume.block.BlockVolumeFactory;
 import org.spongepowered.api.world.volume.stream.StreamOptions;
 import org.spongepowered.api.world.volume.stream.VolumeStream;
 import org.spongepowered.math.vector.Vector3i;
@@ -120,6 +130,17 @@ public interface BiomeVolume extends Volume {
     }
 
     interface Mutable extends Modifiable<Mutable> {
+
+        static Mutable empty(final Vector3i min, final Vector3i max) {
+            return Mutable.empty(PaletteTypes.BIOME_PALETTE.get().create(Sponge.game(), RegistryTypes.BIOME), Biomes.PLAINS, min, max);
+        }
+
+        static Mutable empty(
+            final Palette<Biome, Biome> palette, final RegistryReference<Biome> defaultBiome,
+            final Vector3i min, final Vector3i max
+        ) {
+            return Sponge.game().factoryProvider().provide(BiomeVolumeFactory.class).empty(palette, defaultBiome, min, max);
+        }
 
     }
 

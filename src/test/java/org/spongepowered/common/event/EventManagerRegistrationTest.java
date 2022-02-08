@@ -24,6 +24,7 @@
  */
 package org.spongepowered.common.event;
 
+import org.checkerframework.checker.nullness.qual.NonNull;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
@@ -31,6 +32,7 @@ import org.objectweb.asm.ClassWriter;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.Type;
+import org.spongepowered.api.Server;
 import org.spongepowered.api.entity.living.player.Player;
 import org.spongepowered.api.event.EventManager;
 import org.spongepowered.api.event.Listener;
@@ -41,6 +43,7 @@ import org.spongepowered.api.event.entity.DamageEntityEvent;
 import org.spongepowered.api.event.filter.Getter;
 import org.spongepowered.api.event.filter.cause.First;
 import org.spongepowered.api.event.lifecycle.ProvideServiceEvent;
+import org.spongepowered.api.event.lifecycle.StartedEngineEvent;
 import org.spongepowered.api.event.lifecycle.StoppedGameEvent;
 import org.spongepowered.api.service.economy.EconomyService;
 import org.spongepowered.common.event.gen.DefineableClassLoader;
@@ -66,6 +69,13 @@ public class EventManagerRegistrationTest {
         final EventManager eventManager = new TestEventManager();
         final PluginContainer mock = Mockito.mock(PluginContainer.class);
         eventManager.registerListeners(mock, new Wildcard());
+    }
+
+    @Test
+    public void startServerListener() {
+        final EventManager eventManager = new TestEventManager();
+        final PluginContainer mock = Mockito.mock(PluginContainer.class);
+        eventManager.registerListeners(mock, new Standard());
     }
 
     @Test
@@ -164,6 +174,14 @@ public class EventManagerRegistrationTest {
 
         @Listener
         public void onCriteria(final CriterionEvent.Trigger<?> e) {
+
+        }
+    }
+
+    static final class Standard {
+
+        @Listener
+        public void onServerStart(final StartedEngineEvent<@NonNull Server> e) {
 
         }
     }

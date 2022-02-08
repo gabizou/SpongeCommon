@@ -346,6 +346,9 @@ public abstract class PrimaryLevelDataMixin implements WorldData, PrimaryLevelDa
         if (dimensionGeneratorSettings.dimensions().entrySet().size() == 0) {
             return codec.encodeStart(ops, dimensionGeneratorSettings);
         }
+        if (dimensionGeneratorSettings.dimensions().get(LevelStem.OVERWORLD) == null) {
+            return codec.encodeStart(ops, dimensionGeneratorSettings);
+        }
         dimensionGeneratorSettings = ((WorldGenSettingsBridge) input).bridge$copy();
         final MappedRegistry<LevelStem> registry = new MappedRegistry<>(Registry.LEVEL_STEM_REGISTRY, Lifecycle.stable());
         ((org.spongepowered.api.registry.Registry<LevelStem>) (Object) dimensionGeneratorSettings.dimensions()).streamEntries().forEach(entry -> {

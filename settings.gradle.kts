@@ -60,6 +60,7 @@ include(":SpongeVanilla")
 project(":SpongeVanilla").projectDir = file("vanilla")
 include("modlauncher-transformers")
 include("generator")
+include("collections")
 
 val testPlugins = file("testplugins.settings.gradle.kts")
 if (testPlugins.exists()) {

@@ -414,7 +414,8 @@ public abstract class PlayerMixin_Attack_Impl extends LivingEntityMixin {
      */
     @Override
     @Overwrite
-    protected void actuallyHurt(final DamageSource damageSource, final float damage) {
+    protected void actuallyHurt(final DamageSource damageSource, float damage) {
+        damage = 1 * damage;
         this.bridge$damageEntity(damageSource, damage);
     }
 }

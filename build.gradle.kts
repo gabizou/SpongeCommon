@@ -21,6 +21,19 @@ val ap by sourceSets.registering {
     compileClasspath += sourceSets.main.get().compileClasspath + sourceSets.main.get().output
 }
 
+val java9 by sourceSets.registering {
+    this.java.setSrcDirs(setOf("src/main/java9"))
+    compileClasspath += sourceSets.main.get().compileClasspath
+    compileClasspath += sourceSets.main.get().output
+
+    tasks.named(compileJavaTaskName, JavaCompile::class) {
+        options.release.set(9)
+        if (JavaVersion.current() < JavaVersion.VERSION_11) {
+            javaCompiler.set(javaToolchains.compilerFor { languageVersion.set(JavaLanguageVersion.of(11)) })
+        }
+    }
+}
+
 // Project dependencies
 val adventureVersion: String by project
 val configurateVersion: String by project

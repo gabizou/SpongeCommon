@@ -159,8 +159,8 @@ public abstract class EntityMixin_Tracker implements DelegatingConfigTrackableBr
 
             if (!((Entity) (Object) this instanceof LivingEntity)) {
                 this.tracker$destructCause = PhaseTracker.getCauseStackManager().currentCause();
-            } else if ((Entity) (Object) this instanceof ArmorStand) {
-                SpongeCommonEventFactory.callDestructEntityEventDeath((ArmorStand) (Object) this, null);
+            } else if ((Entity) (Object) this instanceof ArmorStand as) {
+                SpongeCommonEventFactory.callDestructEntityEventDeath(as, null);
             }
         }
     }

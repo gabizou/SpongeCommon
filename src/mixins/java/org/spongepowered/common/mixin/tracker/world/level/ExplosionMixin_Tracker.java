@@ -92,8 +92,8 @@ public abstract class ExplosionMixin_Tracker {
                 // Sponge Start - Use WorldServer methods since we prune the explosion packets
                 // to avoid spamming/lagging the client out when some ~idiot~ decides to explode
                 // hundreds of explosions at once
-                if (this.level instanceof ServerLevel) {
-                    ((ServerLevel) this.level).sendParticles(ParticleTypes.EXPLOSION_EMITTER, this.x, this.y, this.z, 1, 0, 0, 0, 0.1D);
+                if (this.level instanceof ServerLevel sl) {
+                    sl.sendParticles(ParticleTypes.EXPLOSION_EMITTER, this.x, this.y, this.z, 1, 0, 0, 0, 0.1D);
                 } else {
                     this.level.addParticle(ParticleTypes.EXPLOSION_EMITTER, this.x, this.y, this.z, 1.0D, 0.0D, 0.0D);
                 }
@@ -102,8 +102,8 @@ public abstract class ExplosionMixin_Tracker {
                 // Sponge Start - Use WorldServer methods since we prune the explosion packets
                 // to avoid spamming/lagging the client out when some ~idiot~ decides to explode
                 // hundreds of explosions at once
-                if (this.level instanceof ServerLevel) {
-                    ((ServerLevel) this.level).sendParticles(ParticleTypes.EXPLOSION, this.x, this.y, this.z, 1, 0, 0, 0, 0.1D);
+                if (this.level instanceof ServerLevel sl) {
+                    sl.sendParticles(ParticleTypes.EXPLOSION, this.x, this.y, this.z, 1, 0, 0, 0, 0.1D);
                 } else {
                     this.level.addParticle(ParticleTypes.EXPLOSION, this.x, this.y, this.z, 1.0D, 0.0D, 0.0D);
                 }

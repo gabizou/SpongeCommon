@@ -60,16 +60,23 @@ import javax.annotation.Nullable;
 @Mixin(Connection.class)
 public abstract class ConnectionMixin extends SimpleChannelInboundHandler<Packet<?>> implements ConnectionBridge {
 
-    @Shadow private PacketListener packetListener;
-    @Shadow private Channel channel;
-    @Shadow public abstract SocketAddress getRemoteAddress();
+    @Shadow
+    private PacketListener packetListener;
+    @Shadow
+    private Channel channel;
+
+    @Shadow
+    public abstract SocketAddress getRemoteAddress();
 
     private final TransactionStore impl$transactionStore = new TransactionStore(() -> (EngineConnection) this.packetListener);
     private final Set<ResourceKey> impl$registeredChannels = Sets.newConcurrentHashSet();
 
-    @Nullable private InetSocketAddress impl$virtualHost;
-    @Nullable private MinecraftVersion impl$version;
-    @Nullable private net.minecraft.network.chat.Component impl$kickReason;
+    @Nullable
+    private InetSocketAddress impl$virtualHost;
+    @Nullable
+    private MinecraftVersion impl$version;
+    @Nullable
+    private net.minecraft.network.chat.Component impl$kickReason;
 
     private ClientType impl$clientType = ClientType.VANILLA;
 
@@ -145,10 +152,4 @@ public abstract class ConnectionMixin extends SimpleChannelInboundHandler<Packet
         this.impl$version = new SpongeMinecraftVersion(String.valueOf(version), version);
     }
 
-    // @Inject(method = "lambda$doSendPacket$8", at = @At(value = "INVOKE", target = "Lio/netty/util/concurrent/Future;isSuccess()Z")) // TODO SF 1.19.4
-    public void impl$onPacketSent(final PacketSendListener $$0x, final Future $$1x, final CallbackInfo ci) {
-        if ($$0x instanceof final PacketSender.SpongePacketSendListener spongeListener) {
-            spongeListener.accept($$1x);
-        }
-    }
 }

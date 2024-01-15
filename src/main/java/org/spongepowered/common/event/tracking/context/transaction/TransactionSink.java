@@ -406,4 +406,10 @@ interface TransactionSink {
         final CraftingTransaction transaction = new CraftingTransaction(player, craftedStack, craftInv, lastRecipe);
         this.logTransaction(transaction);
     }
+
+    default EffectTransactor logIgnoredInventory(AbstractContainerMenu containerMenu) {
+        final ExplicitInventoryOmittedTransaction transaction = new ExplicitInventoryOmittedTransaction(containerMenu);
+        this.logTransaction(transaction);
+        return this.pushEffect(new ResultingTransactionBySideEffect(InventoryEffect.getInstance()));
+    }
 }

@@ -58,8 +58,8 @@ import org.spongepowered.common.event.tracking.context.transaction.EffectTransac
 import org.spongepowered.common.event.tracking.context.transaction.ResultingTransactionBySideEffect;
 import org.spongepowered.common.event.tracking.context.transaction.TransactionalCaptureSupplier;
 import org.spongepowered.common.event.tracking.context.transaction.effect.InventoryEffect;
-import org.spongepowered.common.event.tracking.context.transaction.inventory.PlayerInventoryTransaction;
 import org.spongepowered.common.event.tracking.context.transaction.inventory.ExplicitInventoryOmittedTransaction;
+import org.spongepowered.common.event.tracking.context.transaction.inventory.PlayerInventoryTransaction;
 import org.spongepowered.common.inventory.custom.SpongeInventoryMenu;
 import org.spongepowered.common.item.util.ItemStackUtil;
 
@@ -156,14 +156,13 @@ public class ServerGamePacketListenerImplMixin_Inventory {
         }
     }
 
-    @Inject(method = "handleRenameItem",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/AnvilMenu;setItemName(Ljava/lang/String;)V", shift = At.Shift.BEFORE))
-    private void impl$onHandleRenameItem(final CallbackInfo ci) {
+    @Redirect(method = "handleRenameItem(Lnet/minecraft/network/protocol/game/ServerboundRenameItemPacket;)V",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/AnvilMenu;setItemName(Ljava/lang/String;)V"))
+    private void impl$onHandleRenameItem(final AnvilMenu menu, final String name) {
         final PhaseContext<@NonNull ?> context = PhaseTracker.SERVER.getPhaseContext();
         final TransactionalCaptureSupplier transactor = context.getTransactor();
-        final ExplicitInventoryOmittedTransaction transaction = new ExplicitInventoryOmittedTransaction(this.player.containerMenu);
-        transactor.logTransaction(transaction);
-        try (EffectTransactor ignored = transactor.pushEffect(new ResultingTransactionBySideEffect(InventoryEffect.getInstance()))) {
+        try (EffectTransactor ignored = transactor.logIgnoredInventory(this.player.containerMenu)) {
+            menu.setItemName(name);
         }
     }
 

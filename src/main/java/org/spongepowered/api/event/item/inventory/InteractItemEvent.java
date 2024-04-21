@@ -25,12 +25,17 @@
 package org.spongepowered.api.event.item.inventory;
 
 import org.spongepowered.api.event.Cancellable;
+import org.spongepowered.api.event.CompositeEvent;
+import org.spongepowered.api.event.Event;
 import org.spongepowered.api.event.action.InteractEvent;
 import org.spongepowered.api.event.block.InteractBlockEvent;
 import org.spongepowered.api.event.entity.InteractEntityEvent;
 import org.spongepowered.api.event.entity.living.AnimateHandEvent;
+import org.spongepowered.api.event.impl.AbstractCompositeEvent;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
+import org.spongepowered.api.util.annotation.eventgen.GenerateFactoryMethod;
+import org.spongepowered.api.util.annotation.eventgen.ImplementedBy;
 
 /**
  * Base event for all interactions with an {@link ItemStack} in hand.
@@ -64,5 +69,35 @@ public interface InteractItemEvent extends InteractEvent {
      *
      * <p>Vanilla minecraft does not call an event when interacting with an empty hand in air.</p>
      */
-    interface Secondary extends InteractItemEvent, Cancellable {}
+    @GenerateFactoryMethod
+    interface Secondary extends InteractItemEvent {
+
+        /**
+         * {@link Pre} is a {@link Secondary} event that gets called before
+         * a {@link org.spongepowered.api.entity.living.player.Player player}
+         * begins using an item, in effect able to cancel any side effects
+         * that would otherwise occur. Being {@link Cancellable}, when
+         * cancelled, the {@link org.spongepowered.api.entity.living.player.Player player}'s
+         * {@link ItemStack} will be restored according to the {@link #itemStack()}.
+         */
+        interface Pre extends Secondary, Cancellable {
+
+        }
+
+        /**
+         * {@link Post} is a {@link CompositeEvent CompositeEvent&lt;Secondary&gt;}
+         * containing all side effectual events as {@link #children()}. It is possible
+         * to cancel the event to prevent any further side effects from occurring,
+         * however it is less likely that all side effects can be rolled back in
+         * a non-vanilla environment.
+         */
+        @ImplementedBy(AbstractCompositeEvent.class)
+        interface Post extends CompositeEvent {
+
+            @Override
+            Secondary baseEvent();
+
+        }
+
+    }
 }

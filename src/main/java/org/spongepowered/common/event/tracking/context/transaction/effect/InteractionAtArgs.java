@@ -24,29 +24,19 @@
  */
 package org.spongepowered.common.event.tracking.context.transaction.effect;
 
-import net.minecraft.world.InteractionResult;
-import org.spongepowered.common.event.tracking.context.transaction.EffectTransactor;
-import org.spongepowered.common.event.tracking.context.transaction.inventory.PlayerInventoryTransaction;
-import org.spongepowered.common.event.tracking.context.transaction.pipeline.UseItemOnBlockPipeline;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
 
-public final class PlayerContainerRefreshEffect implements ProcessingSideEffect<UseItemOnBlockPipeline, InteractionResult, InteractionArgs, InteractionResult> {
-
-    private static final class Holder {
-        static final PlayerContainerRefreshEffect INSTANCE = new PlayerContainerRefreshEffect();
-    }
-
-    public static PlayerContainerRefreshEffect getInstance() {
-        return Holder.INSTANCE;
-    }
-
-    @Override
-    public EffectResult<InteractionResult> processSideEffect(
-        UseItemOnBlockPipeline pipeline, InteractionResult oldState, InteractionArgs args
-    ) {
-        pipeline.transactor().logPlayerInventoryChange(args.player(), PlayerInventoryTransaction.EventCreator.STANDARD);
-        try (EffectTransactor ignored = BroadcastInventoryChangesEffect.transact(pipeline.transactor())) {
-            args.player().containerMenu.broadcastChanges();
-        }
-        return EffectResult.nullPass();
-    }
+public record InteractionAtArgs(
+    Level world,
+    ServerPlayer player,
+    InteractionHand hand,
+    BlockHitResult blockRaytraceResult,
+    BlockState blockstate,
+    ItemStack copiedStack
+) implements ProcessingSideEffect.Args {
 }

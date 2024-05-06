@@ -25,18 +25,15 @@
 package org.spongepowered.common.event.tracking.context.transaction.effect;
 
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.item.context.UseOnContext;
+import org.spongepowered.api.item.inventory.ItemStackSnapshot;
 
-public record InteractionArgs(
-    Level world,
+public record UseItemOnArgs(
+    UseOnContext context,
+    ItemStack itemStack,
+    ItemStackSnapshot itemStackSnapshot,
     ServerPlayer player,
-    InteractionHand hand,
-    BlockHitResult blockRaytraceResult,
-    BlockState blockstate,
-    ItemStack copiedStack
+    boolean isCreative
 ) implements ProcessingSideEffect.Args {
 }

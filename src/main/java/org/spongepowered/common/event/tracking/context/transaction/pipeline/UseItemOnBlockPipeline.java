@@ -37,7 +37,7 @@ import org.spongepowered.common.event.tracking.context.transaction.EffectTransac
 import org.spongepowered.common.event.tracking.context.transaction.ResultingTransactionBySideEffect;
 import org.spongepowered.common.event.tracking.context.transaction.TransactionalCaptureSupplier;
 import org.spongepowered.common.event.tracking.context.transaction.effect.EffectResult;
-import org.spongepowered.common.event.tracking.context.transaction.effect.InteractionArgs;
+import org.spongepowered.common.event.tracking.context.transaction.effect.InteractionAtArgs;
 import org.spongepowered.common.event.tracking.context.transaction.effect.InteractionUseItemOnBlockEffect;
 
 import java.util.List;
@@ -51,7 +51,7 @@ public final class UseItemOnBlockPipeline {
     private final BlockHitResult blockRaytraceResult;
     private final BlockState blockstate;
     private final ItemStack copiedStack;
-    private final List<ResultingTransactionBySideEffect<UseItemOnBlockPipeline, ItemInteractionResult, InteractionArgs, ItemInteractionResult>> effects;
+    private final List<ResultingTransactionBySideEffect<UseItemOnBlockPipeline, ItemInteractionResult, InteractionAtArgs, ItemInteractionResult>> effects;
     private final TransactionalCaptureSupplier transactor;
 
 
@@ -79,7 +79,7 @@ public final class UseItemOnBlockPipeline {
         var interaction = ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         for (final var effect : this.effects) {
             try (final EffectTransactor ignored = context.getTransactor().pushEffect(effect)) {
-                final InteractionArgs args = new InteractionArgs(this.worldIn, this.player, this.hand, this.blockRaytraceResult, this.blockstate, this.copiedStack);
+                final InteractionAtArgs args = new InteractionAtArgs(this.worldIn, this.player, this.hand, this.blockRaytraceResult, this.blockstate, this.copiedStack);
                 final EffectResult<ItemInteractionResult> result = effect.effect.processSideEffect(
                     this,
                     interaction,

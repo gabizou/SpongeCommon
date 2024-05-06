@@ -26,50 +26,46 @@ package org.spongepowered.common.event.tracking.context.transaction.inventory;
 
 import com.google.common.collect.ImmutableList;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
-import org.spongepowered.api.block.BlockSnapshot;
 import org.spongepowered.api.event.Cause;
 import org.spongepowered.api.event.CauseStackManager;
-import org.spongepowered.api.event.block.InteractBlockEvent;
+import org.spongepowered.api.event.Event;
+import org.spongepowered.api.event.SpongeEventFactory;
+import org.spongepowered.api.event.item.inventory.InteractItemEvent;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
-import org.spongepowered.api.util.Direction;
 import org.spongepowered.common.event.tracking.PhaseContext;
 import org.spongepowered.common.event.tracking.context.transaction.GameTransaction;
 import org.spongepowered.common.event.tracking.context.transaction.type.TransactionTypes;
 import org.spongepowered.common.item.util.ItemStackUtil;
 import org.spongepowered.common.util.PrettyPrinter;
-import org.spongepowered.math.vector.Vector3d;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import java.util.function.BiConsumer;
 
-public class InteractItemTransaction extends GameTransaction<InteractBlockEvent.Secondary.Composite> {
+public class InteractItemTransaction extends CompositeTransaction<InteractItemEvent.Secondary.Post> {
 
-
-    private final Vector3d hitVec;
-    private final BlockSnapshot snapshot;
-    private final Direction direction;
-    private final InteractionHand hand;
+    private final ServerPlayer player;
     private final ItemStackSnapshot stack;
 
-    public InteractItemTransaction(ServerPlayer playerIn, ItemStack stackIn, Vector3d hitVec, BlockSnapshot snapshot, Direction direction, InteractionHand handIn) {
-        super(TransactionTypes.INTERACT_BLOCK_SECONDARY.get());
+    public InteractItemTransaction(
+        final ServerPlayer playerIn, final ItemStack stackIn) {
+        super(TransactionTypes.INTERACT_ITEM_SECONDARY.get());
+        this.player = playerIn;
         this.stack = ItemStackUtil.snapshotOf(stackIn);
-        this.hitVec = hitVec;
-        this.snapshot = snapshot;
-        this.direction = direction;
-        this.hand = handIn;
-    }
 
+    }
 
     @Override
     public Optional<BiConsumer<PhaseContext<@NonNull ?>, CauseStackManager.StackFrame>> getFrameMutator(
         @Nullable GameTransaction<@NonNull ?> parent
     ) {
-        return Optional.empty();
+        return Optional.of((context, frame) -> {
+            frame.pushCause(this.player);
+        });
     }
 
     @Override
@@ -78,24 +74,23 @@ public class InteractItemTransaction extends GameTransaction<InteractBlockEvent.
     }
 
     @Override
-    public Optional<InteractBlockEvent.Secondary.Composite> generateEvent(
+    public Optional<InteractItemEvent.Secondary.Post> generateEvent(
         final PhaseContext<@NonNull ?> context,
         final @Nullable GameTransaction<@NonNull ?> parent,
-        final ImmutableList<GameTransaction<InteractBlockEvent.Secondary.Composite>> gameTransactions,
+        final ImmutableList<GameTransaction<InteractItemEvent.Secondary.Post>> gameTransactions,
         final Cause currentCause
     ) {
-        return Optional.empty();
+        final var root = SpongeEventFactory.createInteractItemEventSecondary(currentCause, this.stack);
+        final List<Event> list = new ArrayList<>();
+        final var composite = SpongeEventFactory.createInteractItemEventSecondaryPost(currentCause, root, list);
+        return Optional.of(composite);
     }
+
+
 
     @Override
-    public void restore(PhaseContext<@NonNull ?> context, InteractBlockEvent.Secondary.Composite event) {
+    public void restore(PhaseContext<@NonNull ?> context, InteractItemEvent.Secondary.Post event) {
 
     }
 
-    @Override
-    public boolean markCancelledTransactions(
-        final InteractBlockEvent.Secondary.Composite event,
-        final ImmutableList<? extends GameTransaction<InteractBlockEvent.Secondary.Composite>> gameTransactions) {
-        return false;
-    }
 }

@@ -35,6 +35,6 @@ public interface ProcessingSideEffect<T, C, A extends ProcessingSideEffect.Args,
 
     EffectResult<R> processSideEffect(T pipeline, C oldState, A args);
 
-    sealed interface Args permits BlockChangeArgs, InteractionAtArgs, UseItemOnArgs, UseItemArgs {}
+    sealed interface Args permits BlockChangeArgs, InteractionAtArgs, UseItemOnArgs, UseItemArgs, EntityTickArgs {}
 
 }

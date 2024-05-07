@@ -34,6 +34,7 @@ import org.spongepowered.api.event.block.InteractBlockEvent;
 import org.spongepowered.api.event.block.NotifyNeighborBlockEvent;
 import org.spongepowered.api.event.entity.HarvestEntityEvent;
 import org.spongepowered.api.event.entity.SpawnEntityEvent;
+import org.spongepowered.api.event.entity.TickEntityEvent;
 import org.spongepowered.api.event.item.inventory.AffectSlotEvent;
 import org.spongepowered.api.event.item.inventory.ChangeInventoryEvent;
 import org.spongepowered.api.event.item.inventory.container.ClickContainerEvent;
@@ -68,6 +69,8 @@ public final class TransactionTypes {
     public static final DefaultedRegistryReference<TransactionType<AffectSlotEvent>> SLOT_CHANGE = TransactionTypes.key(ResourceKey.sponge("slot_change"));
 
     public static final DefaultedRegistryReference<TransactionType<CompositeEvent<InteractBlockEvent.Secondary>>> INTERACT_BLOCK_SECONDARY = TransactionTypes.key(ResourceKey.sponge("interact_block_secondary"));
+
+    public static final DefaultedRegistryReference<TransactionType<TickEntityEvent.Composite>> ENTITY_TICK = TransactionTypes.key(ResourceKey.sponge("entity_tick"));
 
     // SORTFIELDS:OFF
 

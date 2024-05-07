@@ -27,8 +27,15 @@ package org.spongepowered.common.bridge.world.entity;
 import org.spongepowered.api.event.CauseStackManager;
 import org.spongepowered.common.event.tracking.phase.tick.EntityTickContext;
 
+import java.util.Optional;
+
 public interface TrackableEntityBridge {
 
     void tracker$populateFrameInTickContext(CauseStackManager.StackFrame frame, EntityTickContext context);
 
+    default boolean tracker$usesCompositeTickEvent() {
+        return false;
+    }
+
+    Object tracker$useCompositeTransaction();
 }

@@ -47,9 +47,7 @@ public final class ListenerChecker {
     private static final boolean DEBUG = Boolean.parseBoolean(System.getProperty("sponge.debugShouldFire", "").toLowerCase());
     private static final Logger LOGGER = LogManager.getLogger();
 
-    private final Class<?> clazz;
-    private Map<String, FieldData> fields = new HashMap<>();
-    private Map<Class<?>, FieldData> fieldClassMap = new IdentityHashMap<>();
+    private final Map<Class<?>, FieldData> fieldClassMap = new IdentityHashMap<>();
 
     private static String getName(Class<?> clazz) {
         // Properly account for inner classes. Class#getName uses a $
@@ -60,12 +58,12 @@ public final class ListenerChecker {
     }
 
     public ListenerChecker(Class<?> clazz) {
-        this.clazz = clazz;
-        for (Field field: this.clazz.getDeclaredFields()) {
+        for (Field field: clazz.getDeclaredFields()) {
             if (Modifier.isStatic(field.getModifiers()) && Modifier.isPublic(field.getModifiers())) {
                 FieldData data = new FieldData(field);
                 this.fieldClassMap.put(this.getClassForField(field), data);
-                this.fields.put(field.getName(), data);
+                Map<String, FieldData> fields = new HashMap<>();
+                fields.put(field.getName(), data);
                 if (ListenerChecker.ALL_TRUE) {
                     if (ListenerChecker.DEBUG) {
                         ListenerChecker.LOGGER.debug("Forcing field {} to true!", field.getName());

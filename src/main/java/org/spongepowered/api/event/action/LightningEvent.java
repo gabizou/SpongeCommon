@@ -25,6 +25,7 @@
 package org.spongepowered.api.event.action;
 
 import org.spongepowered.api.event.Cancellable;
+import org.spongepowered.api.event.CompositeEvent;
 import org.spongepowered.api.event.Event;
 import org.spongepowered.api.event.entity.AffectEntityEvent;
 
@@ -48,5 +49,5 @@ public interface LightningEvent extends Event {
     /**
      * Fires after a lightning strike happened.
      */
-    interface Post extends LightningEvent {}
+    interface Post extends LightningEvent, CompositeEvent<LightningEvent> {}
 }

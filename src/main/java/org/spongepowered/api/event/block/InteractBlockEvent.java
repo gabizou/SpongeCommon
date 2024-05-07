@@ -29,6 +29,7 @@ import org.spongepowered.api.block.BlockState;
 import org.spongepowered.api.block.BlockTypes;
 import org.spongepowered.api.entity.living.player.Player;
 import org.spongepowered.api.event.Cancellable;
+import org.spongepowered.api.event.CompositeEvent;
 import org.spongepowered.api.event.action.InteractEvent;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.api.util.Direction;
@@ -185,6 +186,10 @@ public interface InteractBlockEvent extends InteractEvent {
              *     used
              */
             void setUseBlockResult(Tristate result);
+        }
+
+        interface Composite extends Secondary, CompositeEvent<Secondary> {
+
         }
 
     }

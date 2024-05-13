@@ -28,6 +28,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.CollisionGetter;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkStatus;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -38,6 +39,7 @@ import org.spongepowered.api.block.entity.BlockEntity;
 import org.spongepowered.api.entity.Entity;
 import org.spongepowered.api.util.AABB;
 import org.spongepowered.api.world.HeightType;
+import org.spongepowered.api.world.LightType;
 import org.spongepowered.api.world.WorldType;
 import org.spongepowered.api.world.biome.Biome;
 import org.spongepowered.api.world.border.WorldBorder;
@@ -186,4 +188,9 @@ public interface LevelReaderMixin_API<R extends Region<R>> extends Region<R> {
         return VolumeStreamUtils.<R>getBlockEntityStream((LevelReader) (Object) this, min, max, options);
     }
 
+    @Override
+    default int light(final LightType type, final int x, final int y, final int z) {
+        final BlockAndTintGetter level = (BlockAndTintGetter) this;
+        return level.getBrightness((LightLayer) (Object) type, new BlockPos(x, y, z));
+    }
 }

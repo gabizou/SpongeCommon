@@ -46,6 +46,8 @@ import org.spongepowered.math.vector.Vector3i;
 
 public interface BlockVolume extends Volume {
 
+    Palette<BlockState, BlockType> blockPalette();
+
     BlockState block(int x, int y, int z);
 
     default BlockState block(final Vector3i vector3i) {

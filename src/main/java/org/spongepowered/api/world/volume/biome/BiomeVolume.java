@@ -26,6 +26,7 @@ package org.spongepowered.api.world.volume.biome;
 
 import org.spongepowered.api.util.PositionOutOfBoundsException;
 import org.spongepowered.api.world.biome.Biome;
+import org.spongepowered.api.world.schematic.Palette;
 import org.spongepowered.api.world.volume.ImmutableVolume;
 import org.spongepowered.api.world.volume.MutableVolume;
 import org.spongepowered.api.world.volume.UnmodifiableVolume;
@@ -38,6 +39,8 @@ import org.spongepowered.math.vector.Vector3i;
 import java.util.Objects;
 
 public interface BiomeVolume extends Volume {
+
+    Palette<Biome, Biome> biomePalette();
 
     /**
      * Gets an object representing the biome at the given position.

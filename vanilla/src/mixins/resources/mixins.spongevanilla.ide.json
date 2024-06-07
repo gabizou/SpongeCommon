@@ -1,0 +1,15 @@
+{
+    "required": true,
+    "minVersion": "0.8",
+    "package": "org.spongepowered.vanilla.mixin.ide",
+    "plugin": "org.spongepowered.vanilla.mixin.plugin.IDEDebugPlugin",
+    "target": "@env(DEFAULT)",
+    "compatibilityLevel": "JAVA_21",
+    "priority": 1302,
+    "mixins": [
+        "core.server.BootstrapMixin_Debug"
+    ],
+    "client": [
+        "core.client.MinecraftMixin_Debug"
+    ]
+}

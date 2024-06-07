@@ -42,6 +42,11 @@ public final class VanillaBootstrap {
     public static void perform(final String engineName, final Runnable engineStart) {
         // We need to know the minecraft version early
         SharedConstants.tryDetectVersion();
+        final var enableIDE = Boolean.parseBoolean(System.getProperty("sponge.enableIDE", "false"));
+        if (enableIDE) {
+            SharedConstants.IS_RUNNING_IN_IDE = true;
+            SpongeCommon.logger().warn("Sponge is running in IDE mode. This is not recommended for production environments.");
+        }
 
         final Stage stage = SpongeGuice.getInjectorStage(Launch.instance().injectionStage());
         SpongeCommon.logger().debug("Creating injector in stage '{}'", stage);

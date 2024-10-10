@@ -153,7 +153,7 @@ tasks {
             "-AeventGenInclusiveFolders=org/spongepowered/api/event",
             "-AeventGenExclusiveFolders=org/spongepowered/api/event/cause,org/spongepowered/api/event/filter,org/spongepowered/api/event/impl,org/spongepowered/api/event/lifecycle",
             "-AeventGenFactory=org.spongepowered.api.event.SpongeEventFactory",
-            "-AeventGenDebug=true",
+//            "-AeventGenDebug=true",
         ))
     }
 

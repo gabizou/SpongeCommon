@@ -50,6 +50,7 @@ import org.spongepowered.api.block.entity.carrier.Crafter;
 import org.spongepowered.api.block.entity.carrier.Hopper;
 import org.spongepowered.api.block.entity.carrier.furnace.FurnaceBlockEntity;
 import org.spongepowered.api.data.meta.BannerPatternLayer;
+import org.spongepowered.api.data.meta.CooldownGroup;
 import org.spongepowered.api.data.type.ArmorMaterial;
 import org.spongepowered.api.data.type.ArtType;
 import org.spongepowered.api.data.type.AttachmentSurface;
@@ -772,7 +773,7 @@ public final class Keys {
      * {@link ItemStackLike ItemStack} cooldown based on the
      * {@link ItemType#key(DefaultedRegistryType) ResourceKey}.
      */
-    public static final Key<Value<ResourceKey>> COOLDOWN_GROUP = Keys.key(ResourceKey.sponge("cooldown_group"), ResourceKey.class);
+    public static final Key<Value<CooldownGroup>> COOLDOWN_GROUP = Keys.key(ResourceKey.sponge("cooldown_group"), CooldownGroup.class);
 
     /**
      * The coordinate scale of a {@link WorldType} applied to the coordinates of a {@link ServerPlayer player}

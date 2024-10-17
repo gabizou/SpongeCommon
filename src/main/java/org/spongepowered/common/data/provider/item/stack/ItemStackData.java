@@ -60,6 +60,7 @@ import org.spongepowered.api.Platform;
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.data.DataTransactionResult;
 import org.spongepowered.api.data.Keys;
+import org.spongepowered.api.data.meta.CooldownGroup;
 import org.spongepowered.api.data.value.Value;
 import org.spongepowered.api.item.ItemRarity;
 import org.spongepowered.api.item.ItemType;
@@ -288,47 +289,14 @@ public final class ItemStackData {
                             if (cooldown == null) {
                                 return null;
                             }
-                            return (ResourceKey) (Object) cooldown.cooldownGroup().orElse(null);
+                            return (CooldownGroup) (Object) cooldown;
                         })
                         .set((h, value) -> {
                             if (value == null) {
                                 h.remove(DataComponents.USE_COOLDOWN);
                                 return;
                             }
-                            h.set(DataComponents.USE_COOLDOWN, new UseCooldown(1, Optional.of((ResourceLocation) (Object) value)));
-                        })
-                        .deleteAndGet(ItemStackData::deleteAndTransactUseCooldown)
-                    .create(Keys.COOLDOWN)
-                        .get(h -> {
-                            final @Nullable UseCooldown cooldown = h.get(DataComponents.USE_COOLDOWN);
-                            if (cooldown == null) {
-                                return null;
-                            }
-                            return Ticks.of(cooldown.ticks());
-                        })
-                        .setAndGet((h, value) -> {
-                            if (value == null) {
-                                return ItemStackData.deleteAndTransactUseCooldown(h);
-                            }
-                            final var existing = h.get(DataComponents.USE_COOLDOWN);
-                            var builder = DataTransactionResult.builder()
-                                .success(Value.immutableOf(Keys.COOLDOWN, value));
-                            if (existing != null) {
-                                h.set(DataComponents.USE_COOLDOWN, new UseCooldown(value.ticks(), existing.cooldownGroup()));
-                                builder.replace(existing.cooldownGroup().map(ResourceKey.class::cast)
-                                    .map(group ->
-                                        List.of(
-                                            Value.immutableOf(Keys.COOLDOWN, Ticks.of(existing.ticks())),
-                                            Value.immutableOf(Keys.COOLDOWN_GROUP, group)
-                                        )
-                                    )
-                                    .orElseGet(() -> List.of(
-                                        Value.immutableOf(Keys.COOLDOWN, Ticks.of(existing.ticks()))
-                                    )));
-                            } else {
-                                h.set(DataComponents.USE_COOLDOWN, new UseCooldown(value.ticks(), Optional.empty()));
-                            }
-                            return builder.build();
+                            h.set(DataComponents.USE_COOLDOWN, (UseCooldown) (Object) value);
                         })
                         .deleteAndGet(ItemStackData::deleteAndTransactUseCooldown)
         ;
@@ -363,13 +331,9 @@ public final class ItemStackData {
         if (cooldown == null) {
             return DataTransactionResult.successNoData();
         }
-        return cooldown.cooldownGroup()
-            .map(group -> DataTransactionResult.successRemove(List.of(
-                Value.immutableOf(Keys.COOLDOWN, Ticks.of(cooldown.ticks())),
-                Value.immutableOf(Keys.COOLDOWN_GROUP, (ResourceKey) (Object) group)
-            ))).orElseGet(() -> DataTransactionResult.successRemove(List.of(
-                Value.immutableOf(Keys.COOLDOWN, Ticks.of(cooldown.ticks()))
-            )));
+        return DataTransactionResult.successRemove(List.of(
+            Value.immutableOf(Keys.COOLDOWN_GROUP,(CooldownGroup) (Object) cooldown)
+        ));
     }
 
 }

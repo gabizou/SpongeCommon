@@ -49,6 +49,7 @@ import org.spongepowered.api.data.Key;
 import org.spongepowered.api.data.KeyValueMatcher;
 import org.spongepowered.api.data.MutableDataProviderBuilder;
 import org.spongepowered.api.data.meta.BannerPatternLayer;
+import org.spongepowered.api.data.meta.CooldownGroup;
 import org.spongepowered.api.data.persistence.DataStore;
 import org.spongepowered.api.data.type.ArtTypeTemplate;
 import org.spongepowered.api.effect.particle.ParticleEffect;
@@ -158,6 +159,7 @@ import org.spongepowered.common.command.result.SpongeCommandResultBuilder;
 import org.spongepowered.common.command.selector.SpongeSelectorFactory;
 import org.spongepowered.common.data.SpongeDataRegistrationBuilder;
 import org.spongepowered.common.data.SpongeKeyValueMatcherBuilder;
+import org.spongepowered.common.data.builder.meta.CooldownGroupBuilder;
 import org.spongepowered.common.data.builder.meta.SpongePatternLayerBuilder;
 import org.spongepowered.common.data.key.SpongeKeyBuilder;
 import org.spongepowered.common.data.persistence.datastore.SpongeDataStoreBuilder;
@@ -309,6 +311,7 @@ public final class SpongeBuilderProvider implements BuilderProvider {
                 .register(RangedAttackAgainstAgentGoal.Builder.class, SpongeRangedAttackAgainstAgentGoalBuilder::new)
                 .register(LookRandomlyGoal.Builder.class, SpongeLookRandomlyGoalBuilder::new)
                 .register(BannerPatternLayer.Builder.class, SpongePatternLayerBuilder::new)
+                .register(CooldownGroup.Builder.class, CooldownGroupBuilder::new)
                 .register(Task.Builder.class, SpongeTask.BuilderImpl::new)
                 .register(Ban.Builder.class, SpongeBanBuilder::new)
                 .register(FluidStack.Builder.class, SpongeFluidStackBuilder::new)

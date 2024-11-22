@@ -269,6 +269,7 @@ minecraft {
         }
         client("runClient") {
             args("--launchTarget", "sponge_client_dev")
+            jvmArgs("-Dmixin.debug=true", "-Dmixin.debug.export=true")
         }
 
         // Lightweight integration tests

@@ -82,6 +82,11 @@ public final class TabListEntryBuilder implements TabListEntry.Builder {
     }
 
     @Override
+    public TabListEntry.Builder weight(int weight) {
+        return null;
+    }
+
+    @Override
     public TabListEntry build() {
         Preconditions.checkState(this.list != null, "list must be set");
         Preconditions.checkState(this.profile != null, "profile must be set");

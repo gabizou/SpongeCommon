@@ -146,10 +146,9 @@ public abstract class ServerLevelMixin_Tracker extends LevelMixin_Tracker implem
             value = "INVOKE",
             target = "Lnet/minecraft/server/level/ServerLevel;guardEntityTick(Ljava/util/function/Consumer;Lnet/minecraft/world/entity/Entity;)V")
     )
-    private void tracker$wrapNormalEntityTick(final ServerLevel level, final Consumer<Entity> entityUpdateConsumer,
-                                              final Entity entity
+    private void tracker$wrapNormalEntityTick(
+        final ServerLevel level, final Consumer<Entity> entityUpdateConsumer, final Entity entity
     ) {
-        final PhaseContext<@NonNull ?> currentState = PhaseTracker.getWorldInstance((ServerLevel) (Object) this).getPhaseContext();
         TrackingUtil.tickEntity(entityUpdateConsumer, entity);
     }
 
@@ -240,7 +239,9 @@ public abstract class ServerLevelMixin_Tracker extends LevelMixin_Tracker implem
 
     @Redirect(method = "doBlockEvent(Lnet/minecraft/world/level/BlockEventData;)Z",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;triggerEvent(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;II)Z"))
-    private boolean tracker$wrapBlockStateEventReceived(final BlockState recievingState, final net.minecraft.world.level.Level thisWorld, final BlockPos targetPos, final int eventId, final int flag, final BlockEventData data) {
+    private boolean tracker$wrapBlockStateEventReceived(
+        final BlockState recievingState, final net.minecraft.world.level.Level thisWorld, final BlockPos targetPos,
+        final int eventId, final int flag, final BlockEventData data) {
         return TrackingUtil.fireMinecraftBlockEvent((ServerLevel) (Object) this, data, recievingState);
     }
 
@@ -252,13 +253,14 @@ public abstract class ServerLevelMixin_Tracker extends LevelMixin_Tracker implem
             remap = false
         )
     )
+    @SuppressWarnings("DataFlowIssue")
     private boolean tracker$associatePhaseContextDataWithBlockEvent(
         final ObjectLinkedOpenHashSet<BlockEventData> list, final Object data,
         final BlockPos pos, final Block blockIn, final int eventID, final int eventParam
     ) {
         final PhaseContext<@NonNull ?> currentContext = PhaseTracker.getWorldInstance((ServerLevel) (Object) this).getPhaseContext();
         final BlockEventData blockEventData = (BlockEventData) data;
-        final TrackableBlockEventDataBridge blockEvent = (TrackableBlockEventDataBridge) (Object) blockEventData;
+        final TrackableBlockEventDataBridge blockEvent = (TrackableBlockEventDataBridge) data;
         // Short circuit phase states who do not track during block events
         if (currentContext.ignoresBlockEvent()) {
             return list.add(blockEventData);
@@ -323,6 +325,7 @@ public abstract class ServerLevelMixin_Tracker extends LevelMixin_Tracker implem
         return new ServerExplosion($$0, entity, $$2, $$3, $$4, finalRadius, $$6, cannotGrief ? Explosion.BlockInteraction.KEEP : blockInteraction);
     }
 
+    @Unique
     private org.spongepowered.api.world.explosion.Explosion tracker$apiExplosion;
 
     @Redirect(method = "explode", at = @At(value = "INVOKE",
@@ -377,7 +380,8 @@ public abstract class ServerLevelMixin_Tracker extends LevelMixin_Tracker implem
             }
         }
 
-        try (final PhaseContext<@NonNull ?> ctx = GeneralPhase.State.EXPLOSION.createPhaseContext(phaseTracker).explosion(mcExplosion)
+        try (final PhaseContext<@NonNull ?> ctx = GeneralPhase.State.EXPLOSION.createPhaseContext(phaseTracker)
+            .explosion(mcExplosion)
             .source(((Optional) apiExplosion.sourceExplosive()).orElse(this))) {
             ctx.buildAndSwitch();
 
@@ -400,7 +404,7 @@ public abstract class ServerLevelMixin_Tracker extends LevelMixin_Tracker implem
      */
     @Redirect(method = "explode", at = @At(value = "INVOKE",
         target = "Lnet/minecraft/server/network/ServerGamePacketListenerImpl;send(Lnet/minecraft/network/protocol/Packet;)V"))
-    private void tracker$onClientboundExplodePacket(final ServerGamePacketListenerImpl instance, final Packet packet) {
+    private void tracker$onClientboundExplodePacket(final ServerGamePacketListenerImpl instance, final Packet<?> packet) {
         final var originalPacket = (ClientboundExplodePacket) packet;
         ((ServerLevelBridge) this).bridge$handleExplosionPacket(instance, this.tracker$apiExplosion, originalPacket);
     }

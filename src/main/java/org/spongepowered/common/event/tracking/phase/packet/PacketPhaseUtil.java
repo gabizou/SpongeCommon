@@ -24,8 +24,15 @@
  */
 package org.spongepowered.common.event.tracking.phase.packet;
 
+import com.google.common.cache.CacheBuilder;
+import com.google.common.cache.CacheLoader;
+import com.google.common.cache.LoadingCache;
+import com.google.common.hash.HashCode;
+import com.mojang.serialization.DynamicOps;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.component.TypedDataComponent;
+import net.minecraft.network.HashedStack;
 import net.minecraft.network.PacketListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.common.ServerboundClientInformationPacket;
@@ -36,6 +43,7 @@ import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import net.minecraft.util.HashOps;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -125,6 +133,19 @@ public final class PacketPhaseUtil {
         }
     }
 
+
+    private static LoadingCache<TypedDataComponent<?>, Integer> cacheForPlayer(final net.minecraft.server.level.ServerPlayer player) {
+        return CacheBuilder.newBuilder()
+            .maximumSize(256L)
+            .build(new CacheLoader<>() {
+                private final DynamicOps<HashCode> registryHashOps = player.registryAccess().createSerializationContext(HashOps.CRC32C_INSTANCE);
+
+                public Integer load(TypedDataComponent<?> $$0) {
+                    return $$0.encodeValue(this.registryHashOps).getOrThrow($$1 -> new IllegalArgumentException("Failed to hash " + $$0 + ": " + $$1)).asInt();
+                }
+            });
+    }
+
     public static void handleCursorRestore(final Player player, final Transaction<ItemStackSnapshot> cursorTransaction, final boolean eventCancelled) {
         final ItemStackSnapshot cursorSnap;
         if (eventCancelled || !cursorTransaction.isValid()) {
@@ -136,9 +157,11 @@ public final class PacketPhaseUtil {
         }
         final ItemStack cursor = ItemStackUtil.fromSnapshotToNative(cursorSnap);
         player.containerMenu.setCarried(cursor);
-        player.containerMenu.setRemoteCarried(cursor);
-        if (player instanceof net.minecraft.server.level.ServerPlayer) {
-            ((net.minecraft.server.level.ServerPlayer) player).connection.send(new ClientboundSetCursorItemPacket(cursor));
+        if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
+            // TODO - 1.21.5-pre2 - This is less than ideal to create a new HashedStack instance
+            //  for each cursor update, but here we are...
+            player.containerMenu.setRemoteCarried(HashedStack.create(cursor, cacheForPlayer(sp)::getUnchecked));
+            sp.connection.send(new ClientboundSetCursorItemPacket(cursor));
         }
     }
 

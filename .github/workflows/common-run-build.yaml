@@ -29,13 +29,13 @@ jobs:
       - name: setup
         id: setup
         uses: SpongePowered/.github/.github/actions/setup-java-env@master
-        if: "!startsWith(github.ref, 'refs/heads/update/') || matrix.project == 'vanilla'"
+        if: "!startsWith(github.ref, 'refs/heads/update/') || matrix.project == 'vanilla' || matrix.project == 'forge'"
         with:
           runtime_version: 21
           publishing_branch_regex: 'api-\d+'
       - name: setup / cache minecraft dependencies
         uses: "actions/cache@d4323d4df104b026a6aa633fdb11d772146be0bf" # v4.2.2
-        if: "!startsWith(github.ref, 'refs/heads/update/') || matrix.project == 'vanilla'"
+        if: "!startsWith(github.ref, 'refs/heads/update/') || matrix.project == 'vanilla' || matrix.project == 'forge'"
         with:
           path: |
             ${{ github.workspace}}/buildSrc/.gradle/
@@ -44,18 +44,18 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-minecraft-${{ env.CACHE_REV }}-
       - name: setup / environment
-        if: "!startsWith(github.ref, 'refs/heads/update/') || matrix.project == 'vanilla'"
+        if: "!startsWith(github.ref, 'refs/heads/update/') || matrix.project == 'vanilla' || matrix.project == 'forge'"
         run: |
           echo "GIT_COMMIT=${GITHUB_SHA}" >> $GITHUB_ENV
           echo "GIT_BRANCH=${GITHUB_REF##*/}" >> $GITHUB_ENV
           echo "BUILD_NUMBER=${GITHUB_RUN_NUMBER}" >> $GITHUB_ENV
       - name: build with Gradle
-        if: "!startsWith(github.ref, 'refs/heads/update/') || matrix.project == 'vanilla'"
+        if: "!startsWith(github.ref, 'refs/heads/update/') || matrix.project == 'vanilla' || matrix.project == 'forge'"
         run: ./gradlew -Pprojects=${{ matrix.project }},testplugins build --stacktrace
         env:
           CI_SYSTEM: Github Actions
       - name: Archive artifacts for build
-        if: "!startsWith(github.ref, 'refs/heads/update/') || matrix.project == 'vanilla'"
+        if: "!startsWith(github.ref, 'refs/heads/update/') || matrix.project == 'vanilla' || matrix.project == 'forge'"
         uses: "actions/upload-artifact@5d5d22a31266ced268874388b861e4b58bb5c2f3" # v4.3.1
         with:
           name: Sponge ${{ matrix.project }} Jars
@@ -64,7 +64,7 @@ jobs:
             ${{ github.workspace }}/build/libs/*.jar
             ${{ github.workspace }}/${{ matrix.project }}/build/libs/*.jar
       - name: ${{ matrix.gradleProject }} Production Jar
-        if: "!startsWith(github.ref, 'refs/heads/update/') || matrix.project == 'vanilla'"
+        if: "!startsWith(github.ref, 'refs/heads/update/') || matrix.project == 'vanilla' || matrix.project == 'forge'"
         uses: "actions/upload-artifact@5d5d22a31266ced268874388b861e4b58bb5c2f3" # v4.3.1
         with:
           name: ${{ matrix.gradleProject }} Production Jar

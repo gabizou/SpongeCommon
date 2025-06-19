@@ -23,6 +23,10 @@ val ap by sourceSets.registering {
     compileClasspath += sourceSets.main.get().compileClasspath + sourceSets.main.get().output
 }
 
+val content by sourceSets.registering {
+    compileClasspath += sourceSets.main.get().compileClasspath + sourceSets.main.get().output
+}
+
 configurations {
     sequenceOf(apiElements, runtimeElements).forEach {
        it.configure {

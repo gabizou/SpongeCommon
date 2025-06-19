@@ -31,7 +31,6 @@ import org.spongepowered.api.util.annotation.CatalogedBy;
 /**
  * Describes a type of block entity.
  */
-@CatalogedBy(BlockEntityTypes.class)
 public interface BlockEntityType extends DefaultedRegistryValue {
 
     /**

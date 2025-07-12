@@ -1,0 +1,9 @@
+{
+  "parent": "mixins.sponge.parent.json",
+  "package": "org.spongepowered.common.mixin.gametest",
+  "plugin": "org.spongepowered.common.mixin.plugin.GameTestPlugin",
+  "mixins": [
+    "core.server.EulaMixin",
+    "core.server.MinecraftServerMixin_GameTest"
+  ]
+}

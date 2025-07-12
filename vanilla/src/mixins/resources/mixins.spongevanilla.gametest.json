@@ -1,0 +1,8 @@
+{
+  "parent": "mixins.sponge.parent.json",
+  "package": "org.spongepowered.vanilla.mixin.gametest",
+  "plugin": "org.spongepowered.common.mixin.plugin.GameTestPlugin",
+  "mixins": [
+    "core.commands.CommandsMixin_Vanilla_GameTest"
+  ]
+}

@@ -2,6 +2,10 @@ dependencies {
     implementation(apiLibs.gson)
 }
 
+plugins {
+    `java-library`
+}
+
 tasks {
     jar {
         manifest {

@@ -12,6 +12,7 @@
     "advancements.CriteriaTriggersAccessor",
     "advancements.critereon.MinMaxBounds_DoublesAccessor",
     "advancements.critereon.MinMaxBounds_IntsAccessor",
+    "commands.Commands_CommandSelectionAccessor",
     "commands.CommandSourceStackAccessor",
     "commands.arguments.DimensionArgumentAccessor",
     "commands.arguments.OperationArgumentAccessor",

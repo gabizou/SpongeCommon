@@ -28,222 +28,81 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.AbstractSelectionList;
-import net.minecraft.client.gui.narration.NarratedElementType;
-import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraft.client.gui.narration.NarrationSupplier;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.network.chat.Component;
 import org.checkerframework.checker.nullness.qual.Nullable;
-import org.spongepowered.vanilla.util.Bounds;
 
-import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.function.Consumer;
-import java.util.function.Supplier;
+import java.util.function.Predicate;
 
-@SuppressWarnings("unchecked")
-public class FilterableList<P extends FilterableList<P, E>, E extends FilterableList.Entry<P, E>> extends AbstractSelectionList<E> {
+public abstract class FilterableList<E extends ObjectSelectionList.Entry<E>> extends ObjectSelectionList<E> {
 
-    private static final Component USAGE_NARRATION = Component.translatable("narration.selection.usage");
+    private static final Component NO_RESULTS = Component.literal("No results...").withStyle(ChatFormatting.GRAY);
 
-    private final Screen screen;
-    private Supplier<List<E>> filterSupplier;
-    private Consumer<E> selectConsumer;
-    protected final Font fontRenderer;
-    protected E currentHoveredEntry;
+    private final List<E> allEntries = new ArrayList<>();
+    private Predicate<E> filter = e -> true;
+    private @Nullable Consumer<@Nullable E> selectConsumer;
 
-    public FilterableList(final Screen screen, final int x, final int y, final int width, final int height, final int entryHeight) {
-        super(Minecraft.getInstance(), width, height, y, entryHeight);
-        // TODO height/screen.height?
-        this.screen = screen;
-        this.setX(x);
-        this.fontRenderer = Minecraft.getInstance().font;
+    protected FilterableList(final Minecraft minecraft, final int width, final int height, final int y, final int entryHeight) {
+        super(minecraft, width, height, y, entryHeight);
     }
 
-    public Screen getScreen() {
-        return this.screen;
+    public void setAllEntries(final Collection<E> entries) {
+        this.allEntries.clear();
+        this.allEntries.addAll(entries);
+        this.applyFilter();
     }
 
-    public int getBottom() {
-        return this.getY() + this.getHeight();
+    public void setFilter(final Predicate<E> filter) {
+        this.filter = filter;
+        this.applyFilter();
     }
 
-    public E getCurrentHoveredEntry() {
-        return this.currentHoveredEntry;
-    }
-
-    public P setCurrentHoveredEntry(final E currentHoveredEntry) {
-        this.currentHoveredEntry = currentHoveredEntry;
-        return (P) this;
-    }
-
-    @SafeVarargs
-    public final P addEntries(final E... entries) {
-        this.addEntries(Arrays.asList(entries));
-        return (P) this;
-    }
-
-    public P addEntries(final List<E> entries) {
-        entries.forEach(this::addEntry);
-        return (P) this;
-    }
-
-    public Consumer<E> getSelectConsumer() {
-        return this.selectConsumer;
-    }
-
-    public P setSelectConsumer(final Consumer<E> selectConsumer) {
+    public void setSelectConsumer(final Consumer<@Nullable E> selectConsumer) {
         this.selectConsumer = selectConsumer;
-        return (P) this;
     }
 
-    public Supplier<List<E>> getFilterSupplier() {
-        return this.filterSupplier;
-    }
+    private void applyFilter() {
+        final E previousSelection = this.getSelected();
+        final List<E> filtered = new ArrayList<>(this.allEntries.size());
+        for (final E entry : this.allEntries) {
+            if (this.filter.test(entry)) {
+                filtered.add(entry);
+            }
+        }
 
-    public P setFilterSupplier(final Supplier<List<E>> filterSupplier) {
-        this.filterSupplier = filterSupplier;
-        return (P) this;
-    }
-//
-//    public int getRowHeight() {
-//        return this.itemHeight;
-//    }
+        this.replaceEntries(filtered);
+        this.refreshScrollAmount();
 
-    @Override
-    public int getRowWidth() {
-        return this.width - 12;
-    }
-
-    @Override
-    public int getRowLeft() {
-        return this.getX() + 4;
+        if (previousSelection != null && filtered.contains(previousSelection)) {
+            this.setSelected(previousSelection);
+        } else {
+            this.setSelected(filtered.isEmpty() ? null : filtered.get(0));
+        }
     }
 
     @Override
-    public void setSelected(@Nullable final E entry) {
+    public void setSelected(final @Nullable E entry) {
+        super.setSelected(entry);
         if (this.selectConsumer != null) {
             this.selectConsumer.accept(entry);
         }
-
-        super.setSelected(entry);
-    }
-
-
-    @Override
-    public boolean mouseClicked(final MouseButtonEvent event, final boolean repeatedClick) {
-        final var mouseX = event.x();
-        final var mouseY = event.y();
-        final var button = event.button();
-        this.updateScrolling(event);
-        if (!this.isMouseOver(mouseX, mouseY)) {
-            return false;
-        } else {
-            final E e = this.getEntryAtPosition(mouseX, mouseY);
-            if (e != null) {
-                if (e.mouseClicked(event, repeatedClick)) {
-                    this.setFocused(e);
-                    this.setDragging(true);
-                    return true;
-                }
-            } else if (button == 0) {
-                final var newEvent = new MouseButtonEvent(
-                    (mouseX - (double) (this.getX() + this.width / 2 - this.getRowWidth() / 2)),
-                    (mouseY - (double) this.getY()) + (int) this.scrollAmount() - 4,
-                    event.buttonInfo());
-                this.onClick(newEvent, repeatedClick);
-                return true;
-            }
-
-            return true;
-        }
     }
 
     @Override
-    protected void renderListItems(final GuiGraphics $$0, final int $$1, final int $$2, final float $$3) {
-        // Most of this is based on AbstractList::renderList logic
-        final List<E> filteredList = this.filterSupplier == null ? this.children() : this.filterSupplier.get();
-
-        if (filteredList.isEmpty()) {
+    protected void renderListItems(final GuiGraphics guiGraphics, final int mouseX, final int mouseY, final float partialTick) {
+        if (this.children().isEmpty()) {
             final Font font = this.minecraft.font;
-            final String noResults = "No results...";
-            final int noResultsWidth = font.width(noResults);
-
-            $$0.drawString(font, noResults, (this.width / 2) + this.getX() - (noResultsWidth / 2), this.getY() + 10, ChatFormatting.GRAY.getColor());
-
+            final int textWidth = font.width(FilterableList.NO_RESULTS);
+            guiGraphics.drawString(font, FilterableList.NO_RESULTS,
+                this.getX() + this.getWidth() / 2 - textWidth / 2,
+                this.getY() + 10,
+                0xFFFFFFFF);
             return;
         }
-
-        final int $$4 = this.getRowLeft();
-        final int $$5 = this.getRowWidth();
-//        final int $$6 = this.itemHeight - 4;
-        final int $$7 = filteredList.size();
-
-//        for (int $$8 = 0; $$8 < $$7; ++$$8) {
-//            final int $$9 = this.getRowTop($$8);
-//            final int $$10 = this.getRowBottom($$8);
-//            if ($$10 >= this.getY() && $$9 <= this.getBottom()) {
-//                this.renderItemFromList(filteredList, $$0, $$1, $$2, $$3, $$8, $$4, $$9, $$5, $$6);
-//            }
-//        }
-    }
-
-    private void renderItemFromList(final List<E> list, final GuiGraphics $$0, final int $$1, final int $$2, final float $$3, final int $$4, final int $$5, final int $$6, final int $$7, final int $$8) {
-        final E $$9 = list.get($$4);
-//        $$9.render($$0, $$4, $$6, $$5, $$7, $$8, $$1, $$2, Objects.equals(this.getHovered(), $$9), $$3);
-//        if (this.($$4)) {
-//            final int $$10 = this.isFocused() ? -1 : -8355712;
-//            this.renderSelection($$0, $$6, $$7, $$8, $$10, -16777216);
-//        }
-
-//        $$9.render($$0, $$4, $$6, $$5, $$7, $$8, $$1, $$2, Objects.equals(this.getHovered(), $$9), $$3);
-    }
-
-    @Override
-    protected void updateWidgetNarration(final NarrationElementOutput narrationConsumer) {
-        final @org.checkerframework.checker.nullness.qual.Nullable E hovered = this.getCurrentHoveredEntry();
-        if (hovered != null) {
-            this.narrateListElementPosition(narrationConsumer, hovered);
-            hovered.updateNarration(narrationConsumer);
-        } else {
-            final E selected = this.getSelected();
-            if (selected != null) {
-                this.narrateListElementPosition(narrationConsumer.nest(), selected);
-                selected.updateNarration(narrationConsumer);
-            }
-        }
-
-        if (this.isFocused()) {
-            narrationConsumer.add(NarratedElementType.USAGE, FilterableList.USAGE_NARRATION);
-        }
-    }
-
-    public static abstract class Entry<P extends FilterableList<P, E>, E extends org.spongepowered.vanilla.client.gui.widget.list.FilterableList.Entry<P, E>> extends net.minecraft.client.gui.components.AbstractSelectionList.Entry<E> implements NarrationSupplier {
-
-        private final P parentList;
-
-        public Entry(final P parentList) {
-            this.parentList = parentList;
-        }
-
-        public P getParentList() {
-            return this.parentList;
-        }
-
-        public abstract Bounds getInteractBounds();
-
-//        @SuppressWarnings("unchecked")
-//        @Override
-//        public void render(final GuiGraphics stack, final int p_render_1_, final int renderY, final int renderX, final int p_render_4_,
-//                final int p_render_5_, final int mouseX, final int mouseY, final boolean p_render_8_,
-//            final float p_render_9_) {
-//            if (this.getInteractBounds().isInBounds(mouseX, mouseY, renderX, renderY)) {
-//                this.parentList.currentHoveredEntry = (E) this;
-//            } else if (this.parentList.getCurrentHoveredEntry() == this) {
-//                this.parentList.currentHoveredEntry = null;
-//            }
-//        }
+        super.renderListItems(guiGraphics, mouseX, mouseY, partialTick);
     }
 }

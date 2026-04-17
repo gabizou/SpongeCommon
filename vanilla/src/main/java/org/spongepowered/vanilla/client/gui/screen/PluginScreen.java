@@ -24,101 +24,116 @@
  */
 package org.spongepowered.vanilla.client.gui.screen;
 
-import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.StringWidget;
+import net.minecraft.client.gui.layouts.HeaderAndFooterLayout;
+import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.resources.language.I18n;
+import net.minecraft.network.chat.ClickEvent;
+import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import org.spongepowered.common.launch.Launch;
 import org.spongepowered.plugin.PluginContainer;
-import org.spongepowered.plugin.metadata.PluginMetadata;
 import org.spongepowered.vanilla.client.gui.widget.MetadataPanel;
 import org.spongepowered.vanilla.client.gui.widget.list.PluginSelectionList;
 
-import java.util.Collection;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
-import java.util.stream.Collectors;
 
 public final class PluginScreen extends Screen {
 
+    private static final Component TITLE = Component.literal("Plugins");
+    private static final Component SEARCH_HINT = Component.translatable("itemGroup.search");
+    private static final int LIST_WIDTH_MAX = 175;
+    private static final int LIST_WIDTH_MIN = 100;
+    private static final int PANEL_GAP = 4;
+    private static final int SEARCH_WIDTH = 200;
+    private static final int SEARCH_HEIGHT = 15;
+    private static final int HEADER_HEIGHT = 4 + 9 + 4 + SEARCH_HEIGHT + 4;
+
     private final Screen previousScreen;
-    private final List<PluginMetadata> metadata;
-    private PluginSelectionList selectionList;
-    private MetadataPanel contentPanel;
-    private EditBox searchField;
+    private final HeaderAndFooterLayout layout = new HeaderAndFooterLayout(this);
+    private PluginSelectionList list;
+    private MetadataPanel panel;
+    private EditBox search;
 
     public PluginScreen(final Screen previousScreen) {
-        super(Component.literal("Plugins"));
+        super(PluginScreen.TITLE);
         this.previousScreen = previousScreen;
-        this.metadata = new ObjectArrayList<>();
-        final Collection<PluginContainer> plugins = Launch.instance().pluginManager().plugins();
-        this.metadata.addAll(plugins.stream().map(PluginContainer::metadata).collect(Collectors.toList()));
     }
 
     @Override
     protected void init() {
-        final int listHeight = this.height - 122;
-        this.selectionList = new PluginSelectionList(this, 4, 58, 175, listHeight, 26);
-        this.contentPanel = new MetadataPanel(this.minecraft, this, this.width - this.selectionList.getWidth() - 12, listHeight, 58,
-            this.selectionList.getRight() + 4);
+        this.layout.setHeaderHeight(PluginScreen.HEADER_HEIGHT);
 
-        // Add plugin list
-        this.selectionList.setSelectConsumer(e -> this.contentPanel.setMetadata(e == null ? null : e.metadata));
-        this.generateEntries(
-            Launch.instance().pluginManager().plugins().stream().map(PluginContainer::metadata).collect(Collectors.toList()));
+        final LinearLayout headerLayout = this.layout.addToHeader(LinearLayout.vertical().spacing(4));
+        headerLayout.defaultCellSetting().alignHorizontallyCenter();
+        headerLayout.addChild(new StringWidget(this.getTitle(), this.font));
+        this.search = headerLayout.addChild(new EditBox(this.font, 0, 0, PluginScreen.SEARCH_WIDTH, PluginScreen.SEARCH_HEIGHT, Component.empty()));
+        this.search.setHint(PluginScreen.SEARCH_HINT);
+        this.search.setResponder(this::onSearch);
 
-        // Add search text field
-        this.searchField = new EditBox(this.font, this.width / 2 - 100, 22, 200, 20, Component.translatable(I18n.get("itemGroup.search")));
-        this.searchField.setResponder(value -> {
-            this.selectionList.setFilterSupplier(() -> {
-                // Filter based on ID/Name
-                final List<PluginSelectionList.Entry> filteredList = this.selectionList.children().stream()
-                    .filter(entry -> entry.metadata.name().orElse("").toLowerCase(Locale.ROOT).contains(value.toLowerCase(Locale.ROOT))
-                        || entry.metadata.id().toLowerCase(Locale.ROOT).contains(value.toLowerCase(Locale.ROOT)))
-                    .collect(Collectors.toList());
+        final int listWidth = this.listWidth();
+        this.list = new PluginSelectionList(this.minecraft, listWidth, this.layout.getContentHeight(), this.layout.getHeaderHeight());
+        this.panel = new MetadataPanel(0, this.layout.getHeaderHeight(),
+            this.width - listWidth - PluginScreen.PANEL_GAP * 3,
+            this.layout.getContentHeight(),
+            this);
+        this.list.setSelectConsumer(entry -> this.panel.setContainer(entry == null ? null : entry.container()));
+        this.addRenderableWidget(this.list);
+        this.addRenderableWidget(this.panel);
 
-                // If the current selection doesn't exist, then select what we can at the top of the filtered list
-                if (!filteredList.contains(this.selectionList.getSelected())) {
-                    this.selectionList.setSelected(filteredList.stream().findFirst().orElse(null));
-                }
+        final LinearLayout footerLayout = this.layout.addToFooter(LinearLayout.horizontal().spacing(8));
+        footerLayout.addChild(Button.builder(CommonComponents.GUI_DONE, b -> this.onClose()).build());
 
-                return filteredList;
-            });
-        });
+        this.layout.visitWidgets(this::addRenderableWidget);
+        this.repositionElements();
 
-        // Add controls
-        this.addRenderableWidget(this.selectionList);
-        this.addRenderableWidget(this.contentPanel);
-        this.addRenderableWidget(this.searchField);
+        final List<PluginContainer> plugins = new ArrayList<>(Launch.instance().pluginManager().plugins());
+        this.list.populate(plugins);
+        if (!plugins.isEmpty()) {
+            this.panel.setContainer(plugins.get(0));
+        }
 
-        // Add the 'Done' button
-        this.addRenderableWidget(Button.builder(Component.translatable(I18n.get("gui.done")),
-                        b -> Minecraft.getInstance().setScreen(this.previousScreen))
-                .pos(this.width / 2 - 50, this.height - 40)
-                .size(100, 20)
-                .build());
+        this.setInitialFocus(this.search);
     }
 
     @Override
-    public void render(final GuiGraphics stack, final int p_render_1_, final int p_render_2_, final float p_render_3_) {
-        this.renderBackground(stack, p_render_1_, p_render_2_, p_render_3_);
-        super.render(stack, p_render_1_, p_render_2_, p_render_3_); // render the widgets
-        stack.drawCenteredString(this.font, this.title.getString(), this.width / 2, 8, 16777215);
+    protected void repositionElements() {
+        this.layout.arrangeElements();
+        final int listWidth = this.listWidth();
+        if (this.list != null) {
+            this.list.updateSizeAndPosition(listWidth, this.layout.getContentHeight(),
+                PluginScreen.PANEL_GAP, this.layout.getHeaderHeight());
+        }
+        if (this.panel != null) {
+            final int panelX = PluginScreen.PANEL_GAP + listWidth + PluginScreen.PANEL_GAP;
+            final int panelWidth = this.width - panelX - PluginScreen.PANEL_GAP;
+            this.panel.setX(panelX);
+            this.panel.setY(this.layout.getHeaderHeight());
+            this.panel.setSize(panelWidth, this.layout.getContentHeight());
+        }
     }
 
-    private void generateEntries(final List<PluginMetadata> metadatas) {
-        if (this.selectionList == null) {
-            return;
-        }
+    private int listWidth() {
+        return Math.max(PluginScreen.LIST_WIDTH_MIN, Math.min(PluginScreen.LIST_WIDTH_MAX, this.width / 3));
+    }
 
-        this.selectionList.children().clear();
-        this.selectionList.children().addAll(metadatas.stream()
-            .map(metadata -> new PluginSelectionList.Entry(this.selectionList, metadata))
-            .collect(Collectors.toList()));
-        this.selectionList.setSelected(this.selectionList.children().stream().findFirst().orElse(null));
+    private void onSearch(final String query) {
+        if (this.list != null) {
+            this.list.applySearch(query);
+        }
+    }
+
+    @Override
+    public void onClose() {
+        this.minecraft.setScreen(this.previousScreen);
+    }
+
+    @Override
+    protected void handleClickEvent(final Minecraft minecraft, final ClickEvent clickEvent) {
+        Screen.defaultHandleClickEvent(clickEvent, minecraft, this);
     }
 }

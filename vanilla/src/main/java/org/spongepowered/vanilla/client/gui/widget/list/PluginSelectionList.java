@@ -24,62 +24,113 @@
  */
 package org.spongepowered.vanilla.client.gui.widget.list;
 
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.narration.NarratedElementType;
-import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.network.chat.Component;
+import org.spongepowered.plugin.PluginContainer;
 import org.spongepowered.plugin.metadata.PluginMetadata;
-import org.spongepowered.vanilla.util.Bounds;
 
-public final class PluginSelectionList extends FilterableList<PluginSelectionList, PluginSelectionList.Entry> {
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.Locale;
 
-    public PluginSelectionList(final Screen screen, final int x, final int y, final int width, final int height, final int entryHeight) {
-        super(screen, x, y, width, height, entryHeight);
+public final class PluginSelectionList extends FilterableList<PluginSelectionList.Entry> {
+
+    public static final int ENTRY_HEIGHT = 26;
+    private static final int ICON_SIZE = 20;
+    private static final int ICON_PADDING = 2;
+
+    private final PluginIconCache iconCache = new PluginIconCache();
+
+    public PluginSelectionList(final Minecraft minecraft, final int width, final int height, final int y) {
+        super(minecraft, width, height, y, PluginSelectionList.ENTRY_HEIGHT);
     }
 
-    public static final class Entry extends FilterableList.Entry<PluginSelectionList, org.spongepowered.vanilla.client.gui.widget.list.PluginSelectionList.Entry> {
+    @Override
+    public int getRowWidth() {
+        return this.getWidth() - 8;
+    }
 
-        public final PluginMetadata metadata;
+    public void populate(final Collection<PluginContainer> containers) {
+        final List<Entry> entries = new ArrayList<>(containers.size());
+        for (final PluginContainer container : containers) {
+            entries.add(new Entry(this, container));
+        }
+        this.setAllEntries(entries);
+    }
+
+    public void applySearch(final String query) {
+        final String normalized = query.toLowerCase(Locale.ROOT);
+        if (normalized.isEmpty()) {
+            this.setFilter(e -> true);
+            return;
+        }
+        this.setFilter(entry -> {
+            final PluginMetadata metadata = entry.container.metadata();
+            if (metadata.id().toLowerCase(Locale.ROOT).contains(normalized)) {
+                return true;
+            }
+            return metadata.name().map(n -> n.toLowerCase(Locale.ROOT).contains(normalized)).orElse(false);
+        });
+    }
+
+    public static final class Entry extends ObjectSelectionList.Entry<Entry> {
+
         private final PluginSelectionList list;
+        final PluginContainer container;
+        private final PluginMetadata metadata;
 
-        public Entry(final PluginSelectionList list, final PluginMetadata metadata) {
-            super(list);
+        public Entry(final PluginSelectionList list, final PluginContainer container) {
             this.list = list;
-            this.metadata = metadata;
+            this.container = container;
+            this.metadata = container.metadata();
+        }
+
+        public PluginContainer container() {
+            return this.container;
         }
 
         @Override
-        public Bounds getInteractBounds() {
-            return new Bounds(0, this.getParentList().getRowWidth(), 0, this.getParentList().scrollerHeight());
+        public Component getNarration() {
+            return Component.literal(this.metadata.name().orElse(this.metadata.id()));
         }
 
         @Override
-        public void renderContent(GuiGraphics var1, int var2, int var3, boolean var4, float var5) {
-
-        }
-
-        //        @Override
-//        public void render(final GuiGraphics stack, final int p_render_1_, final int renderY, final int renderX, final int p_render_4_,
-//                final int p_render_5_, final int mouseX, final int mouseY, final boolean p_render_8_, final float p_render_9_) {
-//            // Draw the name, or ID if name is not present
-//            stack.drawString(this.list.fontRenderer, this.metadata.name().orElse(this.metadata.id()), renderX + 2, renderY + 1, 16777215);
-//
-//            // Draw the ID if the name is present
-//            if (this.metadata.name().isPresent()) {
-//                stack.drawString(this.list.fontRenderer, this.metadata.id(), renderX + 2, renderY + 12, 8421504);
-//            }
-//        }
-
-        @Override
-        public boolean mouseClicked(final MouseButtonEvent event, final boolean repeated) {
-            this.getParentList().setSelected(this);
+        public boolean mouseClicked(final MouseButtonEvent event, final boolean doubleClick) {
+            this.list.setSelected(this);
             return true;
         }
 
         @Override
-        public void updateNarration(final NarrationElementOutput var1) {
-            var1.add(NarratedElementType.TITLE, this.metadata.name().orElse(this.metadata.id()));
+        public void renderContent(final GuiGraphics guiGraphics, final int mouseX, final int mouseY,
+                                  final boolean hovered, final float partialTick) {
+            final Font font = Minecraft.getInstance().font;
+            final int contentX = this.getContentX();
+            final int contentY = this.getContentY();
+
+            final int textX = contentX + this.drawIcon(guiGraphics, contentX, contentY);
+
+            final String displayName = this.metadata.name().orElse(this.metadata.id());
+            guiGraphics.drawString(font, displayName, textX, contentY + 1, 0xFFFFFFFF);
+
+            final String version = "v" + this.metadata.version();
+            guiGraphics.drawString(font, version, textX, contentY + 2 + font.lineHeight, 0xFFAAAAAA);
+        }
+
+        private int drawIcon(final GuiGraphics guiGraphics, final int x, final int y) {
+            return this.list.iconCache.get(this.container).map(icon -> {
+                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, icon.location(),
+                    x, y, 0.0F, 0.0F,
+                    PluginSelectionList.ICON_SIZE, PluginSelectionList.ICON_SIZE,
+                    icon.width(), icon.height(),
+                    icon.width(), icon.height());
+                return PluginSelectionList.ICON_SIZE + PluginSelectionList.ICON_PADDING;
+            }).orElse(0);
         }
     }
 }

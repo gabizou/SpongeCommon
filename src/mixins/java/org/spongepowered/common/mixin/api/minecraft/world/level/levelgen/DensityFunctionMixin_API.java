@@ -25,12 +25,15 @@
 package org.spongepowered.common.mixin.api.minecraft.world.level.levelgen;
 
 import net.minecraft.util.Interval;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.densityfunction.DensityFunction;
 import net.minecraft.world.level.levelgen.densityfunction.DensityFunctions;
 import org.spongepowered.api.data.persistence.DataContainer;
 import org.spongepowered.api.registry.RegistryHolder;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.util.DataPackUtil;
 import org.spongepowered.math.vector.Vector3i;
 
@@ -41,7 +44,6 @@ public interface DensityFunctionMixin_API extends org.spongepowered.api.world.ge
 
     // @formatter:off
     @Shadow Interval shadow$range();
-    @Shadow float shadow$compute(final DensityFunction.FunctionContext var1);
     // @formatter:on
 
     @Override
@@ -61,7 +63,10 @@ public interface DensityFunctionMixin_API extends org.spongepowered.api.world.ge
 
     @Override
     default double compute(final int x, final int y, final int z) {
-        return this.shadow$compute(new DensityFunction.SinglePointContext(x, y, z));
+        // Vanilla no longer evaluates a DensityFunction directly against a point context; it now compiles
+        // to a DensitySampler bound to a world's RandomState (see RandomState#sampleBlockValueUncached).
+        final RandomState randomState = SpongeCommon.server().getLevel(Level.OVERWORLD).getChunkSource().randomState();
+        return randomState.sampleBlockValueUncached((DensityFunction) this, x, y, z);
     }
 
     @Override

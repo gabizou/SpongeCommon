@@ -31,7 +31,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 import org.spongepowered.common.UntransformedAccessorError;
 
 @Mixin(Enderman.class)
-public interface EndermanAccessor {
+public interface EndermanAccessor_1 {
 
     @Accessor("DATA_CREEPY") static EntityDataAccessor<Boolean> accessor$DATA_CREEPY() {
         throw new UntransformedAccessorError();

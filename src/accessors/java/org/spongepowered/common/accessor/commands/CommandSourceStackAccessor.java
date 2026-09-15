@@ -29,7 +29,6 @@ import net.minecraft.commands.CommandSigningContext;
 import net.minecraft.commands.CommandSource;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.permissions.PermissionSet;
@@ -52,14 +51,14 @@ public interface CommandSourceStackAccessor {
             final Vec2 $$2,
             final ServerLevel $$3,
             final PermissionSet $$4,
-            final String $$5,
-            final Component $$6, final MinecraftServer $$7,
-            @Nullable final Entity $$8,
-            final boolean $$9,
-            final CommandResultCallback $$10,
-            final EntityAnchorArgument.Anchor $$11,
-            final CommandSigningContext $$12,
-            TaskChainer $$13) {
+            final CommandSourceStack.NamesProvider $$5,
+            final MinecraftServer $$6,
+            @Nullable final Entity $$7,
+            final boolean $$8,
+            final CommandResultCallback $$9,
+            final EntityAnchorArgument.Anchor $$10,
+            final CommandSigningContext $$11,
+            TaskChainer $$12) {
         throw new UntransformedInvokerError();
     }
 

@@ -31,8 +31,8 @@ import net.minecraft.world.level.levelgen.Aquifer;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.NoiseRouterData;
 import net.minecraft.world.level.levelgen.NoiseSettings;
-import net.minecraft.world.level.levelgen.OreVeinifier;
 import net.minecraft.world.level.levelgen.densityfunction.DensityFunction;
+import net.minecraft.world.level.levelgen.material.rule.MaterialRule;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
 import org.spongepowered.api.block.BlockState;
 import org.spongepowered.api.block.BlockTypes;
@@ -56,11 +56,10 @@ public final class SpongeNoiseGeneratorConfigBuilder implements NoiseGeneratorCo
     public int seaLevel;
     public boolean legacyRandomSource, disableMobGeneration;
     private Optional<Aquifer.Config> aquifers;
-    private List<OreVeinifier> oreVeins;
     public SurfaceRule surfaceRule;
     // Copied straight from the source settings so that a from()/build() round trip does not
     // resolve the material rule while its registry is still loading.
-    private net.minecraft.core.@org.checkerframework.checker.nullness.qual.Nullable Holder<net.minecraft.world.level.levelgen.SurfaceRules.RuleSource> materialRule;
+    private net.minecraft.core.@org.checkerframework.checker.nullness.qual.Nullable Holder<MaterialRule> materialRule;
     private NoiseRouter router;
     private List<BiomeAttributes> spawnTargets;
 
@@ -114,7 +113,9 @@ public final class SpongeNoiseGeneratorConfigBuilder implements NoiseGeneratorCo
 
     @Override
     public NoiseGeneratorConfig.Builder oreVeins(final boolean enableOreVeins) {
-        this.oreVeins = enableOreVeins ? NoiseRouterDataAccessor.invoker$overworldOreVeins(this.functions()) : List.of();
+        // Vanilla no longer tracks ore veins as a separate NoiseGeneratorSettings field; they're baked
+        // directly into the material rule tree (see OverworldMaterialRules#createOverworldLike). This
+        // toggle has nothing left to flip on a builder that doesn't rebuild that tree from scratch.
         return this;
     }
 
@@ -145,7 +146,6 @@ public final class SpongeNoiseGeneratorConfigBuilder implements NoiseGeneratorCo
         this.materialRule = null;
         this.seaLevel = 63;
         this.aquifers = Optional.empty();
-        this.oreVeins = List.of();
         this.legacyRandomSource = false;
         this.router = null;
         final HolderGetter<DensityFunction> functions = this.functions();
@@ -164,7 +164,6 @@ public final class SpongeNoiseGeneratorConfigBuilder implements NoiseGeneratorCo
         this.surfaceRule = null;
         this.seaLevel = value.seaLevel();
         this.aquifers = ((NoiseGeneratorSettings) (Object) value).aquifers();
-        this.oreVeins = ((NoiseGeneratorSettings) (Object) value).oreVeins();
         this.legacyRandomSource = value.legacyRandomSource();
         this.router = value.noiseRouter();
         this.spawnTargets = value.spawnTargets();
@@ -187,13 +186,13 @@ public final class SpongeNoiseGeneratorConfigBuilder implements NoiseGeneratorCo
             (net.minecraft.world.level.block.state.BlockState) this.defaultFluid,
             (net.minecraft.world.level.levelgen.NoiseRouter) (Object) Objects.requireNonNull(this.router, "router"),
             this.materialRule != null ? this.materialRule
-                : net.minecraft.core.Holder.direct((net.minecraft.world.level.levelgen.SurfaceRules.RuleSource) this.surfaceRule),
+                : net.minecraft.core.Holder.direct((MaterialRule) this.surfaceRule),
             (List) this.spawnTargets,
             this.seaLevel,
             this.disableMobGeneration,
             this.aquifers,
-            this.oreVeins,
-            this.legacyRandomSource
+            this.legacyRandomSource,
+            net.minecraft.world.level.levelgen.NoiseGeneratorSettings.DebugFunctions.EMPTY
         );
         return (NoiseGeneratorConfig) (Object) settings;
     }

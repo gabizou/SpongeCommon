@@ -27,7 +27,7 @@ package org.spongepowered.common.data.provider.entity;
 import net.minecraft.world.entity.monster.Enderman;
 import org.spongepowered.api.block.BlockState;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.common.accessor.world.entity.monster.EndermanAccessor;
+import org.spongepowered.common.accessor.world.entity.monster.EndermanAccessor_1;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 
 public final class EndermanData {
@@ -41,7 +41,7 @@ public final class EndermanData {
                 .asMutable(Enderman.class)
                     .create(Keys.IS_SCREAMING)
                         .get(Enderman::isCreepy)
-                        .set((h, v) -> h.getEntityData().set(EndermanAccessor.accessor$DATA_CREEPY(), v))
+                        .set((h, v) -> h.getEntityData().set(EndermanAccessor_1.accessor$DATA_CREEPY(), v))
                     .create(Keys.BLOCK_STATE)
                         .get(h -> (BlockState) h.getCarriedBlock())
                         .set((h, v) -> h.setCarriedBlock((net.minecraft.world.level.block.state.BlockState) v))

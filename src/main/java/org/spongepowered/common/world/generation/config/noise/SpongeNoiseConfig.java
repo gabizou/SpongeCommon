@@ -91,7 +91,9 @@ public final class SpongeNoiseConfig {
 
         @Override
         public @NonNull NoiseConfig build() {
-            return (NoiseConfig) (Object) NoiseSettings.create(this.minY, this.height, this.horizontalSize, this.verticalSize);
+            // horizontalSize/verticalSize are no longer accepted by vanilla's NoiseSettings (dropped entirely
+            // in 26.3-snapshot-10); kept as builder fields for API compatibility but otherwise unused now.
+            return (NoiseConfig) (Object) NoiseSettings.create(this.minY, this.height);
         }
     }
 

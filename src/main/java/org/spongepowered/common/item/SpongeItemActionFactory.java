@@ -88,6 +88,6 @@ public class SpongeItemActionFactory implements ItemAction.Factory {
         if (distance <= 0) {
             throw new IllegalArgumentException("distance must be positive: " + distance);
         }
-        return (ItemAction.TeleportRandomly) (Object) new TeleportRandomlyConsumeEffect((float) distance * 2);
+        return (ItemAction.TeleportRandomly) (Object) new TeleportRandomlyConsumeEffect((float) distance * 2, true);
     }
 }

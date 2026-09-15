@@ -24,12 +24,16 @@
  */
 package org.spongepowered.common.command.manager;
 
+import net.minecraft.commands.CommandResultCallback;
+import net.minecraft.commands.CommandSigningContext;
 import net.minecraft.commands.CommandSource;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.permissions.LevelBasedPermissionSet;
 import net.minecraft.server.permissions.PermissionLevel;
+import net.minecraft.util.TaskChainer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
@@ -45,6 +49,7 @@ import org.spongepowered.api.event.EventContextKeys;
 import org.spongepowered.api.util.Nameable;
 import org.spongepowered.api.world.Locatable;
 import org.spongepowered.common.SpongeCommon;
+import org.spongepowered.common.accessor.commands.CommandSourceStackAccessor;
 import org.spongepowered.common.adventure.SpongeAdventure;
 import org.spongepowered.common.bridge.commands.CommandSourceProviderBridge;
 import org.spongepowered.common.bridge.commands.CommandSourceStackBridge;
@@ -79,22 +84,26 @@ public final class SpongeCommandCauseFactory implements CommandCause.Factory {
                             iCommandSource instanceof Nameable ? ((Nameable) iCommandSource).name() :
                                     iCommandSource.getClass().getSimpleName());
                 }
-                final String name = displayName.getString();
-                commandSource = new CommandSourceStack(
+                final ServerLevel level = context.get(EventContextKeys.LOCATION).map(x -> (ServerLevel) x.world())
+                        .orElseGet(() -> locatable == null ? SpongeCommon.server().getLevel(Level.OVERWORLD) :
+                                (ServerLevel) locatable.serverLocation().world());
+                commandSource = CommandSourceStackAccessor.invoker$new(
                         iCommandSource,
                         context.get(EventContextKeys.LOCATION).map(x -> VecHelper.toVanillaVector3d(x.position()))
                                 .orElseGet(() -> locatable == null ? Vec3.ZERO : VecHelper.toVanillaVector3d(locatable.location().position())),
                         context.get(EventContextKeys.ROTATION)
                                 .map(rot -> new Vec2((float) rot.x(), (float) rot.y()))
                                 .orElse(Vec2.ZERO),
-                        context.get(EventContextKeys.LOCATION).map(x -> (ServerLevel) x.world())
-                                .orElseGet(() -> locatable == null ? SpongeCommon.server().getLevel(Level.OVERWORLD) :
-                                        (ServerLevel) locatable.serverLocation().world()),
+                        level,
                         LevelBasedPermissionSet.forLevel(PermissionLevel.OWNERS),
-                        name,
-                        displayName,
+                        CommandSourceStack.NamesProvider.constant(displayName),
                         SpongeCommon.server(),
-                        iCommandSource instanceof Entity ? (net.minecraft.world.entity.Entity) iCommandSource : null
+                        iCommandSource instanceof Entity ? (net.minecraft.world.entity.Entity) iCommandSource : null,
+                        false,
+                        CommandResultCallback.EMPTY,
+                        EntityAnchorArgument.Anchor.FEET,
+                        CommandSigningContext.ANONYMOUS,
+                        TaskChainer.immediate(SpongeCommon.server())
                 );
             }
 

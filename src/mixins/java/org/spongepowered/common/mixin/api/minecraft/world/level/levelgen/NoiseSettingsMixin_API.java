@@ -39,8 +39,6 @@ public abstract class NoiseSettingsMixin_API implements NoiseConfig {
 
     // @formatter:off
     @Shadow public abstract int shadow$height();
-    @Shadow public abstract int shadow$noiseSizeHorizontal();
-    @Shadow public abstract int shadow$noiseSizeVertical();
     // @formatter:on
 
     @Intrinsic
@@ -50,12 +48,14 @@ public abstract class NoiseSettingsMixin_API implements NoiseConfig {
 
     @Override
     public int horizontalSize() {
-        return this.shadow$noiseSizeHorizontal();
+        // Vanilla no longer parameterizes noise cell size per NoiseSettings (dropped entirely in 26.3-snapshot-10);
+        // this returns the previous overworld default since there's nothing left to shadow.
+        return 1;
     }
 
     @Override
     public int verticalSize() {
-        return this.shadow$noiseSizeVertical();
+        return 2;
     }
 
 }

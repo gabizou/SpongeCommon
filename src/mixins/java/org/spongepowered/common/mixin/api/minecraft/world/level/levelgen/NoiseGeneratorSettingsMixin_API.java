@@ -25,13 +25,12 @@
 package org.spongepowered.common.mixin.api.minecraft.world.level.levelgen;
 
 import net.minecraft.core.Holder;
-import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.levelgen.Aquifer;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.NoiseRouter;
 import net.minecraft.world.level.levelgen.NoiseSettings;
-import net.minecraft.world.level.levelgen.OreVeinifier;
-import net.minecraft.world.level.levelgen.SurfaceRules;
+import net.minecraft.world.level.levelgen.SpawnTargetPoint;
+import net.minecraft.world.level.levelgen.material.rule.MaterialRule;
 import org.spongepowered.api.block.BlockState;
 import org.spongepowered.api.data.persistence.DataContainer;
 import org.spongepowered.api.registry.RegistryHolder;
@@ -60,12 +59,11 @@ public abstract class NoiseGeneratorSettingsMixin_API implements NoiseGeneratorC
     @Shadow @Final private net.minecraft.world.level.block.state.BlockState defaultBlock;
     @Shadow @Final private net.minecraft.world.level.block.state.BlockState defaultFluid;
     @Shadow @Final private NoiseRouter noiseRouter;
-    @Shadow @Final private Holder<SurfaceRules.RuleSource> materialRule;
-    @Shadow @Final private List<Climate.ParameterPoint> spawnTarget;
+    @Shadow @Final private Holder<MaterialRule> materialRule;
+    @Shadow @Final private List<SpawnTargetPoint> spawnTarget;
     @Shadow @Final private int seaLevel;
     @Shadow @Final private boolean disableMobGeneration;
     @Shadow @Final private Optional<Aquifer.Config> aquifers;
-    @Shadow @Final private List<OreVeinifier> oreVeins;
     @Shadow @Final private boolean useLegacyRandomSource;
     // @formatter:on
 
@@ -106,7 +104,9 @@ public abstract class NoiseGeneratorSettingsMixin_API implements NoiseGeneratorC
 
     @Override
     public boolean oreVeins() {
-        return !this.oreVeins.isEmpty();
+        // Vanilla no longer tracks ore veins as a separate settings field; they're baked directly into
+        // the material rule tree, so there's nothing left here to inspect for presence/absence.
+        return true;
     }
 
     @Override

@@ -107,9 +107,9 @@ public abstract class ScrollPanel extends AbstractContainerEventHandler implemen
     }
 
     @Override
-    public boolean mouseScrolled(final double mouseX, final double mouseY, final double scroll, final double $$3) {
-        if (scroll != 0) {
-            this.scrollDistance += -scroll * this.getScrollAmount();
+    public boolean mouseScrolled(final double mouseX, final double mouseY, final double scrollX, final double scrollY) {
+        if (scrollY != 0) {
+            this.scrollDistance += -scrollY * this.getScrollAmount();
             this.applyScrollLimits();
             return true;
         }

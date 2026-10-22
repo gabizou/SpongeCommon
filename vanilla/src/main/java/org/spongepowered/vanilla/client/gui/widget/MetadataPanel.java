@@ -36,7 +36,9 @@ import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.Style;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.plugin.metadata.PluginMetadata;
 import org.spongepowered.vanilla.client.gui.screen.PluginScreen;
@@ -46,7 +48,6 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.regex.Matcher;
@@ -147,7 +148,8 @@ public final class MetadataPanel extends ScrollPanel implements NarratableEntry 
                 final int valueX = separatorX + this.minecraft.font.width(":") + 4;
                 final int maxWidth = this.width - valueX - 8;
                 if (maxWidth >= 0) {
-                    final List<String> lines = Arrays.asList(this.efficientWrapper(entry.rawValue, maxWidth).split("\n"));
+                    final List<String> wrapped = this.minecraft.font.getSplitter().splitLines(entry.rawValue, maxWidth, Style.EMPTY).stream().map(FormattedText::getString).toList();
+                    final List<String> lines = wrapped.isEmpty() ? List.of("") : wrapped; // an empty value still takes a row
                     newEntries.add(new Entry(entry.rawKey, lines.get(0), entry.level, entry.rawValue));
                     newEntries.addAll(lines.stream().skip(1).map(l -> new Entry(null, l, entry.level, entry.rawValue)).collect(Collectors.toList()));
                 }
@@ -172,30 +174,6 @@ public final class MetadataPanel extends ScrollPanel implements NarratableEntry 
             entries.addAll(category.entries);
         }
         return entries;
-    }
-
-    private String efficientWrapper(final String value, final int width) {
-        final List<String> lines = new ObjectArrayList<>();
-        final StringBuilder builder = new StringBuilder();
-        for (int i = 0; i < value.length(); i++) {
-            final char c = value.charAt(i);
-
-            final String lineCandidate = builder.toString() + c;
-            if (this.minecraft.font.width(lineCandidate) > width) {
-                // Add the line with a trailing new line
-                lines.add(builder.append("\n").toString());
-                // Clear the builder for a new line
-                builder.delete(0, builder.length());
-            }
-            // Add the character
-            builder.append(c);
-
-            if (i + 1 >= value.length()) {
-                lines.add(builder.toString());
-            }
-        }
-
-        return String.join("", lines);
     }
 
     @Override

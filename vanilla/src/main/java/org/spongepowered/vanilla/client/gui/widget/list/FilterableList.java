@@ -66,10 +66,6 @@ public class FilterableList<P extends FilterableList<P, E>, E extends Filterable
         return this.screen;
     }
 
-    public int getBottom() {
-        return this.getY() + this.headerHeight;
-    }
-
     public E getCurrentHoveredEntry() {
         return this.currentHoveredEntry;
     }

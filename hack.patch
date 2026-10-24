@@ -1,0 +1,37 @@
+diff --git a/bootstrap/src/main/java/org/spongepowered/bootstrap/dev/DevClasspath.java b/bootstrap/src/main/java/org/spongepowered/bootstrap/dev/DevClasspath.java
+index 708594f063..ae7be1a06e 100644
+--- a/bootstrap/src/main/java/org/spongepowered/bootstrap/dev/DevClasspath.java
++++ b/bootstrap/src/main/java/org/spongepowered/bootstrap/dev/DevClasspath.java
+@@ -31,9 +31,12 @@
+ import java.nio.file.Path;
+ import java.nio.file.Paths;
+ import java.util.ArrayList;
++import java.util.Arrays;
++import java.util.HashSet;
+ import java.util.List;
+ import java.util.Set;
+ import java.util.concurrent.atomic.AtomicBoolean;
++import java.util.stream.Collectors;
+ 
+ public class DevClasspath {
+ 
+@@ -57,6 +60,7 @@ public static List<Path[]> resolve() {
+         final List<Path> libs = new ArrayList<>();
+ 
+         final AtomicBoolean hasAPISourceSet = new AtomicBoolean(false);
++        final Set<String> foundLibraries = new HashSet<>();
+ 
+         boolean skipMixinExtras = false;
+         for (final String str : cp) {
+@@ -129,6 +133,11 @@ public static List<Path[]> resolve() {
+             }
+ 
+             final String fileName = path.getFileName().toString();
++            final String moduleName = Arrays.stream(fileName.split("-")).filter(s -> !Character.isDigit(s.charAt(0))).collect(Collectors.joining("-"));
++
++            if (!foundLibraries.add(moduleName)) {
++                continue;
++            }
+ 
+             if (fileName.startsWith("junit-") || fileName.startsWith("byte-buddy-")) {
+                 if (Bootstrap.DEBUG) {

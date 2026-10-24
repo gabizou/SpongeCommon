@@ -547,6 +547,8 @@ spongeImpl.gameTests {
     bootArguments = provider { run.allArguments() }
     jvmArguments = provider { run.allJvmArguments() }
     gameClassLoader = "cpw.mods.modlauncher.TransformingClassLoader"
+    ideaWorkingDirectory = run.workingDirectory
+    ideaRunSourceSet = gametestLaunch
 }
 
 publishing {

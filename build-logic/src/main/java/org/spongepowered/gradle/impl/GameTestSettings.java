@@ -24,9 +24,11 @@
  */
 package org.spongepowered.gradle.impl;
 
+import org.gradle.api.file.DirectoryProperty;
 import org.gradle.api.provider.ListProperty;
 import org.gradle.api.provider.MapProperty;
 import org.gradle.api.provider.Property;
+import org.gradle.api.tasks.SourceSet;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -53,6 +55,18 @@ public abstract class GameTestSettings {
     public abstract Property<String> getGameClassLoader();
 
     public abstract MapProperty<String, String> getSystemProperties();
+
+    /**
+     * Where IntelliJ's own JUnit run of these gametests runs, when the platform has one, e.g. the game test server run's
+     * directory. The run boots like the {@code gameTest} task, without Gradle.
+     */
+    public abstract DirectoryProperty getIdeaWorkingDirectory();
+
+    /**
+     * The source set whose IntelliJ module that run takes its classpath from: one with runtime dependencies only, since
+     * IntelliJ adds a module's compile classpath too, whose versions may differ from the runtime's
+     */
+    public abstract Property<SourceSet> getIdeaRunSourceSet();
 
     public void systemProperty(final String name, final String value) {
         this.getSystemProperties().put(name, value);

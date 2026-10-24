@@ -87,6 +87,11 @@ public final class SpongeGameTests {
         return Holder.ALL;
     }
 
+    /** Every {@link GameTestGroup} class under the {@link #ROOTS} */
+    public static List<Class<?>> classes() {
+        return Holder.CLASSES;
+    }
+
     /** Whether the method is a gametest this launch can run: a {@link GameTest#client()} test only where a client is present */
     public static boolean isTest(final Method method) {
         final GameTest test = method.getAnnotation(GameTest.class);
@@ -171,7 +176,8 @@ public final class SpongeGameTests {
 
     // Resolved once, when GameTestRegistry is first loaded; every plugin is in the game layer by then
     private static final class Holder {
-        static final List<TestFunction> ALL = SpongeGameTests.scan().stream().flatMap(SpongeGameTests::tests).toList();
+        static final List<Class<?>> CLASSES = SpongeGameTests.scan();
+        static final List<TestFunction> ALL = Holder.CLASSES.stream().flatMap(SpongeGameTests::tests).toList();
     }
 
     /**

@@ -56,6 +56,7 @@ import org.junit.platform.engine.UniqueId;
 import org.junit.platform.engine.discovery.ClassSelector;
 import org.junit.platform.engine.discovery.DiscoverySelectors;
 import org.junit.platform.engine.discovery.MethodSelector;
+import org.junit.platform.engine.discovery.PackageSelector;
 import org.junit.platform.engine.support.descriptor.AbstractTestDescriptor;
 import org.junit.platform.engine.support.descriptor.ClassSource;
 import org.junit.platform.engine.support.descriptor.EngineDescriptor;
@@ -121,8 +122,6 @@ public final class SpongeGameTestEngine implements TestEngine {
         }
         final EngineDescriptor engine = new EngineDescriptor(uniqueId, "Sponge gametests");
         EngineDiscoveryRequestResolver.<EngineDescriptor>builder()
-            // Packages and classpath roots, when a launcher sends them; Gradle sends classes and leaves out the mixins
-            .addClassContainerSelectorResolver(type -> !SpongeGameTestEngine.tests(type).isEmpty())
             .addSelectorResolver(new Resolver())
             .build()
             .resolve(request, engine);
@@ -342,6 +341,17 @@ public final class SpongeGameTestEngine implements TestEngine {
     }
 
     private static final class Resolver implements SelectorResolver {
+
+        // A package resolves to the classes under the gametest roots: loading every class in it would load the mixins too
+        @Override
+        public Resolution resolve(final PackageSelector selector, final Context context) {
+            final String name = selector.getPackageName();
+            final Set<ClassSelector> classes = SpongeGameTests.classes().stream()
+                .filter(type -> name.isEmpty() || type.getPackageName().equals(name) || type.getPackageName().startsWith(name + "."))
+                .map(DiscoverySelectors::selectClass)
+                .collect(Collectors.toSet());
+            return classes.isEmpty() ? Resolution.unresolved() : Resolution.selectors(classes);
+        }
 
         @Override
         public Resolution resolve(final ClassSelector selector, final Context context) {

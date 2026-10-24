@@ -29,6 +29,7 @@ import org.gradle.api.Project;
 import org.gradle.api.Task;
 import org.gradle.api.artifacts.ConfigurationContainer;
 import org.gradle.api.internal.tasks.testing.filter.DefaultTestFilter;
+import org.gradle.api.plugins.ExtensionAware;
 import org.gradle.api.plugins.JavaPlugin;
 import org.gradle.api.specs.Spec;
 import org.gradle.api.tasks.Input;
@@ -40,9 +41,13 @@ import org.gradle.language.base.plugins.LifecycleBasePlugin;
 import org.gradle.plugins.ide.idea.IdeaPlugin;
 import org.gradle.plugins.ide.idea.model.IdeaModel;
 import org.gradle.plugins.ide.idea.model.IdeaModule;
+import org.gradle.plugins.ide.idea.model.IdeaProject;
 import org.gradle.process.CommandLineArgumentProvider;
 import org.gradle.testing.jacoco.plugins.JacocoTaskExtension;
 import org.gradle.testing.jacoco.tasks.JacocoReport;
+import org.jetbrains.gradle.ext.JUnit;
+import org.jetbrains.gradle.ext.ProjectSettings;
+import org.jetbrains.gradle.ext.RunConfigurationContainer;
 import javax.annotation.Nullable;
 
 import java.io.File;
@@ -94,6 +99,12 @@ final class GameTests {
             impl.addDependencyToImplementation(sets.getByName(SourceSet.MAIN_SOURCE_SET_NAME), set);
             impl.addDependencyToImplementation(common.getByName("mixins"), set);
             impl.addDependencyToImplementation(sets.getByName("mixins"), set);
+            // The platform's test boot and JUnit launcher interceptor, so that IntelliJ's module classpath boots the game
+            // just as the gameTest task's does
+            final SourceSet test = sets.getByName(SourceSet.TEST_SOURCE_SET_NAME);
+            impl.addDependencyToRuntimeOnly(test, set);
+            configurations.named(set.getRuntimeOnlyConfigurationName(),
+                c -> c.extendsFrom(configurations.getByName(test.getRuntimeClasspathConfigurationName())));
 
             configurations.named(set.getImplementationConfigurationName(),
                 c -> c.extendsFrom(configurations.getByName(JavaPlugin.IMPLEMENTATION_CONFIGURATION_NAME)));
@@ -109,13 +120,17 @@ final class GameTests {
         });
     }
 
-    /** Where Sponge's own gametests are, the common and this platform's gametest classes, for the gametest engine */
+    /**
+     * Where Sponge's own gametests are, the common and this platform's gametest classes, for the gametest engine. The
+     * run configurations IntelliJ writes on sync run on its own build, which compiles into each module's out/ directory.
+     */
     static String rootsArgument(final Project project) {
-        final SourceSet gametest = GameTests.sourceSets(project).getByName(GameTests.SOURCE_SET);
-        final SourceSet common = GameTests.sourceSets(GameTests.parent(project)).getByName(GameTests.SOURCE_SET);
-        return "-Dsponge.gametest.roots=" + common.getOutput().getClassesDirs().plus(gametest.getOutput().getClassesDirs()).getFiles().stream()
-            .map(File::getAbsolutePath)
-            .collect(Collectors.joining("&"));
+        final Project parent = GameTests.parent(project);
+        final Stream<File> roots = IdeHelper.isIdeaSync()
+            ? Stream.of(parent, project).map(owner -> owner.file("out/" + GameTests.SOURCE_SET + "/classes"))
+            : GameTests.sourceSets(parent).getByName(GameTests.SOURCE_SET).getOutput().getClassesDirs()
+                .plus(GameTests.sourceSets(project).getByName(GameTests.SOURCE_SET).getOutput().getClassesDirs()).getFiles().stream();
+        return "-Dsponge.gametest.roots=" + roots.map(File::getAbsolutePath).collect(Collectors.joining("&"));
     }
 
     static void register(final Project project, final Action<? super GameTestSettings> configure) {
@@ -132,8 +147,8 @@ final class GameTests {
             test.setMaxHeapSize("4G");
             test.setTestClassesDirs(common.getOutput().getClassesDirs().plus(gametest.getOutput().getClassesDirs()));
             test.exclude("**/mixin/**"); // mixin classes must never be loaded directly
-            // The platform test boot launches the game; JUnit itself comes from the test runtime
-            test.setClasspath(gametest.getRuntimeClasspath().plus(sets.getByName(SourceSet.TEST_SOURCE_SET_NAME).getRuntimeClasspath()));
+            // Includes the test runtime, whose platform test boot launches the game
+            test.setClasspath(gametest.getRuntimeClasspath());
             test.getJvmArgumentProviders().add(new BootArguments(settings));
             test.setWorkingDir(project.getLayout().getBuildDirectory().dir("gametest-run"));
             test.getTimeout().set(Duration.ofMinutes(15));
@@ -157,6 +172,33 @@ final class GameTests {
         }));
 
         GameTests.registerCommonTask(project, settings, common, task);
+        GameTests.registerIdeaRun(project, settings);
+    }
+
+    // IntelliJ's own JUnit run of every gametest on this platform, booted from the gametest module's classpath like the
+    // gameTest task; Sponge sends run icons to Gradle, so this is the way to run them on IntelliJ's test runner
+    private static void registerIdeaRun(final Project project, final GameTestSettings settings) {
+        final Project root = project.getRootProject();
+        root.getPluginManager().withPlugin("org.jetbrains.gradle.plugin.idea-ext", ext -> project.afterEvaluate(p -> {
+            if (!settings.getIdeaWorkingDirectory().isPresent() || !settings.getIdeaRunSourceSet().isPresent()) {
+                return;
+            }
+            final IdeaProject idea = root.getExtensions().getByType(IdeaModel.class).getProject();
+            final ProjectSettings ide = ((ExtensionAware) idea).getExtensions().getByType(ProjectSettings.class);
+            final RunConfigurationContainer runs = ((ExtensionAware) ide).getExtensions().getByType(RunConfigurationContainer.class);
+            runs.register(GameTests.TASK + " (" + project.getName() + ")", JUnit.class, junit -> {
+                junit.setModuleName(root.getName() + project.getPath().replace(':', '.') + "." + settings.getIdeaRunSourceSet().get().getName());
+                // Classes rather than a package: a package selector has Jupiter scan it too, running every unit test
+                // ponytail: relies on gametest classes being named *GameTests; select by annotation if that ever slips
+                junit.setPattern("^org\\.spongepowered\\..*GameTests$");
+                junit.setWorkingDirectory(settings.getIdeaWorkingDirectory().get().getAsFile().getAbsolutePath());
+                junit.setVmParameters(new BootArguments(settings).getArguments().stream()
+                    // Sponge's coverage instrumentation needs the JaCoCo agent, which only Gradle's run attaches
+                    .filter(argument -> !argument.startsWith("-Dsponge.jacoco."))
+                    .map(argument -> argument.contains(" ") ? '"' + argument + '"' : argument)
+                    .collect(Collectors.joining(" ")));
+            });
+        }));
     }
 
     // IntelliJ runs a test through a Test task of the project that owns its sources, else with its own launcher,

@@ -91,6 +91,8 @@ public final class SpongeGameTests {
     // Listeners asked for before plugins are created, when there is no plugin to own them yet: gametest classes may
     // be created that early, and a test class's constructor is where it listens for the server starting
     private static @Nullable List<Runnable> pendingListeners = new ArrayList<>();
+    // Test classes and plugins may be created on different threads
+    private static final Object LISTENERS_LOCK = new Object();
 
     public static List<GeneratedTest> all() {
         return Holder.ALL;
@@ -129,7 +131,7 @@ public final class SpongeGameTests {
             .order(order)
             .listener(listener)
             .build());
-        synchronized (SpongeGameTests.class) {
+        synchronized (SpongeGameTests.LISTENERS_LOCK) {
             if (SpongeGameTests.pendingListeners != null) {
                 SpongeGameTests.pendingListeners.add(register);
                 return;
@@ -139,10 +141,12 @@ public final class SpongeGameTests {
     }
 
     /** Registers the listeners asked for so far, and any later ones at once, now that plugins are being created */
-    static synchronized void registerPendingListeners() {
-        if (SpongeGameTests.pendingListeners != null) {
-            SpongeGameTests.pendingListeners.forEach(Runnable::run);
-            SpongeGameTests.pendingListeners = null;
+    static void registerPendingListeners() {
+        synchronized (SpongeGameTests.LISTENERS_LOCK) {
+            if (SpongeGameTests.pendingListeners != null) {
+                SpongeGameTests.pendingListeners.forEach(Runnable::run);
+                SpongeGameTests.pendingListeners = null;
+            }
         }
     }
 

@@ -259,6 +259,7 @@ public abstract class ServerLoginPacketListenerImplMixin implements ServerLoginP
                 if ($$1 != null) {
                     final GameProfile $$2 = $$1.profile();
                     ServerLoginPacketListenerImplMixin.LOGGER.info("UUID of player {} is {}", $$2.name(), $$2.id());
+                    ServerLoginPacketListenerImplMixin.this.server.getServerActivityMonitor().reportLoginActivity();
                     ServerLoginPacketListenerImplMixin.this.shadow$startClientVerification($$2);
                 } else if (ServerLoginPacketListenerImplMixin.this.server.isSingleplayer()) {
                     ServerLoginPacketListenerImplMixin.LOGGER.warn("Failed to verify username but will let them in anyway!");

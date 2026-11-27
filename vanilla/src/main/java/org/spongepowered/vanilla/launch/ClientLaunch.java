@@ -48,6 +48,6 @@ public final class ClientLaunch extends VanillaLaunch {
 
     @Override
     protected void performBootstrap(final String[] args) {
-        VanillaBootstrap.perform("Client", () -> Main.main(args));
+        VanillaBootstrap.perform("Client", () -> Main.main(DevAuthLogin.apply(args)));
     }
 }

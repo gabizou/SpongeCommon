@@ -20,6 +20,7 @@ val apiJavaTarget: String by project
 val minecraftVersion: String by project
 val recommendedVersion: String by project
 val projectUrl: String by project
+val devAuth = providers.gradleProperty("devAuth").isPresent
 
 description = "The SpongeAPI implementation for Vanilla Minecraft"
 version = spongeImpl.generatePlatformBuildVersionString(apiVersion, minecraftVersion, recommendedVersion)
@@ -241,6 +242,11 @@ dependencies {
         runtimeOnly(project(it.path))
     }
 
+    // Opt-in: -PdevAuth logs the dev client in with a real Microsoft account, see DevAuthLogin
+    if (devAuth) {
+        runtimeOnly("me.djtheredstoner:DevAuth-common:1.2.2")
+    }
+
     testImplementation(platform(apiLibs.junit.bom))
     testImplementation(apiLibs.junit.api)
     testImplementation(apiLibs.junit.params)
@@ -330,6 +336,10 @@ minecraft {
             jvmArgs("-Dsponge.dev.root=" + project.rootDir)
             jvmArgs("-Dsponge.dev.boot=$bootFileNames")
             jvmArgs("-Dsponge.dev.gameShaded=$gameShadedFileNames")
+
+            if (devAuth) {
+                jvmArgs("-Ddevauth.enabled=true") // only the client launch reads it
+            }
         }
     }
 }

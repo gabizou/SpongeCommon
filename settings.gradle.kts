@@ -29,6 +29,10 @@ dependencyResolutionManagement {
         maven("https://maven.neoforged.net/releases/") {
             name = "neoforge"
         }
+        maven("https://pkgs.dev.azure.com/djtheredstoner/DevAuth/_packaging/public/maven/v1") {
+            name = "devauth" // only queried with -PdevAuth, see vanilla/build.gradle.kts
+            content { includeGroup("me.djtheredstoner") }
+        }
     }
     versionCatalogs {
         register("apiLibs") {

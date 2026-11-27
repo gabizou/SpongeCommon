@@ -29,6 +29,7 @@ import com.google.inject.Singleton;
 import org.spongepowered.api.Client;
 import org.spongepowered.api.Game;
 import org.spongepowered.api.Platform;
+import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Server;
 import org.spongepowered.api.data.DataManager;
 import org.spongepowered.api.event.EventManager;
@@ -36,6 +37,9 @@ import org.spongepowered.api.network.channel.ChannelManager;
 import org.spongepowered.api.plugin.PluginManager;
 import org.spongepowered.api.registry.BuilderProvider;
 import org.spongepowered.api.registry.FactoryProvider;
+import org.spongepowered.api.registry.Registry;
+import org.spongepowered.api.registry.RegistryType;
+import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.api.service.ServiceProvider;
 import org.spongepowered.api.util.metric.MetricsConfigManager;
 import org.spongepowered.common.config.PluginConfigManager;
@@ -49,7 +53,9 @@ import org.spongepowered.common.util.Preconditions;
 import java.nio.file.Path;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.StringJoiner;
+import java.util.stream.Stream;
 
 @Singleton
 public final class SpongeGame implements Game, SpongeRegistryHolder {
@@ -211,6 +217,36 @@ public final class SpongeGame implements Game, SpongeRegistryHolder {
         }
 
         return this.registryHolder;
+    }
+
+    @Override
+    public <T> Registry<T> registry(final RegistryType<T> type) {
+        return this.serverRegistry(type).orElseGet(() -> this.registryHolder().registry(type));
+    }
+
+    @Override
+    public <T> Optional<Registry<T>> findRegistry(final RegistryType<T> type) {
+        return this.serverRegistry(type).or(() -> this.registryHolder().findRegistry(type));
+    }
+
+    @Override
+    public Stream<Registry<?>> streamRegistries(final ResourceKey root) {
+        return this.registryHolder().streamRegistries(root).map(this::serverOrOwnRegistry);
+    }
+
+    private <T> Registry<T> serverOrOwnRegistry(final Registry<T> registry) {
+        return this.serverRegistry(registry.type()).orElse(registry);
+    }
+
+    // shortcut: the API declares the flat presets as game-scoped, but they hold holders into one server's worldgen
+    // registries, so we redirect lookups of this one registry type to the running server. api-14 scopes the presets
+    // to the server instead.
+    private <T> Optional<Registry<T>> serverRegistry(final RegistryType<T> type) {
+        if (!RegistryTypes.FLAT_GENERATOR_CONFIG.equals(type) || !this.isServerAvailable()) {
+            return Optional.empty();
+        }
+        // The server has no copy until it establishes its registries, so the first load's copy answers until then
+        return ((SpongeRegistryHolder) this.server()).registryHolder().findRegistry(type);
     }
 
     @Override

@@ -82,6 +82,7 @@ public final class SpongeLifecycle implements Lifecycle {
     private final Game game;
     private final Injector injector;
     private FeatureFlagSet featureFlags;
+    private boolean establishedGameRegistries = false;
     public boolean establishedPluginRegistries = false;
 
     @Inject
@@ -141,13 +142,21 @@ public final class SpongeLifecycle implements Lifecycle {
         {
             // WORLDGEN ->
             case DIMENSIONS -> {
-                SpongeRegistries.registerGlobalRegistriesDimensionLayer((SpongeRegistryHolder) this.game, registryAccess, this.featureFlags);
+                // WorldLoader.load can run more than once per JVM, but we establish the game-scoped registries once
+                if (!this.establishedGameRegistries) {
+                    SpongeRegistries.registerGlobalRegistriesDimensionLayer(holder, registryAccess, this.featureFlags);
 
-                // Plugin registries
-                this.game.eventManager().post(new AbstractRegisterRegistryEvent.GameScopedImpl(Cause.of(EventContext.empty(), this.game), this.game));
+                    // Plugin registries
+                    this.game.eventManager().post(new AbstractRegisterRegistryEvent.GameScopedImpl(
+                        Cause.of(EventContext.empty(), this.game),
+                        this.game
+                    ));
 
-                // Freeze Sponge Root - Registries are now available
-                holder.registryHolder().freezeSpongeRootRegistry();
+                    // Freeze Sponge Root - Registries are now available
+                    holder.registryHolder().freezeSpongeRootRegistry();
+
+                    this.establishedGameRegistries = true;
+                }
             }
             case RELOADABLE -> {
                 if (!this.establishedPluginRegistries) {
@@ -213,7 +222,10 @@ public final class SpongeLifecycle implements Lifecycle {
 
     @Override
     public void establishServerRegistries(final Server server) {
-        SpongeRegistries.registerServerRegistries(server);
+        SpongeRegistries.registerServerRegistries(
+            (SpongeRegistryHolder) server,
+            ((MinecraftServer) server).registryAccess()
+        );
 
         this.game.eventManager().post(new AbstractRegisterRegistryEvent.EngineScopedImpl<>(Cause.of(EventContext.empty(), this.game), this.game,
          server));

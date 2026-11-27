@@ -28,7 +28,6 @@ import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.flag.FeatureFlagSet;
-import org.spongepowered.api.registry.RegistryHolder;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.api.service.economy.Currency;
 import org.spongepowered.common.registry.loader.CommandRegistryLoader;
@@ -96,18 +95,32 @@ public final class SpongeRegistries {
 
 
     public static void registerGlobalRegistriesDimensionLayer(final SpongeRegistryHolder holder, final RegistryAccess.Frozen registryAccess, final FeatureFlagSet featureFlags) {
-        if (holder.findRegistry(RegistryTypes.COMMAND_TREE_NODE_TYPE).isPresent()) {
-            return; // Already done
-        }
         final RegistryAccess.ImmutableRegistryAccess builtInRegistryAccess = new RegistryAccess.ImmutableRegistryAccess(BuiltInRegistries.REGISTRY.stream().toList());
         final CommandBuildContext cbCtx = CommandBuildContext.simple(builtInRegistryAccess, featureFlags);
-        holder.createOrReplaceFrozenRegistry(RegistryTypes.COMMAND_TREE_NODE_TYPE, CommandRegistryLoader.clientCompletionKey(cbCtx));
-        holder.createOrReplaceFrozenRegistry(RegistryTypes.REGISTRY_KEYED_VALUE_PARAMETER, CommandRegistryLoader.valueParameter(cbCtx));
+        holder.createFrozenRegistry(
+            RegistryTypes.COMMAND_TREE_NODE_TYPE,
+            CommandRegistryLoader.clientCompletionKey(cbCtx)
+        );
+        holder.createFrozenRegistry(
+            RegistryTypes.REGISTRY_KEYED_VALUE_PARAMETER,
+            CommandRegistryLoader.valueParameter(cbCtx)
+        );
 
-        holder.createOrReplaceFrozenRegistry(RegistryTypes.FLAT_GENERATOR_CONFIG, SpongeRegistryLoader.flatGeneratorConfig(registryAccess));
+        holder.createFrozenRegistry(
+            RegistryTypes.FLAT_GENERATOR_CONFIG,
+            SpongeRegistryLoader.flatGeneratorConfig(registryAccess)
+        );
     }
 
-    public static void registerServerRegistries(final RegistryHolder holder) {
+    public static void registerServerRegistries(
+        final SpongeRegistryHolder holder,
+        final RegistryAccess registryAccess
+    ) {
+        // The presets hold holders into this server's worldgen registries, so SpongeGame answers lookups from this copy
+        holder.createFrozenRegistry(
+            RegistryTypes.FLAT_GENERATOR_CONFIG,
+            SpongeRegistryLoader.flatGeneratorConfig(registryAccess)
+        );
     }
 
 }

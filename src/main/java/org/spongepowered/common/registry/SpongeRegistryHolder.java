@@ -68,14 +68,6 @@ public interface SpongeRegistryHolder extends RegistryHolder {
         return registry;
     }
 
-    default <T> org.spongepowered.api.registry.Registry<T> createOrReplaceFrozenRegistry(final RegistryType<T> type, final RegistryLoader<T> loader) {
-        final org.spongepowered.api.registry.Registry<T> registry = this.createRegistry(type, loader, false, null, true);
-        if (registry instanceof MappedRegistry<?> toFreeze) {
-            toFreeze.freeze();
-        }
-        return registry;
-    }
-
     default <T> org.spongepowered.api.registry.Registry<T> createRegistry(final RegistryType<T> type, final RegistryLoader<T> loader,
         final boolean isDynamic) {
         return this.createRegistry(type, loader, isDynamic, null, false);

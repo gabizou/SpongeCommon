@@ -1,4 +1,5 @@
 // Shared Gradle configuration for the Sponge implementation projects
+// Expects the applying project to also declare 'com.gradleup.shadow' in its plugins block
 
 ext.common = project(':SpongeCommon')
 
@@ -11,128 +12,91 @@ apply from: common.file('gradle/minecraft.gradle')
 ext.apiSuffix = (api.version - '-SNAPSHOT') + '-BETA'
 
 dependencies {
-    compile common
-    compile common.sourceSets.java6.output
+    implementation minecraftDependency
+    api project(common.path)
+    implementation common.sourceSets.java6.output
     // This is provided at runtime for mixins to be able to perform class decompilation
     // of mixin post transacted methods.
-    runtime "net.minecraftforge:forgeflower:1.5.380.23"
+    runtimeOnly 'net.minecraftforge:forgeflower:1.5.380.23'
 }
 
 sourceSets {
     java6.compileClasspath += main.compileClasspath + main.output
 }
 
-configurations.all {
+configurations.configureEach {
     resolutionStrategy.dependencySubstitution {
-        substitute module("org.spongepowered:spongeapi") with project(":SpongeCommon:SpongeAPI")
-        substitute module("org.spongepowered:spongecommon") with project(":SpongeCommon")
+        substitute module('org.spongepowered:spongeapi') using project(api.path)
+        substitute module('org.spongepowered:spongecommon') using project(common.path)
     }
 }
 
 // Include only asm-debug-all in the workspace
-configurations.compile {
+configurations.named('implementation') {
     exclude module: 'asm'
     exclude module: 'asm-commons'
     exclude module: 'asm-tree'
 }
 
-// Add Common access transformers
-minecraft {
-    atSource common.sourceSets.main
-}
-
-// Generate mcmod.info file for implementation
-apply plugin: 'org.spongepowered.meta'
-
-generateMetadata {
-    dependsOn common.resolveApiRevision
-}
 ext {
     implementationVersion = (common.isImplRC ? common.apiSuffix + '.' + common.recommendedVersion - '-SNAPSHOT' + "-RC$buildNumber" : common.apiSuffix + '.' + common.recommendedVersion)
 }
-sponge {
-    plugin {
-        id = project.ext.implementationId
-        version = project.version
-        meta {
-            inherit project
-        }
-        meta.dependencies {
-            spongeapi {
-                forceVersion {common.apiVersion}
-            }
-            sponge {
-                forceVersion {common.version}
-            }
-            minecraft {
-                forceVersion project.minecraft.version
-            }
-        }
-    }
 
-    plugins {
-        spongeapi {
-            meta {
-                inherit api
-                version = {common.apiVersion}
-            }
-        }
-        sponge {
-            meta {
-                inherit common
-                name = "Sponge"
-                version = common.version
-                dependencies {
-                    spongeapi {
-                        forceVersion {common.apiVersion}
-                    }
-                    minecraft {
-                        forceVersion project.minecraft.version
-                    }
-                }
-            }
-        }
+// Generate mcmod.info for the implementation, SpongeAPI and SpongeCommon,
+// merged with any entries from the implementation's own mcmod.info resource
+def generateMetadata = tasks.register('generateMetadata') {
+    def output = layout.buildDirectory.file('generated/metadata/mcmod.info')
+    def extraMetadata = files(sourceSets.main.resources.srcDirs.collect { new File(it, 'mcmod.info') }).filter { it.exists() }
+    def describe = { Project p, String id, String name, String version ->
+        [modid: id, name: name, version: version, description: p.description, url: p.property('url')]
     }
+    def requires = { Map deps -> deps.collect { id, version -> "$id@[$version]".toString() } }
+
+    def minecraftVersion = common.minecraftVersion
+    def sponge = describe(common, 'sponge', 'Sponge', common.version.toString())
+    sponge.dependencies = sponge.requiredMods = requires(minecraft: minecraftVersion, spongeapi: common.apiVersion)
+    def spongeapi = describe(api, 'spongeapi', api.name, common.apiVersion)
+    def implementation = describe(project, project.ext.implementationId, project.name, project.version.toString())
+    implementation.dependencies = implementation.requiredMods = requires(minecraft: minecraftVersion, sponge: common.version, spongeapi: common.apiVersion)
+    def metadata = [sponge, spongeapi, implementation]
+
+    inputs.property('metadata', metadata)
+    inputs.files(extraMetadata)
+    outputs.file(output)
+    doLast {
+        def merged = metadata + extraMetadata.files.collectMany { new groovy.json.JsonSlurper().parse(it) as List }
+                .findAll { extra -> !metadata.any { it.modid == extra.modid } }
+        output.get().asFile.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(merged))
+    }
+}
+// The resource's entries are merged into the generated mcmod.info, which replaces it
+sourceSets.main.resources.exclude 'mcmod.info'
+processResources {
+    from generateMetadata
 }
 
 jar {
-    classifier = 'base'
+    archiveClassifier = 'base'
 }
-
-// Apply shadow plugin to include the dependencies in the JAR
-apply plugin: 'com.github.johnrengelman.shadow'
 
 shadowJar {
-    // Clear the current source set
-    // TODO: Find a better way for this, will likely break in the future
+    // Shadow adds the dev (MCP named) classes of the main source set; use the reobfuscated jars instead
     mainSpec.sourcePaths.clear()
+    from zipTree(reobfJar.flatMap { it.output })
+    from zipTree(common.reobfJar.flatMap { it.output })
 
-    // Make sure SpongeCommon was actually reobfuscated before shading it
-    dependsOn reobfJar
-    dependsOn common.tasks.reobfJar
-
-    classifier = ''
-
-    // Wait for reobf task to be fully configured
-    afterEvaluate {
-        // Include obfuscated classes
-        from zipTree(reobfJar.jar)
-    }
+    archiveClassifier = ''
 }
 
-shadowJar ext.shadowConfiguration = {
+ext.shadowConfiguration = {
     dependencies {
-        // SpongeCommon and Mixin
-        include project(common.path)
+        // SpongeCommon is included from its reobfuscated jar above
+        exclude project(common.path)
         include dependency('org.spongepowered:mixin')
 
         // SpongeAPI and event generation
         include project(api.path)
         include dependency('org.spongepowered:event-gen-core')
-
-        // We need to exclude the test plugins
-        exclude project(testPlugins.path)
-        //exclude project(testmods.path)
 
         include dependency('org.spongepowered:plugin-meta')
 
@@ -174,25 +138,19 @@ shadowJar ext.shadowConfiguration = {
     // We include multiple JDBC drivers, so we need to merge the service file to enable them all
     mergeServiceFiles()
 }
+shadowJar shadowConfiguration
 
-artifacts {
-    archives shadowJar
-}
-
-sourceJar {
+tasks.named('sourceJar', Jar) {
     // Include SpongeCommon sources
     from common.sourceSets.main.allSource
     from common.sourceSets.java6.allSource
 }
 
-devJar {
+tasks.named('devJar', Jar) {
     // Include SpongeCommon
     from common.sourceSets.main.output
     from common.sourceSets.java6.output
 }
-
-// Include SpongeCommon dependencies in our POM
-ext.shadedDevProject = common
 
 // Eclipse is too stupid to order the classpath correctly unfortunately...
 // Put SpongeAPI and SpongeCommon last

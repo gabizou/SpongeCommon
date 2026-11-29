@@ -1,24 +1,9 @@
-// Gradle plugins
-buildscript {
-    repositories {
-        maven {
-            name = 'sponge'
-            url = 'https://repo.spongepowered.org/repository/maven-public/'
-        }
-    }
-
-    dependencies {
-        // VanillaGradle contains a custom ForgeGradle extension for SpongeCommon (see below)
-        classpath 'gradle.plugin.net.minecrell:vanillagradle:2.2-5'
-        classpath 'net.minecraftforge.gradle:ForgeGradle:2.3+'
-        classpath 'gradle.plugin.net.minecrell:licenser:0.3'
-        classpath 'gradle.plugin.org.spongepowered:spongegradle:0.8.1'
-        classpath 'org.spongepowered:mixingradle:0.5-SNAPSHOT'
-    }
+plugins {
+    id 'java-library'
+    id 'net.minecraftforge.gradle'
+    id 'net.minecraftforge.renamer'
+    id 'net.minecraftforge.licenser'
 }
-
-// Create task to resolve SpongeAPI revision
-apply from: 'api-revision.gradle'
 
 // Apply shared ForgeGradle configuration
 ext.common = project
@@ -40,59 +25,50 @@ ext {
 }
 version = minecraftVersion + '-' + ext.apiSuffix + '.' + common.recommendedVersion
 
-ext.apiVersion = isSnapshot ? ext.fixedApiVersionWithDecreasedMinor : ext.apiReleaseVersion
-
+// Append the SpongeAPI submodule's short revision to the API version included in the implementation jars
+def apiRevision = providers.exec {
+    commandLine 'git', 'rev-parse', '--short=7', 'HEAD'
+    workingDir api.projectDir
+    ignoreExitValue = true
+}.standardOutput.asText.get().trim()
+ext.apiVersion = (isSnapshot ? ext.fixedApiVersionWithDecreasedMinor : ext.apiReleaseVersion) + (apiRevision ? "-$apiRevision" : '')
 
 dependencies {
-    compile(api) {
+    // Minecraft is provided by the implementation, so it isn't exposed to it from here
+    compileOnly minecraftDependency
+    testImplementation minecraftDependency
+
+    api(project(api.path)) {
         exclude module: 'asm'
     }
-    compile(testPlugins) {
+    implementation(project(testPlugins.path)) {
         exclude module: 'spongeapi'
     }
-    compile 'org.ow2.asm:asm-debug-all:5.2'
-    compile('org.spongepowered:mixin:0.8') {
+    api 'org.ow2.asm:asm-debug-all:5.2'
+    api('org.spongepowered:mixin:0.8') {
         exclude module: 'launchwrapper'
         exclude group: 'org.apache.logging.log4j', module: 'log4j-core'
     }
-
-    // log4j2 slf4j implementation
-    runtime 'org.apache.logging.log4j:log4j-slf4j-impl:2.15.0'
-
-    // Database connectors
-    compile 'com.zaxxer:HikariCP:2.6.3'
-    runtime 'org.mariadb.jdbc:mariadb-java-client:2.6.0'
-    compile 'com.h2database:h2:1.4.196'
-    runtime 'org.xerial:sqlite-jdbc:3.20.0'
-
-    forgeGradleMcDeps('net.minecraft:launchwrapper:1.11') {
+    api('net.minecraft:launchwrapper:1.12') {
         transitive = false
     }
 
+    // log4j2 slf4j implementation
+    runtimeOnly 'org.apache.logging.log4j:log4j-slf4j-impl:2.15.0'
+
+    // Database connectors
+    api 'com.zaxxer:HikariCP:2.6.3'
+    runtimeOnly 'org.mariadb.jdbc:mariadb-java-client:2.6.0'
+    api 'com.h2database:h2:1.4.196'
+    runtimeOnly 'org.xerial:sqlite-jdbc:3.20.0'
+
     // Taken from https://stackoverflow.com/a/7969292
-    testCompile api.sourceSets.test.output
+    testImplementation api.sourceSets.test.output
 }
-
-uploadArchives {
-    repositories {
-        mavenDeployer {
-            pom.whenConfigured {
-                pom -> pom.dependencies.removeAll { it.groupId == 'org.spongepowered' && it.artifactId == 'testplugins' }
-            }
-        }
-    }
-}
-
-// Include API dependencies in our POM
-ext.shadedDevProject = api
 
 test {
     systemProperty 'lwts.tweaker', 'org.spongepowered.common.launch.TestTweaker'
     // If we try to generate HTML reports, we end up trying to generate a report
     // for all of the catalog method subs-tests, which takes an incredibly long amount of time
-    reports.html.enabled = false
-}
-
-repositories {
-    mavenCentral()
+    reports.html.required = false
 }

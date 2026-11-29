@@ -1,4 +1,28 @@
-// Shared Gradle configuration for the Sponge ForgeGradle projects
+// Shared ForgeGradle 7 configuration for SpongeCommon and the Sponge implementation projects
+// Expects the applying project to declare 'net.minecraftforge.gradle', 'net.minecraftforge.renamer'
+// and 'net.minecraftforge.licenser' in its plugins block
+
+buildscript {
+    repositories {
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'org.ow2.asm:asm-tree:9.8'
+    }
+}
+
+import org.gradle.api.artifacts.transform.InputArtifact
+import org.gradle.api.artifacts.transform.TransformAction
+import org.gradle.api.artifacts.transform.TransformOutputs
+import org.gradle.api.artifacts.transform.TransformParameters
+import org.objectweb.asm.ClassReader
+import org.objectweb.asm.ClassWriter
+import org.objectweb.asm.tree.AnnotationNode
+import org.objectweb.asm.tree.ClassNode
+
+import java.util.zip.ZipEntry
+import java.util.zip.ZipFile
+import java.util.zip.ZipOutputStream
 
 ext.api = common.project('SpongeAPI')
 ext.testPlugins = common.project('testplugins')
@@ -6,35 +30,175 @@ ext.testPlugins = common.project('testplugins')
 // Finish configuring SpongeAPI first
 evaluationDependsOn api.path
 
-// Apply shared Gradle configuration in SpongeAPI
-apply from: api.file('gradle/sponge.gradle')
-
-// Apply ForgeGradle plugin
-apply plugin: forgeGradlePlugin
-
-// Apply MixinGradle plugin to project
-apply plugin: 'org.spongepowered.mixin'
-
-dependencies {
-    testCompile ('org.spongepowered:lwts:1.0.0') {
-        exclude group: 'org.apache.logging.log4j', module: 'log4j-core'
+// Declared before sponge.gradle's repositories: Minecraft's libraries must come from Mojang's
+// repository, since Maven Central has POMs for some but not their natives classifiers
+repositories {
+    minecraft.mavenizer(it)
+    maven { url = 'https://libraries.minecraft.net/' }
+    maven {
+        url = 'https://maven.minecraftforge.net/'
+        // MCP mapping zips are published without a POM
+        metadataSources {
+            mavenPom()
+            artifact()
+        }
     }
 }
 
+// Apply shared Gradle configuration in SpongeAPI
+apply from: api.file('gradle/sponge.gradle')
+
+// The access transformers we use. They target SRG names, which production applies them against.
+ext.ats = ['common_at.cfg']
+
+// mcpMappings is in FG2 form ('snapshot_20180808'); Mavenizer wants channel 'snapshot', version '20180808-1.12'
+def (mcpChannel, mcpDate) = common.mcpMappings.split('_', 2)
+def mcpVersion = "$mcpDate-${common.minecraftVersion.tokenize('.').take(2).join('.')}"
+
+// Mavenizer applies access transformers to the MCP-named jar, so the dev workspace
+// needs a copy of our SRG-named ATs with member names translated to MCP.
+def mcpAccessTransformer = layout.buildDirectory.file('mcp_at.cfg').get().asFile
+ext.mcpZip = configurations.detachedConfiguration(
+        dependencies.create("de.oceanlabs.mcp:mcp_$mcpChannel:$mcpVersion@zip")).singleFile
+def srgToMcp = [:]
+zipTree(mcpZip).matching { include 'fields.csv', 'methods.csv' }.each { csv ->
+    csv.eachLine { line ->
+        def (srg, mcp) = line.split(',', 3)
+        srgToMcp[srg] = mcp
+    }
+}
+mcpAccessTransformer.parentFile.mkdirs()
+mcpAccessTransformer.text = ats.collect { common.file("src/main/resources/META-INF/$it").text }.join('\n')
+        .replaceAll(/\b(?:func|field)_\d+_\w+/) { srgToMcp[it] ?: it }
+
 minecraft {
-    version = minecraftVersion
-    mappings = common.mcpMappings
-
-    runDir = 'run'
-
-    // We don't use the obfuscated dev jar currently
-    makeObfSourceJar = false
+    mappings channel: mcpChannel, version: mcpVersion
+    accessTransformers = files(mcpAccessTransformer)
 }
 
-// Mixins
-sourceSets {
-    main {
-        ext.refMap = "mixins.${implementation.toLowerCase()}.refmap.json"
+// Legacy Mavenizer only produces the joined (client + server) jar
+ext.minecraftDependency = minecraft.dependency("net.minecraft:joined:${common.minecraftVersion}")
+
+// Sponge targets the dedicated server, so the source sets see the joined jar with everything
+// marked @SideOnly(Side.CLIENT) stripped out, matching what the server jar provides.
+// The attribute is set per artifact rather than per component so variant selection is unaffected;
+// every jar runs through the transform, which passes all but the Minecraft jar straight through.
+def serverView = Attribute.of('org.spongepowered.minecraft.server-view', Boolean)
+dependencies {
+    attributesSchema {
+        attribute(serverView)
+    }
+    artifactTypes.getByName('jar') {
+        attributes.attribute(serverView, false)
+    }
+    registerTransform(StripClientOnly) {
+        from.attribute(serverView, false).attribute(ArtifactTypeDefinition.ARTIFACT_TYPE_ATTRIBUTE, 'jar')
+        to.attribute(serverView, true).attribute(ArtifactTypeDefinition.ARTIFACT_TYPE_ATTRIBUTE, 'jar')
+    }
+}
+sourceSets.configureEach {
+    [compileClasspathConfigurationName, runtimeClasspathConfigurationName].each {
+        configurations.named(it) {
+            attributes.attribute(serverView, true)
+        }
+    }
+}
+
+abstract class StripClientOnly implements TransformAction<TransformParameters.None> {
+
+    @InputArtifact
+    abstract Provider<FileSystemLocation> getInputArtifact()
+
+    @Override
+    void transform(TransformOutputs outputs) {
+        def input = inputArtifact.get().asFile
+        if (!input.name.startsWith('joined-')) {
+            outputs.file(inputArtifact)
+            return
+        }
+        def output = outputs.file(input.name.replaceFirst(/\.jar$/, '-server.jar'))
+        new ZipFile(input).withCloseable { zip ->
+            new ZipOutputStream(output.newOutputStream()).withCloseable { out ->
+                zip.entries().each { ZipEntry entry ->
+                    byte[] bytes = zip.getInputStream(entry).bytes
+                    if (entry.name.endsWith('.class')) {
+                        def node = new ClassNode()
+                        new ClassReader(bytes).accept(node, 0)
+                        if (isClientOnly(node.visibleAnnotations)) {
+                            return
+                        }
+                        node.fields.removeIf { isClientOnly(it.visibleAnnotations) }
+                        node.methods.removeIf { isClientOnly(it.visibleAnnotations) }
+                        def writer = new ClassWriter(0)
+                        node.accept(writer)
+                        bytes = writer.toByteArray()
+                    }
+                    out.putNextEntry(new ZipEntry(entry.name))
+                    out.write(bytes)
+                    out.closeEntry()
+                }
+            }
+        }
+    }
+
+    static boolean isClientOnly(List<AnnotationNode> annotations) {
+        // Enum annotation values are stored as [descriptor, name]
+        annotations?.any { it.desc == 'Lnet/minecraftforge/fml/relauncher/SideOnly;' && it.values?.getAt(1)?.getAt(1) == 'CLIENT' } ?: false
+    }
+}
+
+// Mixin refmaps (MCP -> SRG) and reobfuscation of the jar to SRG names
+renamer.mappings(minecraftDependency.toSrg)
+def refMapName = "mixins.${project.property('implementation').toLowerCase()}.refmap.json"
+renamer.enableMixinRefmaps {
+    refMap = refMapName
+    // Only main has mixins; registering a source set opts out of Renamer applying this to all of them
+    // (including adding an empty MixinConfigs attribute to the jar; Sponge registers its configs itself)
+    source(sourceSets.main)
+}
+// Put the refmap in the main output, so both the jar and development runs (which remap it to MCP) find it
+def copyRefMap = tasks.register('copyRefMap', Sync) {
+    from(sourceSets.main.ext.refMapFile)
+    rename { refMapName }
+    into layout.buildDirectory.dir('generated/refmap')
+}
+sourceSets.main.output.dir(layout.buildDirectory.dir('generated/refmap'), builtBy: copyRefMap)
+// Renamer propagates a mixin's mapped @Shadow method (e.g. DimensionType#getName -> func_186065_b) into the
+// unmapped API interface method it also satisfies (CatalogType#getName), and from there into every other class
+// implementing that API method. Identity mappings for SpongeAPI's methods prevent that; API names are never obfuscated.
+def apiIdentityMappings = tasks.register('apiIdentityMappings') {
+    def apiJar = api.tasks.named('jar', Jar).flatMap { it.archiveFile }
+    def output = layout.buildDirectory.file('mappings/spongeapi-identity.tsrg')
+    inputs.file(apiJar)
+    outputs.file(output)
+    doLast {
+        output.get().asFile.withPrintWriter { out ->
+            new ZipFile(apiJar.get().asFile).withCloseable { zip ->
+                zip.entries().findAll { it.name.endsWith('.class') }.each { entry ->
+                    def node = new ClassNode()
+                    new ClassReader(zip.getInputStream(entry)).accept(node, ClassReader.SKIP_CODE)
+                    out.println("$node.name $node.name")
+                    node.methods.findAll { !it.name.startsWith('<') }.each { out.println("\t$it.name $it.desc $it.name") }
+                }
+            }
+        }
+    }
+}
+renamer.mixin.generatedMappings.configure { merge ->
+    merge.map(files(apiIdentityMappings))
+}
+
+ext.reobfJar = renamer.classes(tasks.named('jar', Jar)) {
+    archiveClassifier = 'srg'
+    // Includes the mappings generated by the mixin annotation processor
+    mappings renamer.mixin.generatedMappings
+}
+
+dependencies {
+    annotationProcessor 'org.spongepowered:mixin:0.8.7:processor'
+
+    testImplementation('org.spongepowered:lwts:1.0.0') {
+        exclude group: 'org.apache.logging.log4j', module: 'log4j-core'
     }
 }
 
@@ -44,19 +208,17 @@ sourceSets {
 }
 
 // Compile options
-compileJava {
+tasks.named('compileJava', JavaCompile) {
     options.compilerArgs += '-Xlint:-processing'
 }
 
-compileJava6Java {
+tasks.named('compileJava6Java', JavaCompile) {
     sourceCompatibility = '1.6'
     targetCompatibility = '1.6'
 }
 
-// The access transformers we use
-ext.ats = ['common_at.cfg']
-
-// Set manifest entries
+// Set manifest entries (version and ATs are read lazily, after the implementation sets them)
+def thisProject = project
 jar {
     // Include Java 6 classes
     from sourceSets.java6.output
@@ -64,21 +226,18 @@ jar {
     manifest {
         attributes(
                 'Implementation-Title': project.name,
-                'Implementation-Version': "${-> project.version}",
+                'Implementation-Version': "${-> thisProject.version}",
                 'Implementation-Vendor': project.organization,
                 'Specification-Version': "${-> common.apiVersion}",
                 'MCP-Mappings-Version': common.mcpMappings,
-                'FMLAT': "${-> project.ats.join(' ')}"
+                'FMLAT': "${-> thisProject.ats.join(' ')}"
         )
     }
 }
 
-// Don't upload temp jar to Maven repository
-configurations.archives.artifacts.removeAll { it.type == 'jar' }
-
-task devJar(type: Jar) {
-    classifier = 'dev'
-    duplicatesStrategy = 'exclude' // Exclude duplicate LICENSE.txt file
+tasks.register('devJar', Jar) {
+    archiveClassifier = 'dev'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE // Exclude duplicate LICENSE.txt file
 
     // Inherit manifest from jar
     manifest.from jar.manifest
@@ -90,16 +249,11 @@ task devJar(type: Jar) {
     // Include API
     from api.sourceSets.main.output
     from api.sourceSets.ap.output
-    from api.tasks.genEventImpl
+    from api.tasks.named('genEventImpl')
 }
 
-artifacts {
-    // Upload dev jar to Maven repository
-    archives devJar
-}
-
-task sourceJar(type: Jar, overwrite: true) {
-    classifier = 'sources'
+tasks.register('sourceJar', Jar) {
+    archiveClassifier = 'sources'
 
     // Include sources
     from sourceSets.main.allSource
@@ -110,39 +264,17 @@ task sourceJar(type: Jar, overwrite: true) {
     from api.sourceSets.ap.allSource
 }
 
-artifacts {
-    // Upload source jar to Maven repository
-    archives sourceJar
-}
-
-// Include SpongeAPI/SpongeCommon dependencies in our POM
-// Note: This is ugly, just keep scrolling
-uploadArchives.repositories.mavenDeployer.pom.whenConfigured {
-    dependencies.removeAll { it.artifactId == shadedDevProject.archivesBaseName }
-    def deps = new HashSet(dependencies.collect { it.groupId + ':' + it.artifactId })
-    dependencies.addAll(shadedDevProject.uploadArchives.repositories.mavenDeployer.pom.effectivePom.dependencies.findAll {
-        !deps.contains(it.groupId + ':' + it.artifactId) // Don't add the same dependency several times to the POM
-    })
-}
-
-configure([jar, devJar]) {
-    // Append API revision to the SpongeAPI version
-    dependsOn common.resolveApiRevision
-}
-
 test {
-    workingDir = {test.temporaryDir}
+    workingDir = temporaryDir
+    // Gradle 5+ caps test JVMs at 512M; the LaunchWrapper catalog tests need more, as they had under Gradle 4
+    maxHeapSize = '2G'
     systemProperty 'mixin.env.disableRefMap', 'true'
 }
 
-
-// Code style configuration
-sortAccessTransformers {
-    add sourceSets.main
-}
-
 license {
-    ext.name = 'Sponge'
+    properties {
+        name = 'Sponge'
+    }
 }
 
 // Use checkstyle suppressions from Common

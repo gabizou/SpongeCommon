@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.world.entity.decoration;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.decoration.BlockAttachedEntity;
@@ -32,7 +34,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.common.event.cause.entity.damage.SpongeDamageTracker;
 import org.spongepowered.common.mixin.core.world.entity.EntityMixin;
@@ -48,11 +49,11 @@ public abstract class BlockAttachedEntityMixin extends EntityMixin {
     /**
      * Called to update the entity's position/logic.
      */
-    @Redirect(method = "tick()V",
+    @WrapOperation(method = "tick()V",
             at = @At(value = "INVOKE",
                     target = "Lnet/minecraft/world/entity/decoration/BlockAttachedEntity;survives()Z"))
-    private boolean impl$checkIfOnValidSurfaceAndIgnoresPhysics(final BlockAttachedEntity entityHanging) {
-        return this.shadow$survives() && !this.impl$ignorePhysics;
+    private boolean impl$checkIfOnValidSurfaceAndIgnoresPhysics(final BlockAttachedEntity entityHanging, final Operation<Boolean> original) {
+        return original.call(entityHanging) && !this.impl$ignorePhysics;
     }
 
     @Inject(method = "hurtServer", cancellable = true, at = @At(value = "INVOKE",

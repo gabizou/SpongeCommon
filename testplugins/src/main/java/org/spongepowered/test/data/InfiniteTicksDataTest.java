@@ -24,6 +24,8 @@
  */
 package org.spongepowered.test.data;
 
+import org.spongepowered.api.content.data.MinecraftKeys;
+
 import com.google.inject.Inject;
 import io.leangen.geantyref.TypeToken;
 import net.kyori.adventure.identity.Identity;
@@ -48,7 +50,7 @@ import org.spongepowered.api.entity.Entity;
 import org.spongepowered.api.entity.ai.goal.Goal;
 import org.spongepowered.api.entity.ai.goal.GoalExecutorTypes;
 import org.spongepowered.api.entity.ai.goal.GoalTypes;
-import org.spongepowered.api.entity.ai.goal.builtin.creature.RangedAttackAgainstAgentGoal;
+import org.spongepowered.api.content.entity.ai.goal.builtin.creature.RangedAttackAgainstAgentGoal;
 import org.spongepowered.api.entity.living.Agent;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.event.Listener;
@@ -58,10 +60,10 @@ import org.spongepowered.api.event.lifecycle.RegisterCommandEvent;
 import org.spongepowered.api.event.lifecycle.RegisterRegistryValueEvent;
 import org.spongepowered.api.event.world.ChangeWeatherEvent;
 import org.spongepowered.api.item.ItemType;
-import org.spongepowered.api.item.ItemTypes;
+import org.spongepowered.api.content.item.ItemTypes;
 import org.spongepowered.api.item.recipe.RecipeType;
-import org.spongepowered.api.item.recipe.RecipeTypes;
-import org.spongepowered.api.item.recipe.cooking.CookingRecipe;
+import org.spongepowered.api.content.item.recipe.RecipeTypes;
+import org.spongepowered.api.content.item.recipe.cooking.CookingRecipe;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.api.util.Ticks;
 import org.spongepowered.api.world.server.ServerLocation;
@@ -80,43 +82,43 @@ import java.util.stream.Collectors;
 public final class InfiniteTicksDataTest implements LoadableModule {
 
     private static final List<Key<@NonNull Value<Ticks>>> KEYS = List.of(
-            Keys.ATTACK_TIME,
+            MinecraftKeys.ATTACK_TIME,
             Keys.AUTO_SPIN_ATTACK_TICKS,
             Keys.BABY_TICKS,
             Keys.BREEDING_COOLDOWN,
-            Keys.COOLDOWN,
+            MinecraftKeys.COOLDOWN,
             Keys.DESPAWN_DELAY,
-            Keys.DURATION,
-            Keys.DURATION_ON_USE,
-            Keys.EATING_TIME,
-            Keys.EGG_TIME,
+            MinecraftKeys.DURATION,
+            MinecraftKeys.DURATION_ON_USE,
+            MinecraftKeys.EATING_TIME,
+            MinecraftKeys.EGG_TIME,
             Keys.END_GATEWAY_AGE,
-            Keys.FALL_TIME,
-            Keys.FIREWORK_FLIGHT_MODIFIER,
+            MinecraftKeys.FALL_TIME,
+            MinecraftKeys.FIREWORK_FLIGHT_MODIFIER,
             Keys.FIRE_DAMAGE_DELAY,
             Keys.FIRE_TICKS,
             Keys.FROZEN_TIME,
             Keys.FUSE_DURATION,
-            Keys.INTERPOLATION_DELAY,
-            Keys.INTERPOLATION_DURATION,
+            MinecraftKeys.INTERPOLATION_DELAY,
+            MinecraftKeys.INTERPOLATION_DURATION,
             Keys.INVULNERABILITY_TICKS,
-            Keys.LIFE_TICKS,
-            Keys.MAX_BURN_TIME,
-            Keys.MAX_COOK_TIME,
+            MinecraftKeys.LIFE_TICKS,
+            MinecraftKeys.MAX_BURN_TIME,
+            MinecraftKeys.MAX_COOK_TIME,
             Keys.MAX_FROZEN_TIME,
             Keys.MAX_SPAWN_DELAY,
             Keys.MIN_SPAWN_DELAY,
-            Keys.PASSED_COOK_TIME,
+            MinecraftKeys.PASSED_COOK_TIME,
             Keys.PICKUP_DELAY,
-            Keys.REAPPLICATION_DELAY,
-            Keys.REMAINING_BREW_TIME,
+            MinecraftKeys.REAPPLICATION_DELAY,
+            MinecraftKeys.REMAINING_BREW_TIME,
             Keys.REMAINING_SPAWN_DELAY,
-            Keys.ROARING_TIME,
-            Keys.SNEEZING_TIME,
-            Keys.STUNNED_TIME,
+            MinecraftKeys.ROARING_TIME,
+            MinecraftKeys.SNEEZING_TIME,
+            MinecraftKeys.STUNNED_TIME,
             Keys.TICKS_REMAINING,
-            Keys.UNHAPPY_TIME,
-            Keys.WAIT_TIME
+            MinecraftKeys.UNHAPPY_TIME,
+            MinecraftKeys.WAIT_TIME
     );
 
     private final PluginContainer plugin;

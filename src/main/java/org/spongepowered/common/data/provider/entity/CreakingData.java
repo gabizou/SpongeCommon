@@ -25,7 +25,7 @@
 package org.spongepowered.common.data.provider.entity;
 
 import net.minecraft.world.entity.monster.creaking.Creaking;
-import org.spongepowered.api.data.Keys;
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.VecHelper;
 
@@ -35,11 +35,11 @@ public final class CreakingData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
             .asImmutable(Creaking.class)
-            .create(Keys.CREAKING_IS_LINKED)
+            .create(MinecraftKeys.CREAKING_IS_LINKED)
             .get(Creaking::isHeartBound);
         registrator
             .asMutable(Creaking.class)
-            .create(Keys.CREAKING_HOME_POSITION)
+            .create(MinecraftKeys.CREAKING_HOME_POSITION)
             .get(h -> VecHelper.toVector3i(h.getHomePos()))
             .set((h, v) -> h.setTransient(VecHelper.toBlockPos(v)));
         ;

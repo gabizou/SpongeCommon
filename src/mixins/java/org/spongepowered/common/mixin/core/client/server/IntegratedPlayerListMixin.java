@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.client.server;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.server.IntegratedPlayerList;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.players.NameAndId;
@@ -31,7 +33,6 @@ import net.minecraft.server.players.PlayerList;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.bridge.client.server.IntegratedPlayerListBridge;
 import org.spongepowered.common.mixin.core.server.players.PlayerListMixin;
 
@@ -55,9 +56,9 @@ public abstract class IntegratedPlayerListMixin extends PlayerListMixin implemen
         return CompletableFuture.completedFuture(component);
     }
 
-    @Redirect(method = "canPlayerLogin", at = @At(value = "INVOKE",
+    @WrapOperation(method = "canPlayerLogin", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/server/players/PlayerList;canPlayerLogin(Ljava/net/SocketAddress;Lnet/minecraft/server/players/NameAndId;)Lnet/minecraft/network/chat/Component;"))
-    private Component impl$redirectCanPlayerLoginSuperCall(final PlayerList playerList, final SocketAddress param0, final NameAndId param1) {
+    private Component impl$redirectCanPlayerLoginSuperCall(final PlayerList playerList, final SocketAddress param0, final NameAndId param1, final Operation<Component> original) {
         return null; // we'll handle it above which we'll indicate by returning null.
     }
 

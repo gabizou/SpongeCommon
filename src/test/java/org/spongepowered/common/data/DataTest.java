@@ -29,20 +29,22 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.block.BlockState;
-import org.spongepowered.api.block.BlockTypes;
 import org.spongepowered.api.block.entity.BlockEntity;
+import org.spongepowered.api.content.block.BlockTypes;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.data.meta.BannerPatternLayer;
+import org.spongepowered.api.content.data.type.BannerPatternShapes;
+import org.spongepowered.api.content.effect.potion.PotionEffectTypes;
+import org.spongepowered.api.content.entity.EntityTypes;
+import org.spongepowered.api.content.item.ItemTypes;
 import org.spongepowered.api.data.DataHolder;
 import org.spongepowered.api.data.Key;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.meta.BannerPatternLayer;
 import org.spongepowered.api.data.type.*;
 import org.spongepowered.api.data.value.CollectionValue;
 import org.spongepowered.api.data.value.Value;
 import org.spongepowered.api.data.value.WeightedCollectionValue;
 import org.spongepowered.api.effect.potion.PotionEffect;
-import org.spongepowered.api.effect.potion.PotionEffectTypes;
-import org.spongepowered.api.entity.EntityTypes;
-import org.spongepowered.api.item.ItemTypes;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.api.util.Ticks;
@@ -98,17 +100,17 @@ public final class DataTest {
         final List<BannerPatternLayer> pattern = Arrays.asList(BannerPatternLayer.of(BannerPatternShapes.BASE, DyeColors.BLACK), BannerPatternLayer.of(BannerPatternShapes.RHOMBUS, DyeColors.ORANGE));
 
         final ItemStack shieldStack = ItemStack.of(ItemTypes.SHIELD);
-        DataTest.checkGetData(shieldStack, Keys.BANNER_PATTERN_LAYERS, Collections.emptyList());
-        DataTest.checkOfferData(shieldStack, Keys.BANNER_PATTERN_LAYERS,pattern);
+        DataTest.checkGetData(shieldStack, MinecraftKeys.BANNER_PATTERN_LAYERS, Collections.emptyList());
+        DataTest.checkOfferData(shieldStack, MinecraftKeys.BANNER_PATTERN_LAYERS,pattern);
 
         final ItemStack bannerStack = ItemStack.of(ItemTypes.RED_BANNER);
-        DataTest.checkGetData(bannerStack, Keys.BANNER_PATTERN_LAYERS,  Collections.emptyList());
-        DataTest.checkOfferData(bannerStack, Keys.BANNER_PATTERN_LAYERS, pattern);
+        DataTest.checkGetData(bannerStack, MinecraftKeys.BANNER_PATTERN_LAYERS,  Collections.emptyList());
+        DataTest.checkOfferData(bannerStack, MinecraftKeys.BANNER_PATTERN_LAYERS, pattern);
 
         this.location.setBlock(BlockTypes.RED_BANNER.get().defaultState());
         final BlockEntity bannerEntity = this.location.blockEntity().get();
-        DataTest.checkOfferData(bannerEntity, Keys.BANNER_PATTERN_LAYERS, pattern);
-        DataTest.checkGetData(bannerEntity, Keys.DYE_COLOR, DyeColors.RED.get());
+        DataTest.checkOfferData(bannerEntity, MinecraftKeys.BANNER_PATTERN_LAYERS, pattern);
+        DataTest.checkGetData(bannerEntity, MinecraftKeys.DYE_COLOR, DyeColors.RED.get());
 
         DataTest.checkOfferData(shieldStack, Keys.HIDE_MISCELLANEOUS, true);
     }

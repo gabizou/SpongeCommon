@@ -15,6 +15,7 @@ val libraryManagerProject = commonProject.project(":library-manager")
 val testPluginsProject: Project? = rootProject.subprojects.find { "testplugins" == it.name }
 
 val apiVersion: String by project
+val apiContentVersion: String by project
 val apiJavaTarget: String by project
 val minecraftVersion: String by project
 val recommendedVersion: String by project
@@ -221,6 +222,7 @@ dependencies {
 
     val game = gameLibrariesConfig.name
     game("org.spongepowered:spongeapi:$apiVersion")
+    game("org.spongepowered:spongeapi-content:$apiContentVersion")
     game(libs.javaxInject)
     game(platform(apiLibs.adventure.bom))
     game(libs.adventure.serializerConfigurate4)
@@ -228,6 +230,7 @@ dependencies {
 
     val gameShadedLibraries = gameShadedLibrariesConfig.name
     gameShadedLibraries("org.spongepowered:spongeapi:$apiVersion") { isTransitive = false }
+    gameShadedLibraries("org.spongepowered:spongeapi-content:$apiContentVersion") { isTransitive = false }
 
     spongeImpl.copyModulesExcludingProvided(gameLibrariesConfig.get(), bootLayerConfig.get(), gameManagedLibrariesConfig.get())
 
@@ -454,6 +457,10 @@ tasks {
         mergeServiceFiles()
         duplicatesStrategy = DuplicatesStrategy.INCLUDE
         configurations = listOf(gameShadedLibrariesConfig.get())
+        // JPMS: the shaded API jars now carry module descriptors; shading them in would make
+        // ModLauncher read the API descriptor as this jar's. Long term the API should stay its
+        // own module in the GAME layer instead of being shaded.
+        exclude("module-info.class")
 
         manifest {
             from(vanillaManifest)

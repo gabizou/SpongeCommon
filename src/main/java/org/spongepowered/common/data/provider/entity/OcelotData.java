@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.data.provider.entity;
 
-import org.spongepowered.api.data.Keys;
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.common.accessor.world.entity.animal.feline.OcelotAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 
@@ -37,7 +37,7 @@ public final class OcelotData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(OcelotAccessor.class)
-                    .create(Keys.IS_TRUSTING)
+                    .create(MinecraftKeys.IS_TRUSTING)
                         .get(OcelotAccessor::invoker$isTrusting)
                         .set(OcelotAccessor::invoker$setTrusting);
     }

@@ -24,6 +24,8 @@
  */
 package org.spongepowered.test.changeblock;
 
+import org.spongepowered.api.content.data.MinecraftKeys;
+
 import com.google.inject.Inject;
 import net.kyori.adventure.identity.Identity;
 import net.kyori.adventure.text.Component;
@@ -34,14 +36,14 @@ import org.apache.logging.log4j.Marker;
 import org.apache.logging.log4j.MarkerManager;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.block.BlockType;
-import org.spongepowered.api.block.BlockTypes;
+import org.spongepowered.api.content.block.BlockTypes;
 import org.spongepowered.api.block.transaction.BlockTransaction;
 import org.spongepowered.api.block.transaction.Operations;
 import org.spongepowered.api.command.Command;
 import org.spongepowered.api.command.CommandResult;
 import org.spongepowered.api.command.parameter.CommandContext;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.MatterTypes;
+import org.spongepowered.api.content.data.type.MatterTypes;
 import org.spongepowered.api.event.Listener;
 import org.spongepowered.api.event.block.ChangeBlockEvent;
 import org.spongepowered.api.event.entity.DestructEntityEvent;
@@ -257,7 +259,7 @@ public final class ChangeBlockTest implements LoadableModule {
                 for (final BlockTransaction transaction : post.transactions()) {
                     final boolean wasRedstone = transaction.original().state().type() == BlockTypes.REDSTONE_WIRE.get();
                     final boolean becomesLiquid = transaction.finalReplacement().state().get(
-                        Keys.MATTER_TYPE).get() == MatterTypes.LIQUID.get();
+                        MinecraftKeys.MATTER_TYPE).get() == MatterTypes.LIQUID.get();
                     if (wasRedstone && becomesLiquid) {
                         post.setCancelled(true);
                         return;

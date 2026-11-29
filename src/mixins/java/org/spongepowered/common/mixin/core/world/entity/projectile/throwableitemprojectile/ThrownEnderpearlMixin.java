@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.world.entity.projectile.throwableitemprojectile;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl;
 import net.minecraft.world.level.portal.TeleportTransition;
@@ -33,7 +35,6 @@ import org.spongepowered.api.event.cause.entity.MovementTypes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.event.tracking.PhaseTracker;
 import org.spongepowered.common.mixin.core.world.entity.projectile.ThrowableProjectileMixin;
 
@@ -50,15 +51,15 @@ public abstract class ThrownEnderpearlMixin extends ThrowableProjectileMixin {
         return (float) this.impl$damageAmount;
     }
 
-    @Redirect(method = "onHit",
+    @WrapOperation(method = "onHit",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;teleport(Lnet/minecraft/world/level/portal/TeleportTransition;)Lnet/minecraft/world/entity/Entity;")
     )
-    private Entity impl$callMoveEntityEventForThrower(final Entity instance, final TeleportTransition $$0) {
+    private Entity impl$callMoveEntityEventForThrower(final Entity instance, final TeleportTransition $$0, final Operation<Entity> original) {
         try (final CauseStackManager.StackFrame frame = PhaseTracker.getInstance().pushCauseFrame()) {
             frame.pushCause(instance);
             frame.addContext(EventContextKeys.MOVEMENT_TYPE, MovementTypes.ENDER_PEARL);
 
-            return instance.teleport($$0);
+            return original.call(instance, $$0);
         }
     }
 

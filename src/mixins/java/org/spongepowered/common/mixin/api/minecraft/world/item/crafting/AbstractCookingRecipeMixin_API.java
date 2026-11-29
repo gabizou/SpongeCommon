@@ -25,9 +25,9 @@
 package org.spongepowered.common.mixin.api.minecraft.world.item.crafting;
 
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
+import org.spongepowered.api.content.item.recipe.cooking.CookingRecipe;
+import org.spongepowered.api.content.item.recipe.cooking.CookingResult;
 import org.spongepowered.api.item.inventory.ItemStackLike;
-import org.spongepowered.api.item.recipe.cooking.CookingRecipe;
-import org.spongepowered.api.item.recipe.cooking.CookingResult;
 import org.spongepowered.api.util.Ticks;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -46,7 +46,7 @@ public abstract class AbstractCookingRecipeMixin_API extends SingleItemRecipeMix
     // @formatter:on
 
     @Override
-    public org.spongepowered.api.item.recipe.crafting.Ingredient ingredient() {
+    public org.spongepowered.api.content.item.recipe.crafting.Ingredient ingredient() {
         return IngredientUtil.fromNative(this.shadow$input());
     }
 

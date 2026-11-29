@@ -24,6 +24,7 @@
  */
 package org.spongepowered.common.data.provider.entity;
 
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.accessor.world.entity.projectile.EyeOfEnderAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
@@ -39,7 +40,7 @@ public final class EyeOfEnderData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(EyeOfEnderAccessor.class)
-                    .create(Keys.WILL_SHATTER)
+                    .create(MinecraftKeys.WILL_SHATTER)
                         .get(h -> !h.accessor$surviveAfterDeath())
                         .set((h, v) -> h.accessor$surviveAfterDeath(!v))
                     .create(Keys.DESPAWN_DELAY)

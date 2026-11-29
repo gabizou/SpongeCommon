@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.level.block.state.properties;
 
 import net.minecraft.core.FrontAndTop;
-import org.spongepowered.api.data.type.JigsawBlockOrientation;
+import org.spongepowered.api.content.data.type.JigsawBlockOrientation;
 import org.spongepowered.api.util.Direction;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;

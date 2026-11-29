@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.inventory.lens.impl.minecraft;
 
-import org.spongepowered.api.block.entity.carrier.chest.Chest;
+import org.spongepowered.api.content.block.entity.carrier.chest.Chest;
 import org.spongepowered.api.item.inventory.Inventory;
 import org.spongepowered.common.inventory.lens.impl.RealLens;
 import org.spongepowered.common.inventory.lens.impl.comp.GridInventoryLens;

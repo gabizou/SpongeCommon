@@ -27,8 +27,9 @@ package org.spongepowered.common.data.provider.block.state;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoorHingeSide;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.data.type.DoorHinges;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.DoorHinges;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.DirectionUtil;
 import org.spongepowered.common.util.PortionTypeUtil;
@@ -42,7 +43,7 @@ public final class DoorData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.DOOR_HINGE)
+                    .create(MinecraftKeys.DOOR_HINGE)
                         .get(h -> h.getValue(DoorBlock.HINGE) == DoorHingeSide.LEFT ? DoorHinges.LEFT.get() : DoorHinges.RIGHT.get())
                         .set((h, v) -> {
                             final DoorHingeSide side = v == DoorHinges.LEFT.get() ? DoorHingeSide.LEFT : DoorHingeSide.RIGHT;
@@ -61,7 +62,7 @@ public final class DoorData {
                         .get(h -> h.getValue(DoorBlock.POWERED))
                         .set((h, v) -> h.setValue(DoorBlock.POWERED, v))
                         .supports(h -> h.getBlock() instanceof DoorBlock)
-                    .create(Keys.PORTION_TYPE)
+                    .create(MinecraftKeys.PORTION_TYPE)
                         .get(h -> PortionTypeUtil.getFromDoubleBlock(h, DoorBlock.HALF))
                         .set((h, v) -> PortionTypeUtil.setForDoubleBlock(h, v, DoorBlock.HALF))
                         .supports(h -> h.getBlock() instanceof DoorBlock);

@@ -24,20 +24,20 @@
  */
 package org.spongepowered.common.mixin.core.advancements;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.advancements.CriterionTriggerInstance;
 import net.minecraft.advancements.triggers.Criterion;
 import net.minecraft.advancements.triggers.CriterionTrigger;
-import net.minecraft.util.ExtraCodecs;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.common.advancement.criterion.SpongeScoreCriterion;
 import org.spongepowered.common.advancement.criterion.SpongeScoreTrigger;
@@ -60,15 +60,10 @@ public abstract class CriterionMixin<T extends CriterionTriggerInstance> impleme
     @Nullable private Integer impl$scoreGoal;
     @Nullable private String impl$scoreCriterionName;
 
-    @Redirect(method = "<clinit>", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/ExtraCodecs;dispatchOptionalValue(Ljava/lang/String;Ljava/lang/String;Lcom/mojang/serialization/Codec;Ljava/util/function/Function;Ljava/util/function/Function;)Lcom/mojang/serialization/MapCodec;"))
-    private static MapCodec<Criterion<?>> impl$onCodecCreation(final String $$0,
-            final String $$1,
-            final Codec<CriterionTrigger<?>> $$2,
-            final Function<? super Criterion<?>, ? extends CriterionTrigger<?>> $$3,
-            final Function<? super CriterionTrigger<?>, ? extends Codec<? extends Criterion<?>>> $$4)
-    {
+    @WrapOperation(method = "<clinit>", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/ExtraCodecs;dispatchOptionalValue(Ljava/lang/String;Ljava/lang/String;Lcom/mojang/serialization/Codec;Ljava/util/function/Function;Ljava/util/function/Function;)Lcom/mojang/serialization/MapCodec;"))
+    private static MapCodec<Criterion<?>> impl$onCodecCreation(final String $$0, final String $$1, final Codec<CriterionTrigger<?>> $$2, final Function<? super Criterion<?>, ? extends CriterionTrigger<?>> $$3, final Function<? super CriterionTrigger<?>, ? extends Codec<? extends Criterion<?>>> $$4, final Operation<MapCodec<Criterion<?>>> original) {
         @SuppressWarnings("deprecation")
-        var mcCodec = ExtraCodecs.dispatchOptionalValue($$0, $$1, $$2, $$3, $$4);
+        var mcCodec = original.call($$0, $$1, $$2, $$3, $$4);
 
         final var triggerTimesCodec = Codec.INT.optionalFieldOf("trigger_times");
         var tmpCodec = CriterionMixin.impl$dependent(mcCodec, triggerTimesCodec, CriterionBridge::bridge$getScoreGoal, CriterionBridge::bridge$setScoreGoal);

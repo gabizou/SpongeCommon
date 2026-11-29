@@ -25,9 +25,9 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.projectile.throwableitemprojectile;
 
 import net.minecraft.world.entity.projectile.throwableitemprojectile.AbstractThrownPotion;
+import org.spongepowered.api.content.entity.projectile.Potion;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.projectile.Potion;
 import org.spongepowered.asm.mixin.Mixin;
 
 import java.util.Set;

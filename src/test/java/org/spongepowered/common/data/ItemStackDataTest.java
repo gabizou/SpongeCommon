@@ -30,28 +30,29 @@ import net.kyori.adventure.text.format.TextDecoration;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.spongepowered.api.ResourceKey;
-import org.spongepowered.api.block.BlockTypes;
+import org.spongepowered.api.content.block.BlockTypes;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.data.type.ArmorMaterials;
+import org.spongepowered.api.content.data.type.ItemTiers;
+import org.spongepowered.api.content.data.type.ShieldDamageReduction;
+import org.spongepowered.api.content.data.type.ShieldItemDamageFunction;
+import org.spongepowered.api.content.effect.sound.SoundTypes;
+import org.spongepowered.api.content.effect.sound.music.MusicDiscs;
+import org.spongepowered.api.content.entity.EntityTypes;
+import org.spongepowered.api.content.event.cause.entity.damage.DamageTypes;
+import org.spongepowered.api.content.item.ItemRarities;
+import org.spongepowered.api.content.item.ItemTypes;
+import org.spongepowered.api.content.item.enchantment.EnchantmentTypes;
+import org.spongepowered.api.content.item.potion.PotionTypes;
+import org.spongepowered.api.content.item.recipe.smithing.ArmorTrim;
+import org.spongepowered.api.content.item.recipe.smithing.TrimMaterials;
+import org.spongepowered.api.content.item.recipe.smithing.TrimPatterns;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.ArmorMaterials;
 import org.spongepowered.api.data.type.DyeColors;
-import org.spongepowered.api.data.type.ItemTiers;
 import org.spongepowered.api.data.type.NotePitches;
-import org.spongepowered.api.data.type.ShieldDamageReduction;
-import org.spongepowered.api.data.type.ShieldItemDamageFunction;
-import org.spongepowered.api.effect.sound.SoundTypes;
-import org.spongepowered.api.effect.sound.music.MusicDiscs;
-import org.spongepowered.api.entity.EntityTypes;
-import org.spongepowered.api.event.cause.entity.damage.DamageTypes;
-import org.spongepowered.api.item.ItemRarities;
-import org.spongepowered.api.item.ItemTypes;
 import org.spongepowered.api.item.enchantment.Enchantment;
-import org.spongepowered.api.item.enchantment.EnchantmentTypes;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.api.item.inventory.equipment.EquipmentTypes;
-import org.spongepowered.api.item.potion.PotionTypes;
-import org.spongepowered.api.item.recipe.smithing.ArmorTrim;
-import org.spongepowered.api.item.recipe.smithing.TrimMaterials;
-import org.spongepowered.api.item.recipe.smithing.TrimPatterns;
 import org.spongepowered.api.util.Color;
 import org.spongepowered.api.util.Ticks;
 
@@ -74,7 +75,7 @@ public final class ItemStackDataTest {
         final ItemStack shield = ItemStack.of(ItemTypes.SHIELD);
         DataTest.checkOfferData(shield, Keys.SHIELD_DEPLOY_TICKS, Ticks.of(15));
         DataTest.checkOfferData(shield, Keys.DISABLE_SHIELD_TICKS_SCALE, 2.5);
-        DataTest.checkOfferData(shield, Keys.SHIELD_DAMAGE_REDUCTIONS, List.of(
+        DataTest.checkOfferData(shield, MinecraftKeys.SHIELD_DAMAGE_REDUCTIONS, List.of(
             ShieldDamageReduction.of(ShieldDamageReduction.MultiplyAdd.builder()
                 .horizontalBlockingAngle(45)
                 .constantReduction(2)
@@ -83,7 +84,7 @@ public final class ItemStackDataTest {
                 .build()
             )
         ));
-        DataTest.checkOfferData(shield, Keys.SHIELD_ITEM_DAMAGE_FUNCTION, ShieldItemDamageFunction.of(
+        DataTest.checkOfferData(shield, MinecraftKeys.SHIELD_ITEM_DAMAGE_FUNCTION, ShieldItemDamageFunction.of(
             ShieldItemDamageFunction.MultiplyAdd.builder()
                 .constantDamage(5)
                 .fractionalDamage(2)
@@ -126,9 +127,9 @@ public final class ItemStackDataTest {
 
     @Test
     public void testArmor() {
-        DataTest.checkGetData(ItemStack.of(ItemTypes.DIAMOND_LEGGINGS), Keys.ARMOR_MATERIAL, ArmorMaterials.DIAMOND.get());
-        DataTest.checkGetData(ItemStack.of(ItemTypes.LEATHER_BOOTS), Keys.ARMOR_MATERIAL, ArmorMaterials.LEATHER.get());
-        DataTest.checkGetData(ItemStack.of(ItemTypes.TURTLE_HELMET), Keys.ARMOR_MATERIAL, ArmorMaterials.TURTLE_SCUTE.get());
+        DataTest.checkGetData(ItemStack.of(ItemTypes.DIAMOND_LEGGINGS), MinecraftKeys.ARMOR_MATERIAL, ArmorMaterials.DIAMOND.get());
+        DataTest.checkGetData(ItemStack.of(ItemTypes.LEATHER_BOOTS), MinecraftKeys.ARMOR_MATERIAL, ArmorMaterials.LEATHER.get());
+        DataTest.checkGetData(ItemStack.of(ItemTypes.TURTLE_HELMET), MinecraftKeys.ARMOR_MATERIAL, ArmorMaterials.TURTLE_SCUTE.get());
 
         DataTest.checkGetData(ItemStack.of(ItemTypes.LEATHER_BOOTS), Keys.DAMAGE_ABSORPTION, 1.0);
         DataTest.checkGetData(ItemStack.of(ItemTypes.DIAMOND_CHESTPLATE), Keys.DAMAGE_ABSORPTION, 8.0);
@@ -184,9 +185,9 @@ public final class ItemStackDataTest {
 
     @Test
     public void testColor() {
-        DataTest.checkOfferData(ItemStack.of(ItemTypes.LEATHER_BOOTS), Keys.COLOR, Color.BLACK);
-        DataTest.checkOfferData(ItemStack.of(ItemTypes.POTION), Keys.COLOR, Color.WHITE);
-        DataTest.checkOfferData(ItemStack.of(ItemTypes.SPLASH_POTION), Keys.COLOR, Color.RED);
+        DataTest.checkOfferData(ItemStack.of(ItemTypes.LEATHER_BOOTS), MinecraftKeys.COLOR, Color.BLACK);
+        DataTest.checkOfferData(ItemStack.of(ItemTypes.POTION), MinecraftKeys.COLOR, Color.WHITE);
+        DataTest.checkOfferData(ItemStack.of(ItemTypes.SPLASH_POTION), MinecraftKeys.COLOR, Color.RED);
     }
 
     @Test
@@ -198,8 +199,8 @@ public final class ItemStackDataTest {
     @Disabled
     @Test
     public void testDyeColor() {
-        DataTest.checkGetData(ItemStack.of(ItemTypes.RED_BANNER), Keys.DYE_COLOR, DyeColors.RED.get());
-        DataTest.checkGetData(ItemStack.of(ItemTypes.RED_WOOL), Keys.DYE_COLOR, DyeColors.RED.get());
+        DataTest.checkGetData(ItemStack.of(ItemTypes.RED_BANNER), MinecraftKeys.DYE_COLOR, DyeColors.RED.get());
+        DataTest.checkGetData(ItemStack.of(ItemTypes.RED_WOOL), MinecraftKeys.DYE_COLOR, DyeColors.RED.get());
     }
 
     @Disabled
@@ -243,17 +244,17 @@ public final class ItemStackDataTest {
     @Disabled
     @Test
     public void testToolType() {
-        DataTest.checkGetData(ItemStack.of(ItemTypes.WOODEN_AXE), Keys.TOOL_TYPE, ItemTiers.WOOD.get());
-        DataTest.checkGetData(ItemStack.of(ItemTypes.DIAMOND_PICKAXE), Keys.TOOL_TYPE, ItemTiers.DIAMOND.get());
+        DataTest.checkGetData(ItemStack.of(ItemTypes.WOODEN_AXE), MinecraftKeys.TOOL_TYPE, ItemTiers.WOOD.get());
+        DataTest.checkGetData(ItemStack.of(ItemTypes.DIAMOND_PICKAXE), MinecraftKeys.TOOL_TYPE, ItemTiers.DIAMOND.get());
     }
 
     @Test
     public void testArmorTrim() {
         final ItemStack netheriteChestplate = ItemStack.builder()
             .itemType(ItemTypes.NETHERITE_CHESTPLATE)
-            .add(Keys.ARMOR_TRIM, ArmorTrim.of(TrimMaterials.DIAMOND.get(), TrimPatterns.SPIRE.get()))
+            .add(MinecraftKeys.ARMOR_TRIM, ArmorTrim.of(TrimMaterials.DIAMOND.get(), TrimPatterns.SPIRE.get()))
             .build();
-        DataTest.checkGetData(netheriteChestplate, Keys.ARMOR_TRIM, ArmorTrim.of(TrimMaterials.DIAMOND.get(), TrimPatterns.SPIRE.get()));
-        DataTest.checkOfferData(netheriteChestplate, Keys.ARMOR_TRIM, ArmorTrim.of(TrimMaterials.EMERALD.get(), TrimPatterns.WAYFINDER.get()));
+        DataTest.checkGetData(netheriteChestplate, MinecraftKeys.ARMOR_TRIM, ArmorTrim.of(TrimMaterials.DIAMOND.get(), TrimPatterns.SPIRE.get()));
+        DataTest.checkOfferData(netheriteChestplate, MinecraftKeys.ARMOR_TRIM, ArmorTrim.of(TrimMaterials.EMERALD.get(), TrimPatterns.WAYFINDER.get()));
     }
 }

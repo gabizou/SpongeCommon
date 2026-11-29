@@ -39,7 +39,6 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.event.tracking.PhaseTracker;
 import org.spongepowered.common.event.tracking.phase.generation.FeaturePhaseContext;
 import org.spongepowered.common.event.tracking.phase.generation.GenerationPhase;
@@ -55,12 +54,9 @@ public abstract class EndDragonFightMixin_Tracker {
     @Shadow private ServerLevel level;
     // @formatter:on
 
-    @Redirect(method = "lambda$spawnNewGateway$1",
+    @WrapOperation(method = "lambda$spawnNewGateway$1",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/levelgen/feature/Feature;place(Lnet/minecraft/world/level/WorldGenLevel;Lnet/minecraft/world/level/chunk/ChunkGenerator;Lnet/minecraft/util/RandomSource;Lnet/minecraft/core/BlockPos;)Z"))
-    private boolean tracker$switchToFeatureState(
-        final Feature feature, final WorldGenLevel worldIn, final ChunkGenerator generator,
-        final RandomSource rand, final BlockPos pos
-    ) {
+    private boolean tracker$switchToFeatureState(final Feature feature, final WorldGenLevel worldIn, final ChunkGenerator generator, final RandomSource rand, final BlockPos pos, final Operation<Boolean> original) {
 
         try (final FeaturePhaseContext context = GenerationPhase.State.FEATURE_PLACEMENT.createPhaseContext(PhaseTracker.getWorldInstance(worldIn.getLevel()))) {
             context
@@ -71,7 +67,7 @@ public abstract class EndDragonFightMixin_Tracker {
             ;
             context.buildAndSwitch();
 
-            return feature.place(worldIn, generator, rand, pos);
+            return original.call(feature, worldIn, generator, rand, pos);
         }
     }
 

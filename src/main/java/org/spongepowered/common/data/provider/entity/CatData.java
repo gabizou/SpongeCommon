@@ -27,8 +27,8 @@ package org.spongepowered.common.data.provider.entity;
 import net.minecraft.core.Holder;
 import net.minecraft.world.entity.animal.feline.Cat;
 import net.minecraft.world.entity.animal.feline.CatVariant;
-import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.CatType;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.data.type.CatType;
 import org.spongepowered.api.data.type.DyeColor;
 import org.spongepowered.common.accessor.world.entity.animal.feline.CatAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
@@ -43,36 +43,36 @@ public final class CatData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(Cat.class)
-                    .create(Keys.CAT_TYPE)
+                    .create(MinecraftKeys.CAT_TYPE)
                         .get(h -> (CatType) (Object) h.getVariant().value())
                         .set((h, v) -> ((CatAccessor) h).invoker$setVariant(Holder.direct((CatVariant) (Object) v)))
-                    .create(Keys.DYE_COLOR)
+                    .create(MinecraftKeys.DYE_COLOR)
                         .get(h -> (DyeColor) (Object) h.getCollarColor())
                         .set((h, v) -> ((CatAccessor)h).invoker$setCollarColor((net.minecraft.world.item.DyeColor) (Object) v))
-                    .create(Keys.IS_BEGGING_FOR_FOOD)
+                    .create(MinecraftKeys.IS_BEGGING_FOR_FOOD)
                         .get(h -> {
                             throw new MissingImplementationException("CatData", "IS_BEGGING_FOR_FOOD::getter");
                         })
                         .set((h, v) -> {
                             throw new MissingImplementationException("CatData", "IS_BEGGING_FOR_FOOD::setter");
                         })
-                    .create(Keys.IS_HISSING)
+                    .create(MinecraftKeys.IS_HISSING)
                         .get(h -> {
                             throw new MissingImplementationException("CatData", "IS_HISSING::getter");
                         })
                         .set((h, v) -> {
                             throw new MissingImplementationException("CatData", "IS_HISSING::setter");
                         })
-                    .create(Keys.IS_LYING_DOWN)
+                    .create(MinecraftKeys.IS_LYING_DOWN)
                         .get(Cat::isLying)
                         .set(Cat::setLying)
-                    .create(Keys.IS_PURRING)
+                    .create(MinecraftKeys.IS_PURRING)
                         .get(h -> h.isLying() || ((CatAccessor) h).invoker$isRelaxStateOne())
                         .set((h, v) -> {
                             throw new MissingImplementationException("CatData", "IS_PURRING::setter");
                         })
                 .asMutable(CatAccessor.class)
-                    .create(Keys.IS_RELAXED)
+                    .create(MinecraftKeys.IS_RELAXED)
                         .get(CatAccessor::invoker$isRelaxStateOne)
                         .set(CatAccessor::invoker$setRelaxStateOne);
     }

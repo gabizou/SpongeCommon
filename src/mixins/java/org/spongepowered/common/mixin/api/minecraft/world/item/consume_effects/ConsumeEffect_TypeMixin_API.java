@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.item.consume_effects;
 
 import net.minecraft.world.item.consume_effects.ConsumeEffect;
-import org.spongepowered.api.data.type.ItemActionType;
+import org.spongepowered.api.content.data.type.ItemActionType;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(ConsumeEffect.Type.class)

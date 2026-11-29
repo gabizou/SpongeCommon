@@ -34,8 +34,9 @@ import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.level.block.Block;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.block.BlockType;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.data.type.ToolRule;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.ToolRule;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 
@@ -85,7 +86,7 @@ public final class ToolItemStackData {
                         }
                         h.set(DataComponents.TOOL, new Tool(List.of(), 1f, v, true));
                     })
-                .create(Keys.TOOL_RULES)
+                .create(MinecraftKeys.TOOL_RULES)
                     .get(h -> {
                         final @Nullable Tool tool = h.get(DataComponents.TOOL);
                         if (tool == null) {

@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.world.level;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
@@ -37,7 +39,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.common.bridge.world.level.ExplosionBridge;
 import org.spongepowered.common.event.ShouldFire;
@@ -85,28 +86,28 @@ public abstract class ServerExplosionMixin implements ExplosionBridge {
     }
 
 
-    @Redirect(method = "explode", at = @At(value = "INVOKE",
+    @WrapOperation(method = "explode", at = @At(value = "INVOKE",
         target = "Lnet/minecraft/world/level/ServerExplosion;calculateExplodedPositions()Ljava/util/List;"))
-    private List<BlockPos> impl$onCalculateExplodedPositions(final ServerExplosion instance) {
+    private List<BlockPos> impl$onCalculateExplodedPositions(final ServerExplosion instance, final Operation<List<BlockPos>> original) {
         // If we don't fire the event and do not affect any blocks we can ignore the calculation
         if (!this.fire && !this.shadow$interactsWithBlocks() && !ShouldFire.EXPLOSION_EVENT_DETONATE) {
             return List.of();
         }
 
-        this.impl$affectedBlocks = this.shadow$calculateExplodedPositions();
+        this.impl$affectedBlocks = original.call(instance);
         return this.impl$affectedBlocks;
     }
 
-    @Redirect(method = "explode", at = @At(value = "INVOKE",
+    @WrapOperation(method = "explode", at = @At(value = "INVOKE",
         target = "Lnet/minecraft/world/level/ServerExplosion;interactWithBlocks(Ljava/util/List;)V"))
-    private void impl$onInteractWithBlocks(final ServerExplosion instance, final List<BlockPos> $$0) {
-        this.shadow$interactWithBlocks(this.impl$affectedBlocks);
+    private void impl$onInteractWithBlocks(final ServerExplosion instance, final List<BlockPos> $$0, final Operation<Void> original) {
+        original.call(instance, this.impl$affectedBlocks);
     }
 
-    @Redirect(method = "explode", at = @At(value = "INVOKE",
+    @WrapOperation(method = "explode", at = @At(value = "INVOKE",
         target = "Lnet/minecraft/world/level/ServerExplosion;createFire(Ljava/util/List;)V"))
-    private void impl$onCreateFire(final ServerExplosion instance, final List<BlockPos> $$0) {
-        this.shadow$createFire(this.impl$affectedBlocks);
+    private void impl$onCreateFire(final ServerExplosion instance, final List<BlockPos> $$0, final Operation<Void> original) {
+        original.call(instance, this.impl$affectedBlocks);
     }
 
     @Override

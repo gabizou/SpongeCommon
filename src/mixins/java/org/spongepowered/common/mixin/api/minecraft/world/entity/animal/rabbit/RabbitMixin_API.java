@@ -24,9 +24,9 @@
  */
 package org.spongepowered.common.mixin.api.minecraft.world.entity.animal.rabbit;
 
-import org.spongepowered.api.data.Keys;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.entity.living.animal.Rabbit;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.animal.Rabbit;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.animal.AnimalMixin_API;
 
@@ -39,7 +39,7 @@ public abstract class RabbitMixin_API extends AnimalMixin_API implements Rabbit 
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.RABBIT_TYPE).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.RABBIT_TYPE).asImmutable());
 
         return values;
     }

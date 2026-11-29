@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.inventory.api.world.level.block.entity;
 
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
-import org.spongepowered.api.block.entity.carrier.chest.Chest;
+import org.spongepowered.api.content.block.entity.carrier.chest.Chest;
 import org.spongepowered.api.item.inventory.Inventory;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.inventory.util.InventoryUtil;

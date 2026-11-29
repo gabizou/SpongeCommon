@@ -28,6 +28,7 @@ import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.WallSide;
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.DirectionalUtil;
@@ -65,7 +66,7 @@ public final class WallData {
                         .get(h -> h.getValue(WallBlock.WEST) != WallSide.NONE)
                         .set((h, v) -> WallData.setWallSideProperty(h, WallBlock.WEST, v))
                         .supports(h -> h.getBlock() instanceof WallBlock)
-                   .create(Keys.WALL_CONNECTION_STATES)
+                   .create(MinecraftKeys.WALL_CONNECTION_STATES)
                         .get(h -> DirectionalUtil.getHorizontalFrom(h, WallBlock.EAST, WallBlock.WEST, WallBlock.NORTH, WallBlock.SOUTH))
                         .set((h, v) -> DirectionalUtil.setHorizontalFor(h, v, WallBlock.EAST, WallBlock.WEST, WallBlock.NORTH, WallBlock.SOUTH))
                         .supports(h -> h.getBlock() instanceof WallBlock)

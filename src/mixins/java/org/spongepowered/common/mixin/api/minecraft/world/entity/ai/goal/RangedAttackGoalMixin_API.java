@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.ai.goal;
 
 import net.minecraft.world.entity.ai.goal.RangedAttackGoal;
-import org.spongepowered.api.entity.ai.goal.builtin.creature.RangedAttackAgainstAgentGoal;
+import org.spongepowered.api.content.entity.ai.goal.builtin.creature.RangedAttackAgainstAgentGoal;
 import org.spongepowered.api.util.Ticks;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;

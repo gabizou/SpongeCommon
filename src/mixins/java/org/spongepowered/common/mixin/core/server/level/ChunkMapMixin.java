@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.server.level;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ChunkMap;
 import net.minecraft.server.level.ServerLevel;
@@ -43,7 +45,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -87,36 +88,36 @@ public abstract class ChunkMapMixin implements ChunkMapBridge {
         ((IOWorkerBridge) ((SimpleRegionStorageAccessor) this).accessor$worker()).bridge$setDimension(SpongeIOWorkerType.CHUNK, this.level.dimension());
     }
 
-    @Redirect(method = "save",
+    @WrapOperation(method = "save",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/ai/village/poi/PoiManager;flush(Lnet/minecraft/world/level/ChunkPos;)V"))
-    private void impl$useSerializationBehaviorForPOI(final PoiManager pointOfInterestManager, final ChunkPos pos) {
+    private void impl$useSerializationBehaviorForPOI(final PoiManager pointOfInterestManager, final ChunkPos pos, final Operation<Void> original) {
         final ServerLevelDataBridge infoBridge = (ServerLevelDataBridge) this.level.getLevelData();
         final SerializationBehavior serializationBehavior = infoBridge.bridge$serializationBehavior().orElse(SerializationBehavior.AUTOMATIC);
         if (serializationBehavior == SerializationBehavior.AUTOMATIC || serializationBehavior == SerializationBehavior.MANUAL) {
-            pointOfInterestManager.flush(pos);
+            original.call(pointOfInterestManager, pos);
         }
     }
 
-    @Redirect(method = "save", at = @At(value = "INVOKE",
+    @WrapOperation(method = "save", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/server/level/ChunkMap;write(Lnet/minecraft/world/level/ChunkPos;Ljava/util/function/Supplier;)Ljava/util/concurrent/CompletableFuture;"))
-    private CompletableFuture<Void> impl$doNotWriteIfWeHaveNoData(final ChunkMap chunkManager, final ChunkPos pos, final Supplier<CompoundTag> compound) {
+    private CompletableFuture<Void> impl$doNotWriteIfWeHaveNoData(final ChunkMap chunkManager, final ChunkPos pos, final Supplier<CompoundTag> compound, final Operation<CompletableFuture<Void>> original) {
         final ServerLevelDataBridge infoBridge = (ServerLevelDataBridge) this.level.getLevelData();
         final SerializationBehavior serializationBehavior = infoBridge.bridge$serializationBehavior().orElse(SerializationBehavior.AUTOMATIC);
         if (serializationBehavior == SerializationBehavior.AUTOMATIC || serializationBehavior == SerializationBehavior.MANUAL) {
-            return chunkManager.write(pos, compound);
+            return original.call(chunkManager, pos, compound);
         }
 
         return CompletableFuture.completedFuture(null);
     }
 
-    @Redirect(method = "lambda$scheduleUnload$0",
+    @WrapOperation(method = "lambda$scheduleUnload$0",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;unload(Lnet/minecraft/world/level/chunk/LevelChunk;)V"),
             slice = @Slice(
                     from = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ChunkMap;save(Lnet/minecraft/world/level/chunk/ChunkAccess;)Z")
             )
     )
-    private void impl$onSetUnloaded(final ServerLevel level, final LevelChunk chunk) {
-        level.unload(chunk);
+    private void impl$onSetUnloaded(final ServerLevel level, final LevelChunk chunk, final Operation<Void> original) {
+        original.call(level, chunk);
 
         for (final Direction dir : Constants.Chunk.CARDINAL_DIRECTIONS) {
             final int index = DirectionUtil.directionToIndex(dir);

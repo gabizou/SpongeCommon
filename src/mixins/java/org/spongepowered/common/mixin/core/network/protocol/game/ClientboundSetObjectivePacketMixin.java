@@ -24,25 +24,25 @@
  */
 package org.spongepowered.common.mixin.core.network.protocol.game;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.network.protocol.game.ClientboundSetObjectivePacket;
 import net.minecraft.world.scores.Objective;
 import net.minecraft.world.scores.criteria.ObjectiveCriteria;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(ClientboundSetObjectivePacket.class)
 public abstract class ClientboundSetObjectivePacketMixin {
 
-    @Redirect(
+    @WrapOperation(
         method = "<init>(Lnet/minecraft/world/scores/Objective;I)V",
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/world/scores/Objective;getRenderType()Lnet/minecraft/world/scores/criteria/ObjectiveCriteria$RenderType;"
         )
     )
-    private ObjectiveCriteria.RenderType spongeImpl$UseScoreObjectiveRenderType(final Objective iScoreCriteria, final Objective objective,
-        final int action) {
+    private ObjectiveCriteria.RenderType spongeImpl$UseScoreObjectiveRenderType(final Objective iScoreCriteria, final Operation<ObjectiveCriteria.RenderType> original, final Objective objective, final int action) {
         return objective.getRenderType();
     }
 

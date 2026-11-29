@@ -45,7 +45,7 @@ import org.spongepowered.api.event.lifecycle.RegisterCommandEvent;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.api.util.Axis;
 import org.spongepowered.api.world.WorldType;
-import org.spongepowered.api.world.WorldTypes;
+import org.spongepowered.api.content.world.WorldTypes;
 import org.spongepowered.api.world.generation.ChunkGenerator;
 import org.spongepowered.api.world.portal.PortalLogic;
 import org.spongepowered.api.world.server.ServerLocation;

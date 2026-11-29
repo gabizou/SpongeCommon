@@ -27,7 +27,7 @@ package org.spongepowered.common.data.provider.item.stack;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.DyedItemColor;
-import org.spongepowered.api.data.Keys;
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.api.util.Color;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 
@@ -40,7 +40,7 @@ public final class DyeableItemStackData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(ItemStack.class)
-                    .create(Keys.COLOR)
+                    .create(MinecraftKeys.COLOR)
                         .get(h -> h.has(DataComponents.DYED_COLOR) ? Color.ofRgb(h.get(DataComponents.DYED_COLOR).rgb()) : null)
                         .set((h, v) -> h.set(DataComponents.DYED_COLOR, new DyedItemColor(v.rgb())))
                         .delete(h -> h.remove(DataComponents.DYED_COLOR));

@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.world.level.block.entity;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.server.level.ServerLevel;
@@ -37,19 +39,18 @@ import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.entity.CampfireBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.ResourceKey;
-import org.spongepowered.api.block.entity.carrier.Campfire;
+import org.spongepowered.api.content.block.entity.carrier.Campfire;
+import org.spongepowered.api.content.event.SpongeContentEventFactory;
+import org.spongepowered.api.content.event.block.entity.CookingEvent;
+import org.spongepowered.api.content.item.recipe.cooking.CookingRecipe;
 import org.spongepowered.api.event.Cause;
-import org.spongepowered.api.event.SpongeEventFactory;
-import org.spongepowered.api.event.block.entity.CookingEvent;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
 import org.spongepowered.api.item.inventory.transaction.SlotTransaction;
-import org.spongepowered.api.item.recipe.cooking.CookingRecipe;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
@@ -88,7 +89,7 @@ public abstract class CampfireBlockEntityMixin {
             final Cause cause = PhaseTracker.getInstance().currentCause();
             final ItemStackSnapshot stack = ItemStackUtil.snapshotOf(mixinSelf.items.get(i));
             final RecipeHolder<?> recipe = mixinSelf.impl$cookingRecipe[i];
-            final CookingEvent.Tick event = SpongeEventFactory.createCookingEventTick(cause, (Campfire) self, stack, Optional.empty(),
+            final CookingEvent.Tick event = SpongeContentEventFactory.createCookingEventTick(cause, (Campfire) self, stack, Optional.empty(),
                     Optional.ofNullable(recipe).map(r -> (CookingRecipe) r.value()), Optional.ofNullable(recipe).map(r -> (ResourceKey) (Object) r.id().identifier()));
             SpongeCommon.post(event);
             if (event.isCancelled()) {
@@ -108,7 +109,7 @@ public abstract class CampfireBlockEntityMixin {
         final CampfireBlockEntityMixin mixinSelf = (CampfireBlockEntityMixin) (Object) self;
         final SlotTransaction transaction = new SlotTransaction(((Campfire) self).inventory().slot(i).get(), ItemStackUtil.snapshotOf(itemStack1), ItemStackSnapshot.empty());
         final RecipeHolder<?> recipe = mixinSelf.impl$cookingRecipe[i];
-        final CookingEvent.Finish event = SpongeEventFactory.createCookingEventFinish(cause, (Campfire) self,
+        final CookingEvent.Finish event = SpongeContentEventFactory.createCookingEventFinish(cause, (Campfire) self,
             Optional.empty(), Optional.ofNullable(recipe).map(r -> (CookingRecipe) r.value()), Optional.ofNullable(recipe).map(r -> (ResourceKey) (Object) r.id().identifier()),
             Collections.singletonList(transaction));
         SpongeCommon.post(event);
@@ -140,13 +141,12 @@ public abstract class CampfireBlockEntityMixin {
         this.impl$cookingRecipe[i] = recipeOptional.get();
     }
 
-    @Redirect(method = "cookTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;isItemEnabled(Lnet/minecraft/world/flag/FeatureFlagSet;)Z"))
-    private static boolean impl$checkInfiniteCookingTime(final ItemStack instance, final FeatureFlagSet featureFlagSet, final ServerLevel level, final BlockPos blockPos,
-                                  final BlockState state, final CampfireBlockEntity self) {
+    @WrapOperation(method = "cookTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;isItemEnabled(Lnet/minecraft/world/flag/FeatureFlagSet;)Z"))
+    private static boolean impl$checkInfiniteCookingTime(final ItemStack instance, final FeatureFlagSet featureFlagSet, final Operation<Boolean> original, final ServerLevel level, final BlockPos blockPos, final BlockState state, final CampfireBlockEntity self) {
         final int cookingTime =
                 ((CampfireBlockEntityMixin) (Object) self).cookingTime[((CampfireBlockEntityMixin) (Object) self).impl$currentIndex];
         if (cookingTime != Constants.TickConversions.INFINITE_TICKS) {
-            return instance.isItemEnabled(featureFlagSet);
+            return original.call(instance, featureFlagSet);
         }
         return false;
     }

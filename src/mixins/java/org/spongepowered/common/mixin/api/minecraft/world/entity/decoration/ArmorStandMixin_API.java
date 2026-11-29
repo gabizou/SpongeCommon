@@ -24,9 +24,10 @@
  */
 package org.spongepowered.common.mixin.api.minecraft.world.entity.decoration;
 
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.entity.living.ArmorStand;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.ArmorStand;
 import org.spongepowered.asm.mixin.Implements;
 import org.spongepowered.asm.mixin.Interface;
 import org.spongepowered.asm.mixin.Mixin;
@@ -44,17 +45,17 @@ public abstract class ArmorStandMixin_API extends LivingEntityMixin_API implemen
 
         values.add(this.requireValue(Keys.BODY_ROTATIONS).asImmutable());
         values.add(this.requireValue(Keys.CHEST_ROTATION).asImmutable());
-        values.add(this.requireValue(Keys.HAS_ARMS).asImmutable());
-        values.add(this.requireValue(Keys.HAS_BASE_PLATE).asImmutable());
-        values.add(this.requireValue(Keys.HAS_MARKER).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.HAS_ARMS).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.HAS_BASE_PLATE).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.HAS_MARKER).asImmutable());
         values.add(this.requireValue(Keys.HEAD_ROTATION).asImmutable());
-        values.add(this.requireValue(Keys.IS_PLACING_DISABLED).asImmutable());
-        values.add(this.requireValue(Keys.IS_SMALL).asImmutable());
-        values.add(this.requireValue(Keys.IS_TAKING_DISABLED).asImmutable());
-        values.add(this.requireValue(Keys.LEFT_ARM_ROTATION).asImmutable());
-        values.add(this.requireValue(Keys.LEFT_LEG_ROTATION).asImmutable());
-        values.add(this.requireValue(Keys.RIGHT_ARM_ROTATION).asImmutable());
-        values.add(this.requireValue(Keys.RIGHT_LEG_ROTATION).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.IS_PLACING_DISABLED).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.IS_SMALL).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.IS_TAKING_DISABLED).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.LEFT_ARM_ROTATION).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.LEFT_LEG_ROTATION).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.RIGHT_ARM_ROTATION).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.RIGHT_LEG_ROTATION).asImmutable());
 
         return values;
     }

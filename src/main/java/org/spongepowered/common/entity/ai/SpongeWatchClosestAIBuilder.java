@@ -25,7 +25,7 @@
 package org.spongepowered.common.entity.ai;
 
 import net.minecraft.world.entity.Mob;
-import org.spongepowered.api.entity.ai.goal.builtin.LookAtGoal;
+import org.spongepowered.api.content.entity.ai.goal.builtin.LookAtGoal;
 import org.spongepowered.api.entity.living.Agent;
 import org.spongepowered.api.entity.living.Living;
 

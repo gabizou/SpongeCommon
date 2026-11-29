@@ -32,7 +32,7 @@ import org.spongepowered.api.command.CommandResult;
 import org.spongepowered.api.command.parameter.CommandContext;
 import org.spongepowered.api.command.parameter.Parameter;
 import org.spongepowered.api.registry.RegistryTypes;
-import org.spongepowered.api.world.biome.Biomes;
+import org.spongepowered.api.content.world.biome.Biomes;
 import org.spongepowered.api.world.biome.provider.BiomeProvider;
 import org.spongepowered.api.world.biome.provider.CheckerboardBiomeConfig;
 import org.spongepowered.api.world.biome.provider.ConfigurableBiomeProvider;
@@ -42,11 +42,11 @@ import org.spongepowered.api.world.biome.provider.MultiNoiseBiomeConfig;
 import org.spongepowered.api.world.generation.ChunkGenerator;
 import org.spongepowered.api.world.generation.ConfigurableChunkGenerator;
 import org.spongepowered.api.world.generation.config.flat.FlatGeneratorConfig;
-import org.spongepowered.api.world.generation.config.flat.FlatGeneratorConfigs;
+import org.spongepowered.api.content.world.generation.config.flat.FlatGeneratorConfigs;
 import org.spongepowered.api.world.generation.config.noise.NoiseConfig;
-import org.spongepowered.api.world.generation.config.noise.NoiseConfigs;
+import org.spongepowered.api.content.world.generation.config.noise.NoiseConfigs;
 import org.spongepowered.api.world.generation.config.noise.NoiseGeneratorConfig;
-import org.spongepowered.api.world.generation.config.noise.NoiseGeneratorConfigs;
+import org.spongepowered.api.content.world.generation.config.noise.NoiseGeneratorConfigs;
 
 import java.util.List;
 

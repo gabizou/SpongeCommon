@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.world.food;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodData;
 import org.objectweb.asm.Opcodes;
@@ -38,7 +40,6 @@ import org.spongepowered.api.event.data.ChangeDataHolderEvent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.bridge.world.food.FoodDataBridge;
 import org.spongepowered.common.event.ShouldFire;
 import org.spongepowered.common.event.tracking.PhaseTracker;
@@ -61,39 +62,39 @@ public abstract class FoodDataMixin implements FoodDataBridge {
         this.impl$player = player;
     }
 
-    @Redirect(method = "setFoodLevel", at = @At(value = "FIELD", target = "Lnet/minecraft/world/food/FoodData;foodLevel:I", opcode = Opcodes.PUTFIELD))
-    private void impl$setFoodLevel(final FoodData self, final int value) {
-        this.foodLevel = this.impl$fireEventAndGetValue(Keys.FOOD_LEVEL, this.foodLevel, value);
+    @WrapOperation(method = "setFoodLevel", at = @At(value = "FIELD", target = "Lnet/minecraft/world/food/FoodData;foodLevel:I", opcode = Opcodes.PUTFIELD))
+    private void impl$setFoodLevel(final FoodData self, final int value, final Operation<Void> original) {
+        original.call(self, this.impl$fireEventAndGetValue(Keys.FOOD_LEVEL, this.foodLevel, value));
     }
 
-    @Redirect(method = "add", at = @At(value = "FIELD", target = "Lnet/minecraft/world/food/FoodData;foodLevel:I", opcode = Opcodes.PUTFIELD))
-    private void impl$eatSetFoodLevel(final FoodData self, final int value) {
-        this.foodLevel = this.impl$fireEventAndGetValue(Keys.FOOD_LEVEL, this.foodLevel, value);
+    @WrapOperation(method = "add", at = @At(value = "FIELD", target = "Lnet/minecraft/world/food/FoodData;foodLevel:I", opcode = Opcodes.PUTFIELD))
+    private void impl$eatSetFoodLevel(final FoodData self, final int value, final Operation<Void> original) {
+        original.call(self, this.impl$fireEventAndGetValue(Keys.FOOD_LEVEL, this.foodLevel, value));
     }
 
-    @Redirect(method = "tick", at = @At(value = "FIELD", target = "Lnet/minecraft/world/food/FoodData;foodLevel:I", opcode = Opcodes.PUTFIELD))
-    private void impl$tickDrainFoodLevel(final FoodData self, final int value) {
-        this.foodLevel = this.impl$fireEventAndGetValue(Keys.FOOD_LEVEL, this.foodLevel, value);
+    @WrapOperation(method = "tick", at = @At(value = "FIELD", target = "Lnet/minecraft/world/food/FoodData;foodLevel:I", opcode = Opcodes.PUTFIELD))
+    private void impl$tickDrainFoodLevel(final FoodData self, final int value, final Operation<Void> original) {
+        original.call(self, this.impl$fireEventAndGetValue(Keys.FOOD_LEVEL, this.foodLevel, value));
     }
 
-    @Redirect(method = "setSaturation", at = @At(value = "FIELD", target = "Lnet/minecraft/world/food/FoodData;saturationLevel:F", opcode = Opcodes.PUTFIELD))
-    private void impl$setSaturationLevel(final FoodData self, final float value) {
-        this.saturationLevel = this.impl$fireEventAndGetValue(Keys.SATURATION, (double) this.saturationLevel, (double) value).floatValue();
+    @WrapOperation(method = "setSaturation", at = @At(value = "FIELD", target = "Lnet/minecraft/world/food/FoodData;saturationLevel:F", opcode = Opcodes.PUTFIELD))
+    private void impl$setSaturationLevel(final FoodData self, final float value, final Operation<Void> original) {
+        original.call(self, this.impl$fireEventAndGetValue(Keys.SATURATION, (double) this.saturationLevel, (double) value).floatValue());
     }
 
-    @Redirect(method = "add", at = @At(value = "FIELD", target = "Lnet/minecraft/world/food/FoodData;saturationLevel:F", opcode = Opcodes.PUTFIELD))
-    private void impl$eatSetSaturationLevel(final FoodData self, final float value) {
-        this.saturationLevel = this.impl$fireEventAndGetValue(Keys.SATURATION, (double) this.saturationLevel, (double) value).floatValue();
+    @WrapOperation(method = "add", at = @At(value = "FIELD", target = "Lnet/minecraft/world/food/FoodData;saturationLevel:F", opcode = Opcodes.PUTFIELD))
+    private void impl$eatSetSaturationLevel(final FoodData self, final float value, final Operation<Void> original) {
+        original.call(self, this.impl$fireEventAndGetValue(Keys.SATURATION, (double) this.saturationLevel, (double) value).floatValue());
     }
 
-    @Redirect(method = "tick", at = @At(value = "FIELD", target = "Lnet/minecraft/world/food/FoodData;saturationLevel:F", opcode = Opcodes.PUTFIELD))
-    private void impl$tickDrainSaturationLevel(final FoodData self, final float value) {
-        this.saturationLevel = this.impl$fireEventAndGetValue(Keys.SATURATION, (double) this.saturationLevel, (double) value).floatValue();
+    @WrapOperation(method = "tick", at = @At(value = "FIELD", target = "Lnet/minecraft/world/food/FoodData;saturationLevel:F", opcode = Opcodes.PUTFIELD))
+    private void impl$tickDrainSaturationLevel(final FoodData self, final float value, final Operation<Void> original) {
+        original.call(self, this.impl$fireEventAndGetValue(Keys.SATURATION, (double) this.saturationLevel, (double) value).floatValue());
     }
 
-    @Redirect(method = "addExhaustion", at = @At(value = "FIELD", target = "Lnet/minecraft/world/food/FoodData;exhaustionLevel:F", opcode = Opcodes.PUTFIELD))
-    private void impl$setExhaustion(final FoodData self, final float value) {
-        this.exhaustionLevel = this.impl$fireEventAndGetValue(Keys.EXHAUSTION, (double) this.exhaustionLevel, (double) value).floatValue();
+    @WrapOperation(method = "addExhaustion", at = @At(value = "FIELD", target = "Lnet/minecraft/world/food/FoodData;exhaustionLevel:F", opcode = Opcodes.PUTFIELD))
+    private void impl$setExhaustion(final FoodData self, final float value, final Operation<Void> original) {
+        original.call(self, this.impl$fireEventAndGetValue(Keys.EXHAUSTION, (double) this.exhaustionLevel, (double) value).floatValue());
     }
 
     private <E> E impl$fireEventAndGetValue(final Key<? extends Value<E>> key, final E currentValue, final E value) {

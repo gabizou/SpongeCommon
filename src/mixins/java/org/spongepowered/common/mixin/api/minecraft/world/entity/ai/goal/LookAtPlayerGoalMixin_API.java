@@ -26,7 +26,7 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.ai.goal;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
-import org.spongepowered.api.entity.ai.goal.builtin.LookAtGoal;
+import org.spongepowered.api.content.entity.ai.goal.builtin.LookAtGoal;
 import org.spongepowered.api.entity.living.Living;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;

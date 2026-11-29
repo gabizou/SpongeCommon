@@ -27,6 +27,7 @@ package org.spongepowered.common.data.provider.entity;
 import com.google.common.collect.Streams;
 import net.minecraft.world.entity.AreaEffectCloud;
 import net.minecraft.world.item.alchemy.PotionContents;
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.util.Color;
 import org.spongepowered.common.accessor.world.entity.AreaEffectCloudAccessor;
@@ -46,13 +47,13 @@ public final class AreaEffectCloudData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(AreaEffectCloud.class)
-                    .create(Keys.COLOR)
+                    .create(MinecraftKeys.COLOR)
                         .get(h -> Color.ofRgb(((AreaEffectCloudAccessor) h).accessor$potionContents().getColor()))
                         .set((h, v) -> {
                             var contents = ((AreaEffectCloudAccessor) h).accessor$potionContents();
                             h.setPotionContents(new PotionContents(contents.potion(), Optional.of(v.rgb()), contents.customEffects(), contents.customName()));
                         })
-                    .create(Keys.DURATION)
+                    .create(MinecraftKeys.DURATION)
                         .get(x -> new SpongeTicks(x.getDuration()))
                         .setAnd((h, v) -> {
                             final int ticks = SpongeTicks.toSaturatedIntOrInfinite(v);
@@ -62,19 +63,19 @@ public final class AreaEffectCloudData {
                             h.setDuration(ticks);
                             return true;
                         })
-                    .create(Keys.PARTICLE_EFFECT)
+                    .create(MinecraftKeys.PARTICLE_EFFECT)
                         .get(h -> SpongeParticleHelper.spongeParticleOptions(h.getParticle()))
                         .set((h, v) -> h.setCustomParticle(SpongeParticleHelper.vanillaParticleOptions(v)))
-                    .create(Keys.RADIUS)
+                    .create(MinecraftKeys.RADIUS)
                         .get(h -> (double) h.getRadius())
                         .set((h, v) -> h.setRadius(v.floatValue()))
-                    .create(Keys.RADIUS_ON_USE)
+                    .create(MinecraftKeys.RADIUS_ON_USE)
                         .get(h -> (double) ((AreaEffectCloudAccessor) h).accessor$radiusOnUse())
                         .set((h, v) -> h.setRadiusOnUse(v.floatValue()))
-                    .create(Keys.RADIUS_PER_TICK)
+                    .create(MinecraftKeys.RADIUS_PER_TICK)
                         .get(h -> (double) ((AreaEffectCloudAccessor) h).accessor$radiusPerTick())
                         .set((h, v) -> h.setRadiusPerTick(v.floatValue()))
-                    .create(Keys.WAIT_TIME)
+                    .create(MinecraftKeys.WAIT_TIME)
                         .get(h -> new SpongeTicks(((AreaEffectCloudAccessor) h).accessor$waitTime()))
                         .setAnd((h, v) -> {
                             if (v.isInfinite()) {
@@ -84,7 +85,7 @@ public final class AreaEffectCloudData {
                             return true;
                         })
                 .asMutable(AreaEffectCloudAccessor.class)
-                    .create(Keys.DURATION_ON_USE)
+                    .create(MinecraftKeys.DURATION_ON_USE)
                         .get(h -> new SpongeTicks(h.accessor$durationOnUse()))
                         .setAnd((h, v) -> {
                             if (v.isInfinite()) {
@@ -99,7 +100,7 @@ public final class AreaEffectCloudData {
                             final PotionContents contents = h.accessor$potionContents();
                             ((AreaEffectCloud) h).setPotionContents(new PotionContents(contents.potion(), contents.customColor(), PotionEffectUtil.copyAsEffectInstances(v), contents.customName()));
                         })
-                    .create(Keys.REAPPLICATION_DELAY)
+                    .create(MinecraftKeys.REAPPLICATION_DELAY)
                         .get(h -> new SpongeTicks(h.accessor$reapplicationDelay()))
                         .setAnd((h, v) -> {
                             if (v.isInfinite()) {

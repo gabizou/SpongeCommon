@@ -30,11 +30,11 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import org.checkerframework.checker.nullness.qual.Nullable;
+import org.spongepowered.api.content.item.recipe.single.StoneCutterRecipe;
 import org.spongepowered.api.item.ItemType;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.api.item.inventory.ItemStackLike;
 import org.spongepowered.api.item.recipe.crafting.RecipeInput;
-import org.spongepowered.api.item.recipe.single.StoneCutterRecipe;
 import org.spongepowered.common.inventory.util.InventoryUtil;
 import org.spongepowered.common.item.recipe.ingredient.IngredientUtil;
 import org.spongepowered.common.item.util.ItemStackUtil;
@@ -60,7 +60,7 @@ public final class SpongeStoneCutterRecipeBuilder implements
     }
 
     @Override
-    public ResultStep ingredient(org.spongepowered.api.item.recipe.crafting.Ingredient ingredient) {
+    public ResultStep ingredient(org.spongepowered.api.content.item.recipe.crafting.Ingredient ingredient) {
         this.ingredient = IngredientUtil.toNative(ingredient);
         return this;
     }

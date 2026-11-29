@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.animal.feline;
 
 import net.minecraft.world.entity.animal.feline.CatVariant;
-import org.spongepowered.api.data.type.CatType;
+import org.spongepowered.api.content.data.type.CatType;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(CatVariant.class)

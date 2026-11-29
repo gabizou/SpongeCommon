@@ -25,6 +25,8 @@
 package org.spongepowered.common.mixin.core.network;
 
 import com.google.common.collect.Sets;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelFuture;
 import io.netty.channel.ChannelFutureListener;
@@ -44,7 +46,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.common.SpongeCommon;
@@ -164,10 +165,9 @@ public abstract class ConnectionMixin extends SimpleChannelInboundHandler<Packet
     }
 
     @SuppressWarnings("unchecked")
-    @Redirect(method = "send(Lnet/minecraft/network/protocol/Packet;Lio/netty/channel/ChannelFutureListener;Z)V",
+    @WrapOperation(method = "send(Lnet/minecraft/network/protocol/Packet;Lio/netty/channel/ChannelFutureListener;Z)V",
         at = @At(value = "INVOKE", target = "Ljava/util/Queue;add(Ljava/lang/Object;)Z"))
-    private <E> boolean impl$onQueue(final Queue<Consumer<Connection>> instance, final E consumer,
-                                 final Packet<?> $$0, final @Nullable ChannelFutureListener $$1, final boolean $$2) {
+    private <E> boolean impl$onQueue(final Queue<Consumer<Connection>> instance, final E consumer, final Operation<Boolean> original, final Packet<?> $$0, final @Nullable ChannelFutureListener $$1, final boolean $$2) {
         if (this.impl$disconnected) {
             if ($$1 instanceof final PacketSender.SpongePacketSendListener spongeListener) {
                 spongeListener.accept(new IOException("Connection has been closed."));
@@ -177,7 +177,7 @@ public abstract class ConnectionMixin extends SimpleChannelInboundHandler<Packet
 
         final boolean result;
         if ($$1 instanceof final PacketSender.SpongePacketSendListener spongeListener) {
-            result = instance.add(new SpongePacketHolder() {
+            result = original.call(instance, new SpongePacketHolder() {
                 @Override
                 public void apply(final Throwable t) {
                     spongeListener.accept(t);
@@ -189,7 +189,7 @@ public abstract class ConnectionMixin extends SimpleChannelInboundHandler<Packet
                 }
             });
         } else {
-            result = instance.add((Consumer<Connection>) consumer);
+            result = original.call(instance, (Consumer<Connection>) consumer);
         }
 
         if (this.impl$disconnected) {
@@ -221,8 +221,8 @@ public abstract class ConnectionMixin extends SimpleChannelInboundHandler<Packet
         this.impl$closePendingActions();
     }
 
-    @Redirect(method = "disconnect(Lnet/minecraft/network/DisconnectionDetails;)V", at = @At(value = "INVOKE", target = "Lio/netty/channel/ChannelFuture;awaitUninterruptibly()Lio/netty/channel/ChannelFuture;"))
-    private ChannelFuture impl$disconnectAsync(final ChannelFuture instance) {
+    @WrapOperation(method = "disconnect(Lnet/minecraft/network/DisconnectionDetails;)V", at = @At(value = "INVOKE", target = "Lio/netty/channel/ChannelFuture;awaitUninterruptibly()Lio/netty/channel/ChannelFuture;"))
+    private ChannelFuture impl$disconnectAsync(final ChannelFuture instance, final Operation<ChannelFuture> original) {
         //Awaiting here can cause deadlock within the event loop
         //Because we are now disconnecting asynchronously the channel might not
         //be immediately flagged as closed so special case it
@@ -237,22 +237,22 @@ public abstract class ConnectionMixin extends SimpleChannelInboundHandler<Packet
         }
     }
 
-    @Redirect(method = {
+    @WrapOperation(method = {
         "exceptionCaught",
         "channelRead0(Lio/netty/channel/ChannelHandlerContext;Lnet/minecraft/network/protocol/Packet;)V",
         "flushQueue",
         "handleDisconnection" },
         at = @At(value = "INVOKE", target = "Lio/netty/channel/Channel;isOpen()Z"))
-    private boolean impl$onIsOpen(final Channel instance) {
+    private boolean impl$onIsOpen(final Channel instance, final Operation<Boolean> original) {
         //Use isConnected instead of isOpen because it might return true while isConnected is false
         return this.shadow$isConnected();
     }
 
-    @Redirect(method = "genericsFtw", at = @At(value = "INVOKE",
+    @WrapOperation(method = "genericsFtw", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/network/protocol/Packet;handle(Lnet/minecraft/network/PacketListener;)V"))
-    private static <T extends PacketListener> void impl$logPacketError(Packet<T> $$0, PacketListener $$1) {
+    private static <T extends PacketListener> void impl$logPacketError(Packet<T> $$0, PacketListener $$1, final Operation<Void> original) {
         try {
-            $$0.handle((T)$$1);
+            original.call($$0, (T)$$1);
         } catch (ExceptionInInitializerError e) {
             SpongeCommon.logger().error("Error handling packet " + $$0.getClass(), e);
             throw e;

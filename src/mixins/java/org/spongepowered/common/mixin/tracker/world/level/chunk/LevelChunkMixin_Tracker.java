@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.tracker.world.level.chunk;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.LevelHeightAccessor;
@@ -41,7 +43,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.common.block.SpongeBlockSnapshot;
@@ -185,11 +186,11 @@ public abstract class LevelChunkMixin_Tracker extends ChunkAccessMixin_Tracker i
         this.tracker$postProcessContext = null;
     }
 
-    @Redirect(method = "removeBlockEntity",
+    @WrapOperation(method = "removeBlockEntity",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/entity/BlockEntity;setRemoved()V"))
-    private void tracker$resetTileEntityActiveChunk(final BlockEntity tileEntityIn) {
+    private void tracker$resetTileEntityActiveChunk(final BlockEntity tileEntityIn, final Operation<Void> original) {
         ((ActiveChunkReferantBridge) tileEntityIn).bridge$setActiveChunk(null);
-        tileEntityIn.setRemoved();
+        original.call(tileEntityIn);
     }
 
     @Inject(
@@ -204,8 +205,8 @@ public abstract class LevelChunkMixin_Tracker extends ChunkAccessMixin_Tracker i
     }
 
     @SuppressWarnings({"rawtypes", "unchecked"})
-    @Redirect(method = "unpackTicks", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/ticks/LevelChunkTicks;unpack(J)V"))
-    private void tracker$wrapRescheduledTicks(final LevelChunkTicks instance, final long gameTime) {
+    @WrapOperation(method = "unpackTicks", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/ticks/LevelChunkTicks;unpack(J)V"))
+    private void tracker$wrapRescheduledTicks(final LevelChunkTicks instance, final long gameTime, final Operation<Void> original) {
         final PhaseTracker phaseTracker = PhaseTracker.getWorldInstance((ServerLevel) this.level);
         if (!phaseTracker.onSidedThread()) {
             return;
@@ -213,7 +214,7 @@ public abstract class LevelChunkMixin_Tracker extends ChunkAccessMixin_Tracker i
         try (final ChunkLoadContext context = GenerationPhase.State.CHUNK_LOADING.createPhaseContext(phaseTracker)) {
             context.chunk((LevelChunk) (Object) this);
             context.buildAndSwitch();
-            instance.unpack(gameTime);
+            original.call(instance, gameTime);
         }
     }
 }

@@ -26,7 +26,7 @@ package org.spongepowered.common.data.provider.entity;
 
 import net.minecraft.world.entity.monster.Enderman;
 import org.spongepowered.api.block.BlockState;
-import org.spongepowered.api.data.Keys;
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.common.accessor.world.entity.monster.EndermanAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 
@@ -39,10 +39,10 @@ public final class EndermanData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(Enderman.class)
-                    .create(Keys.IS_SCREAMING)
+                    .create(MinecraftKeys.IS_SCREAMING)
                         .get(Enderman::isCreepy)
                         .set((h, v) -> h.getEntityData().set(EndermanAccessor.accessor$DATA_CREEPY(), v))
-                    .create(Keys.BLOCK_STATE)
+                    .create(MinecraftKeys.BLOCK_STATE)
                         .get(h -> (BlockState) h.getCarriedBlock())
                         .set((h, v) -> h.setCarriedBlock((net.minecraft.world.level.block.state.BlockState) v))
                         .delete(h -> h.setCarriedBlock(null));

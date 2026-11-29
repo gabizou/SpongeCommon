@@ -24,11 +24,11 @@
  */
 package org.spongepowered.common.item;
 
+import org.spongepowered.api.content.item.ItemTypes;
 import org.spongepowered.api.data.persistence.DataContainer;
 import org.spongepowered.api.data.persistence.DataContentUpdater;
 import org.spongepowered.api.data.persistence.DataView;
 import org.spongepowered.api.data.persistence.Queries;
-import org.spongepowered.api.item.ItemTypes;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.common.util.Constants;
 

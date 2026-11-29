@@ -27,10 +27,10 @@ package org.spongepowered.common.data.provider.entity;
 import net.minecraft.core.MappedRegistry;
 import net.minecraft.world.entity.animal.equine.Horse;
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.HorseColor;
-import org.spongepowered.api.data.type.HorseStyle;
-import org.spongepowered.api.registry.RegistryTypes;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.data.type.HorseColor;
+import org.spongepowered.api.content.data.type.HorseStyle;
+import org.spongepowered.api.content.registry.MinecraftRegistryTypes;
 import org.spongepowered.common.accessor.world.entity.animal.equine.HorseAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 
@@ -43,25 +43,25 @@ public final class HorseData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(Horse.class)
-                    .create(Keys.HORSE_COLOR)
+                    .create(MinecraftKeys.HORSE_COLOR)
                         .get(h -> {
-                            final MappedRegistry<HorseColor> registry = (MappedRegistry<HorseColor>) (Object) Sponge.game().registry(RegistryTypes.HORSE_COLOR);
+                            final MappedRegistry<HorseColor> registry = (MappedRegistry<HorseColor>) (Object) Sponge.game().registry(MinecraftRegistryTypes.HORSE_COLOR);
                             return registry.byId(HorseData.getHorseColor(h));
                         })
                         .set((h, v) -> {
                             final int style = HorseData.getHorseStyle(h);
-                            final MappedRegistry<HorseColor> registry = (MappedRegistry<HorseColor>) (Object) Sponge.game().registry(RegistryTypes.HORSE_COLOR);
+                            final MappedRegistry<HorseColor> registry = (MappedRegistry<HorseColor>) (Object) Sponge.game().registry(MinecraftRegistryTypes.HORSE_COLOR);
                             final int metadata = registry.getId(v);
                             ((HorseAccessor) h).invoker$setTypeVariant(metadata | style);
                         })
-                    .create(Keys.HORSE_STYLE)
+                    .create(MinecraftKeys.HORSE_STYLE)
                         .get(h -> {
-                            final MappedRegistry<HorseStyle> registry = (MappedRegistry<HorseStyle>) (Object) Sponge.game().registry(RegistryTypes.HORSE_STYLE);
+                            final MappedRegistry<HorseStyle> registry = (MappedRegistry<HorseStyle>) (Object) Sponge.game().registry(MinecraftRegistryTypes.HORSE_STYLE);
                             return registry.byId(HorseData.getHorseStyle(h));
                         })
                         .set((h, v) -> {
                             final int color = HorseData.getHorseColor(h);
-                            final MappedRegistry<HorseStyle> registry = (MappedRegistry<HorseStyle>) (Object) Sponge.game().registry(RegistryTypes.HORSE_STYLE);
+                            final MappedRegistry<HorseStyle> registry = (MappedRegistry<HorseStyle>) (Object) Sponge.game().registry(MinecraftRegistryTypes.HORSE_STYLE);
                             final int metadata = registry.getId(v);
                             ((HorseAccessor) h).invoker$setTypeVariant((color | (metadata << 8)));
                         });

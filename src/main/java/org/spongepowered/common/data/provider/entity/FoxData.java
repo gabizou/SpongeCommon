@@ -26,8 +26,9 @@ package org.spongepowered.common.data.provider.entity;
 
 import net.minecraft.world.entity.EntityReference;
 import net.minecraft.world.entity.animal.fox.Fox;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.data.type.FoxType;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.FoxType;
 import org.spongepowered.common.accessor.world.entity.animal.fox.FoxAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 
@@ -42,31 +43,31 @@ public final class FoxData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(Fox.class)
-                    .create(Keys.FIRST_TRUSTED)
+                    .create(MinecraftKeys.FIRST_TRUSTED)
                         .get(h -> h.getEntityData().get(FoxAccessor.accessor$DATA_TRUSTED_ID_0()).map(EntityReference::getUUID).orElse(null))
                         .set((h, v) -> h.getEntityData().set(FoxAccessor.accessor$DATA_TRUSTED_ID_0(), Optional.ofNullable(v).map(EntityReference::of)))
-                    .create(Keys.FOX_TYPE)
+                    .create(MinecraftKeys.FOX_TYPE)
                         .get(h -> (FoxType) (Object) h.getVariant())
                         .set((h, v) -> ((FoxAccessor) h ).invoker$setVariant((Fox.Variant) (Object) v))
-                    .create(Keys.IS_CROUCHING)
+                    .create(MinecraftKeys.IS_CROUCHING)
                         .get(Fox::isCrouching)
                         .set(Fox::setIsCrouching)
-                    .create(Keys.IS_DEFENDING)
+                    .create(MinecraftKeys.IS_DEFENDING)
                         .get(h -> ((FoxAccessor) h).invoker$isDefending())
                         .set((h, v) -> ((FoxAccessor) h).invoker$setDefending(v))
-                    .create(Keys.IS_FACEPLANTED)
+                    .create(MinecraftKeys.IS_FACEPLANTED)
                         .get(Fox::isFaceplanted)
                         .set((h, v) -> ((FoxAccessor) h).invoker$setFaceplanted(v))
-                    .create(Keys.IS_INTERESTED)
+                    .create(MinecraftKeys.IS_INTERESTED)
                         .get(Fox::isInterested)
                         .set(Fox::setIsInterested)
-                    .create(Keys.IS_POUNCING)
+                    .create(MinecraftKeys.IS_POUNCING)
                         .get(Fox::isPouncing)
                         .set(Fox::setIsPouncing)
                     .create(Keys.IS_SLEEPING)
                         .get(Fox::isSleeping)
                         .set((h, v) -> ((FoxAccessor) h).invoker$setSleeping(v))
-                    .create(Keys.SECOND_TRUSTED)
+                    .create(MinecraftKeys.SECOND_TRUSTED)
                         .get(h -> h.getEntityData().get(FoxAccessor.accessor$DATA_TRUSTED_ID_1()).map(EntityReference::getUUID).orElse(null))
                         .set((h, v) -> h.getEntityData().set(FoxAccessor.accessor$DATA_TRUSTED_ID_1(), Optional.ofNullable(v).map(EntityReference::of)));
     }

@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.tracker.world.item;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -36,7 +38,6 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 import org.spongepowered.api.event.block.ChangeBlockEvent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.bridge.world.level.LevelBridge;
 import org.spongepowered.common.event.ShouldFire;
 import org.spongepowered.common.event.tracking.PhaseContext;
@@ -61,7 +62,7 @@ public abstract class BoneMealItemMixin_Tracker {
     @SuppressWarnings({"Duplicates"})
     // Pending https://github.com/SpongePowered/Mixin/issues/312
     // @Group(name = "org.spongepowered.tracker:bonemeal", min = 1, max = 1)
-    @Redirect(
+    @WrapOperation(
         method = "growCrop",
         at = @At(
             value = "INVOKE",
@@ -71,12 +72,9 @@ public abstract class BoneMealItemMixin_Tracker {
         // Even though we're in a group, expecting this to succeed in forge environments will not work since there is a different mixin
         expect = 0
     )
-    private static void tracker$wrapGrowWithPhaseEntry(
-        final BonemealableBlock iGrowable, final ServerLevel worldIn, final RandomSource rand, final BlockPos pos,
-        final BlockState state, final BonemealSource source, final ItemStack stack
-    ) {
+    private static void tracker$wrapGrowWithPhaseEntry(final BonemealableBlock iGrowable, final ServerLevel worldIn, final RandomSource rand, final BlockPos pos, final BlockState state, final BonemealSource source, final Operation<Void> original, final ItemStack stack) {
         if (((LevelBridge) worldIn).bridge$isFake() || !ShouldFire.CHANGE_BLOCK_EVENT_ALL) {
-            iGrowable.performBonemeal(worldIn, rand, pos, state, source);
+            original.call(iGrowable, worldIn, rand, pos, state, source);
             return;
         }
 
@@ -91,7 +89,7 @@ public abstract class BoneMealItemMixin_Tracker {
                 .block(state)
                 .pos(pos)) {
                 context.buildAndSwitch();
-                iGrowable.performBonemeal(worldIn, rand, pos, state, source);
+                original.call(iGrowable, worldIn, rand, pos, state, source);
             }
         }
 

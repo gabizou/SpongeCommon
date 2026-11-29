@@ -35,9 +35,10 @@ import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.ChestType;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.data.type.MatterTypes;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.type.InstrumentType;
-import org.spongepowered.api.data.type.MatterTypes;
 import org.spongepowered.api.item.ItemType;
 import org.spongepowered.common.accessor.world.level.block.BaseFireBlockAccessor;
 import org.spongepowered.common.accessor.world.level.block.state.BlockBehaviourAccessor;
@@ -61,7 +62,7 @@ public final class BlockData {
                 .asImmutable(Block.class)
                     .create(Keys.BLAST_RESISTANCE)
                         .get(h -> (double) ((BlockBehaviour_PropertiesAccessor) ((BlockBehaviourAccessor) h).accessor$properties()).accessor$explosionResistance())
-                    .create(Keys.DYE_COLOR)
+                    .create(MinecraftKeys.DYE_COLOR)
                         .get(h -> ((DyeColorBlockBridge) h).bridge$getDyeColor().orElse(null))
                         .supports(h -> h instanceof DyeColorBlockBridge)
                     .create(Keys.DESTROY_SPEED)
@@ -100,7 +101,7 @@ public final class BlockData {
                         .get(BlockBehaviour.BlockStateBase::canBeReplaced)
                     .create(Keys.LIGHT_EMISSION)
                         .get(BlockState::getLightEmission)
-                    .create(Keys.MATTER_TYPE)
+                    .create(MinecraftKeys.MATTER_TYPE)
                         .get(h -> {
                             if (h.getBlock() instanceof LiquidBlock) {
                                 return MatterTypes.LIQUID.get();

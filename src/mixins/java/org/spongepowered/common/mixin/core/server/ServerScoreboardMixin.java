@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.server;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientboundSetDisplayObjectivePacket;
 import net.minecraft.network.protocol.game.ClientboundSetObjectivePacket;
@@ -46,7 +48,6 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.accessor.world.scores.PlayerTeamAccessor;
 import org.spongepowered.common.accessor.world.scores.ScoreboardAccessor;
 import org.spongepowered.common.adventure.SpongeAdventure;
@@ -240,75 +241,75 @@ public abstract class ServerScoreboardMixin extends Scoreboard implements Server
         ((PlayerTeamAccessor) team).accessor$scoreboard(null);
     }
 
-    @Redirect(method = "onScoreChanged",
+    @WrapOperation(method = "onScoreChanged",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/server/players/PlayerList;broadcastAll(Lnet/minecraft/network/protocol/Packet;)V"))
-    private void onUpdateScoreValue(final PlayerList manager, final Packet<?> packet) {
+    private void onUpdateScoreValue(final PlayerList manager, final Packet<?> packet, final Operation<Void> original) {
         this.bridge$sendToPlayers(packet);
     }
 
-    @Redirect(method = "onPlayerRemoved",
+    @WrapOperation(method = "onPlayerRemoved",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/server/players/PlayerList;broadcastAll(Lnet/minecraft/network/protocol/Packet;)V"))
-    private void impl$updatePlayersOnRemoval(final PlayerList manager, final Packet<?> packet) {
+    private void impl$updatePlayersOnRemoval(final PlayerList manager, final Packet<?> packet, final Operation<Void> original) {
         this.bridge$sendToPlayers(packet);
     }
 
-    @Redirect(method = "onPlayerScoreRemoved",
+    @WrapOperation(method = "onPlayerScoreRemoved",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/server/players/PlayerList;broadcastAll(Lnet/minecraft/network/protocol/Packet;)V"))
-    private void impl$updatePlayersOnRemovalOfObjective(final PlayerList manager, final Packet<?> packet) {
+    private void impl$updatePlayersOnRemovalOfObjective(final PlayerList manager, final Packet<?> packet, final Operation<Void> original) {
         this.bridge$sendToPlayers(packet);
     }
 
-    @Redirect(method = "setDisplayObjective",
+    @WrapOperation(method = "setDisplayObjective",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/server/players/PlayerList;broadcastAll(Lnet/minecraft/network/protocol/Packet;)V"))
-    private void impl$updatePlayersOnSetDisplayObjective(final PlayerList manager, final Packet<?> packet) {
+    private void impl$updatePlayersOnSetDisplayObjective(final PlayerList manager, final Packet<?> packet, final Operation<Void> original) {
         this.bridge$sendToPlayers(packet);
     }
 
-    @Redirect(method = "addPlayerToTeam",
+    @WrapOperation(method = "addPlayerToTeam",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/server/players/PlayerList;broadcastAll(Lnet/minecraft/network/protocol/Packet;)V"))
-    private void impl$updatePlayersOnPlayerAdd(final PlayerList manager, final Packet<?> packet) {
+    private void impl$updatePlayersOnPlayerAdd(final PlayerList manager, final Packet<?> packet, final Operation<Void> original) {
         this.bridge$sendToPlayers(packet);
     }
 
-    @Redirect(method = "removePlayerFromTeam(Ljava/lang/String;Lnet/minecraft/world/scores/PlayerTeam;)V",
+    @WrapOperation(method = "removePlayerFromTeam(Ljava/lang/String;Lnet/minecraft/world/scores/PlayerTeam;)V",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/server/players/PlayerList;broadcastAll(Lnet/minecraft/network/protocol/Packet;)V"))
-    private void impl$updatePlayersOnPlayerRemoval(final PlayerList manager, final Packet<?> packet) {
+    private void impl$updatePlayersOnPlayerRemoval(final PlayerList manager, final Packet<?> packet, final Operation<Void> original) {
         this.bridge$sendToPlayers(packet);
     }
 
-    @Redirect(method = "onObjectiveChanged",
+    @WrapOperation(method = "onObjectiveChanged",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/server/players/PlayerList;broadcastAll(Lnet/minecraft/network/protocol/Packet;)V"))
-    private void impl$updatePlayersOnObjectiveDisplay(final PlayerList manager, final Packet<?> packet) {
+    private void impl$updatePlayersOnObjectiveDisplay(final PlayerList manager, final Packet<?> packet, final Operation<Void> original) {
         this.bridge$sendToPlayers(packet);
     }
 
-    @Redirect(method = "onTeamAdded",
+    @WrapOperation(method = "onTeamAdded",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/server/players/PlayerList;broadcastAll(Lnet/minecraft/network/protocol/Packet;)V"))
-    private void impl$updateAllPlayersOnTeamCreation(final PlayerList manager, final Packet<?> packet) {
+    private void impl$updateAllPlayersOnTeamCreation(final PlayerList manager, final Packet<?> packet, final Operation<Void> original) {
         this.bridge$sendToPlayers(packet);
     }
 
-    @Redirect(method = "onTeamChanged",
+    @WrapOperation(method = "onTeamChanged",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/server/players/PlayerList;broadcastAll(Lnet/minecraft/network/protocol/Packet;)V"))
-    private void impl$updateAllPlayersOnTeamInfo(final PlayerList manager, final Packet<?> packet) {
+    private void impl$updateAllPlayersOnTeamInfo(final PlayerList manager, final Packet<?> packet, final Operation<Void> original) {
         this.bridge$sendToPlayers(packet);
     }
 
-    @Redirect(method = "onTeamRemoved",
+    @WrapOperation(method = "onTeamRemoved",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/server/players/PlayerList;broadcastAll(Lnet/minecraft/network/protocol/Packet;)V"))
-    private void impl$updateAllPlayersOnTeamRemoval(final PlayerList manager, final Packet<?> packet) {
+    private void impl$updateAllPlayersOnTeamRemoval(final PlayerList manager, final Packet<?> packet, final Operation<Void> original) {
         this.bridge$sendToPlayers(packet);
     }
 
-    @Redirect(method = "startTrackingObjective",
+    @WrapOperation(method = "startTrackingObjective",
         at = @At(value = "INVOKE", target = "Ljava/util/List;iterator()Ljava/util/Iterator;", ordinal = 0, remap = false))
-    private Iterator impl$useOurScoreboardForPlayers(final List list) {
+    private Iterator impl$useOurScoreboardForPlayers(final List list, final Operation<Iterator> original) {
         return this.impl$players.iterator();
     }
 
-    @Redirect(method = "stopTrackingObjective",
+    @WrapOperation(method = "stopTrackingObjective",
         at = @At(value = "INVOKE", target = "Ljava/util/List;iterator()Ljava/util/Iterator;", ordinal = 0, remap = false))
-    private Iterator impl$useOurScoreboardForPlayersOnRemoval(final List list) {
+    private Iterator impl$useOurScoreboardForPlayersOnRemoval(final List list, final Operation<Iterator> original) {
         return this.impl$players.iterator();
     }
 

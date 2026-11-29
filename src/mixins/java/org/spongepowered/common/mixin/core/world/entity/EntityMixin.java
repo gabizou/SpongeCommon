@@ -101,7 +101,6 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.common.SpongeCommon;
@@ -394,12 +393,12 @@ public abstract class EntityMixin implements EntityBridge, PlatformEntityBridge,
     /**
      * See {@link PortalProcessorMixin#impl$onGetPortalDestination} for portal events
      */
-    @Redirect(method = "teleportToPortalDestination",
+    @WrapOperation(method = "teleportToPortalDestination",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;teleport(Lnet/minecraft/world/level/portal/TeleportTransition;)Lnet/minecraft/world/entity/Entity;"))
-    public Entity impl$onChangeDimension(final Entity instance, final TeleportTransition transition) {
+    public Entity impl$onChangeDimension(final Entity instance, final TeleportTransition transition, final Operation<Entity> original) {
         if (this.portalProcess == null) {
             // spectator clicking a portal block (ServerPlayerGameMode#useItemOn) has no active portal process
-            return instance.teleport(transition);
+            return original.call(instance, transition);
         }
         try (final CauseStackManager.StackFrame frame = PhaseTracker.getInstance().pushCauseFrame()) {
             frame.pushCause(this);
@@ -415,7 +414,7 @@ public abstract class EntityMixin implements EntityBridge, PlatformEntityBridge,
             // TODO frame.addContext(EventContextKeys.PORTAL, transition);
             // TODO 2-dim portal?
             this.impl$skipTeleportCrossDimensionBefore = true;
-            return instance.teleport(transition);
+            return original.call(instance, transition);
         } finally {
             this.impl$skipTeleportCrossDimensionBefore = false;
         }
@@ -683,13 +682,13 @@ public abstract class EntityMixin implements EntityBridge, PlatformEntityBridge,
         }
     }
 */
-    @Redirect(method = "lavaHurt",
+    @WrapOperation(method = "lavaHurt",
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/world/entity/Entity;hurtServer(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Z"
         )
     )
-    private boolean impl$createLavaBlockDamageSource(final Entity instance, ServerLevel serverLevel, DamageSource source, float damage) {
+    private boolean impl$createLavaBlockDamageSource(final Entity instance, ServerLevel serverLevel, DamageSource source, float damage, final Operation<Boolean> original) {
         final AABB bb = this.shadow$getBoundingBox().inflate(-0.10000000149011612D, -0.4000000059604645D, -0.10000000149011612D);
         final ServerLocation location = DamageEventUtil.findFirstMatchingBlock(instance, bb, block ->
             block.is(Blocks.LAVA) || block.getBlock() instanceof LavaCauldronBlock);
@@ -697,9 +696,9 @@ public abstract class EntityMixin implements EntityBridge, PlatformEntityBridge,
             var blockSource = org.spongepowered.api.event.cause.entity.damage.source.DamageSource.builder()
                     .from((org.spongepowered.api.event.cause.entity.damage.source.DamageSource) source).block(location)
                     .block(location.createSnapshot()).build();
-            return instance.hurtServer(serverLevel, (DamageSource) blockSource, damage);
+            return original.call(instance, serverLevel, (DamageSource) blockSource, damage);
         }
-        return instance.hurtServer(serverLevel, source, damage);
+        return original.call(instance, serverLevel, source, damage);
     }
 
     @ModifyExpressionValue(method = "move", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;collide(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;"))
@@ -733,17 +732,17 @@ public abstract class EntityMixin implements EntityBridge, PlatformEntityBridge,
         return afterCollide;
     }
 
-    @Redirect(method = "checkFallDamage",
+    @WrapOperation(method = "checkFallDamage",
             at = @At(value = "INVOKE",
                     target = "Lnet/minecraft/world/level/block/Block;fallOn(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/Entity;D)V"))
-    private void impl$onFallOnCollide(final Block block, final Level world, final BlockState state, final BlockPos pos, final Entity entity, final double fallDistance) {
+    private void impl$onFallOnCollide(final Block block, final Level world, final BlockState state, final BlockPos pos, final Entity entity, final double fallDistance, final Operation<Void> original) {
         if (!ShouldFire.COLLIDE_BLOCK_EVENT_FALL || world.isClientSide()) {
-            block.fallOn(world, state, pos, entity, fallDistance);
+            original.call(block, world, state, pos, entity, fallDistance);
             return;
         }
 
         if (!SpongeCommonEventFactory.handleCollideBlockEvent(block, world, pos, state, entity, org.spongepowered.api.util.Direction.UP, SpongeCommonEventFactory.CollisionType.FALL)) {
-            block.fallOn(world, state, pos, entity, fallDistance);
+            original.call(block, world, state, pos, entity, fallDistance);
             this.impl$lastCollidedBlockPos = pos;
         }
     }
@@ -790,29 +789,26 @@ public abstract class EntityMixin implements EntityBridge, PlatformEntityBridge,
 
     }
 
-    @Redirect(method = "isSilent", at = @At(
+    @WrapOperation(method = "isSilent", at = @At(
         value = "INVOKE",
         target = "Lnet/minecraft/network/syncher/SynchedEntityData;get(Lnet/minecraft/network/syncher/EntityDataAccessor;)Ljava/lang/Object;"
     ))
-    private Object impl$checkIsSilentOrInvis(final SynchedEntityData data, final EntityDataAccessor<Boolean> key) {
-        return data.get(key) || !this.bridge$vanishState().createsSounds();
+    private Object impl$checkIsSilentOrInvis(final SynchedEntityData data, final EntityDataAccessor<Boolean> key, final Operation<Object> original) {
+        return (Boolean) original.call(data, key) || !this.bridge$vanishState().createsSounds();
     }
 
-    @Redirect(method = "push(Lnet/minecraft/world/entity/Entity;)V",
+    @WrapOperation(method = "push(Lnet/minecraft/world/entity/Entity;)V",
         at = @At(value = "FIELD",
             target = "Lnet/minecraft/world/entity/Entity;noPhysics:Z",
             opcode = Opcodes.GETFIELD))
-    private boolean impl$applyEntityCollisionCheckVanish(final Entity entity) {
-        return entity.noPhysics || ((VanishableBridge) entity).bridge$vanishState().ignoresCollisions();
+    private boolean impl$applyEntityCollisionCheckVanish(final Entity entity, final Operation<Boolean> original) {
+        return original.call(entity) || ((VanishableBridge) entity).bridge$vanishState().ignoresCollisions();
     }
 
-    @Redirect(method = "doWaterSplashEffect",
+    @WrapOperation(method = "doWaterSplashEffect",
         at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/level/Level;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"))
-    private void impl$spawnParticle(
-        final Level instance, final ParticleOptions particleOptions, final double xCoord, final double yCoord,
-        final double zCoord, final double xOffset, final double yOffset, final double zOffset
-    ) {
+    private void impl$spawnParticle(final Level instance, final ParticleOptions particleOptions, final double xCoord, final double yCoord, final double zCoord, final double xOffset, final double yOffset, final double zOffset, final Operation<Void> original) {
         if (this.bridge$vanishState().createsParticles()) {
             this.shadow$level().addParticle(particleOptions, xCoord, yCoord, zCoord, xOffset, yOffset, zOffset);
         }
@@ -894,12 +890,12 @@ public abstract class EntityMixin implements EntityBridge, PlatformEntityBridge,
     }
 
 
-    @Redirect(method = "setRemainingFireTicks",
+    @WrapOperation(method = "setRemainingFireTicks",
         at = @At(value = "FIELD",
             target = "Lnet/minecraft/world/entity/Entity;remainingFireTicks:I",
             opcode = Opcodes.PUTFIELD)
     )
-    private void impl$ThrowIgniteEventForFire(final Entity entity, final int ticks) {
+    private void impl$ThrowIgniteEventForFire(final Entity entity, final int ticks, final Operation<Void> original) {
         if (!((LevelBridge) this.shadow$level()).bridge$isFake() && ShouldFire.IGNITE_ENTITY_EVENT &&
             this.remainingFireTicks < 1 && ticks >= Constants.Entity.MINIMUM_FIRE_TICKS &&
             this.impl$canCallIgniteEntityEvent()) {
@@ -934,29 +930,29 @@ public abstract class EntityMixin implements EntityBridge, PlatformEntityBridge,
                 valueChange.endResult().successfulValue(Keys.FIRE_TICKS)
                     .map(Value::get)
                     .map(t -> (int) t.ticks())
-                    .ifPresent(t -> this.remainingFireTicks = t);
+                    .ifPresent(t -> original.call(entity, t));
             }
             return;
         }
-        this.remainingFireTicks = ticks; // Vanilla functionality
+        original.call(entity, ticks); // Vanilla functionality
     }
 
-    @Redirect(
+    @WrapOperation(
         method = "gameEvent(Lnet/minecraft/core/Holder;Lnet/minecraft/world/entity/Entity;)V",
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/world/level/Level;gameEvent(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/Holder;Lnet/minecraft/world/phys/Vec3;)V"
         )
     )
-    private void impl$ignoreGameEventIfVanished(final Level instance, final Entity entity, final Holder<GameEvent> gameEvent, final Vec3 vec) {
+    private void impl$ignoreGameEventIfVanished(final Level instance, final Entity entity, final Holder<GameEvent> gameEvent, final Vec3 vec, final Operation<Void> original) {
         if (entity instanceof VanishableBridge && ((VanishableBridge) entity).bridge$vanishState().triggerVibrations()) {
-            instance.gameEvent(entity, gameEvent, vec);
+            original.call(instance, entity, gameEvent, vec);
         }
     }
 
-    @Redirect(method = "getEncodeId", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/EntityType;canSerialize()Z"))
-    private boolean impl$respectTransientFlag(final EntityType entityType) {
-        if (!entityType.canSerialize()) {
+    @WrapOperation(method = "getEncodeId", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/EntityType;canSerialize()Z"))
+    private boolean impl$respectTransientFlag(final EntityType entityType, final Operation<Boolean> original) {
+        if (!original.call(entityType)) {
             return false;
         }
 
@@ -1012,7 +1008,7 @@ public abstract class EntityMixin implements EntityBridge, PlatformEntityBridge,
         SpongeCommon.post(SpongeEventFactory.createExpireEntityEvent(PhaseTracker.getInstance().currentCause(), (org.spongepowered.api.entity.Entity) this));
     }
 
-    /*@Redirect(
+    /*@WrapOperation(
         method = "setRemainingFireTicks",
         at = @At(
             value = "FIELD",
@@ -1020,12 +1016,12 @@ public abstract class EntityMixin implements EntityBridge, PlatformEntityBridge,
             opcode = Opcodes.PUTFIELD
         )
     )
-    private void impl$callIgnite(Entity entity, int value) {
+    private void impl$callIgnite(Entity entity, int value, final Operation<Void> original) {
 
     }*/
 
-    @Redirect(method = "startRiding(Lnet/minecraft/world/entity/Entity;ZZ)Z", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/EntityType;canSerialize()Z"))
-    private boolean impl$allowRidingAnything(final EntityType<?> instance) {
+    @WrapOperation(method = "startRiding(Lnet/minecraft/world/entity/Entity;ZZ)Z", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/EntityType;canSerialize()Z"))
+    private boolean impl$allowRidingAnything(final EntityType<?> instance, final Operation<Boolean> original) {
         //Vanilla has started to prevent riding non-serializable entities.
         //This results in players being unable to ride other players.
         return true;

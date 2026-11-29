@@ -28,7 +28,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.entity.CampfireBlockEntity;
-import org.spongepowered.api.block.entity.carrier.Campfire;
+import org.spongepowered.api.content.block.entity.carrier.Campfire;
 import org.spongepowered.api.item.recipe.crafting.RecipeInput;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;

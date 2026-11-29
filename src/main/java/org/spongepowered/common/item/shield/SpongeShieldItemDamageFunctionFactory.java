@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.item.shield;
 
-import org.spongepowered.api.data.type.ShieldItemDamageFunction;
+import org.spongepowered.api.content.data.type.ShieldItemDamageFunction;
 
 public final class SpongeShieldItemDamageFunctionFactory implements ShieldItemDamageFunction.Factory {
 

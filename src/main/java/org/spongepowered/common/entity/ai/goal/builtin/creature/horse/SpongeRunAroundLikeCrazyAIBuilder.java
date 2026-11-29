@@ -25,8 +25,8 @@
 package org.spongepowered.common.entity.ai.goal.builtin.creature.horse;
 
 
-import org.spongepowered.api.entity.ai.goal.builtin.creature.horse.RunAroundLikeCrazyGoal;
-import org.spongepowered.api.entity.living.animal.horse.HorseLike;
+import org.spongepowered.api.content.entity.ai.goal.builtin.creature.horse.RunAroundLikeCrazyGoal;
+import org.spongepowered.api.content.entity.living.animal.horse.HorseLike;
 
 import java.util.Objects;
 

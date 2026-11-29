@@ -26,7 +26,7 @@ package org.spongepowered.common.data.provider.entity;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Guardian;
-import org.spongepowered.api.data.Keys;
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.api.entity.living.Living;
 import org.spongepowered.common.accessor.world.entity.monster.GuardianAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
@@ -40,7 +40,7 @@ public final class GuardianData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(Guardian.class)
-                    .create(Keys.BEAM_TARGET_ENTITY)
+                    .create(MinecraftKeys.BEAM_TARGET_ENTITY)
                         .get(h -> (Living) h.getActiveAttackTarget())
                         .set((h, v) -> ((GuardianAccessor) h).invoker$setActiveAttackTarget(((LivingEntity) v).getId()));
     }

@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.server.rcon.thread;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.server.ServerInterface;
 import net.minecraft.server.rcon.NetworkDataOutputStream;
 import net.minecraft.server.rcon.thread.QueryThreadGs4;
@@ -36,7 +38,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.common.event.tracking.PhaseTracker;
 
@@ -64,11 +65,11 @@ public abstract class QueryThreadGs4Mixin {
     @Shadow protected abstract byte[] shadow$getIdentBytes(SocketAddress param0);
     // @formatter:on
 
-    @Redirect(method = "processPacket", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/rcon/thread/QueryThreadGs4;sendTo([BLjava/net/DatagramPacket;)V"))
-    public void impl$basicSendTo(QueryThreadGs4 query, byte[] param0, DatagramPacket datagramPacket) throws IOException {
+    @WrapOperation(method = "processPacket", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/rcon/thread/QueryThreadGs4;sendTo([BLjava/net/DatagramPacket;)V"))
+    public void impl$basicSendTo(QueryThreadGs4 query, byte[] param0, DatagramPacket datagramPacket, final Operation<Void> original) throws IOException {
         if (datagramPacket.getLength() == 15) {
             // We already generated the full query event and response in another mixin
-            this.shadow$sendTo(param0, datagramPacket);
+            original.call(query, param0, datagramPacket);
             return;
         }
 
@@ -93,7 +94,7 @@ public abstract class QueryThreadGs4Mixin {
         var3.writeString(Integer.toString(event.maxPlayerCount()));
         var3.writeShort((short)this.serverPort);
         var3.writeString(this.hostIp);
-        this.shadow$sendTo(var3.toByteArray(), datagramPacket);
+        original.call(query, var3.toByteArray(), datagramPacket);
     }
 
     @Inject(method = "buildRuleResponse", cancellable = true,

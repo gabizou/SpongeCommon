@@ -32,6 +32,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.block.entity.BlockEntity;
 import org.spongepowered.api.block.entity.NameableBlockEntity;
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.common.accessor.world.level.biome.BiomeAccessor;
@@ -57,7 +58,7 @@ public final class ServerLocationData {
                             final Biome biome = world.getBiome(pos).value();
                             return (double) biome.getBaseTemperature();
                         })
-                    .create(Keys.BLOCK_LIGHT)
+                    .create(MinecraftKeys.BLOCK_LIGHT)
                         .get(h -> {
                             final Level world = (Level) h.world();
                             return world.getBrightness(LightLayer.BLOCK, VecHelper.toBlockPos(h));
@@ -69,7 +70,7 @@ public final class ServerLocationData {
                             final Biome biome = world.getBiome(pos).value();
                             return (double) ((BiomeAccessor) (Object) biome).shadow$getTemperature(pos, world.getSeaLevel());
                         })
-                    .create(Keys.SKY_LIGHT)
+                    .create(MinecraftKeys.SKY_LIGHT)
                         .get(h -> {
                             final Level world = (Level) h.world();
                             final BlockPos pos = VecHelper.toBlockPos(h);

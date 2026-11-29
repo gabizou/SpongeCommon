@@ -24,13 +24,14 @@
  */
 package org.spongepowered.common.mixin.core.world.level.levelgen;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.levelgen.WorldDimensions;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.hooks.PlatformHooks;
 
 import java.util.Map;
@@ -38,9 +39,9 @@ import java.util.Map;
 @Mixin(WorldDimensions.class)
 public abstract class WorldDimensionsMixin {
 
-    @Redirect(method = "<init>(Ljava/util/Map;)V", at = @At(value = "INVOKE", target = "Ljava/util/Map;get(Ljava/lang/Object;)Ljava/lang/Object;"))
-    private Object findOverworldStem(final Map instance, final Object key) {
-        var val = instance.get(key);
+    @WrapOperation(method = "<init>(Ljava/util/Map;)V", at = @At(value = "INVOKE", target = "Ljava/util/Map;get(Ljava/lang/Object;)Ljava/lang/Object;"))
+    private Object findOverworldStem(final Map instance, final Object key, final Operation<Object> original) {
+        var val = original.call(instance, key);
         // Yes this looks strange. The issue is Sponge gives all levels a PrimaryLevelData. Vanilla reads that file and reads the
         // "worldgensettings" tag section which is really where LevelStems are retained. It then creates a view of the stems, wherein called
         // Registry<LevelStem> and uses that to lookup this data. If Vanilla checked if Registries has that object already populated and just

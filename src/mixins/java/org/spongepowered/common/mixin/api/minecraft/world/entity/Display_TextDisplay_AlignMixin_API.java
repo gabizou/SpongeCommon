@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity;
 
 import net.minecraft.world.entity.Display;
-import org.spongepowered.api.entity.display.TextAlignment;
+import org.spongepowered.api.content.entity.display.TextAlignment;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(Display.TextDisplay.Align.class)

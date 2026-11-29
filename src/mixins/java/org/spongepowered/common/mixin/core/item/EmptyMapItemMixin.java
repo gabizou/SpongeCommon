@@ -25,6 +25,8 @@
 package org.spongepowered.common.mixin.core.item;
 
 import com.google.common.collect.Sets;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
@@ -48,7 +50,6 @@ import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.common.bridge.world.storage.MapItemSavedDataBridge;
 import org.spongepowered.common.event.SpongeCommonEventFactory;
@@ -86,10 +87,8 @@ public abstract class EmptyMapItemMixin {
         }
     }
 
-    @Redirect(method = "use", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/MapItem;create(Lnet/minecraft/server/level/ServerLevel;IIBZZ)Lnet/minecraft/world/item/ItemStack;"))
-    private ItemStack impl$createMap(final ServerLevel level, final int blockX, final int blockZ,
-                                     final byte scale, final boolean trackingPosition, final boolean unlimitedTracking,
-                                     @Share("id") final LocalIntRef mapId) {
+    @WrapOperation(method = "use", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/MapItem;create(Lnet/minecraft/server/level/ServerLevel;IIBZZ)Lnet/minecraft/world/item/ItemStack;"))
+    private ItemStack impl$createMap(final ServerLevel level, final int blockX, final int blockZ, final byte scale, final boolean trackingPosition, final boolean unlimitedTracking, final Operation<ItemStack> original, @Share("id") final LocalIntRef mapId) {
         final ItemStack newMap = new ItemStack(Items.FILLED_MAP, 1);
         newMap.set(DataComponents.MAP_ID, new MapId(mapId.get()));
         return newMap;

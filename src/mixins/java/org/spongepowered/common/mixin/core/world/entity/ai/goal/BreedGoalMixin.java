@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.world.entity.ai.goal;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.entity.ai.goal.BreedGoal;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.entity.living.animal.Animal;
@@ -34,7 +36,6 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.event.ShouldFire;
 import org.spongepowered.common.event.tracking.PhaseTracker;
@@ -52,12 +53,12 @@ public abstract class BreedGoalMixin {
     }
     // @formatter:on
 
-    @Redirect(method = "canUse",
+    @WrapOperation(method = "canUse",
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/world/entity/ai/goal/BreedGoal;getFreePartner()Lnet/minecraft/world/entity/animal/Animal;"))
-    private net.minecraft.world.entity.animal.@Nullable Animal impl$callFindMateEvent(final BreedGoal entityAIMate) {
-        net.minecraft.world.entity.animal.Animal nearbyMate = this.shadow$getFreePartner();
+    private net.minecraft.world.entity.animal.@Nullable Animal impl$callFindMateEvent(final BreedGoal entityAIMate, final Operation<net.minecraft.world.entity.animal.Animal> original) {
+        net.minecraft.world.entity.animal.Animal nearbyMate = original.call(entityAIMate);
         if (nearbyMate == null) {
             return null;
         }

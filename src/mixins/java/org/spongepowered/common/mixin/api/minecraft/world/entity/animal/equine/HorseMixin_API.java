@@ -24,9 +24,9 @@
  */
 package org.spongepowered.common.mixin.api.minecraft.world.entity.animal.equine;
 
-import org.spongepowered.api.data.Keys;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.entity.living.animal.horse.Horse;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.animal.horse.Horse;
 import org.spongepowered.asm.mixin.Mixin;
 
 import java.util.Set;
@@ -38,8 +38,8 @@ public abstract class HorseMixin_API extends AbstractHorseMixin_API implements H
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.HORSE_COLOR).asImmutable());
-        values.add(this.requireValue(Keys.HORSE_STYLE).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.HORSE_COLOR).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.HORSE_STYLE).asImmutable());
 
         return values;
     }

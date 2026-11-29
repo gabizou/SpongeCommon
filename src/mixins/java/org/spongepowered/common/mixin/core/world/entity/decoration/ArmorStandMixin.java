@@ -41,7 +41,6 @@ import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.common.bridge.world.level.LevelBridge;
@@ -145,11 +144,11 @@ public abstract class ArmorStandMixin extends LivingEntityMixin {
         }
     }
 
-    @Redirect(method = "hurtServer", at = @At(value = "INVOKE",
+    @WrapOperation(method = "hurtServer", at = @At(value = "INVOKE",
         target = "Lnet/minecraft/world/entity/decoration/ArmorStand;brokenByPlayer(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;)V"))
-    public void impl$onBrokenByPlayer(final ArmorStand self, final ServerLevel level, final DamageSource source) {
+    public void impl$onBrokenByPlayer(final ArmorStand self, final ServerLevel level, final DamageSource source, final Operation<Void> original) {
         try (final EffectTransactor ignored = PhaseTracker.getWorldInstance(level).getPhaseContext().getTransactor().ensureEntityDropTransactionEffect((LivingEntity) (Object) this)) {
-            this.shadow$brokenByPlayer(level, source);
+            original.call(self, level, source);
         }
     }
 
@@ -169,8 +168,8 @@ public abstract class ArmorStandMixin extends LivingEntityMixin {
      *
      * @param self the killed stand
      */
-    @Redirect(method = "hurtServer", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/decoration/ArmorStand;kill(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;)V"))
-    private void impl$actuallyKill(final ArmorStand self, final ServerLevel level, final DamageSource source) {
+    @WrapOperation(method = "hurtServer", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/decoration/ArmorStand;kill(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;)V"))
+    private void impl$actuallyKill(final ArmorStand self, final ServerLevel level, final DamageSource source, final Operation<Void> original) {
         this.lastDamageSource = source;
         self.remove(RemovalReason.KILLED);
         self.gameEvent(GameEvent.ENTITY_DIE);
@@ -183,8 +182,8 @@ public abstract class ArmorStandMixin extends LivingEntityMixin {
      *
      * @param self the killed stand
      */
-    @Redirect(method = "causeDamage", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/decoration/ArmorStand;kill(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;)V"))
-    private void impl$actuallyKill2(final ArmorStand self, final ServerLevel level, final DamageSource source) {
+    @WrapOperation(method = "causeDamage", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/decoration/ArmorStand;kill(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;)V"))
+    private void impl$actuallyKill2(final ArmorStand self, final ServerLevel level, final DamageSource source, final Operation<Void> original) {
         this.lastDamageSource = source;
         self.remove(RemovalReason.KILLED);
         self.gameEvent(GameEvent.ENTITY_DIE);

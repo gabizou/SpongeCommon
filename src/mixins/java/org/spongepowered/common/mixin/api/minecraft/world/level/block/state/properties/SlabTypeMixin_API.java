@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.level.block.state.properties;
 
 import net.minecraft.world.level.block.state.properties.SlabType;
-import org.spongepowered.api.data.type.SlabPortion;
+import org.spongepowered.api.content.data.type.SlabPortion;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(SlabType.class)

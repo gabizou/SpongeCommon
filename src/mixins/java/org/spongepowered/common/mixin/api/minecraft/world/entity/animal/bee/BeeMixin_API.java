@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.mixin.api.minecraft.world.entity.animal.bee;
 
-import org.spongepowered.api.entity.living.animal.Bee;
+import org.spongepowered.api.content.entity.living.animal.Bee;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.animal.AnimalMixin_API;
 

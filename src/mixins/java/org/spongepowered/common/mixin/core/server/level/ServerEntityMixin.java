@@ -44,7 +44,6 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.common.accessor.world.entity.LivingEntityAccessor;
 import org.spongepowered.common.bridge.server.level.ServerPlayerBridge;
@@ -107,23 +106,23 @@ public abstract class ServerEntityMixin {
      * do some hackery to create the player list packet first, then the spawn packet,
      * then perform the remove packet.
      */
-    @Redirect(
+    @WrapOperation(
         method = "sendPairingData",
         at = @At(value = "INVOKE", target = "Ljava/util/function/Consumer;accept(Ljava/lang/Object;)V", ordinal = 0)
     )
-    public void impl$sendHumanSpawnPacket(final Consumer<Packet<?>> consumer, final Object spawnPacket) {
+    public void impl$sendHumanSpawnPacket(final Consumer<Packet<?>> consumer, final Object spawnPacket, final Operation<Void> original) {
         if (!(this.entity instanceof final HumanEntity human)) {
-            consumer.accept((Packet<?>) spawnPacket);
+            original.call(consumer, (Packet<?>) spawnPacket);
             return;
         }
         // Adds the GameProfile to the client
-        consumer.accept(human.createPlayerListPacket(EnumSet.of(ClientboundPlayerInfoUpdatePacket.Action.ADD_PLAYER)));
+        original.call(consumer, human.createPlayerListPacket(EnumSet.of(ClientboundPlayerInfoUpdatePacket.Action.ADD_PLAYER)));
         // Actually spawn the human (a player)
-        consumer.accept((Packet<?>) spawnPacket);
+        original.call(consumer, (Packet<?>) spawnPacket);
         // Remove from the player map
         final ClientboundPlayerInfoRemovePacket removePacket = new ClientboundPlayerInfoRemovePacket(List.of(human.getUUID()));
         if (human.canRemoveFromListImmediately()) {
-            consumer.accept(removePacket);
+            original.call(consumer, removePacket);
         } else {
             // Human is a Player entity on the client and needs to tick once for the skin to render
             human.removeFromTabListDelayed(null, removePacket);
@@ -151,16 +150,16 @@ public abstract class ServerEntityMixin {
         return set;
     }
 
-    @Redirect(method = "sendDirtyEntityData", at = @At(value = "INVOKE", target = "Lnet/minecraft/network/syncher/SynchedEntityData;packDirty()Ljava/util/List;"))
-    private List<SynchedEntityData.DataValue<?>> impl$createSpoofedPacket(final SynchedEntityData entityData) {
+    @WrapOperation(method = "sendDirtyEntityData", at = @At(value = "INVOKE", target = "Lnet/minecraft/network/syncher/SynchedEntityData;packDirty()Ljava/util/List;"))
+    private List<SynchedEntityData.DataValue<?>> impl$createSpoofedPacket(final SynchedEntityData entityData, final Operation<List<SynchedEntityData.DataValue<?>>> original) {
         if (!(this.entity instanceof ServerPlayerBridge && ((ServerPlayerBridge) this.entity).bridge$isHealthScaled())) {
-            return entityData.packDirty();
+            return original.call(entityData);
         }
 
         final float scaledHealth = ((ServerPlayerBridge) this.entity).bridge$getInternalScaledHealth();
         final Float actualHealth = entityData.get(LivingEntityAccessor.accessor$DATA_HEALTH_ID());
         entityData.set(LivingEntityAccessor.accessor$DATA_HEALTH_ID(), scaledHealth);
-        final List<SynchedEntityData.DataValue<?>> packed = entityData.packDirty();
+        final List<SynchedEntityData.DataValue<?>> packed = original.call(entityData);
         entityData.set(LivingEntityAccessor.accessor$DATA_HEALTH_ID(), actualHealth);
         return packed;
     }

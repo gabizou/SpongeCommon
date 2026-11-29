@@ -31,7 +31,7 @@ import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.level.block.Block;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.block.BlockType;
-import org.spongepowered.api.data.type.ToolRule;
+import org.spongepowered.api.content.data.type.ToolRule;
 import org.spongepowered.api.tag.Tag;
 import org.spongepowered.common.bridge.tags.TagBridge;
 

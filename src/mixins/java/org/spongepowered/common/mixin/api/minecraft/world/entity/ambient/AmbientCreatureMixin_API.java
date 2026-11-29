@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.ambient;
 
 import net.minecraft.world.entity.ambient.AmbientCreature;
-import org.spongepowered.api.entity.living.Ambient;
+import org.spongepowered.api.content.entity.living.Ambient;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.MobMixin_API;
 

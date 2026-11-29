@@ -42,7 +42,7 @@ import java.util.List;
 import java.util.stream.Stream;
 
 @Mixin(Ingredient.class)
-@Implements(@Interface(iface = org.spongepowered.api.item.recipe.crafting.Ingredient.class, prefix = "ingredient$", remap = Remap.NONE))
+@Implements(@Interface(iface = org.spongepowered.api.content.item.recipe.crafting.Ingredient.class, prefix = "ingredient$", remap = Remap.NONE))
 public abstract class IngredientMixin_API {
 
     // @formatter:off

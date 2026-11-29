@@ -28,5 +28,5 @@ import net.minecraft.world.level.block.entity.vault.VaultState;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(VaultState.class)
-public abstract class VaultStateMixin_API implements org.spongepowered.api.data.type.VaultState {
+public abstract class VaultStateMixin_API implements org.spongepowered.api.content.data.type.VaultState {
 }

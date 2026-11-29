@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.world.entity.player;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.authlib.GameProfile;
 import com.mojang.datafixers.util.Either;
 import net.kyori.adventure.bossbar.BossBar;
@@ -66,7 +68,6 @@ import org.spongepowered.asm.mixin.Mutable;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.common.SpongeCommon;
@@ -167,23 +168,23 @@ public abstract class PlayerMixin extends AvatarMixin implements PlayerBridge, G
         this.impl$activeBossBars.remove(bar);
     }
 
-    @Redirect(
+    @WrapOperation(
         method = "aiStep",
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/world/level/Level;getEntities(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;)Ljava/util/List;"
         )
     )
-    private List<Entity> impl$ignoreOtherEntitiesWhenUncollideable(final Level level, final Entity entity, final AABB aabb) {
+    private List<Entity> impl$ignoreOtherEntitiesWhenUncollideable(final Level level, final Entity entity, final AABB aabb, final Operation<List<Entity>> original) {
         if (this.bridge$vanishState().ignoresCollisions()) {
             return Collections.emptyList();
         }
-        return level.getEntities(entity, aabb);
+        return original.call(level, entity, aabb);
     }
 
-    @Redirect(method = "tick()V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;isSleeping()Z"))
-    private boolean impl$postSleepingEvent(final net.minecraft.world.entity.player.Player self) {
-        if (self.isSleeping()) {
+    @WrapOperation(method = "tick()V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;isSleeping()Z"))
+    private boolean impl$postSleepingEvent(final net.minecraft.world.entity.player.Player self, final Operation<Boolean> original) {
+        if (original.call(self)) {
             if (!((LevelBridge) this.shadow$level()).bridge$isFake()) {
                 final CauseStackManager csm = PhaseTracker.getInstance();
                 csm.pushCause(this);
@@ -197,20 +198,20 @@ public abstract class PlayerMixin extends AvatarMixin implements PlayerBridge, G
         return false;
     }
 
-    @Redirect(method = "getDisplayName", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;getName()Lnet/minecraft/network/chat/Component;"))
-    private Component impl$useCustomNameIfSet(final net.minecraft.world.entity.player.Player playerEntity) {
+    @WrapOperation(method = "getDisplayName", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;getName()Lnet/minecraft/network/chat/Component;"))
+    private Component impl$useCustomNameIfSet(final net.minecraft.world.entity.player.Player playerEntity, final Operation<Component> original) {
         if (playerEntity instanceof ServerPlayer) {
             if (playerEntity.hasCustomName()) {
                 return playerEntity.getCustomName();
             }
 
-            return playerEntity.getName();
+            return original.call(playerEntity);
         }
 
-        return playerEntity.getName();
+        return original.call(playerEntity);
     }
 
-    @Redirect(
+    @WrapOperation(
         method = {
             "playSound(Lnet/minecraft/sounds/SoundEvent;FF)V",
             "giveExperienceLevels(I)V",
@@ -220,22 +221,19 @@ public abstract class PlayerMixin extends AvatarMixin implements PlayerBridge, G
             target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V"
         )
     )
-    private void impl$ignoreExperienceLevelSoundsWhileVanished(final Level world,
-        final Entity player, final double x, final double y, final double z,
-        final SoundEvent sound, final SoundSource category, final float volume, final float pitch
-    ) {
+    private void impl$ignoreExperienceLevelSoundsWhileVanished(final Level world, final Entity player, final double x, final double y, final double z, final SoundEvent sound, final SoundSource category, final float volume, final float pitch, final Operation<Void> original) {
         if (!this.bridge$vanishState().createsSounds()) {
             return;
         }
         this.shadow$level().playSound(player, x, y, z, sound, category, volume, pitch);
     }
 
-    @Redirect(method = "canUseGameMasterBlocks", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;permissions()Lnet/minecraft/server/permissions/PermissionSet;"))
-    private PermissionSet impl$checkPermissionForCommandBlock(final Player playerEntity) {
+    @WrapOperation(method = "canUseGameMasterBlocks", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;permissions()Lnet/minecraft/server/permissions/PermissionSet;"))
+    private PermissionSet impl$checkPermissionForCommandBlock(final Player playerEntity, final Operation<PermissionSet> original) {
         if (this instanceof Subject) {
             return ((Subject) this).hasPermission(Constants.Permissions.COMMAND_BLOCK_PERMISSION) ? PermissionSet.ALL_PERMISSIONS : PermissionSet.NO_PERMISSIONS;
         } else {
-            return this.shadow$permissions();
+            return original.call(playerEntity);
         }
     }
 
@@ -252,13 +250,13 @@ public abstract class PlayerMixin extends AvatarMixin implements PlayerBridge, G
      *  the same return, otherwise, throw an event first and then return if the
      *  event is cancelled, or the stack.canPlaceOn
      */
-    @Redirect(method = "mayUseItemAt",
+    @WrapOperation(method = "mayUseItemAt",
         at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/item/ItemStack;canPlaceOnBlockInAdventureMode(Lnet/minecraft/world/level/block/state/pattern/BlockInWorld;)Z"))
-    private boolean impl$callChangeBlockPre(final ItemStack stack, final BlockInWorld cachedBlockInfo) {
+    private boolean impl$callChangeBlockPre(final ItemStack stack, final BlockInWorld cachedBlockInfo, final Operation<Boolean> original) {
         // Lazy evaluation, if the stack isn't placeable anyways, might as well not
         // call the logic.
-        if (!stack.canPlaceOnBlockInAdventureMode(cachedBlockInfo)) {
+        if (!original.call(stack, cachedBlockInfo)) {
             return false;
         }
         // If we're going to throw an event, then do it.

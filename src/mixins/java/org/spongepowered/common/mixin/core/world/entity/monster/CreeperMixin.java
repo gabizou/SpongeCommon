@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.world.entity.monster;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -32,7 +34,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.common.bridge.explosives.ExplosiveBridge;
 import org.spongepowered.common.bridge.explosives.FusedExplosiveBridge;
@@ -145,22 +146,22 @@ public abstract class CreeperMixin extends MonsterMixin implements FusedExplosiv
         }
     }
 
-    @Redirect(method = "mobInteract", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/monster/Creeper;ignite()V"))
-    private void impl$onProcessIgnition(final net.minecraft.world.entity.monster.Creeper self) {
+    @WrapOperation(method = "mobInteract", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/monster/Creeper;ignite()V"))
+    private void impl$onProcessIgnition(final net.minecraft.world.entity.monster.Creeper self, final Operation<Void> original) {
         this.impl$interactPrimeCancelled = !this.bridge$shouldPrime();
         if (!this.impl$interactPrimeCancelled) {
-            this.shadow$ignite();
+            original.call(self);
         }
     }
 
-    @Redirect(method = "mobInteract",
+    @WrapOperation(method = "mobInteract",
         at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/item/ItemStack;hurtAndBreak(ILnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/EquipmentSlot;)V"
         )
     )
-    private void impl$onDamageFlintAndSteel(final ItemStack fas, final int amount, final LivingEntity player, final EquipmentSlot slot) {
+    private void impl$onDamageFlintAndSteel(final ItemStack fas, final int amount, final LivingEntity player, final EquipmentSlot slot, final Operation<Void> original) {
         if (!this.impl$interactPrimeCancelled) {
-            fas.hurtAndBreak(amount, player, slot);
+            original.call(fas, amount, player, slot);
         }
         this.impl$interactPrimeCancelled = false;
     }

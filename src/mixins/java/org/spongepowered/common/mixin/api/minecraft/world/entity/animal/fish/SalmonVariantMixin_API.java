@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.animal.fish;
 
 import net.minecraft.world.entity.animal.fish.Salmon;
-import org.spongepowered.api.data.type.SalmonSize;
+import org.spongepowered.api.content.data.type.SalmonSize;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(Salmon.Variant.class)

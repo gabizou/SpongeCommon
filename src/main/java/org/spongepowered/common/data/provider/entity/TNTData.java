@@ -28,7 +28,7 @@ import net.minecraft.world.entity.EntityReference;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.PrimedTnt;
 import org.spongepowered.api.block.BlockState;
-import org.spongepowered.api.data.Keys;
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.api.entity.living.Living;
 import org.spongepowered.common.accessor.world.entity.item.PrimedTntAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
@@ -42,10 +42,10 @@ public final class TNTData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(PrimedTnt.class)
-                    .create(Keys.DETONATOR)
+                    .create(MinecraftKeys.DETONATOR)
                         .get(h -> (Living) h.getOwner())
                         .set((h, v) -> ((PrimedTntAccessor) h).accessor$owner(EntityReference.of((LivingEntity) v)))
-                    .create(Keys.BLOCK_STATE)
+                    .create(MinecraftKeys.BLOCK_STATE)
                         .get(h -> (BlockState) h.getBlockState())
                         .set((h, v) -> h.setBlockState((net.minecraft.world.level.block.state.BlockState) v));
     }

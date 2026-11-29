@@ -34,8 +34,8 @@ import org.spongepowered.api.command.parameter.CommandContext;
 import org.spongepowered.api.event.lifecycle.RegisterRegistryValueEvent;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.api.world.generation.carver.Carver;
-import org.spongepowered.api.world.generation.carver.CarverTypes;
-import org.spongepowered.api.world.generation.carver.Carvers;
+import org.spongepowered.api.content.world.generation.carver.CarverTypes;
+import org.spongepowered.api.content.world.generation.carver.Carvers;
 
 
 public class CarverTest {

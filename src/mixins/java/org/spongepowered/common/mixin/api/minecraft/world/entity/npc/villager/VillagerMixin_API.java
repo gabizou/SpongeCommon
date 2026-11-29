@@ -24,9 +24,10 @@
  */
 package org.spongepowered.common.mixin.api.minecraft.world.entity.npc.villager;
 
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.entity.living.trader.Villager;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.trader.Villager;
 import org.spongepowered.asm.mixin.Mixin;
 
 import java.util.Set;
@@ -40,10 +41,10 @@ public abstract class VillagerMixin_API extends AbstractVillagerMixin_API implem
 
         values.add(this.requireValue(Keys.EXPERIENCE).asImmutable());
         values.add(this.requireValue(Keys.EXPERIENCE_LEVEL).asImmutable());
-        values.add(this.requireValue(Keys.PROFESSION_LEVEL).asImmutable());
-        values.add(this.requireValue(Keys.PROFESSION_TYPE).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.PROFESSION_LEVEL).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.PROFESSION_TYPE).asImmutable());
         values.add(this.requireValue(Keys.TRADE_OFFERS).asImmutable());
-        values.add(this.requireValue(Keys.VILLAGER_TYPE).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.VILLAGER_TYPE).asImmutable());
 
         return values;
     }

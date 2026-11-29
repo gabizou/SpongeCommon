@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.inventory.api.world.entity.vehicle.minecart;
 
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecartContainer;
-import org.spongepowered.api.entity.vehicle.minecart.carrier.CarrierMinecart;
+import org.spongepowered.api.content.entity.vehicle.minecart.carrier.CarrierMinecart;
 import org.spongepowered.api.item.inventory.type.CarriedInventory;
 import org.spongepowered.asm.mixin.Mixin;
 

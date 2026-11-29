@@ -25,6 +25,7 @@
 package org.spongepowered.common.data.provider.entity;
 
 import net.minecraft.world.entity.decoration.ItemFrame;
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.util.Angle;
 import org.spongepowered.api.util.orientation.Orientation;
@@ -44,7 +45,7 @@ public final class ItemFrameData {
                     .create(Keys.ITEM_STACK_SNAPSHOT)
                         .get(h -> ItemStackUtil.snapshotOf(h.getItem()))
                         .set((h, v) -> h.setItem(ItemStackUtil.fromSnapshotToNative(v)))
-                    .create(Keys.ORIENTATION)
+                    .create(MinecraftKeys.ORIENTATION)
                         .get(h -> Orientation.fromAngle(Angle.fromDegrees(h.getRotation() * 45)).orElse(null))
                         .set((h, v) -> h.setRotation((int) v.angle().degrees() / 45))
                     .create(Keys.FIXED)

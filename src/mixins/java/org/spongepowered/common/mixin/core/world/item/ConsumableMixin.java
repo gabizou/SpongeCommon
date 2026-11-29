@@ -24,33 +24,33 @@
  */
 package org.spongepowered.common.mixin.core.world.item;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.Consumable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.bridge.data.VanishableBridge;
 
 @Mixin(Consumable.class)
 public abstract class ConsumableMixin {
 
-    @Redirect(method = "emitParticlesAndSounds", at = @At(value = "INVOKE",
+    @WrapOperation(method = "emitParticlesAndSounds", at = @At(value = "INVOKE",
         target = "Lnet/minecraft/world/entity/LivingEntity;spawnItemParticles(Lnet/minecraft/world/item/ItemStack;I)V"))
-    private void impl$createCauseFrameForTeleport(final LivingEntity instance, final ItemStack $$0, final int $$1) {
+    private void impl$createCauseFrameForTeleport(final LivingEntity instance, final ItemStack $$0, final int $$1, final Operation<Void> original) {
         if (!(instance instanceof VanishableBridge bridge) || bridge.bridge$vanishState().createsParticles()) {
-            instance.spawnItemParticles($$0, $$1);
+            original.call(instance, $$0, $$1);
         }
     }
 
 
-    @Redirect(method = "emitParticlesAndSounds", at = @At(value = "INVOKE",
+    @WrapOperation(method = "emitParticlesAndSounds", at = @At(value = "INVOKE",
         target = "Lnet/minecraft/world/entity/LivingEntity;playSound(Lnet/minecraft/sounds/SoundEvent;FF)V"))
-    private void impl$ignoreExperienceLevelSoundsWhileVanished(final LivingEntity instance, final SoundEvent soundEvent,
-        final float $$1, final float $$2) {
+    private void impl$ignoreExperienceLevelSoundsWhileVanished(final LivingEntity instance, final SoundEvent soundEvent, final float $$1, final float $$2, final Operation<Void> original) {
         if (!(instance instanceof VanishableBridge bridge) || bridge.bridge$vanishState().createsSounds()) {
-            instance.playSound(soundEvent, $$1, $$2);
+            original.call(instance, soundEvent, $$1, $$2);
         }
     }
 

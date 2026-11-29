@@ -24,12 +24,14 @@
  */
 package org.spongepowered.common.mixin.core.world.entity.projectile;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.FireworkRocketEntity;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.entity.projectile.explosive.FireworkRocket;
+import org.spongepowered.api.content.entity.projectile.explosive.FireworkRocket;
 import org.spongepowered.api.event.CauseStackManager;
 import org.spongepowered.api.event.EventContextKeys;
 import org.spongepowered.api.event.SpongeEventFactory;
@@ -38,7 +40,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.common.bridge.explosives.ExplosiveBridge;
 import org.spongepowered.common.bridge.explosives.FusedExplosiveBridge;
@@ -93,11 +94,11 @@ public abstract class FireworkRocketEntityMixin extends ProjectileMixin implemen
         this.impl$explosionRadius = radius == null ? Constants.Entity.Firework.DEFAULT_EXPLOSION_RADIUS : radius;
     }
 
-    @Redirect(method = "explode(Lnet/minecraft/server/level/ServerLevel;)V",
+    @WrapOperation(method = "explode(Lnet/minecraft/server/level/ServerLevel;)V",
         at = @At(value = "INVOKE",
             target = "Lnet/minecraft/server/level/ServerLevel;broadcastEntityEvent(Lnet/minecraft/world/entity/Entity;B)V")
     )
-    private void impl$useSpongeExplosion(final ServerLevel world, final Entity self, final byte state) {
+    private void impl$useSpongeExplosion(final ServerLevel world, final Entity self, final byte state, final Operation<Void> original) {
         try (final CauseStackManager.StackFrame frame = PhaseTracker.getInstance().pushCauseFrame()) {
             // Fireworks don't typically explode like other explosives, but we'll
             // post an event regardless and if the radius is zero the explosion
@@ -114,7 +115,7 @@ public abstract class FireworkRocketEntityMixin extends ProjectileMixin implemen
             if (Sponge.eventManager().post(detonateEvent)) {
                 return;
             }
-            world.broadcastEntityEvent(self, state);
+            original.call(world, self, state);
         }
     }
 

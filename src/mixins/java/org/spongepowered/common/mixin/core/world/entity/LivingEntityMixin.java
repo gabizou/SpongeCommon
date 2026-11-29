@@ -63,7 +63,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.common.SpongeCommon;
@@ -133,10 +132,10 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
         }
     }
 
-    @Redirect(method = "dropExperience",
+    @WrapOperation(method = "dropExperience",
             at = @At(value = "INVOKE",
                     target = "Lnet/minecraft/world/entity/LivingEntity;getExperienceReward(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;)I"))
-    protected int impl$exposeGetExperienceForDeath(final LivingEntity instance, final ServerLevel $$0, final Entity $$1) {
+    protected int impl$exposeGetExperienceForDeath(final LivingEntity instance, final ServerLevel $$0, final Entity $$1, final Operation<Integer> original) {
         return this.bridge$getExperiencePointsOnDeath(instance, $$0, $$1);
     }
 
@@ -196,18 +195,12 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
         }
     }
 
-    @Redirect(method = "checkFallDamage",
+    @WrapOperation(method = "checkFallDamage",
         at = @At(value = "INVOKE",
             target = "Lnet/minecraft/server/level/ServerLevel;sendParticles(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I"))
-    private <T extends ParticleOptions> int impl$vanishSpawnParticleForFallState(
-            final ServerLevel serverLevel, final T options, final double xCoord, final double yCoord, final double zCoord, final int numberOfParticles,
-            final double xOffset,
-            final double yOffset,
-            final double zOffset,
-            final double particleSpeed
-    ) {
+    private <T extends ParticleOptions> int impl$vanishSpawnParticleForFallState(final ServerLevel serverLevel, final T options, final double xCoord, final double yCoord, final double zCoord, final int numberOfParticles, final double xOffset, final double yOffset, final double zOffset, final double particleSpeed, final Operation<Integer> original) {
         if (this.bridge$vanishState().createsParticles()) {
-            return serverLevel.sendParticles(options, xCoord, yCoord, zCoord, numberOfParticles, xOffset, yOffset, zOffset, particleSpeed);
+            return original.call(serverLevel, options, xCoord, yCoord, zCoord, numberOfParticles, xOffset, yOffset, zOffset, particleSpeed);
         }
         return 0;
     }
@@ -257,12 +250,12 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
         }
     }
 
-    @Redirect(method = "startUsingItem",
+    @WrapOperation(method = "startUsingItem",
         at = @At(value = "FIELD",
             target = "Lnet/minecraft/world/entity/LivingEntity;useItemRemaining:I"))
-    private void impl$getItemDuration(final LivingEntity this$0, final int count) {
+    private void impl$getItemDuration(final LivingEntity this$0, final int count, final Operation<Void> original) {
         if (this.shadow$level().isClientSide()) {
-            this.useItemRemaining = count;
+            original.call(this$0, count);
         }
         // If we're on the server, do nothing, since we already set this field on onSetActiveItemStack
     }
@@ -285,13 +278,13 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
         }
     }
 
-    @Redirect(method = "updateUsingItem",
+    @WrapOperation(method = "updateUsingItem",
         at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/entity/LivingEntity;getUseItemRemainingTicks()I",
             ordinal = 0))
-    private int impl$onGetRemainingItemDuration(final LivingEntity self) {
+    private int impl$onGetRemainingItemDuration(final LivingEntity self, final Operation<Integer> original) {
         if (this.shadow$level().isClientSide()) {
-            return self.getUseItemRemainingTicks();
+            return original.call(self);
         }
 
         final UseItemStackEvent.Tick event;
@@ -316,7 +309,7 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
             return 26;
         }
 
-        return this.shadow$getUseItemRemainingTicks();
+        return original.call(self);
     }
 
     @Inject(method = "updateUsingItem",
@@ -359,12 +352,12 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
         }
     }
 
-    @Redirect(method = "completeUsingItem",
+    @WrapOperation(method = "completeUsingItem",
         at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/entity/LivingEntity;setItemInHand(Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/ItemStack;)V"))
-    private void impl$onSetHeldItem(final LivingEntity self, final InteractionHand hand, final ItemStack stack) {
+    private void impl$onSetHeldItem(final LivingEntity self, final InteractionHand hand, final ItemStack stack, final Operation<Void> original) {
         if (this.shadow$level().isClientSide()) {
-            self.setItemInHand(hand, stack);
+            original.call(self, hand, stack);
             return;
         }
 
@@ -390,26 +383,26 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
         }
 
         if (SpongeCommon.post(event)) {
-            this.shadow$setItemInHand(hand, this.impl$activeItemStackCopy.copy());
+            original.call(self, hand, this.impl$activeItemStackCopy.copy());
             return;
         }
 
         if (!event.itemStackResult().isValid()) {
-            this.shadow$setItemInHand(hand, this.impl$activeItemStackCopy.copy());
+            original.call(self, hand, this.impl$activeItemStackCopy.copy());
             return;
         }
 
-        this.shadow$setItemInHand(hand, ItemStackUtil.fromSnapshotToNative(event.itemStackResult().finalReplacement()));
+        original.call(self, hand, ItemStackUtil.fromSnapshotToNative(event.itemStackResult().finalReplacement()));
     }
 
     @SuppressWarnings("ConstantConditions")
-    @Redirect(method = "releaseUsingItem",
+    @WrapOperation(method = "releaseUsingItem",
         at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/item/ItemStack;releaseUsing(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;I)V"))
     // stopActiveHand
-    private void impl$onStopPlayerUsing(final ItemStack stack, final net.minecraft.world.level.Level world, final LivingEntity self, final int duration) {
+    private void impl$onStopPlayerUsing(final ItemStack stack, final net.minecraft.world.level.Level world, final LivingEntity self, final int duration, final Operation<Void> original) {
         if (this.shadow$level().isClientSide()) {
-            stack.releaseUsing(world, self, duration);
+            original.call(stack, world, self, duration);
             return;
         }
         final PhaseTracker phaseTracker = PhaseTracker.getWorldInstance((ServerLevel) world);
@@ -420,7 +413,7 @@ public abstract class LivingEntityMixin extends EntityMixin implements LivingEnt
             final Ticks ticksDuration = SpongeTicks.ticksOrInfinite(duration);
             if (!SpongeCommon.post(SpongeEventFactory.createUseItemStackEventStop(phaseTracker.currentCause(),
                 ticksDuration, ticksDuration, snapshot))) {
-                stack.releaseUsing(world, self, duration);
+                original.call(stack, world, self, duration);
                 if (self instanceof ServerPlayer) {
                     // Log Change and capture SlotTransactions
                     phaseTracker.getPhaseContext().getTransactor().logPlayerInventoryChange(((ServerPlayer) self), PlayerInventoryTransaction.EventCreator.STANDARD);

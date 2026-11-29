@@ -24,9 +24,9 @@
  */
 package org.spongepowered.common.mixin.api.minecraft.world.entity.monster;
 
-import org.spongepowered.api.data.Keys;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.entity.living.monster.Blaze;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.monster.Blaze;
 import org.spongepowered.asm.mixin.Mixin;
 
 import java.util.Set;
@@ -38,7 +38,7 @@ public abstract class BlazeMixin_API extends MonsterMixin_API implements Blaze {
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.IS_AFLAME).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.IS_AFLAME).asImmutable());
 
         return values;
     }

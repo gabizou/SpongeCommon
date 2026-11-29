@@ -24,18 +24,19 @@
  */
 package org.spongepowered.common.mixin.core.server.players;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.server.players.SleepStatus;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.bridge.server.level.ServerPlayerBridge;
 
 @Mixin(SleepStatus.class)
 public abstract class SleepStatusMixin {
 
-    @Redirect(method = "update", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;isSpectator()Z"))
-    private boolean impl$handleSleepingIgnored(final net.minecraft.server.level.ServerPlayer serverPlayer) {
-        return serverPlayer.isSpectator() || ((ServerPlayerBridge) serverPlayer).bridge$sleepingIgnored();
+    @WrapOperation(method = "update", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;isSpectator()Z"))
+    private boolean impl$handleSleepingIgnored(final net.minecraft.server.level.ServerPlayer serverPlayer, final Operation<Boolean> original) {
+        return original.call(serverPlayer) || ((ServerPlayerBridge) serverPlayer).bridge$sleepingIgnored();
     }
 
 }

@@ -27,7 +27,7 @@ package org.spongepowered.common.mixin.api.minecraft.world.item.consume_effects;
 import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.consume_effects.PlaySoundConsumeEffect;
-import org.spongepowered.api.data.type.ItemAction;
+import org.spongepowered.api.content.data.type.ItemAction;
 import org.spongepowered.api.effect.sound.SoundType;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;

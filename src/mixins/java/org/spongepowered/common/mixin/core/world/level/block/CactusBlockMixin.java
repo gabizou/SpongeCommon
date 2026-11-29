@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.world.level.block;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageSources;
@@ -34,21 +36,18 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.event.cause.entity.damage.SpongeDamageSources;
 import org.spongepowered.common.mixin.core.block.BlockMixin;
 
 @Mixin(CactusBlock.class)
 public abstract class CactusBlockMixin extends BlockMixin {
 
-    @Redirect(method = "entityInside",
+    @WrapOperation(method = "entityInside",
         at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/damagesource/DamageSources;cactus()Lnet/minecraft/world/damagesource/DamageSource;"
         ))
-    private DamageSource impl$reAssignForBlockDamageSource(
-        final DamageSources instance, final BlockState $$0, final Level world,
-        final BlockPos pos, final Entity $$3) {
-        final DamageSource source = instance.cactus();
+    private DamageSource impl$reAssignForBlockDamageSource(final DamageSources instance, final Operation<DamageSource> original, final BlockState $$0, final Level world, final BlockPos pos, final Entity $$3) {
+        final DamageSource source = original.call(instance);
         if (world.isClientSide()) {
             return source;
         }

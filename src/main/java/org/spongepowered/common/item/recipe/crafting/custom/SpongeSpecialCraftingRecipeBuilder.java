@@ -26,10 +26,10 @@ package org.spongepowered.common.item.recipe.crafting.custom;
 
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
+import org.spongepowered.api.content.item.recipe.crafting.SpecialCraftingRecipe;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.api.item.inventory.ItemStackLike;
 import org.spongepowered.api.item.recipe.crafting.RecipeInput;
-import org.spongepowered.api.item.recipe.crafting.SpecialCraftingRecipe;
 import org.spongepowered.api.world.server.ServerWorld;
 
 import java.util.List;

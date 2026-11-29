@@ -25,7 +25,7 @@
 package org.spongepowered.common.data.provider.item.stack;
 
 import net.minecraft.world.item.ItemStack;
-import org.spongepowered.api.data.Keys;
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 
 public final class TieredItemStackData {
@@ -37,7 +37,7 @@ public final class TieredItemStackData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(ItemStack.class)
-                    .create(Keys.TOOL_TYPE);
+                    .create(MinecraftKeys.TOOL_TYPE);
         // TODO - snapshot 24w34a changes away from the enum to a record and data components
 //                        .get(h -> {
 //                            h.is(ItemTags.WOODEN_TOOL_MATERIALS)

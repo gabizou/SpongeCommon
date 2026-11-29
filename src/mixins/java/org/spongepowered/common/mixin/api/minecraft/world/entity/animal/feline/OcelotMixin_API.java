@@ -24,9 +24,9 @@
  */
 package org.spongepowered.common.mixin.api.minecraft.world.entity.animal.feline;
 
-import org.spongepowered.api.data.Keys;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.entity.living.animal.Ocelot;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.animal.Ocelot;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.animal.AnimalMixin_API;
 
@@ -39,7 +39,7 @@ public abstract class OcelotMixin_API extends AnimalMixin_API implements Ocelot 
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.IS_TRUSTING).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.IS_TRUSTING).asImmutable());
 
         return values;
     }

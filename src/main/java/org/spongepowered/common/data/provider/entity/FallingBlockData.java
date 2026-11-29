@@ -26,7 +26,7 @@ package org.spongepowered.common.data.provider.entity;
 
 import net.minecraft.world.entity.item.FallingBlockEntity;
 import org.spongepowered.api.block.BlockState;
-import org.spongepowered.api.data.Keys;
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.common.accessor.world.entity.item.FallingBlockEntityAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.SpongeTicks;
@@ -40,23 +40,23 @@ public final class FallingBlockData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(FallingBlockEntity.class)
-                    .create(Keys.CAN_DROP_AS_ITEM)
+                    .create(MinecraftKeys.CAN_DROP_AS_ITEM)
                         .get(h -> h.dropItem)
                         .set((h, v) -> h.dropItem = v)
                 .asMutable(FallingBlockEntityAccessor.class)
-                    .create(Keys.BLOCK_STATE)
+                    .create(MinecraftKeys.BLOCK_STATE)
                         .get(h -> (BlockState) h.accessor$blockState())
                         .set((h, v) -> h.accessor$blockState((net.minecraft.world.level.block.state.BlockState) v))
-                    .create(Keys.CAN_PLACE_AS_BLOCK)
+                    .create(MinecraftKeys.CAN_PLACE_AS_BLOCK)
                         .get(h -> !h.accessor$cancelDrop())
                         .set((h, v) -> h.accessor$cancelDrop(!v))
-                    .create(Keys.CAN_HURT_ENTITIES)
+                    .create(MinecraftKeys.CAN_HURT_ENTITIES)
                         .get(FallingBlockEntityAccessor::accessor$hurtEntities)
                         .set(FallingBlockEntityAccessor::accessor$hurtEntities)
-                    .create(Keys.DAMAGE_PER_BLOCK)
+                    .create(MinecraftKeys.DAMAGE_PER_BLOCK)
                         .get(h -> (double) h.accessor$fallDamagePerDistance())
                         .set((h, v) -> h.accessor$fallDamagePerDistance(v.floatValue()))
-                    .create(Keys.FALL_TIME)
+                    .create(MinecraftKeys.FALL_TIME)
                         .get(x -> new SpongeTicks(x.accessor$time()))
                         .setAnd((h, v) -> {
                             final int ticks = SpongeTicks.toSaturatedIntOrInfinite(v);
@@ -66,7 +66,7 @@ public final class FallingBlockData {
                             h.accessor$time(ticks);
                             return true;
                         })
-                    .create(Keys.MAX_FALL_DAMAGE)
+                    .create(MinecraftKeys.MAX_FALL_DAMAGE)
                         .get(h -> (double) h.accessor$fallDamageMax())
                         .setAnd((h, v) -> {
                             if (v < 0) {

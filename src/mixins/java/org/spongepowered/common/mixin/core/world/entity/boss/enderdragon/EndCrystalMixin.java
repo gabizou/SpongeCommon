@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.world.entity.boss.enderdragon;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -35,7 +37,6 @@ import org.spongepowered.api.event.CauseStackManager;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.common.bridge.explosives.ExplosiveBridge;
 import org.spongepowered.common.bridge.world.entity.boss.enderdragon.EndCrystalBridge;
@@ -63,17 +64,13 @@ public abstract class EndCrystalMixin extends EntityMixin implements ExplosiveBr
         this.impl$explosionRadius = radius == null ? Constants.Entity.EnderCrystal.DEFAULT_EXPLOSION_STRENGTH : radius;
     }
 
-    @Redirect(method = "hurtServer",
+    @WrapOperation(method = "hurtServer",
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/server/level/ServerLevel;explode(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;Lnet/minecraft/world/level/ExplosionDamageCalculator;DDDFZLnet/minecraft/world/level/Level$ExplosionInteraction;)V"
         )
     )
-    private void impl$onHurtExplode(
-        final ServerLevel instance, final Entity entity, final DamageSource damageSource,
-        final ExplosionDamageCalculator explosionDamageCalculator, final double xIn, double yIn, double zIn,
-        float v, boolean b, Level.ExplosionInteraction explosionInteraction, final ServerLevel level,
-        final DamageSource source, final float amount) {
+    private void impl$onHurtExplode(final ServerLevel instance, final Entity entity, final DamageSource damageSource, final ExplosionDamageCalculator explosionDamageCalculator, final double xIn, double yIn, double zIn, float v, boolean b, Level.ExplosionInteraction explosionInteraction, final Operation<Void> original, final ServerLevel level, final DamageSource source, final float amount) {
         this.bridge$wrappedExplode(xIn, yIn, zIn, damageSource, source);
     }
 

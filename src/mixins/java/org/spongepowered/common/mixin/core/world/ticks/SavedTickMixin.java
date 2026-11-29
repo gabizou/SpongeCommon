@@ -24,6 +24,7 @@
  */
 package org.spongepowered.common.mixin.core.world.ticks;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.datafixers.Products;
 import com.mojang.datafixers.kinds.App;
@@ -39,7 +40,6 @@ import net.minecraft.world.ticks.TickPriority;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.accessor.world.item.component.CustomDataAccessor;
 import org.spongepowered.common.bridge.CreatorTrackedBridge;
 import org.spongepowered.common.bridge.data.DataCompoundHolder;
@@ -73,12 +73,8 @@ public abstract class SavedTickMixin<T> implements SpongeMutableDataHolder, Data
      * the codec to support the data field additions.
      */
     @SuppressWarnings("deprecation")
-    @Redirect(method = "lambda$codec$1", at = @At(value = "INVOKE", target = "Lcom/mojang/datafixers/Products$P4;apply(Lcom/mojang/datafixers/kinds/Applicative;Lcom/mojang/datafixers/util/Function4;)Lcom/mojang/datafixers/kinds/App;"))
-    private static <T> App<RecordCodecBuilder. Mu<SavedTick<T>>, SavedTick<T>> lambda$codec$1(
-        final Products.P4<RecordCodecBuilder.Mu<SavedTick<T>>, T, BlockPos, Integer, TickPriority> products,
-        final Applicative<RecordCodecBuilder.Mu<SavedTick<T>>, ?> instance,
-        final Function4<T, BlockPos, Integer, TickPriority, SavedTick<T>> function
-    ) {
+    @WrapOperation(method = "lambda$codec$1", at = @At(value = "INVOKE", target = "Lcom/mojang/datafixers/Products$P4;apply(Lcom/mojang/datafixers/kinds/Applicative;Lcom/mojang/datafixers/util/Function4;)Lcom/mojang/datafixers/kinds/App;"))
+    private static <T> App<RecordCodecBuilder. Mu<SavedTick<T>>, SavedTick<T>> lambda$codec$1(final Products.P4<RecordCodecBuilder.Mu<SavedTick<T>>, T, BlockPos, Integer, TickPriority> products, final Applicative<RecordCodecBuilder.Mu<SavedTick<T>>, ?> instance, final Function4<T, BlockPos, Integer, TickPriority, SavedTick<T>> function, final Operation<App<RecordCodecBuilder. Mu<SavedTick<T>>, SavedTick<T>>> original) {
         final RecordCodecBuilder<SavedTick<T>, Optional<CustomData>> spongeCustomData = Codec.optionalField("customData", CustomData.CODEC, true).forGetter(t -> {
             final var bridge = ((SavedTickMixin<T>) (Object) t);
             DataUtil.syncDataToTag(bridge);

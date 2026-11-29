@@ -25,9 +25,9 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.item;
 
 import net.minecraft.world.entity.item.FallingBlockEntity;
-import org.spongepowered.api.data.Keys;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.entity.FallingBlock;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.FallingBlock;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.EntityMixin_API;
 
@@ -40,13 +40,13 @@ public abstract class FallingBlockEntityMixin_API extends EntityMixin_API implem
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.BLOCK_STATE).asImmutable());
-        values.add(this.requireValue(Keys.CAN_DROP_AS_ITEM).asImmutable());
-        values.add(this.requireValue(Keys.CAN_HURT_ENTITIES).asImmutable());
-        values.add(this.requireValue(Keys.CAN_PLACE_AS_BLOCK).asImmutable());
-        values.add(this.requireValue(Keys.DAMAGE_PER_BLOCK).asImmutable());
-        values.add(this.requireValue(Keys.FALL_TIME).asImmutable());
-        values.add(this.requireValue(Keys.MAX_FALL_DAMAGE).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.BLOCK_STATE).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.CAN_DROP_AS_ITEM).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.CAN_HURT_ENTITIES).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.CAN_PLACE_AS_BLOCK).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.DAMAGE_PER_BLOCK).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.FALL_TIME).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.MAX_FALL_DAMAGE).asImmutable());
 
         return values;
     }

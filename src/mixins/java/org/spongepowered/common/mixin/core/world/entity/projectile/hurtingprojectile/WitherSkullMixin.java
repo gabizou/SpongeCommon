@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.world.entity.projectile.hurtingprojectile;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.hurtingprojectile.WitherSkull;
 import net.minecraft.world.level.Level;
@@ -35,7 +37,6 @@ import org.spongepowered.api.event.EventContextKeys;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.bridge.explosives.ExplosiveBridge;
 import org.spongepowered.common.bridge.world.entity.projectile.WitherSkullBridge;
 import org.spongepowered.common.event.tracking.PhaseTracker;
@@ -75,10 +76,9 @@ public abstract class WitherSkullMixin extends AbstractHurtingProjectileMixin im
         this.impl$explosionRadius = explosionRadius == null ? Constants.Entity.WitherSkull.DEFAULT_EXPLOSION_RADIUS : explosionRadius;
     }
 
-    @Redirect(method = "onHit", at = @At(value = "INVOKE",
+    @WrapOperation(method = "onHit", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/level/Level;explode(Lnet/minecraft/world/entity/Entity;DDDFZLnet/minecraft/world/level/Level$ExplosionInteraction;)V"))
-    public void impl$onHitExplode(final net.minecraft.world.level.Level worldObj, final Entity self,
-            final double x, final double y, final double z, final float explosionRadius, final boolean causesFire, final Level.ExplosionInteraction mode) {
+    public void impl$onHitExplode(final net.minecraft.world.level.Level worldObj, final Entity self, final double x, final double y, final double z, final float explosionRadius, final boolean causesFire, final Level.ExplosionInteraction mode, final Operation<Void> original) {
         this.bridge$wrappedExplode(x, y, z, explosionRadius, causesFire, mode);
     }
 

@@ -25,8 +25,8 @@
 package org.spongepowered.common.data.provider.entity;
 
 import net.minecraft.world.entity.animal.cow.MushroomCow;
-import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.MooshroomType;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.data.type.MooshroomType;
 import org.spongepowered.common.accessor.world.entity.animal.cow.MooshroomAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 
@@ -39,7 +39,7 @@ public final class MooshroomData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(MushroomCow.class)
-                    .create(Keys.MOOSHROOM_TYPE)
+                    .create(MinecraftKeys.MOOSHROOM_TYPE)
                         .get(h -> (MooshroomType) (Object) h.getVariant())
                         .set((h, v) -> ((MooshroomAccessor) h).invoker$setVariant((MushroomCow.Variant) (Object) v));
     }

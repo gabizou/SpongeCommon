@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.animal.axolotl;
 
 import net.minecraft.world.entity.animal.axolotl.Axolotl;
-import org.spongepowered.api.data.type.AxolotlVariant;
+import org.spongepowered.api.content.data.type.AxolotlVariant;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(Axolotl.Variant.class)

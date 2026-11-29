@@ -24,26 +24,27 @@
  */
 package org.spongepowered.common.mixin.tracker.world.level.block.entity;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.bridge.RegistryBackedTrackableBridge;
 
 @Mixin(BlockEntityTypes.class)
 public abstract class BlockEntityTypesMixin_Tracker {
 
-    @Redirect(method = "register",
+    @WrapOperation(method = "register",
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/core/Registry;register(Lnet/minecraft/core/Registry;Lnet/minecraft/resources/ResourceKey;Ljava/lang/Object;)Ljava/lang/Object;"
         )
     )
-    private static Object impl$initializeTrackerState(final Registry<Object> registry, final ResourceKey<Object> key, final Object toRegister) {
-        final Object registered = Registry.register(registry, key, toRegister);
+    private static Object impl$initializeTrackerState(final Registry<Object> registry, final ResourceKey<Object> key, final Object toRegister, final Operation<Object> original) {
+        final Object registered = original.call(registry, key, toRegister);
 
         final RegistryBackedTrackableBridge<BlockEntityType<?>> trackableBridge = (RegistryBackedTrackableBridge<BlockEntityType<?>>) toRegister;
         trackableBridge.bridge$refreshTrackerStates();

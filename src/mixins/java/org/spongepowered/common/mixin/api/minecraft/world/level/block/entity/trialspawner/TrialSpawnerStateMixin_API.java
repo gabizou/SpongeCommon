@@ -28,6 +28,6 @@ import net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerState;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(TrialSpawnerState.class)
-public abstract class TrialSpawnerStateMixin_API implements org.spongepowered.api.data.type.TrialSpawnerState {
+public abstract class TrialSpawnerStateMixin_API implements org.spongepowered.api.content.data.type.TrialSpawnerState {
 
 }

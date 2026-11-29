@@ -24,17 +24,17 @@
  */
 package org.spongepowered.common.data.builder.meta;
 
-
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.block.entity.BannerPattern;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.data.meta.BannerPatternLayer;
+import org.spongepowered.api.content.data.meta.BannerPatternLayer;
+import org.spongepowered.api.content.data.type.BannerPatternShape;
+import org.spongepowered.api.content.registry.MinecraftRegistryTypes;
 import org.spongepowered.api.data.persistence.AbstractDataBuilder;
 import org.spongepowered.api.data.persistence.DataBuilder;
 import org.spongepowered.api.data.persistence.DataView;
 import org.spongepowered.api.data.persistence.InvalidDataException;
-import org.spongepowered.api.data.type.BannerPatternShape;
 import org.spongepowered.api.data.type.DyeColor;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.common.util.Constants;
@@ -62,7 +62,7 @@ public final class SpongePatternLayerBuilder extends AbstractDataBuilder<BannerP
         if (!container.contains(Constants.TileEntity.Banner.SHAPE) || !container.contains(Constants.TileEntity.Banner.COLOR)) {
             return Optional.empty();
         }
-        final BannerPatternShape shape = container.getRegistryValue(Constants.TileEntity.Banner.SHAPE, RegistryTypes.BANNER_PATTERN_SHAPE,
+        final BannerPatternShape shape = container.getRegistryValue(Constants.TileEntity.Banner.SHAPE, MinecraftRegistryTypes.BANNER_PATTERN_SHAPE,
                 Sponge.game()).orElseThrow(() -> new InvalidDataException("The provided container has an invalid banner pattern shape entry!"));
 
 

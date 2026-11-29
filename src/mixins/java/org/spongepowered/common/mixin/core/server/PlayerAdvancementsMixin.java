@@ -25,6 +25,8 @@
 package org.spongepowered.common.mixin.core.server;
 
 import com.google.common.collect.ImmutableSet;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.identity.Identity;
 import net.kyori.adventure.text.Component;
@@ -49,7 +51,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
@@ -87,15 +88,15 @@ public abstract class PlayerAdvancementsMixin implements PlayerAdvancementsBridg
         advancementProgress.bridge$setPlayerAdvancements((PlayerAdvancements) (Object) this);
     }
 
-    @Redirect(method = "registerListeners(Lnet/minecraft/advancements/AdvancementHolder;)V",
+    @WrapOperation(method = "registerListeners(Lnet/minecraft/advancements/AdvancementHolder;)V",
             at = @At(
                     value = "INVOKE",
                     ordinal = 0,
                     target = "Lnet/minecraft/advancements/CriterionProgress;isDone()Z"))
-    private boolean impl$onUnregisterListenersGetProgress(final CriterionProgress progress) {
+    private boolean impl$onUnregisterListenersGetProgress(final CriterionProgress progress, final Operation<Boolean> original) {
         final CriterionProgressBridge mixinCriterionProgress = (CriterionProgressBridge) progress;
         if (((PlatformEntityBridge) this.player).bridge$isFakePlayer() || !mixinCriterionProgress.bridge$isCriterionAvailable()) {
-            return progress.isDone();
+            return original.call(progress);
         }
 
         final AdvancementCriterion criterion = ((org.spongepowered.api.advancement.criteria.CriterionProgress) progress).criterion();
@@ -107,18 +108,18 @@ public abstract class PlayerAdvancementsMixin implements PlayerAdvancementsBridg
             return ((CriterionProgressBridge) progress).bridge$getAdvancementProgress()
                     .get(mixinCriterion.bridge$getScoreCriterion()).get().achieved();
         }
-        return progress.isDone();
+        return original.call(progress);
     }
 
     @Nullable
-    @Redirect(method = "unregisterListeners",
+    @WrapOperation(method = "unregisterListeners",
             at = @At(
                     value = "INVOKE",
                     ordinal = 0,
                     target = "Lnet/minecraft/advancements/AdvancementProgress;getCriterion(Ljava/lang/String;)Lnet/minecraft/advancements/CriterionProgress;"))
-    private CriterionProgress impl$updateProgressOnUnregister(final AdvancementProgress advancementProgress, final String criterion) {
+    private CriterionProgress impl$updateProgressOnUnregister(final AdvancementProgress advancementProgress, final String criterion, final Operation<CriterionProgress> original) {
         if (((PlatformEntityBridge) this.player).bridge$isFakePlayer()) {
-            return advancementProgress.getCriterion(criterion);
+            return original.call(advancementProgress, criterion);
         }
 
         final org.spongepowered.api.advancement.Advancement advancement = ((org.spongepowered.api.advancement.AdvancementProgress) advancementProgress).advancement();
@@ -129,7 +130,7 @@ public abstract class PlayerAdvancementsMixin implements PlayerAdvancementsBridg
                 .get(criterionBridge.bridge$getScoreCriterion()).get().achieved()) {
             return null;
         }
-        return advancementProgress.getCriterion(criterion);
+        return original.call(advancementProgress, criterion);
     }
 
     @Override
@@ -159,11 +160,11 @@ public abstract class PlayerAdvancementsMixin implements PlayerAdvancementsBridg
         }
     }
 
-    @Redirect(method = "lambda$award$0",
+    @WrapOperation(method = "lambda$award$0",
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/server/players/PlayerList;broadcastSystemMessage(Lnet/minecraft/network/chat/Component;Z)V"))
-    private void impl$updateTextOnGranting(final PlayerList instance, final net.minecraft.network.chat.Component $$0, final boolean $$1) {
+    private void impl$updateTextOnGranting(final PlayerList instance, final net.minecraft.network.chat.Component $$0, final boolean $$1, final Operation<Void> original) {
         this.impl$message = SpongeAdventure.asAdventure($$0);
         this.impl$wasSuccess = true;
     }

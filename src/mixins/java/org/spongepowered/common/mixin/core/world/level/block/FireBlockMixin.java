@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.world.level.block;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.FireBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -32,7 +34,6 @@ import org.spongepowered.api.event.EventContextKeys;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.bridge.server.level.ServerLevelBridge;
 import org.spongepowered.common.bridge.world.level.LevelBridge;
 import org.spongepowered.common.event.ShouldFire;
@@ -42,11 +43,11 @@ import org.spongepowered.common.event.tracking.PhaseTracker;
 @Mixin(FireBlock.class)
 public abstract class FireBlockMixin extends BaseFireBlockMixin {
 
-    @Redirect(method = "tick",
+    @WrapOperation(method = "tick",
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/server/level/ServerLevel;setBlockAndUpdate(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Z"))
-    private boolean impl$onFireSpread(final net.minecraft.server.level.ServerLevel world, final BlockPos pos, final BlockState newState) {
+    private boolean impl$onFireSpread(final net.minecraft.server.level.ServerLevel world, final BlockPos pos, final BlockState newState, final Operation<Boolean> original) {
         if (!((LevelBridge) world).bridge$isFake() && ShouldFire.CHANGE_BLOCK_EVENT_PRE) {
             try (final CauseStackManager.StackFrame frame = PhaseTracker.getInstance().pushCauseFrame()) {
                 frame.addContext(EventContextKeys.FIRE_SPREAD, (ServerWorld) world);
@@ -56,7 +57,7 @@ public abstract class FireBlockMixin extends BaseFireBlockMixin {
             }
 
         }
-        return world.setBlockAndUpdate(pos, newState);
+        return original.call(world, pos, newState);
     }
 
 }

@@ -27,7 +27,7 @@ package org.spongepowered.common.data.provider.entity;
 import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 import net.minecraft.world.entity.vehicle.boat.Boat;
 import org.spongepowered.api.ResourceKey;
-import org.spongepowered.api.data.Keys;
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.api.data.persistence.DataContentUpdater;
 import org.spongepowered.common.accessor.world.entity.vehicle.boat.AbstractBoatAccessor;
 import org.spongepowered.common.bridge.world.entity.vehicle.AbstractBoatBridge;
@@ -41,39 +41,39 @@ public final class BoatData {
     private BoatData() {
     }
 
-    private static final DataContentUpdater BOAT_UPDATER_BYTE_TO_BOOL_FIX = new ByteToBooleanContentUpdater(1, 2, Keys.CAN_MOVE_ON_LAND);
+    private static final DataContentUpdater BOAT_UPDATER_BYTE_TO_BOOL_FIX = new ByteToBooleanContentUpdater(1, 2, MinecraftKeys.CAN_MOVE_ON_LAND);
 
     // @formatter:off
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(AbstractBoat.class)
                 .asMutable(AbstractBoatAccessor.class)
-                    .create(Keys.IS_IN_WATER)
+                    .create(MinecraftKeys.IS_IN_WATER)
                         .get(h -> h.accessor$status() == Boat.Status.IN_WATER)
                 .asMutable(AbstractBoatBridge.class)
-                    .create(Keys.CAN_MOVE_ON_LAND)
+                    .create(MinecraftKeys.CAN_MOVE_ON_LAND)
                         .get(AbstractBoatBridge::bridge$getMoveOnLand)
                         .set(AbstractBoatBridge::bridge$setMoveOnLand)
                 .asMutable(AbstractBoatBridge.class)
-                    .create(Keys.OCCUPIED_DECELERATION)
+                    .create(MinecraftKeys.OCCUPIED_DECELERATION)
                         .get(AbstractBoatBridge::bridge$getOccupiedDecelerationSpeed)
                         .set(AbstractBoatBridge::bridge$setOccupiedDecelerationSpeed)
                 .asMutable(AbstractBoatBridge.class)
-                    .create(Keys.MAX_SPEED)
+                    .create(MinecraftKeys.MAX_SPEED)
                         .get(AbstractBoatBridge::bridge$getMaxSpeed)
                         .set(AbstractBoatBridge::bridge$setMaxSpeed)
                 .asMutable(AbstractBoatBridge.class)
-                    .create(Keys.UNOCCUPIED_DECELERATION)
+                    .create(MinecraftKeys.UNOCCUPIED_DECELERATION)
                         .get(AbstractBoatBridge::bridge$getUnoccupiedDecelerationSpeed)
                         .set(AbstractBoatBridge::bridge$setUnoccupiedDecelerationSpeed)
         ;
         final ResourceKey boatDataStoreKey = ResourceKey.sponge("boat");
         registrator.spongeDataStore(boatDataStoreKey, 2, new DataContentUpdater[]{BoatData.BOAT_UPDATER_BYTE_TO_BOOL_FIX}, AbstractBoatBridge.class,
-                Keys.MAX_SPEED, Keys.CAN_MOVE_ON_LAND, Keys.OCCUPIED_DECELERATION, Keys.UNOCCUPIED_DECELERATION);
-        SpongeDataManager.INSTANCE.registerLegacySpongeData(Constants.Entity.Boat.BOAT_MAX_SPEED, boatDataStoreKey, Keys.MAX_SPEED);
-        SpongeDataManager.INSTANCE.registerLegacySpongeData(Constants.Entity.Boat.BOAT_MOVE_ON_LAND, boatDataStoreKey, Keys.CAN_MOVE_ON_LAND);
-        SpongeDataManager.INSTANCE.registerLegacySpongeData(Constants.Entity.Boat.BOAT_OCCUPIED_DECELERATION_SPEED, boatDataStoreKey, Keys.OCCUPIED_DECELERATION);
-        SpongeDataManager.INSTANCE.registerLegacySpongeData(Constants.Entity.Boat.BOAT_UNOCCUPIED_DECELERATION_SPEED, boatDataStoreKey, Keys.UNOCCUPIED_DECELERATION);
+                MinecraftKeys.MAX_SPEED, MinecraftKeys.CAN_MOVE_ON_LAND, MinecraftKeys.OCCUPIED_DECELERATION, MinecraftKeys.UNOCCUPIED_DECELERATION);
+        SpongeDataManager.INSTANCE.registerLegacySpongeData(Constants.Entity.Boat.BOAT_MAX_SPEED, boatDataStoreKey, MinecraftKeys.MAX_SPEED);
+        SpongeDataManager.INSTANCE.registerLegacySpongeData(Constants.Entity.Boat.BOAT_MOVE_ON_LAND, boatDataStoreKey, MinecraftKeys.CAN_MOVE_ON_LAND);
+        SpongeDataManager.INSTANCE.registerLegacySpongeData(Constants.Entity.Boat.BOAT_OCCUPIED_DECELERATION_SPEED, boatDataStoreKey, MinecraftKeys.OCCUPIED_DECELERATION);
+        SpongeDataManager.INSTANCE.registerLegacySpongeData(Constants.Entity.Boat.BOAT_UNOCCUPIED_DECELERATION_SPEED, boatDataStoreKey, MinecraftKeys.UNOCCUPIED_DECELERATION);
     }
     // @formatter:on
 }

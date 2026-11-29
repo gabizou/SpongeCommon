@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.tracker.world.item;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -36,7 +38,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.bridge.world.level.LevelBridge;
 import org.spongepowered.common.event.tracking.PhaseContext;
 import org.spongepowered.common.event.tracking.PhaseTracker;
@@ -44,24 +45,21 @@ import org.spongepowered.common.event.tracking.PhaseTracker;
 @Mixin(ItemStack.class)
 public abstract class ItemStackMixin_Tracker {
 
-    @Redirect(
+    @WrapOperation(
         method = "mineBlock",
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/world/item/Item;mineBlock(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/LivingEntity;)Z"
         )
     )
-    private boolean impl$capturePlayerUsingItemstack(
-        final Item item, final ItemStack stack, final Level level, final BlockState state, final BlockPos pos,
-        final LivingEntity player, final Level levelIn, final BlockState stateIn, final BlockPos posIn, final Player playerIn
-    ) {
+    private boolean impl$capturePlayerUsingItemstack(final Item item, final ItemStack stack, final Level level, final BlockState state, final BlockPos pos, final LivingEntity player, final Operation<Boolean> original, final Level levelIn, final BlockState stateIn, final BlockPos posIn, final Player playerIn) {
         final boolean isServerLevel = !((LevelBridge) level).bridge$isFake();
         final PhaseContext<@NonNull ?> context = isServerLevel ? PhaseTracker.getWorldInstance((ServerLevel) level).getPhaseContext() : null;
         try {
             if (isServerLevel) {
                 context.capturePlayerUsingStackToBreakBlock((ServerPlayer) playerIn);
             }
-            return item.mineBlock(stack, level, state, pos, player);
+            return original.call(item, stack, level, state, pos, player);
         } finally {
             if (isServerLevel) {
                 context.capturePlayerUsingStackToBreakBlock(null);

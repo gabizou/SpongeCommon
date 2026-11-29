@@ -24,6 +24,7 @@
  */
 package org.spongepowered.common.data.provider.block.entity;
 
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.accessor.world.level.block.entity.TheEndGatewayBlockEntityAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
@@ -39,7 +40,7 @@ public final class EndGatewayData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(TheEndGatewayBlockEntityAccessor.class)
-                    .create(Keys.COOLDOWN)
+                    .create(MinecraftKeys.COOLDOWN)
                         .get(x -> new SpongeTicks(x.accessor$teleportCooldown()))
                         .setAnd((h, v) -> {
                             final int ticks = SpongeTicks.toSaturatedIntOrInfinite(v);

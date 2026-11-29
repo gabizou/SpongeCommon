@@ -26,6 +26,7 @@ package org.spongepowered.common.data.provider.entity;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.accessor.world.entity.boss.wither.WitherBossAccessor;
 import org.spongepowered.common.adventure.SpongeAdventure;
@@ -43,7 +44,7 @@ public final class WitherData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(WitherBoss.class)
-                    .create(Keys.WITHER_TARGETS)
+                    .create(MinecraftKeys.WITHER_TARGETS)
                         .get(h -> Stream.of(h.getAlternativeTarget(0), h.getAlternativeTarget(1), h.getAlternativeTarget(2))
                                 .map(id -> h.level().getEntity(id))
                                 // TODO filter null?                .filter(Objects::nonNull)

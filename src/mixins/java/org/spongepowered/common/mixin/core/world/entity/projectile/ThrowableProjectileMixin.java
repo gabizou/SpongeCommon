@@ -24,33 +24,34 @@
  */
 package org.spongepowered.common.mixin.core.world.entity.projectile;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.entity.projectile.ProjectileDeflection;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.phys.HitResult;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.bridge.world.level.LevelBridge;
 import org.spongepowered.common.event.SpongeCommonEventFactory;
 
 @Mixin(ThrowableProjectile.class)
 public abstract class ThrowableProjectileMixin extends ProjectileMixin {
 
-    @Redirect(method = "tick()V",
+    @WrapOperation(method = "tick()V",
         at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/entity/projectile/ThrowableProjectile;hitTargetOrDeflectSelf(Lnet/minecraft/world/phys/HitResult;)Lnet/minecraft/world/entity/projectile/ProjectileDeflection;"
         )
     )
-    private ProjectileDeflection impl$handleProjectileImpact(final ThrowableProjectile projectile, final HitResult movingObjectPosition) {
+    private ProjectileDeflection impl$handleProjectileImpact(final ThrowableProjectile projectile, final HitResult movingObjectPosition, final Operation<ProjectileDeflection> original) {
         if (((LevelBridge) this.shadow$level()).bridge$isFake() || movingObjectPosition.getType() == HitResult.Type.MISS) {
-            return this.shadow$hitTargetOrDeflectSelf(movingObjectPosition);
+            return original.call(projectile, movingObjectPosition);
         }
 
         if (SpongeCommonEventFactory.handleCollideImpactEvent(projectile, this.impl$getProjectileSource(), movingObjectPosition)) {
             this.shadow$discard();
             return ProjectileDeflection.NONE;
         } else {
-            return this.shadow$hitTargetOrDeflectSelf(movingObjectPosition);
+            return original.call(projectile, movingObjectPosition);
         }
     }
 

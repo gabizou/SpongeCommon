@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.server.network;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.ParseResults;
 import com.mojang.brigadier.StringReader;
@@ -34,7 +36,6 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.command.manager.SpongeCommandManager;
 
 @Mixin(ServerCommandSuggestionsProvider.class)
@@ -44,15 +45,13 @@ public abstract class ServerCommandSuggestionsProviderMixin {
     @Shadow @Final private ServerPlayer player;
     // @formatter:on
 
-    @Redirect(method = "tryProcessRequest",
+    @WrapOperation(method = "tryProcessRequest",
             at = @At(value = "INVOKE",
                     target = "Lcom/mojang/brigadier/CommandDispatcher;parse(Lcom/mojang/brigadier/StringReader;Ljava/lang/Object;)Lcom/mojang/brigadier/ParseResults;",
                     remap = false
             )
     )
-    private ParseResults<CommandSourceStack> impl$informParserThisIsASuggestionCheck(final CommandDispatcher<CommandSourceStack> commandDispatcher,
-            final StringReader command,
-            final Object source) {
+    private ParseResults<CommandSourceStack> impl$informParserThisIsASuggestionCheck(final CommandDispatcher<CommandSourceStack> commandDispatcher, final StringReader command, final Object source, final Operation<ParseResults<CommandSourceStack>> original) {
         return SpongeCommandManager.get(this.player.level().getServer()).getDispatcher().parse(command, (CommandSourceStack) source, true);
     }
 }

@@ -30,7 +30,8 @@ import net.minecraft.world.level.block.WallSignBlock;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.entity.SignText;
 import net.minecraft.world.level.block.entity.SignTextSlot;
-import org.spongepowered.api.block.entity.Sign;
+import org.spongepowered.api.content.block.entity.Sign;
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.common.adventure.SpongeAdventure;
@@ -51,7 +52,7 @@ public final class SignData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(SignBlockEntity.class)
-                    .create(Keys.SIGN_LINES)
+                    .create(MinecraftKeys.SIGN_LINES)
                         .get(SignData::getSignLines)
                         .set(SignData::setSignLines)
                         .delete(h -> SignData.setSignLines(h, Collections.emptyList()))
@@ -76,30 +77,30 @@ public final class SignData {
                             return false;
                         })
                         .supports(h -> h.getLevel() != null)
-                    .create(Keys.GLOWING_TEXT)
+                    .create(MinecraftKeys.GLOWING_TEXT)
                         .get(h -> h.getText(SignTextSlot.FRONT).hasGlowingText())
                         .set((h, v) -> h.updateText(text -> text.withGlowingText(v), SignTextSlot.FRONT))
-                    .create(Keys.SIGN_FRONT_TEXT)
+                    .create(MinecraftKeys.SIGN_FRONT_TEXT)
                         .get(h -> (Sign.SignText) h.getText(SignTextSlot.FRONT))
                         .set((h, v) -> h.setText((SignText) v, SignTextSlot.FRONT))
-                    .create(Keys.SIGN_BACK_TEXT)
+                    .create(MinecraftKeys.SIGN_BACK_TEXT)
                         .get(h -> (Sign.SignText) h.getText(SignTextSlot.BACK))
                         .set((h, v) -> h.setText((SignText) v, SignTextSlot.BACK))
-                    .create(Keys.SIGN_WAXED)
+                    .create(MinecraftKeys.SIGN_WAXED)
                         .get(SignBlockEntity::isWaxed)
                         .set(SignBlockEntity::setWaxed)
                 .asMutable(ServerLocation.class)
-                    .create(Keys.SIGN_LINES)
+                    .create(MinecraftKeys.SIGN_LINES)
                         .get(SignData::getSignLines)
                         .set(SignData::setSignLines)
                         .delete(h -> SignData.setSignLines(h, Collections.emptyList()))
                         .supports(loc -> loc.blockEntity().map(b -> b instanceof SignBlockEntity).orElse(false))
                 .asMutable(SignText.class)
-                    .create(Keys.SIGN_LINES)
+                    .create(MinecraftKeys.SIGN_LINES)
                         .get(SignData::getSignLines)
                         .set(SignData::setSignLines)
                         .delete(h -> SignData.setSignLines(h, Collections.emptyList()))
-                    .create(Keys.GLOWING_TEXT)
+                    .create(MinecraftKeys.GLOWING_TEXT)
                         .get(SignText::hasGlowingText)
                         .set(SignText::withGlowingText);
     }

@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.world.entity.monster;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -35,7 +37,6 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.bridge.world.entity.GrieferBridge;
 
 @Mixin(targets = "net/minecraft/world/entity/monster/Silverfish$SilverfishWakeUpFriendsGoal")
@@ -56,17 +57,17 @@ public abstract class Silverfish_SilverfishWakeUpFriendsGoalMixin extends Goal {
      * @param pos The target position
      * @param dropBlock Whether to drop the block or not
      */
-    @Redirect(
+    @WrapOperation(
         method = "tick()V",
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/world/level/Level;destroyBlock(Lnet/minecraft/core/BlockPos;ZLnet/minecraft/world/entity/Entity;)Z"
         )
     )
-    private boolean impl$onCanGrief(final Level world, final BlockPos pos, final boolean dropBlock, final Entity entity) {
+    private boolean impl$onCanGrief(final Level world, final BlockPos pos, final boolean dropBlock, final Entity entity, final Operation<Boolean> original) {
         final BlockState blockState = world.getBlockState(pos);
         return ((GrieferBridge) entity).bridge$canGrief()
-               ? world.destroyBlock(pos, dropBlock)
+               ? original.call(world, pos, dropBlock)
                : world.setBlock(pos, ((InfestedBlock) blockState.getBlock()).getHostBlock().defaultBlockState(), 3);
     }
 }

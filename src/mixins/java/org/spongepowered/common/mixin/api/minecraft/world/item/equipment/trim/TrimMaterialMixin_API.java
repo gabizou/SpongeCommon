@@ -28,6 +28,6 @@ import net.minecraft.world.item.equipment.trim.TrimMaterial;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(TrimMaterial.class)
-public class TrimMaterialMixin_API implements org.spongepowered.api.item.recipe.smithing.TrimMaterial {
+public class TrimMaterialMixin_API implements org.spongepowered.api.content.item.recipe.smithing.TrimMaterial {
 
 }

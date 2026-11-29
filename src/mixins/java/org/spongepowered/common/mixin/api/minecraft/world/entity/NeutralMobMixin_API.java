@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity;
 
 import net.minecraft.world.entity.NeutralMob;
-import org.spongepowered.api.entity.Angerable;
+import org.spongepowered.api.content.entity.Angerable;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(NeutralMob.class)

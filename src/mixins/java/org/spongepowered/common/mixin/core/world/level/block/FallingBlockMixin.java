@@ -24,14 +24,16 @@
  */
 package org.spongepowered.common.mixin.core.world.level.block;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.FallingBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.block.BlockSnapshot;
+import org.spongepowered.api.content.entity.EntityTypes;
 import org.spongepowered.api.entity.EntityType;
-import org.spongepowered.api.entity.EntityTypes;
 import org.spongepowered.api.event.CauseStackManager;
 import org.spongepowered.api.event.EventContextKeys;
 import org.spongepowered.api.event.SpongeEventFactory;
@@ -40,7 +42,6 @@ import org.spongepowered.api.event.entity.ConstructEntityEvent;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.event.ShouldFire;
 import org.spongepowered.common.event.tracking.PhaseTracker;
@@ -49,35 +50,32 @@ import org.spongepowered.math.vector.Vector3d;
 @Mixin(FallingBlock.class)
 public abstract class FallingBlockMixin {
 
-    @Redirect(
+    @WrapOperation(
         method = "tick(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/util/RandomSource;)V",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/core/BlockPos;getY()I")
     )
-    public int impl$checkFallable(
-        final BlockPos pos, final BlockState state, final ServerLevel world,
-        final BlockPos samePos, final RandomSource random
-    ) {
-        if (pos.getY() < 0) {
-            return pos.getY();
+    public int impl$checkFallable(final BlockPos pos, final Operation<Integer> original, final BlockState state, final ServerLevel world, final BlockPos samePos, final RandomSource random) {
+        if (original.call(pos) < 0) {
+            return original.call(pos);
         }
         if (!ShouldFire.CONSTRUCT_ENTITY_EVENT_PRE) {
-            return pos.getY();
+            return original.call(pos);
         }
-        final EntityType<org.spongepowered.api.entity.FallingBlock> fallingBlock = EntityTypes.FALLING_BLOCK.get();
+        final EntityType<org.spongepowered.api.content.entity.FallingBlock> fallingBlock = EntityTypes.FALLING_BLOCK.get();
         final org.spongepowered.api.world.server.ServerWorld spongeWorld = (org.spongepowered.api.world.server.ServerWorld) world;
-        final BlockSnapshot snapshot = spongeWorld.createSnapshot(pos.getX(), pos.getY(), pos.getZ());
+        final BlockSnapshot snapshot = spongeWorld.createSnapshot(pos.getX(), original.call(pos), pos.getZ());
         try (final CauseStackManager.StackFrame frame = PhaseTracker.getInstance().pushCauseFrame()) {
             frame.pushCause(snapshot);
             frame.addContext(EventContextKeys.SPAWN_TYPE, SpawnTypes.FALLING_BLOCK);
             final ConstructEntityEvent.Pre event = SpongeEventFactory.createConstructEntityEventPre(frame.currentCause(),
-                ServerLocation.of(spongeWorld, pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D),
+                ServerLocation.of(spongeWorld, pos.getX() + 0.5D, original.call(pos), pos.getZ() + 0.5D),
                 Vector3d.ZERO,
                 fallingBlock
             );
             if (SpongeCommon.post(event)) {
                 return -1;
             }
-            return pos.getY();
+            return original.call(pos);
         }
     }
 

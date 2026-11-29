@@ -45,21 +45,21 @@ import java.util.function.Predicate;
 
 public class IngredientUtil {
 
-    public static org.spongepowered.api.item.recipe.crafting.Ingredient fromNative(Ingredient ingredient) {
-        return (org.spongepowered.api.item.recipe.crafting.Ingredient) (Object) ingredient;
+    public static org.spongepowered.api.content.item.recipe.crafting.Ingredient fromNative(Ingredient ingredient) {
+        return (org.spongepowered.api.content.item.recipe.crafting.Ingredient) (Object) ingredient;
     }
 
-    public static Ingredient toNative(org.spongepowered.api.item.recipe.crafting.Ingredient ingredient) {
+    public static Ingredient toNative(org.spongepowered.api.content.item.recipe.crafting.Ingredient ingredient) {
         return (Ingredient) (Object) ingredient;
 
     }
 
-    public static org.spongepowered.api.item.recipe.crafting.Ingredient of(ItemType... items) {
+    public static org.spongepowered.api.content.item.recipe.crafting.Ingredient of(ItemType... items) {
         ItemLike[] providers = Arrays.stream(items).map(item -> (ItemLike) () -> ((Item) item)).toArray(ItemLike[]::new);
         return IngredientUtil.fromNative(Ingredient.of(providers));
     }
 
-    public static org.spongepowered.api.item.recipe.crafting.@Nullable Ingredient of(ResourceKey tagKey) {
+    public static org.spongepowered.api.content.item.recipe.crafting.@Nullable Ingredient of(ResourceKey tagKey) {
         final TagKey<Item> key = TagKey.create(Registries.ITEM, (Identifier) (Object) tagKey);
         var holderset = BuiltInRegistries.ITEM.get(key).map(hs -> (HolderSet<Item>) hs).orElse(HolderSet.empty());
         return IngredientUtil.fromNative(Ingredient.of(holderset));
@@ -69,12 +69,12 @@ public class IngredientUtil {
         return Arrays.stream(stacks).map(ItemStackUtil::toNative).toArray(net.minecraft.world.item.ItemStack[]::new);
     }
 
-    public static org.spongepowered.api.item.recipe.crafting.Ingredient of(ItemStack... stacks) {
+    public static org.spongepowered.api.content.item.recipe.crafting.Ingredient of(ItemStack... stacks) {
         final SpongeIngredient ingredient = SpongeIngredient.spongeFromStacks(IngredientUtil.toNativeStacks(stacks));
         return IngredientUtil.fromNative(ingredient);
     }
 
-    public static org.spongepowered.api.item.recipe.crafting.Ingredient of(ResourceKey key, Predicate<? super ItemStackLike> predicate, ItemStack... stacks) {
+    public static org.spongepowered.api.content.item.recipe.crafting.Ingredient of(ResourceKey key, Predicate<? super ItemStackLike> predicate, ItemStack... stacks) {
         final SpongeIngredient ingredient = SpongeIngredient.spongeFromPredicate(key, predicate, IngredientUtil.toNativeStacks(stacks));
         return IngredientUtil.fromNative(ingredient);
     }

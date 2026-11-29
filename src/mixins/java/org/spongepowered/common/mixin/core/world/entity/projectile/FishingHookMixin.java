@@ -36,10 +36,10 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.jetbrains.annotations.NotNull;
+import org.spongepowered.api.content.entity.projectile.FishingBobber;
+import org.spongepowered.api.content.event.SpongeContentEventFactory;
 import org.spongepowered.api.data.Transaction;
-import org.spongepowered.api.entity.projectile.FishingBobber;
 import org.spongepowered.api.event.CauseStackManager;
-import org.spongepowered.api.event.SpongeEventFactory;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -64,7 +64,7 @@ public abstract class FishingHookMixin extends ProjectileMixin {
 
     @Inject(method = "setHookedEntity", at = @At("HEAD"), cancellable = true)
     private void impl$onSetHookedEntity(final @Nullable Entity hookedIn, final CallbackInfo ci) {
-        if (hookedIn != null && SpongeCommon.post(SpongeEventFactory.createFishingEventHookEntity(PhaseTracker.getInstance().currentCause(), (org.spongepowered.api.entity.Entity) hookedIn, (FishingBobber) this))) {
+        if (hookedIn != null && SpongeCommon.post(SpongeContentEventFactory.createFishingEventHookEntity(PhaseTracker.getInstance().currentCause(), (org.spongepowered.api.entity.Entity) hookedIn, (FishingBobber) this))) {
             this.hookedIn = null;
             ci.cancel();
         }
@@ -72,7 +72,7 @@ public abstract class FishingHookMixin extends ProjectileMixin {
 
     @Inject(method = "retrieve", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/projectile/FishingHook;pullEntity(Lnet/minecraft/world/entity/Entity;)V"), cancellable = true)
     private void impl$onRetrieveHookedEntity(final ItemStack tool, final CallbackInfoReturnable<Integer> cir) {
-        if (SpongeCommon.post(SpongeEventFactory.createFishingEventStop(PhaseTracker.getInstance().currentCause(), ((FishingBobber) this), List.of()))) {
+        if (SpongeCommon.post(SpongeContentEventFactory.createFishingEventStop(PhaseTracker.getInstance().currentCause(), ((FishingBobber) this), List.of()))) {
             cir.setReturnValue(0);
         }
     }
@@ -82,7 +82,7 @@ public abstract class FishingHookMixin extends ProjectileMixin {
         final List<Transaction<@NotNull ItemStackSnapshot>> transactions = original.call(lootTable, lootParams)
             .stream().map(ItemStackUtil::snapshotOf).map(snapshot -> new Transaction<>(snapshot, snapshot)).toList();
 
-        if (SpongeCommon.post(SpongeEventFactory.createFishingEventStop(PhaseTracker.getInstance().currentCause(), ((FishingBobber) this), transactions))) {
+        if (SpongeCommon.post(SpongeContentEventFactory.createFishingEventStop(PhaseTracker.getInstance().currentCause(), ((FishingBobber) this), transactions))) {
             cir.setReturnValue(0);
             return ObjectArrayList.of();
         }
@@ -94,7 +94,7 @@ public abstract class FishingHookMixin extends ProjectileMixin {
     @Inject(method = "retrieve", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/projectile/FishingHook;onGround()Z"), cancellable = true)
     private void impl$onRetrieveEmpty(final ItemStack tool, final CallbackInfoReturnable<Integer> cir) {
         if (this.hookedIn == null && this.nibble <= 0
-            && SpongeCommon.post(SpongeEventFactory.createFishingEventStop(PhaseTracker.getInstance().currentCause(), ((FishingBobber) this), List.of()))) {
+            && SpongeCommon.post(SpongeContentEventFactory.createFishingEventStop(PhaseTracker.getInstance().currentCause(), ((FishingBobber) this), List.of()))) {
             cir.setReturnValue(0);
         }
     }

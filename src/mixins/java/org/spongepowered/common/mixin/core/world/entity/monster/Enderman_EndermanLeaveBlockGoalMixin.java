@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.world.entity.monster;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.monster.Enderman;
@@ -39,7 +41,6 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.bridge.world.entity.GrieferBridge;
 import org.spongepowered.common.event.ShouldFire;
@@ -66,7 +67,7 @@ public abstract class Enderman_EndermanLeaveBlockGoalMixin extends Goal {
      * @param endermanEntity The enderman doing griefing
      * @return The block state that can be placed, or null if the enderman can't grief
      */
-    @Redirect(
+    @WrapOperation(
         method = "canUse()Z",
         at = @At(
             value = "INVOKE",
@@ -74,8 +75,8 @@ public abstract class Enderman_EndermanLeaveBlockGoalMixin extends Goal {
         )
     )
     @Nullable
-    private BlockState impl$onCanGrief(final Enderman endermanEntity) {
-        final BlockState heldBlockState = endermanEntity.getCarriedBlock();
+    private BlockState impl$onCanGrief(final Enderman endermanEntity, final Operation<BlockState> original) {
+        final BlockState heldBlockState = original.call(endermanEntity);
         return ((GrieferBridge) this.enderman).bridge$canGrief() ? heldBlockState : null;
     }
 
@@ -83,11 +84,11 @@ public abstract class Enderman_EndermanLeaveBlockGoalMixin extends Goal {
      * @reason Makes Endermen check for block changes before they can place their blocks.
      * This allows plugins to cancel the event regardless without issue.
      */
-    @Redirect(method = "canPlaceBlock(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;)Z",
+    @WrapOperation(method = "canPlaceBlock(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;)Z",
         at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/level/block/state/BlockState;isCollisionShapeFullBlock(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Z"))
-    private boolean impl$onPlaceBlockCancel(BlockState blockState, BlockGetter blockReaderIn, BlockPos blockPosIn) {
-        if (blockState.isCollisionShapeFullBlock(blockReaderIn, blockPosIn)) {
+    private boolean impl$onPlaceBlockCancel(BlockState blockState, BlockGetter blockReaderIn, BlockPos blockPosIn, final Operation<Boolean> original) {
+        if (original.call(blockState, blockReaderIn, blockPosIn)) {
             // Sponge start
             if (ShouldFire.CHANGE_BLOCK_EVENT_PRE) {
                 final ServerLocation location = ServerLocation.of((ServerWorld) blockReaderIn, blockPosIn.getX(), blockPosIn.getY(), blockPosIn.getZ());

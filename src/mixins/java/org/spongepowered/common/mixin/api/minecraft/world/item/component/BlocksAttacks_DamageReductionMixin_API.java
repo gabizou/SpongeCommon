@@ -27,7 +27,7 @@ package org.spongepowered.common.mixin.api.minecraft.world.item.component;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.world.item.component.BlocksAttacks;
-import org.spongepowered.api.data.type.ShieldDamageReduction;
+import org.spongepowered.api.content.data.type.ShieldDamageReduction;
 import org.spongepowered.api.event.cause.entity.damage.DamageType;
 import org.spongepowered.api.event.cause.entity.damage.source.DamageSource;
 import org.spongepowered.asm.mixin.*;

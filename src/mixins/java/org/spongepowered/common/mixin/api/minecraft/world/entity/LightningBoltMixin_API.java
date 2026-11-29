@@ -24,9 +24,10 @@
  */
 package org.spongepowered.common.mixin.api.minecraft.world.entity;
 
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.entity.weather.LightningBolt;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.weather.LightningBolt;
 import org.spongepowered.asm.mixin.Mixin;
 
 import java.util.Set;
@@ -39,7 +40,7 @@ public abstract class LightningBoltMixin_API extends EntityMixin_API implements 
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
         values.add(this.requireValue(Keys.DESPAWN_DELAY).asImmutable());
-        values.add(this.requireValue(Keys.IS_EFFECT_ONLY).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.IS_EFFECT_ONLY).asImmutable());
 
         return values;
     }

@@ -77,7 +77,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.asm.util.PrettyPrinter;
@@ -304,18 +303,16 @@ public abstract class ServerLevelMixin_Tracker extends LevelMixin_Tracker implem
         return original.call(list, curr);
     }
 
-    @Redirect(method = "explode", at = @At(value = "NEW",
+    @WrapOperation(method = "explode", at = @At(value = "NEW",
         target = "(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;Lnet/minecraft/world/level/ExplosionDamageCalculator;Lnet/minecraft/world/phys/Vec3;FZLnet/minecraft/world/level/Explosion$BlockInteraction;)Lnet/minecraft/world/level/ServerExplosion;"))
-    private ServerExplosion tracker$onExplode(final ServerLevel $$0, final Entity entity, final DamageSource $$2,
-        final ExplosionDamageCalculator $$3, final Vec3 $$4, final float radius, final boolean $$6,
-        final Explosion.BlockInteraction blockInteraction) {
+    private ServerExplosion tracker$onExplode(final ServerLevel $$0, final Entity entity, final DamageSource $$2, final ExplosionDamageCalculator $$3, final Vec3 $$4, final float radius, final boolean $$6, final Explosion.BlockInteraction blockInteraction, final Operation<ServerExplosion> original) {
         final var cannotGrief = entity instanceof GrieferBridge grieferBridge && !grieferBridge.bridge$canGrief();
         var finalRadius = radius;
         if (entity instanceof ExplosiveBridge bridge) {
             finalRadius = bridge.bridge$getExplosionRadius().orElse(finalRadius);
         }
 
-        return new ServerExplosion($$0, entity, $$2, $$3, $$4, finalRadius, $$6, cannotGrief ? Explosion.BlockInteraction.KEEP : blockInteraction);
+        return original.call($$0, entity, $$2, $$3, $$4, finalRadius, $$6, cannotGrief ? Explosion.BlockInteraction.KEEP : blockInteraction);
     }
 
     private org.spongepowered.api.world.explosion.Explosion tracker$apiExplosion;
@@ -392,9 +389,9 @@ public abstract class ServerLevelMixin_Tracker extends LevelMixin_Tracker implem
     /**
      * See {@link net.minecraft.client.multiplayer.ClientPacketListener#handleExplosion} for client side handling
      */
-    @Redirect(method = "explode", at = @At(value = "INVOKE",
+    @WrapOperation(method = "explode", at = @At(value = "INVOKE",
         target = "Lnet/minecraft/server/network/ServerGamePacketListenerImpl;send(Lnet/minecraft/network/protocol/Packet;)V"))
-    private <T extends PacketListener> void tracker$onClientboundExplodePacket(final ServerGamePacketListenerImpl instance, final Packet<T> packet) {
+    private <T extends PacketListener> void tracker$onClientboundExplodePacket(final ServerGamePacketListenerImpl instance, final Packet<T> packet, final Operation<Void> original) {
         final var originalPacket = (ClientboundExplodePacket) packet;
         ((ServerLevelBridge) this).bridge$handleExplosionPacket(instance, this.tracker$apiExplosion, originalPacket);
     }

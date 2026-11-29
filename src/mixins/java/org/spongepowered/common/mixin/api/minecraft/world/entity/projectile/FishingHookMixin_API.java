@@ -25,9 +25,9 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.projectile;
 
 import net.minecraft.world.entity.projectile.FishingHook;
+import org.spongepowered.api.content.entity.projectile.FishingBobber;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.projectile.FishingBobber;
 import org.spongepowered.asm.mixin.Mixin;
 
 import java.util.Set;

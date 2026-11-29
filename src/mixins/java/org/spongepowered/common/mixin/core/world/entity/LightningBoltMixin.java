@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.world.entity;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.level.Level;
@@ -37,7 +39,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.common.event.tracking.PhaseTracker;
 
@@ -55,20 +56,18 @@ public abstract class LightningBoltMixin extends EntityMixin {
     @Shadow private int life;
 
     @SuppressWarnings("unchecked")
-    @Redirect(
+    @WrapOperation(
         method = "tick()V",
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/world/level/Level;getEntities(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Ljava/util/List;"
         )
     )
-    private List<Entity> impl$ThrowEventAndProcess(
-        final Level level, final Entity thisEntity, final AABB boundingBox, final Predicate<Entity> predicate
-    ) {
+    private List<Entity> impl$ThrowEventAndProcess(final Level level, final Entity thisEntity, final AABB boundingBox, final Predicate<Entity> predicate, final Operation<List<Entity>> original) {
         if (this.shadow$isRemoved() || this.shadow$level().isClientSide()) {
             return Collections.emptyList();
         }
-        final List<Entity> originalEntities = level.getEntities(thisEntity, boundingBox, predicate);
+        final List<Entity> originalEntities = original.call(level, thisEntity, boundingBox, predicate);
         try (final CauseStackManager.StackFrame frame = PhaseTracker.getInstance().pushCauseFrame()) {
             final LightningEvent.Strike strike = SpongeEventFactory.createLightningEventStrike(frame.currentCause(), (List<org.spongepowered.api.entity.Entity>) (List<?>) originalEntities);
             Sponge.eventManager().post(strike);

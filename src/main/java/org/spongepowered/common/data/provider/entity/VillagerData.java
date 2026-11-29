@@ -30,9 +30,10 @@ import net.minecraft.world.entity.npc.villager.VillagerProfession;
 import net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.data.type.ProfessionType;
+import org.spongepowered.api.content.data.type.VillagerType;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.ProfessionType;
-import org.spongepowered.api.data.type.VillagerType;
 import org.spongepowered.api.item.merchant.TradeOffer;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.accessor.world.entity.npc.villager.AbstractVillagerAccessor;
@@ -50,10 +51,10 @@ public final class VillagerData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(Villager.class)
-                    .create(Keys.PROFESSION_LEVEL)
+                    .create(MinecraftKeys.PROFESSION_LEVEL)
                         .get(h -> h.getVillagerData().level())
                         .set((h, v) -> h.setVillagerData(h.getVillagerData().withLevel(v)))
-                    .create(Keys.PROFESSION_TYPE)
+                    .create(MinecraftKeys.PROFESSION_TYPE)
                         .get(h -> (ProfessionType) (Object) h.getVillagerData().profession().value())
                         .set((h, v) -> {
                             final var villagerType = SpongeCommon.vanillaRegistry(Registries.VILLAGER_PROFESSION)
@@ -76,16 +77,16 @@ public final class VillagerData {
                     .create(Keys.TRADE_OFFERS)
                         .get(h -> h.getOffers().stream().map(TradeOffer.class::cast).collect(Collectors.toList()))
                         .set((h, v) -> h.setOffers(v.stream().map(MerchantOffer.class::cast).collect(Collectors.toCollection(MerchantOffers::new))))
-                    .create(Keys.VILLAGER_TYPE)
+                    .create(MinecraftKeys.VILLAGER_TYPE)
                         .get(h -> (VillagerType) (Object) h.getVillagerData().type().value())
                         .set((h, v) -> {
                             final var villagerType = SpongeCommon.vanillaRegistry(Registries.VILLAGER_TYPE)
                                 .wrapAsHolder((net.minecraft.world.entity.npc.villager.VillagerType) (Object) v);
                             h.setVillagerData(h.getVillagerData().withType(villagerType));
                         })
-                    .create(Keys.IS_UNHAPPY)
+                    .create(MinecraftKeys.IS_UNHAPPY)
                         .get(h -> h.getUnhappyCounter() > 0)
-                    .create(Keys.UNHAPPY_TIME)
+                    .create(MinecraftKeys.UNHAPPY_TIME)
                         .get(x -> new SpongeTicks(x.getUnhappyCounter()))
                         .setAnd((h, v) -> {
                             if (v.isInfinite()) {

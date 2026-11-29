@@ -29,7 +29,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.block.BlockState;
-import org.spongepowered.api.data.Keys;
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.api.data.persistence.DataContentUpdater;
 import org.spongepowered.common.accessor.entity.vehicle.minecart.AbstractMinecartAccessor;
 import org.spongepowered.common.bridge.world.entity.vehicle.AbstractMinecartBridge;
@@ -45,17 +45,17 @@ public final class AbstractMinecartData {
     private AbstractMinecartData() {
     }
 
-    private static final DataContentUpdater MINECART_UPDATER_BYTE_TO_BOOL_FIX = new ByteToBooleanContentUpdater(1, 2, Keys.SLOWS_UNOCCUPIED);
+    private static final DataContentUpdater MINECART_UPDATER_BYTE_TO_BOOL_FIX = new ByteToBooleanContentUpdater(1, 2, MinecraftKeys.SLOWS_UNOCCUPIED);
 
     // @formatter:off
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(AbstractMinecart.class)
-                    .create(Keys.BLOCK_STATE)
+                    .create(MinecraftKeys.BLOCK_STATE)
                         .get(h -> (BlockState) h.getDisplayBlockState())
                         .set((h, v) -> h.setCustomDisplayBlockState(Optional.ofNullable((net.minecraft.world.level.block.state.BlockState) v)))
                         .delete(h -> h.setCustomDisplayBlockState(Optional.empty()))
-                    .create(Keys.IS_ON_RAIL)
+                    .create(MinecraftKeys.IS_ON_RAIL)
                         .get(h -> {
                             final BlockPos pos = h.blockPosition();
                             if (h.level().getBlockState(pos).is(BlockTags.RAILS)) {
@@ -64,31 +64,31 @@ public final class AbstractMinecartData {
                             final BlockPos posBelow = pos.offset(0, -1, 0);
                             return h.level().getBlockState(posBelow).is(BlockTags.RAILS);
                         })
-                    .create(Keys.MINECART_BLOCK_OFFSET)
+                    .create(MinecraftKeys.MINECART_BLOCK_OFFSET)
                         .get(AbstractMinecart::getDisplayOffset)
                         .setAnd(AbstractMinecartData::setBlockOffset)
                         .deleteAnd(h -> AbstractMinecartData.setBlockOffset(h, h.getDefaultDisplayOffset()))
                 .asMutable(AbstractMinecartBridge.class)
-                    .create(Keys.AIRBORNE_VELOCITY_MODIFIER)
+                    .create(MinecraftKeys.AIRBORNE_VELOCITY_MODIFIER)
                         .get(AbstractMinecartBridge::bridge$getAirborneMod)
                         .set(AbstractMinecartBridge::bridge$setAirborneMod)
-                    .create(Keys.SLOWS_UNOCCUPIED)
+                    .create(MinecraftKeys.SLOWS_UNOCCUPIED)
                         .get(AbstractMinecartBridge::bridge$getSlowWhenEmpty)
                         .set(AbstractMinecartBridge::bridge$setSlowWhenEmpty)
-                    .create(Keys.DERAILED_VELOCITY_MODIFIER)
+                    .create(MinecraftKeys.DERAILED_VELOCITY_MODIFIER)
                         .get(AbstractMinecartBridge::bridge$getDerailedMod)
                         .set(AbstractMinecartBridge::bridge$setDerailedMod)
-                    .create(Keys.POTENTIAL_MAX_SPEED)
+                    .create(MinecraftKeys.POTENTIAL_MAX_SPEED)
                         .get(AbstractMinecartBridge::bridge$getMaxSpeed)
                         .set(AbstractMinecartBridge::bridge$setMaxSpeed)
                     ;
         final ResourceKey minecartDataStoreKey = ResourceKey.sponge("minecart");
         registrator.spongeDataStore(minecartDataStoreKey, 2, new DataContentUpdater[]{AbstractMinecartData.MINECART_UPDATER_BYTE_TO_BOOL_FIX}, AbstractMinecartBridge.class,
-                Keys.POTENTIAL_MAX_SPEED, Keys.SLOWS_UNOCCUPIED, Keys.AIRBORNE_VELOCITY_MODIFIER, Keys.DERAILED_VELOCITY_MODIFIER);
-        SpongeDataManager.INSTANCE.registerLegacySpongeData(Constants.Entity.Minecart.MAX_SPEED, minecartDataStoreKey, Keys.POTENTIAL_MAX_SPEED);
-        SpongeDataManager.INSTANCE.registerLegacySpongeData(Constants.Entity.Minecart.SLOW_WHEN_EMPTY, minecartDataStoreKey, Keys.SLOWS_UNOCCUPIED);
-        SpongeDataManager.INSTANCE.registerLegacySpongeData(Constants.Entity.Minecart.AIRBORNE_MODIFIER, minecartDataStoreKey, Keys.AIRBORNE_VELOCITY_MODIFIER);
-        SpongeDataManager.INSTANCE.registerLegacySpongeData(Constants.Entity.Minecart.DERAILED_MODIFIER, minecartDataStoreKey, Keys.DERAILED_VELOCITY_MODIFIER);
+                MinecraftKeys.POTENTIAL_MAX_SPEED, MinecraftKeys.SLOWS_UNOCCUPIED, MinecraftKeys.AIRBORNE_VELOCITY_MODIFIER, MinecraftKeys.DERAILED_VELOCITY_MODIFIER);
+        SpongeDataManager.INSTANCE.registerLegacySpongeData(Constants.Entity.Minecart.MAX_SPEED, minecartDataStoreKey, MinecraftKeys.POTENTIAL_MAX_SPEED);
+        SpongeDataManager.INSTANCE.registerLegacySpongeData(Constants.Entity.Minecart.SLOW_WHEN_EMPTY, minecartDataStoreKey, MinecraftKeys.SLOWS_UNOCCUPIED);
+        SpongeDataManager.INSTANCE.registerLegacySpongeData(Constants.Entity.Minecart.AIRBORNE_MODIFIER, minecartDataStoreKey, MinecraftKeys.AIRBORNE_VELOCITY_MODIFIER);
+        SpongeDataManager.INSTANCE.registerLegacySpongeData(Constants.Entity.Minecart.DERAILED_MODIFIER, minecartDataStoreKey, MinecraftKeys.DERAILED_VELOCITY_MODIFIER);
     }
     // @formatter:on
 

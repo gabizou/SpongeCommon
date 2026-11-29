@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.tracker.world.level.block;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -33,7 +35,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.bridge.world.level.LevelBridge;
 import org.spongepowered.common.event.ShouldFire;
 import org.spongepowered.common.event.tracking.PhaseTracker;
@@ -43,23 +44,20 @@ import org.spongepowered.common.event.tracking.phase.block.GrowablePhaseContext;
 @Mixin(SaplingBlock.class)
 public class SaplingBlockMixin_Tracker {
 
-    @Redirect(method = "advanceTree",
+    @WrapOperation(method = "advanceTree",
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/world/level/block/grower/TreeGrower;growTree(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/level/chunk/ChunkGenerator;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/util/RandomSource;)Z"
         )
     )
-    private boolean tracker$wrapTreeGrowth(
-        final TreeGrower instance, final ServerLevel level, final ChunkGenerator generator,
-        final BlockPos pos, final BlockState state, final RandomSource random
-    ) {
+    private boolean tracker$wrapTreeGrowth(final TreeGrower instance, final ServerLevel level, final ChunkGenerator generator, final BlockPos pos, final BlockState state, final RandomSource random, final Operation<Boolean> original) {
         if (((LevelBridge) level).bridge$isFake() || !ShouldFire.CHANGE_BLOCK_EVENT_ALL) {
-            return instance.growTree(level, generator, pos, state, random);
+            return original.call(instance, level, generator, pos, state, random);
         }
 
         final PhaseTracker phaseTracker = PhaseTracker.getWorldInstance(level);
         if (phaseTracker.getPhaseContext() instanceof GrowablePhaseContext) {
-            instance.growTree(level, generator, pos, state, random);
+            original.call(instance, level, generator, pos, state, random);
         } else if (phaseTracker.getPhaseContext().doesBlockEventTracking()) {
             // We can enter the new phase state.
             try (GrowablePhaseContext context = BlockPhase.State.GROWING.createPhaseContext(phaseTracker)
@@ -67,7 +65,7 @@ public class SaplingBlockMixin_Tracker {
                 .block(state)
                 .pos(pos)) {
                 context.buildAndSwitch();
-                instance.growTree(level, generator, pos, state, random);
+                original.call(instance, level, generator, pos, state, random);
             }
         }
         return false;

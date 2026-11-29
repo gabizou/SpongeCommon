@@ -41,7 +41,6 @@ import org.spongepowered.api.event.EventContextKeys;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.accessor.world.damagesource.CombatTrackerAccessor;
 import org.spongepowered.common.bridge.world.level.LevelBridge;
 import org.spongepowered.common.event.tracking.PhaseContext;
@@ -121,26 +120,26 @@ public abstract class LivingEntityMixin_Tracker extends EntityMixin_Tracker {
      * the entity's death. This successfully records the transactions associated
      * with this entity entering into the death state.
      */
-    @Redirect(method = "baseTick()V",
+    @WrapOperation(method = "baseTick()V",
             at = @At(value = "INVOKE",
                     target = "Lnet/minecraft/world/entity/LivingEntity;tickDeath()V"))
-    private void tracker$enterDeathPhase(final LivingEntity livingEntity) {
+    private void tracker$enterDeathPhase(final LivingEntity livingEntity, final Operation<Void> original) {
         if (((LevelBridge) this.shadow$level()).bridge$isFake()) {
-            this.shadow$tickDeath();
+            original.call(livingEntity);
             return;
         }
         final PhaseTracker instance = PhaseTracker.getWorldInstance((ServerLevel) livingEntity.level());
         if (!instance.onSidedThread()) {
-            this.shadow$tickDeath();
+            original.call(livingEntity);
             return;
         }
         final PhaseContext<@NonNull ?> context = instance.getPhaseContext();
         if (!context.doesBlockEventTracking()) {
-            this.shadow$tickDeath();
+            original.call(livingEntity);
             return;
         }
         try (final EffectTransactor ignored = context.getTransactor().ensureEntityDropTransactionEffect((LivingEntity) (Object) this)) {
-            this.shadow$tickDeath();
+            original.call(livingEntity);
         }
     }
 
@@ -149,12 +148,12 @@ public abstract class LivingEntityMixin_Tracker extends EntityMixin_Tracker {
      * @reason Instead of inlining the onDeath method with the main mixin, we can "toggle"
      * the usage of the death state control in the tracker mixin.
      */
-    @Redirect(method = "hurtServer",
+    @WrapOperation(method = "hurtServer",
         at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/entity/LivingEntity;die(Lnet/minecraft/world/damagesource/DamageSource;)V"
         )
     )
-    private void tracker$wrapOnDeathWithState(final LivingEntity thisEntity, final DamageSource cause) {
+    private void tracker$wrapOnDeathWithState(final LivingEntity thisEntity, final DamageSource cause, final Operation<Void> original) {
         // Sponge Start - notify the cause tracker
         if (((LevelBridge) this.shadow$level()).bridge$isFake()) {
             return;
@@ -170,18 +169,18 @@ public abstract class LivingEntityMixin_Tracker extends EntityMixin_Tracker {
         try (final EffectTransactor ignored = context.getTransactor().ensureEntityDropTransactionEffect((LivingEntity) (Object) this)) {
             // Create new EntityDeathTransaction
             // Add new EntityDeathEffect
-            this.shadow$die(cause);
+            original.call(thisEntity, cause);
         }
         // Sponge End
     }
 
-    @Redirect(
+    @WrapOperation(
         method = "aiStep",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;pushEntities()V")
     )
-    private void tracker$switchIntoCollisions(final LivingEntity livingEntity) {
+    private void tracker$switchIntoCollisions(final LivingEntity livingEntity, final Operation<Void> original) {
         if (this.shadow$level().isClientSide()) {
-            this.shadow$pushEntities();
+            original.call(livingEntity);
             return;
         }
         try (final PhaseContext<@NonNull ?> context = EntityPhase.State.COLLISION
@@ -189,22 +188,21 @@ public abstract class LivingEntityMixin_Tracker extends EntityMixin_Tracker {
             .source(livingEntity)
         ) {
             context.buildAndSwitch();
-            this.shadow$pushEntities();
+            original.call(livingEntity);
         }
     }
 
-    @Redirect(
+    @WrapOperation(
         method = "tickEffects",
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/world/effect/MobEffectInstance;tickServer(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Ljava/lang/Runnable;)Z"
         )
     )
-    private boolean impl$wrapEffectWithFrame(
-        final MobEffectInstance instance, final ServerLevel level, final LivingEntity thisEntity, final Runnable runnable) {
+    private boolean impl$wrapEffectWithFrame(final MobEffectInstance instance, final ServerLevel level, final LivingEntity thisEntity, final Runnable runnable, final Operation<Boolean> original) {
         try {
             PhaseTracker.getInstance().pushCause(instance); // push the PotionEffect
-            return instance.tickServer(level, thisEntity, runnable);
+            return original.call(instance, level, thisEntity, runnable);
         } finally {
             PhaseTracker.getInstance().popCause();
         }

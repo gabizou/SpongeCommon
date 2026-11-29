@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.mixin.api.minecraft.world.entity.monster.spider;
 
-import org.spongepowered.api.entity.living.monster.spider.CaveSpider;
+import org.spongepowered.api.content.entity.living.monster.spider.CaveSpider;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(net.minecraft.world.entity.monster.spider.CaveSpider.class)

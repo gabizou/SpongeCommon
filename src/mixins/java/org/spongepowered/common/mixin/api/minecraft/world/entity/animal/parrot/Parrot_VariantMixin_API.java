@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.mixin.api.minecraft.world.entity.animal.parrot;
 
-import org.spongepowered.api.data.type.ParrotType;
+import org.spongepowered.api.content.data.type.ParrotType;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(net.minecraft.world.entity.animal.parrot.Parrot.Variant.class)

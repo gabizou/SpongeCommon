@@ -25,7 +25,7 @@
 package org.spongepowered.common.data.provider.entity;
 
 import net.minecraft.world.entity.animal.golem.IronGolem;
-import org.spongepowered.api.data.Keys;
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 
 public final class IronGolemData {
@@ -37,7 +37,7 @@ public final class IronGolemData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(IronGolem.class)
-                    .create(Keys.IS_PLAYER_CREATED)
+                    .create(MinecraftKeys.IS_PLAYER_CREATED)
                         .get(IronGolem::isPlayerCreated)
                         .set(IronGolem::setPlayerCreated);
     }

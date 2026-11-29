@@ -24,22 +24,23 @@
  */
 package org.spongepowered.common.mixin.core.world.entity.npc.villager;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.entity.npc.villager.Villager;
 import org.slf4j.Logger;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(Villager.class)
 public abstract class VillagerMixin extends AbstractVillagerMixin {
 
-    @Redirect(method = "die",
+    @WrapOperation(method = "die",
         at = @At(value = "INVOKE",
             target = "Lorg/slf4j/Logger;info(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V",
             remap = false
         )
     )
-    private void impl$silenceMojangSpam(final Logger logger, final String message, final Object p0, final Object p1) {
+    private void impl$silenceMojangSpam(final Logger logger, final String message, final Object p0, final Object p1, final Operation<Void> original) {
         //noop
     }
 

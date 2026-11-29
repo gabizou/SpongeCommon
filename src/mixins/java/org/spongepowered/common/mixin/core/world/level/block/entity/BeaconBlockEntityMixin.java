@@ -24,11 +24,12 @@
  */
 package org.spongepowered.common.mixin.core.world.level.block.entity;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.level.block.entity.BeaconBlockEntity;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 
 import java.util.Optional;
 import java.util.function.Predicate;
@@ -46,12 +47,11 @@ public abstract class BeaconBlockEntityMixin extends BlockEntityMixin {
      * @return The potion by id, no validation
      */
     @SuppressWarnings({"OptionalUsedAsFieldOrParameterType", "rawtypes"})
-    @Redirect(method = "loadEffect",
+    @WrapOperation(method = "loadEffect",
         at = @At(value = "INVOKE", target = "Ljava/util/Optional;filter(Ljava/util/function/Predicate;)Ljava/util/Optional;")
     )
     @Nullable
-    private static Optional impl$UsePotionUtilInsteadOfCheckingValidPotions(
-        Optional instance, Predicate predicate) {
+    private static Optional impl$UsePotionUtilInsteadOfCheckingValidPotions(Optional instance, Predicate predicate, final Operation<Optional> original) {
         return instance;
     }
 }

@@ -25,9 +25,9 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.animal.equine;
 
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
+import org.spongepowered.api.content.entity.living.animal.horse.HorseLike;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.animal.horse.HorseLike;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.animal.AnimalMixin_API;
 

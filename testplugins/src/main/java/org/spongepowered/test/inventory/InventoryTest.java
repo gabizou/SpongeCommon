@@ -24,6 +24,8 @@
  */
 package org.spongepowered.test.inventory;
 
+import org.spongepowered.api.content.data.MinecraftKeys;
+
 import com.google.inject.Inject;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
@@ -35,14 +37,14 @@ import org.spongepowered.api.command.parameter.CommandContext;
 import org.spongepowered.api.data.KeyValueMatcher;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.Transaction;
-import org.spongepowered.api.data.type.HorseColors;
-import org.spongepowered.api.entity.EntityTypes;
-import org.spongepowered.api.entity.living.animal.horse.Horse;
+import org.spongepowered.api.content.data.type.HorseColors;
+import org.spongepowered.api.content.entity.EntityTypes;
+import org.spongepowered.api.content.entity.living.animal.horse.Horse;
 import org.spongepowered.api.entity.living.player.Player;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.event.Cause;
 import org.spongepowered.api.event.Listener;
-import org.spongepowered.api.event.block.entity.CookingEvent;
+import org.spongepowered.api.content.event.block.entity.CookingEvent;
 import org.spongepowered.api.event.entity.ChangeEntityEquipmentEvent;
 import org.spongepowered.api.event.filter.Getter;
 import org.spongepowered.api.event.item.inventory.ChangeInventoryEvent;
@@ -53,9 +55,9 @@ import org.spongepowered.api.event.item.inventory.TransferInventoryEvent;
 import org.spongepowered.api.event.item.inventory.container.ClickContainerEvent;
 import org.spongepowered.api.event.item.inventory.container.InteractContainerEvent;
 import org.spongepowered.api.event.lifecycle.RegisterCommandEvent;
-import org.spongepowered.api.item.ItemTypes;
+import org.spongepowered.api.content.item.ItemTypes;
 import org.spongepowered.api.item.inventory.Container;
-import org.spongepowered.api.item.inventory.ContainerTypes;
+import org.spongepowered.api.content.item.inventory.ContainerTypes;
 import org.spongepowered.api.item.inventory.Inventory;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
@@ -120,7 +122,7 @@ public final class InventoryTest implements LoadableModule {
             return CommandResult.error(Component.text("Must be run ingame by a player"));
         }
         final Horse horse = player.world().createEntity(EntityTypes.HORSE.get(), player.position());
-        horse.offer(Keys.HORSE_COLOR, HorseColors.BLACK.get());
+        horse.offer(MinecraftKeys.HORSE_COLOR, HorseColors.BLACK.get());
         horse.offer(Keys.IS_TAMED, true);
         player.world().spawnEntity(horse); // TODO can this work without spawning the horse?
         player.openInventory(horse.inventory());

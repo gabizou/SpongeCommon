@@ -39,13 +39,14 @@ import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.item.equipment.Equippable;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.ResourceKey;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.item.recipe.smithing.ArmorTrim;
+import org.spongepowered.api.content.registry.MinecraftRegistryTypes;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.effect.sound.SoundType;
 import org.spongepowered.api.entity.EntityType;
 import org.spongepowered.api.item.inventory.equipment.EquipmentType;
-import org.spongepowered.api.item.recipe.smithing.ArmorTrim;
 import org.spongepowered.api.registry.RegistryEntry;
-import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 
 import java.util.Optional;
@@ -103,7 +104,7 @@ public final class ArmorItemStackData {
                             ));
                             return true;
                         })
-                    .create(Keys.ARMOR_MATERIAL)
+                    .create(MinecraftKeys.ARMOR_MATERIAL)
                         .get(h -> {
                             final @Nullable Equippable equippable = h.get(DataComponents.EQUIPPABLE);
                             if (equippable == null) {
@@ -111,7 +112,7 @@ public final class ArmorItemStackData {
                             }
                             return equippable.assetId()
                                 .map(rl -> (ResourceKey) (Object) rl.identifier())
-                                .flatMap(rk -> RegistryTypes.ARMOR_MATERIAL.get().findEntry(rk))
+                                .flatMap(rk -> MinecraftRegistryTypes.ARMOR_MATERIAL.get().findEntry(rk))
                                 .map(RegistryEntry::value)
                                 .orElse(null);
                         })
@@ -120,7 +121,7 @@ public final class ArmorItemStackData {
                             if (equippable == null) {
                                 return false;
                             }
-                            final ResourceKey key = RegistryTypes.ARMOR_MATERIAL.get().valueKey(v);
+                            final ResourceKey key = MinecraftRegistryTypes.ARMOR_MATERIAL.get().valueKey(v);
                             final net.minecraft.resources.ResourceKey<EquipmentAsset> assetKey =
                                 net.minecraft.resources.ResourceKey.create(EquipmentAssets.ROOT_ID, (Identifier) (Object) key);
                             h.set(DataComponents.EQUIPPABLE, ArmorItemStackData.asBuilder(equippable).setAsset(assetKey).build());
@@ -146,7 +147,7 @@ public final class ArmorItemStackData {
                             ));
                             return true;
                         })
-                    .create(Keys.ARMOR_TRIM)
+                    .create(MinecraftKeys.ARMOR_TRIM)
                         .get(h -> {
                             final net.minecraft.world.item.equipment.trim.@Nullable ArmorTrim trim = h.get(DataComponents.TRIM);
                             if (trim != null) {

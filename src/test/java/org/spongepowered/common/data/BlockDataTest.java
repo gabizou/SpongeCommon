@@ -32,22 +32,23 @@ import org.junit.jupiter.api.Test;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.block.BlockSnapshot;
 import org.spongepowered.api.block.BlockState;
-import org.spongepowered.api.block.BlockTypes;
 import org.spongepowered.api.block.entity.BlockEntity;
+import org.spongepowered.api.content.block.BlockTypes;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.data.type.AttachmentSurfaces;
+import org.spongepowered.api.content.data.type.ComparatorModes;
+import org.spongepowered.api.content.data.type.MatterTypes;
+import org.spongepowered.api.content.data.type.PistonTypes;
+import org.spongepowered.api.content.data.type.PortionTypes;
+import org.spongepowered.api.content.data.type.RailDirections;
+import org.spongepowered.api.content.data.type.SlabPortions;
+import org.spongepowered.api.content.data.type.StairShapes;
+import org.spongepowered.api.content.data.type.WireAttachmentType;
+import org.spongepowered.api.content.data.type.WireAttachmentTypes;
+import org.spongepowered.api.content.item.ItemTypes;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.AttachmentSurfaces;
-import org.spongepowered.api.data.type.ComparatorModes;
 import org.spongepowered.api.data.type.DyeColors;
 import org.spongepowered.api.data.type.InstrumentTypes;
-import org.spongepowered.api.data.type.MatterTypes;
-import org.spongepowered.api.data.type.PistonTypes;
-import org.spongepowered.api.data.type.PortionTypes;
-import org.spongepowered.api.data.type.RailDirections;
-import org.spongepowered.api.data.type.SlabPortions;
-import org.spongepowered.api.data.type.StairShapes;
-import org.spongepowered.api.data.type.WireAttachmentType;
-import org.spongepowered.api.data.type.WireAttachmentTypes;
-import org.spongepowered.api.item.ItemTypes;
 import org.spongepowered.api.util.Axis;
 import org.spongepowered.api.util.Direction;
 import org.spongepowered.api.util.Ticks;
@@ -71,8 +72,8 @@ public final class BlockDataTest {
     @Test
     public void testLever() {
         final BlockState lever = BlockTypes.LEVER.get().defaultState();
-        DataTest.checkWithData(lever, Keys.ATTACHMENT_SURFACE, AttachmentSurfaces.WALL.get());
-        DataTest.checkWithData(lever, Keys.ATTACHMENT_SURFACE, AttachmentSurfaces.FLOOR.get());
+        DataTest.checkWithData(lever, MinecraftKeys.ATTACHMENT_SURFACE, AttachmentSurfaces.WALL.get());
+        DataTest.checkWithData(lever, MinecraftKeys.ATTACHMENT_SURFACE, AttachmentSurfaces.FLOOR.get());
     }
 
     @Test
@@ -99,16 +100,16 @@ public final class BlockDataTest {
     @Test
     public void testComparator() {
         final BlockState comparator = BlockTypes.COMPARATOR.get().defaultState();
-        DataTest.checkGetData(comparator, Keys.COMPARATOR_MODE, ComparatorModes.COMPARE.get());
-        DataTest.checkWithData(comparator, Keys.COMPARATOR_MODE, ComparatorModes.SUBTRACT.get());
+        DataTest.checkGetData(comparator, MinecraftKeys.COMPARATOR_MODE, ComparatorModes.COMPARE.get());
+        DataTest.checkWithData(comparator, MinecraftKeys.COMPARATOR_MODE, ComparatorModes.SUBTRACT.get());
     }
 
     @Test
     public void testHopper() {
         this.location.setBlock(BlockTypes.HOPPER.get().defaultState());
         final BlockEntity hopper = this.location.blockEntity().get();
-        DataTest.checkGetData(hopper, Keys.COOLDOWN, Ticks.zero());
-        DataTest.checkOfferData(hopper, Keys.COOLDOWN, Ticks.of(10));
+        DataTest.checkGetData(hopper, MinecraftKeys.COOLDOWN, Ticks.zero());
+        DataTest.checkOfferData(hopper, MinecraftKeys.COOLDOWN, Ticks.of(10));
     }
 
     @Test
@@ -125,8 +126,8 @@ public final class BlockDataTest {
         this.location.setBlock(BlockTypes.END_GATEWAY.get().defaultState());
         final BlockEntity endGateway = this.location.blockEntity().get();
 
-        DataTest.checkGetData(endGateway, Keys.COOLDOWN, Ticks.zero());
-        DataTest.checkOfferData(endGateway, Keys.COOLDOWN, Ticks.of(10));
+        DataTest.checkGetData(endGateway, MinecraftKeys.COOLDOWN, Ticks.zero());
+        DataTest.checkOfferData(endGateway, MinecraftKeys.COOLDOWN, Ticks.of(10));
 
         DataTest.checkGetData(endGateway, Keys.END_GATEWAY_AGE, Ticks.of(0L));
         DataTest.checkOfferData(endGateway, Keys.END_GATEWAY_AGE, Ticks.of(100L));
@@ -147,22 +148,22 @@ public final class BlockDataTest {
 
         DataTest.checkWithData(stairs, Keys.IS_WATERLOGGED, true);
 
-        DataTest.checkWithData(stairs, Keys.STAIR_SHAPE, StairShapes.INNER_LEFT.get());
-        DataTest.checkWithData(stairs, Keys.STAIR_SHAPE, StairShapes.OUTER_LEFT.get());
-        DataTest.checkWithData(stairs, Keys.STAIR_SHAPE, StairShapes.STRAIGHT.get());
+        DataTest.checkWithData(stairs, MinecraftKeys.STAIR_SHAPE, StairShapes.INNER_LEFT.get());
+        DataTest.checkWithData(stairs, MinecraftKeys.STAIR_SHAPE, StairShapes.OUTER_LEFT.get());
+        DataTest.checkWithData(stairs, MinecraftKeys.STAIR_SHAPE, StairShapes.STRAIGHT.get());
     }
 
     @Test
     public void testDyeColor() {
-        DataTest.checkGetData(BlockTypes.RED_BED.get().defaultState(), Keys.DYE_COLOR, DyeColors.RED.get());
-        DataTest.checkGetData(BlockTypes.BLUE_CONCRETE.get().defaultState(), Keys.DYE_COLOR, DyeColors.BLUE.get());
-        DataTest.checkGetData(BlockTypes.BLUE_CONCRETE_POWDER.get().defaultState(), Keys.DYE_COLOR, DyeColors.BLUE.get());
-        DataTest.checkGetData(BlockTypes.BLUE_TERRACOTTA.get().defaultState(), Keys.DYE_COLOR, DyeColors.BLUE.get());
-        DataTest.checkGetData(BlockTypes.BLUE_GLAZED_TERRACOTTA.get().defaultState(), Keys.DYE_COLOR, DyeColors.BLUE.get());
-        DataTest.checkGetData(BlockTypes.BLUE_STAINED_GLASS.get().defaultState(), Keys.DYE_COLOR, DyeColors.BLUE.get());
-        DataTest.checkGetData(BlockTypes.BLUE_STAINED_GLASS_PANE.get().defaultState(), Keys.DYE_COLOR, DyeColors.BLUE.get());
-        DataTest.checkGetData(BlockTypes.BLUE_BANNER.get().defaultState(), Keys.DYE_COLOR, DyeColors.BLUE.get());
-        DataTest.checkGetData(BlockTypes.BLUE_WALL_BANNER.get().defaultState(), Keys.DYE_COLOR, DyeColors.BLUE.get());
+        DataTest.checkGetData(BlockTypes.RED_BED.get().defaultState(), MinecraftKeys.DYE_COLOR, DyeColors.RED.get());
+        DataTest.checkGetData(BlockTypes.BLUE_CONCRETE.get().defaultState(), MinecraftKeys.DYE_COLOR, DyeColors.BLUE.get());
+        DataTest.checkGetData(BlockTypes.BLUE_CONCRETE_POWDER.get().defaultState(), MinecraftKeys.DYE_COLOR, DyeColors.BLUE.get());
+        DataTest.checkGetData(BlockTypes.BLUE_TERRACOTTA.get().defaultState(), MinecraftKeys.DYE_COLOR, DyeColors.BLUE.get());
+        DataTest.checkGetData(BlockTypes.BLUE_GLAZED_TERRACOTTA.get().defaultState(), MinecraftKeys.DYE_COLOR, DyeColors.BLUE.get());
+        DataTest.checkGetData(BlockTypes.BLUE_STAINED_GLASS.get().defaultState(), MinecraftKeys.DYE_COLOR, DyeColors.BLUE.get());
+        DataTest.checkGetData(BlockTypes.BLUE_STAINED_GLASS_PANE.get().defaultState(), MinecraftKeys.DYE_COLOR, DyeColors.BLUE.get());
+        DataTest.checkGetData(BlockTypes.BLUE_BANNER.get().defaultState(), MinecraftKeys.DYE_COLOR, DyeColors.BLUE.get());
+        DataTest.checkGetData(BlockTypes.BLUE_WALL_BANNER.get().defaultState(), MinecraftKeys.DYE_COLOR, DyeColors.BLUE.get());
     }
 
     @Test
@@ -258,9 +259,9 @@ public final class BlockDataTest {
     @Test
     public void testPiston() {
         final BlockState piston = BlockTypes.PISTON.get().defaultState();
-        DataTest.checkWithData(piston, Keys.IS_EXTENDED, true);
-        DataTest.checkWithData(piston, Keys.PISTON_TYPE, PistonTypes.NORMAL.get());
-        DataTest.checkWithData(piston, Keys.PISTON_TYPE, PistonTypes.STICKY.get());
+        DataTest.checkWithData(piston, MinecraftKeys.IS_EXTENDED, true);
+        DataTest.checkWithData(piston, MinecraftKeys.PISTON_TYPE, PistonTypes.NORMAL.get());
+        DataTest.checkWithData(piston, MinecraftKeys.PISTON_TYPE, PistonTypes.STICKY.get());
     }
 
     @Test
@@ -302,8 +303,8 @@ public final class BlockDataTest {
         final BlockState bed = BlockTypes.BLACK_BED.get().defaultState();
         DataTest.checkWithData(bed, Keys.IS_OCCUPIED, true);
         DataTest.checkWithData(bed, Keys.IS_OCCUPIED, false);
-        DataTest.checkWithData(bed, Keys.PORTION_TYPE, PortionTypes.BOTTOM.get());
-        DataTest.checkWithData(bed, Keys.PORTION_TYPE, PortionTypes.TOP.get());
+        DataTest.checkWithData(bed, MinecraftKeys.PORTION_TYPE, PortionTypes.BOTTOM.get());
+        DataTest.checkWithData(bed, MinecraftKeys.PORTION_TYPE, PortionTypes.TOP.get());
     }
 
     @Test
@@ -357,9 +358,9 @@ public final class BlockDataTest {
 
     @Test
     public void testMatterType() {
-        DataTest.checkGetData(BlockTypes.DIRT.get().defaultState(), Keys.MATTER_TYPE, MatterTypes.SOLID.get());
-        DataTest.checkGetData(BlockTypes.WATER.get().defaultState(), Keys.MATTER_TYPE, MatterTypes.LIQUID.get());
-        DataTest.checkGetData(BlockTypes.AIR.get().defaultState(), Keys.MATTER_TYPE, MatterTypes.GAS.get());
+        DataTest.checkGetData(BlockTypes.DIRT.get().defaultState(), MinecraftKeys.MATTER_TYPE, MatterTypes.SOLID.get());
+        DataTest.checkGetData(BlockTypes.WATER.get().defaultState(), MinecraftKeys.MATTER_TYPE, MatterTypes.LIQUID.get());
+        DataTest.checkGetData(BlockTypes.AIR.get().defaultState(), MinecraftKeys.MATTER_TYPE, MatterTypes.GAS.get());
     }
 
     @Test
@@ -370,7 +371,7 @@ public final class BlockDataTest {
     @Test
     public void testDoor() {
         final BlockState door = BlockTypes.ACACIA_DOOR.get().defaultState();
-        DataTest.checkWithData(door, Keys.PORTION_TYPE, PortionTypes.TOP.get());
+        DataTest.checkWithData(door, MinecraftKeys.PORTION_TYPE, PortionTypes.TOP.get());
     }
 
     @Test
@@ -378,23 +379,23 @@ public final class BlockDataTest {
         final BlockState redstoneWire = BlockTypes.REDSTONE_WIRE.get().defaultState();
         DataTest.checkWithData(redstoneWire, Keys.POWER, 10);
 
-        DataTest.checkWithData(redstoneWire, Keys.WIRE_ATTACHMENT_EAST, WireAttachmentTypes.NONE.get());
-        DataTest.checkWithData(redstoneWire, Keys.WIRE_ATTACHMENT_NORTH, WireAttachmentTypes.UP.get());
-        DataTest.checkWithData(redstoneWire, Keys.WIRE_ATTACHMENT_SOUTH, WireAttachmentTypes.SIDE.get());
-        DataTest.checkWithData(redstoneWire, Keys.WIRE_ATTACHMENT_WEST, WireAttachmentTypes.UP.get());
+        DataTest.checkWithData(redstoneWire, MinecraftKeys.WIRE_ATTACHMENT_EAST, WireAttachmentTypes.NONE.get());
+        DataTest.checkWithData(redstoneWire, MinecraftKeys.WIRE_ATTACHMENT_NORTH, WireAttachmentTypes.UP.get());
+        DataTest.checkWithData(redstoneWire, MinecraftKeys.WIRE_ATTACHMENT_SOUTH, WireAttachmentTypes.SIDE.get());
+        DataTest.checkWithData(redstoneWire, MinecraftKeys.WIRE_ATTACHMENT_WEST, WireAttachmentTypes.UP.get());
 
         final Map<Direction, WireAttachmentType> map = new HashMap<>();
         map.put(Direction.NORTH, WireAttachmentTypes.NONE.get());
         map.put(Direction.EAST, WireAttachmentTypes.NONE.get());
         map.put(Direction.SOUTH, WireAttachmentTypes.NONE.get());
         map.put(Direction.WEST, WireAttachmentTypes.UP.get());
-        DataTest.checkGetData(redstoneWire.with(Keys.WIRE_ATTACHMENT_WEST, WireAttachmentTypes.UP.get()).get(), Keys.WIRE_ATTACHMENTS, map);
+        DataTest.checkGetData(redstoneWire.with(MinecraftKeys.WIRE_ATTACHMENT_WEST, WireAttachmentTypes.UP.get()).get(), MinecraftKeys.WIRE_ATTACHMENTS, map);
     }
 
     @Test
     public void testRail() {
         final BlockState rail = BlockTypes.RAIL.get().defaultState();
-        DataTest.checkWithData(rail, Keys.RAIL_DIRECTION, RailDirections.ASCENDING_EAST.get());
+        DataTest.checkWithData(rail, MinecraftKeys.RAIL_DIRECTION, RailDirections.ASCENDING_EAST.get());
     }
 
     @Test
@@ -415,17 +416,17 @@ public final class BlockDataTest {
     public void testSign() {
         this.location.setBlock(BlockTypes.SPRUCE_SIGN.get().defaultState());
         final Component emptyText = Component.empty().style(Style.empty());
-        DataTest.checkGetData(location, Keys.SIGN_LINES, Arrays.asList(emptyText, emptyText, emptyText, emptyText));
+        DataTest.checkGetData(location, MinecraftKeys.SIGN_LINES, Arrays.asList(emptyText, emptyText, emptyText, emptyText));
         final Component text = Component.text("Test").style(Style.style(NamedTextColor.RED));
-        DataTest.checkOfferData(location, Keys.SIGN_LINES, Arrays.asList(text, text, text, text));
+        DataTest.checkOfferData(location, MinecraftKeys.SIGN_LINES, Arrays.asList(text, text, text, text));
     }
 
     @Test
     public void testSlab() {
         final BlockState slab = BlockTypes.BIRCH_SLAB.get().defaultState();
-        DataTest.checkWithData(slab, Keys.SLAB_PORTION, SlabPortions.BOTTOM.get());
-        DataTest.checkWithData(slab, Keys.SLAB_PORTION, SlabPortions.DOUBLE.get());
-        DataTest.checkWithData(slab, Keys.SLAB_PORTION, SlabPortions.TOP.get());
+        DataTest.checkWithData(slab, MinecraftKeys.SLAB_PORTION, SlabPortions.BOTTOM.get());
+        DataTest.checkWithData(slab, MinecraftKeys.SLAB_PORTION, SlabPortions.DOUBLE.get());
+        DataTest.checkWithData(slab, MinecraftKeys.SLAB_PORTION, SlabPortions.TOP.get());
     }
 
     @Test

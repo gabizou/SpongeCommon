@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.world.level.block;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageSources;
@@ -34,20 +36,16 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.event.cause.entity.damage.SpongeDamageSources;
 import org.spongepowered.common.mixin.core.block.BlockMixin;
 
 @Mixin(SpeleothemBlock.class)
 public abstract class SpeleothemBlockMixin extends BlockMixin {
 
-    @Redirect(method = "fallOnDamage",
+    @WrapOperation(method = "fallOnDamage",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/world/damagesource/DamageSources;stalagmite()Lnet/minecraft/world/damagesource/DamageSource;"))
-    private DamageSource impl$spongeRedirectForFireDamage(
-        final DamageSources instance, final Level level, final BlockState state,
-        final BlockPos pos,final  Entity ignored, final double distance
-    ) {
-        final DamageSource source = instance.stalagmite();
+    private DamageSource impl$spongeRedirectForFireDamage(final DamageSources instance, final Operation<DamageSource> original, final Level level, final BlockState state, final BlockPos pos, final  Entity ignored, final double distance) {
+        final DamageSource source = original.call(instance);
         if (level.isClientSide()) { // Short Circuit
             return source;
         }

@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.level.block.entity;
 
 import net.minecraft.world.level.block.entity.JigsawBlockEntity;
-import org.spongepowered.api.block.entity.Jigsaw;
+import org.spongepowered.api.content.block.entity.Jigsaw;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(JigsawBlockEntity.class)

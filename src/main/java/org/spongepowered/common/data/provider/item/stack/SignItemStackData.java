@@ -34,7 +34,7 @@ import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.minecraft.world.level.block.entity.SignText;
 import org.checkerframework.checker.nullness.qual.Nullable;
-import org.spongepowered.api.data.Keys;
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.adventure.SpongeAdventure;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
@@ -51,7 +51,7 @@ public final class SignItemStackData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(ItemStack.class)
-                    .create(Keys.SIGN_LINES)
+                    .create(MinecraftKeys.SIGN_LINES)
                         .get(h -> {
                             final @Nullable TypedEntityData<?> data = h.get(DataComponents.BLOCK_ENTITY_DATA);
                             if (data == null) {

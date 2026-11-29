@@ -28,7 +28,7 @@ import net.minecraft.world.level.block.Block;
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.block.BlockType;
-import org.spongepowered.api.data.Keys;
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.api.data.type.DyeColor;
 import org.spongepowered.api.plugin.PluginManager;
 import org.spongepowered.api.registry.RegistryTypes;
@@ -44,7 +44,7 @@ public final class TerracottaData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(Block.class)
-                    .create(Keys.DYE_COLOR)
+                    .create(MinecraftKeys.DYE_COLOR)
                         .get(h -> (DyeColor) (Object) DyeColorUtil.COLOR_BY_TERRACOTTA.get(h))
                         .supports(h -> {
                             final ResourceKey key = Sponge.game().registry(RegistryTypes.BLOCK_TYPE).valueKey(((BlockType)h));

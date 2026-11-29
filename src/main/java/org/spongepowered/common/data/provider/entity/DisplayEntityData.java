@@ -32,11 +32,12 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 import org.joml.Quaterniond;
 import org.joml.Vector3f;
 import org.spongepowered.api.block.BlockState;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.entity.display.BillboardType;
+import org.spongepowered.api.content.entity.display.DisplayEntity;
+import org.spongepowered.api.content.entity.display.ItemDisplayType;
+import org.spongepowered.api.content.entity.display.TextAlignment;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.entity.display.BillboardType;
-import org.spongepowered.api.entity.display.DisplayEntity;
-import org.spongepowered.api.entity.display.ItemDisplayType;
-import org.spongepowered.api.entity.display.TextAlignment;
 import org.spongepowered.api.util.Color;
 import org.spongepowered.api.util.Ticks;
 import org.spongepowered.api.util.Transform;
@@ -60,25 +61,25 @@ public class DisplayEntityData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(Display.class)
-                    .create(Keys.TRANSFORM)
+                    .create(MinecraftKeys.TRANSFORM)
                         .get(DisplayEntityData::getTransform)
                         .set((h, v) -> DisplayEntityData.setTransform(h, v.toMatrix()))
-                    .create(Keys.MATRIX)
+                    .create(MinecraftKeys.MATRIX)
                         .get(DisplayEntityData::getMatrix)
                         .set(DisplayEntityData::setTransform)
                 .asMutable(DisplayAccessor.class)
-                    .create(Keys.BILLBOARD_TYPE)
+                    .create(MinecraftKeys.BILLBOARD_TYPE)
                         .get(h -> (BillboardType) (Object) h.invoker$getBillboardConstraints())
                         .set((h, v) -> h.invoker$setBillboardConstraints((Display.BillboardConstraints) (Object) v))
-                    .create(Keys.SKY_LIGHT)
+                    .create(MinecraftKeys.SKY_LIGHT)
                         .get(h -> DisplayEntityData.skyLight(h.invoker$getPackedBrightnessOverride()))
                         .set((h, v) -> h.invoker$setBrightnessOverride(DisplayEntityData.brightness(h.invoker$getPackedBrightnessOverride(), v, null)))
                         .delete(h -> h.invoker$setBrightnessOverride(null))
-                    .create(Keys.BLOCK_LIGHT)
+                    .create(MinecraftKeys.BLOCK_LIGHT)
                         .get(h -> DisplayEntityData.blockLight(h.invoker$getPackedBrightnessOverride()))
                         .set((h, v) -> h.invoker$setBrightnessOverride(DisplayEntityData.brightness(h.invoker$getPackedBrightnessOverride(), null, v)))
                         .delete(h -> h.invoker$setBrightnessOverride(null))
-                    .create(Keys.INTERPOLATION_DURATION)
+                    .create(MinecraftKeys.INTERPOLATION_DURATION)
                         .get(h -> Ticks.of(h.invoker$getInterpolationDuration()))
                         .setAnd((h ,v) -> {
                             if (v.isInfinite()) {
@@ -87,7 +88,7 @@ public class DisplayEntityData {
                             h.invoker$setInterpolationDuration(SpongeTicks.toSaturatedIntOrInfinite(v));
                             return true;
                         })
-                    .create(Keys.INTERPOLATION_DELAY)
+                    .create(MinecraftKeys.INTERPOLATION_DELAY)
                         .get(h -> Ticks.of(h.invoker$getInterpolationDelay()))
                         .setAnd((h ,v) -> {
                             if (v.isInfinite()) {
@@ -96,7 +97,7 @@ public class DisplayEntityData {
                             h.invoker$setInterpolationDelay(SpongeTicks.toSaturatedIntOrInfinite(v));
                             return true;
                         })
-                    .create(Keys.TELEPORT_DURATION)
+                    .create(MinecraftKeys.TELEPORT_DURATION)
                         .get(h -> Ticks.of(h.invoker$getPosRotInterpolationDuration()))
                         .setAnd((h ,v) -> {
                             if (v.isInfinite()) {
@@ -105,56 +106,56 @@ public class DisplayEntityData {
                             h.invoker$setPosRotInterpolationDuration(SpongeTicks.toSaturatedIntOrInfinite(v));
                             return true;
                         })
-                    .create(Keys.SHADOW_RADIUS)
+                    .create(MinecraftKeys.SHADOW_RADIUS)
                         .get(h -> (double) h.invoker$getShadowRadius())
                         .set((h ,v) -> h.invoker$setShadowRadius(v.floatValue()))
-                    .create(Keys.SHADOW_STRENGTH)
+                    .create(MinecraftKeys.SHADOW_STRENGTH)
                         .get(h -> (double) h.invoker$getShadowStrength())
                         .set((h ,v) -> h.invoker$setShadowStrength(v.floatValue()))
-                    .create(Keys.VIEW_RANGE)
+                    .create(MinecraftKeys.VIEW_RANGE)
                         .get(h -> (double) h.invoker$getViewRange())
                         .set((h ,v) -> h.invoker$setViewRange(v.floatValue()))
                 .asMutable(Display_BlockDisplayAccessor.class)
-                    .create(Keys.BLOCK_STATE)
+                    .create(MinecraftKeys.BLOCK_STATE)
                         .get(h -> ((BlockState) h.invoker$getBlockState()))
                         .set((h, v) -> h.invoker$setBlockState((net.minecraft.world.level.block.state.BlockState) v))
                 .asMutable(Display_ItemDisplayAccessor.class)
                     .create(Keys.ITEM_STACK_SNAPSHOT)
                         .get(h -> ItemStackUtil.snapshotOf(h.invoker$getItemStack()))
                         .set((h, v) -> h.invoker$setItemStack(ItemStackUtil.fromSnapshotToNative(v)))
-                    .create(Keys.ITEM_DISPLAY_TYPE)
+                    .create(MinecraftKeys.ITEM_DISPLAY_TYPE)
                         .get(h -> (ItemDisplayType) (Object) h.invoker$getItemTransform())
                         .set((h, v) -> h.invoker$setItemTransform(((ItemDisplayContext) (Object) v)))
                 .asMutable(Display_TextDisplayAccessor.class)
                     .create(Keys.DISPLAY_NAME)
                         .get(h -> SpongeAdventure.asAdventure(h.invoker$getText()))
                         .set((h, v) -> h.invoker$setText(SpongeAdventure.asVanilla(v)))
-                    .create(Keys.LINE_WIDTH)
+                    .create(MinecraftKeys.LINE_WIDTH)
                         .get(Display_TextDisplayAccessor::invoker$getLineWidth)
                         .set(Display_TextDisplayAccessor::invoker$setLineWidth)
-                    .create(Keys.OPACITY)
+                    .create(MinecraftKeys.OPACITY)
                         .get(Display_TextDisplayAccessor::invoker$getTextOpacity)
                         .set(Display_TextDisplayAccessor::invoker$setTextOpacity)
-                    .create(Keys.SEE_THROUGH_BLOCKS)
+                    .create(MinecraftKeys.SEE_THROUGH_BLOCKS)
                         .get(h -> DisplayEntityData.getFlagValue(h, Display.TextDisplay.FLAG_SEE_THROUGH))
                         .set((h, v) -> DisplayEntityData.setFlagValue(h, v, Display.TextDisplay.FLAG_SEE_THROUGH))
-                    .create(Keys.HAS_TEXT_SHADOW)
+                    .create(MinecraftKeys.HAS_TEXT_SHADOW)
                         .get(h -> DisplayEntityData.getFlagValue(h, Display.TextDisplay.FLAG_SHADOW))
                         .set((h, v) -> DisplayEntityData.setFlagValue(h, v, Display.TextDisplay.FLAG_SHADOW))
-                    .create(Keys.HAS_DEFAULT_BACKGROUND)
+                    .create(MinecraftKeys.HAS_DEFAULT_BACKGROUND)
                         .get(h -> DisplayEntityData.getFlagValue(h, Display.TextDisplay.FLAG_USE_DEFAULT_BACKGROUND))
                         .set((h, v) -> DisplayEntityData.setFlagValue(h, v, Display.TextDisplay.FLAG_USE_DEFAULT_BACKGROUND))
-                    .create(Keys.TEXT_ALIGNMENT)
+                    .create(MinecraftKeys.TEXT_ALIGNMENT)
                         .get(DisplayEntityData::getAlignment)
                         .set(DisplayEntityData::setAlignment)
-                    .create(Keys.TEXT_BACKGROUND_COLOR)
+                    .create(MinecraftKeys.TEXT_BACKGROUND_COLOR)
                         .get(h -> DisplayEntityData.argbToColor(h.invoker$getBackgroundColor()))
                         .set((h, v) -> h.invoker$setBackgroundColor(DisplayEntityData.argbWithColor(h.invoker$getBackgroundColor(), v)))
                     .create(Keys.TEXT_BACKGROUND_OPACITY)
                         .get(h -> DisplayEntityData.argbToOpacity(h.invoker$getBackgroundColor()))
                         .set((h, v) -> h.invoker$setBackgroundColor(DisplayEntityData.argbWithOpacity(h.invoker$getBackgroundColor(), v)))
         ;
-        registrator.spongeDataStore(Keys.TELEPORT_DURATION.key(), DisplayEntity.class, Keys.TELEPORT_DURATION);
+        registrator.spongeDataStore(MinecraftKeys.TELEPORT_DURATION.key(), DisplayEntity.class, MinecraftKeys.TELEPORT_DURATION);
     }
     // @formatter:on
 

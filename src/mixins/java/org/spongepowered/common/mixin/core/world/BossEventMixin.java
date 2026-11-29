@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.world;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.kyori.adventure.bossbar.BossBar;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -31,7 +33,6 @@ import net.minecraft.world.BossEvent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.adventure.SpongeAdventure;
 import org.spongepowered.common.bridge.adventure.BossBarBridge;
 import org.spongepowered.common.bridge.world.BossEventBridge;
@@ -83,28 +84,28 @@ public abstract class BossEventMixin implements BossEventBridge {
     }
 
     // Redirect setters
-    @Redirect(method = "setName", at = @At(value = "FIELD", target = "Lnet/minecraft/world/BossEvent;name:Lnet/minecraft/network/chat/Component;"))
-    private void adventureName(final BossEvent $this, final Component name) {
+    @WrapOperation(method = "setName", at = @At(value = "FIELD", target = "Lnet/minecraft/world/BossEvent;name:Lnet/minecraft/network/chat/Component;"))
+    private void adventureName(final BossEvent $this, final Component name, final Operation<Void> original) {
         this.bridge$asAdventure().name(SpongeAdventure.asAdventure(name));
     }
 
-    @Redirect(method = "setProgress", at = @At(value = "FIELD", target = "Lnet/minecraft/world/BossEvent;progress:F"))
-    private void adventurePercent(final BossEvent $this, final float percent) {
+    @WrapOperation(method = "setProgress", at = @At(value = "FIELD", target = "Lnet/minecraft/world/BossEvent;progress:F"))
+    private void adventurePercent(final BossEvent $this, final float percent, final Operation<Void> original) {
         this.bridge$asAdventure().progress(Math.clamp(percent, 0, 1));
     }
 
-    @Redirect(method = "setColor", at = @At(value = "FIELD", target = "Lnet/minecraft/world/BossEvent;color:Lnet/minecraft/world/BossEvent$BossBarColor;"))
-    private void adventureColor(final BossEvent $this, final BossEvent.BossBarColor color) {
+    @WrapOperation(method = "setColor", at = @At(value = "FIELD", target = "Lnet/minecraft/world/BossEvent;color:Lnet/minecraft/world/BossEvent$BossBarColor;"))
+    private void adventureColor(final BossEvent $this, final BossEvent.BossBarColor color, final Operation<Void> original) {
         this.bridge$asAdventure().color(SpongeAdventure.asAdventure(color));
     }
 
-    @Redirect(method = "setOverlay", at = @At(value = "FIELD", target = "Lnet/minecraft/world/BossEvent;overlay:Lnet/minecraft/world/BossEvent$BossBarOverlay;"))
-    private void adventureOverlay(final BossEvent $this, final BossEvent.BossBarOverlay overlay) {
+    @WrapOperation(method = "setOverlay", at = @At(value = "FIELD", target = "Lnet/minecraft/world/BossEvent;overlay:Lnet/minecraft/world/BossEvent$BossBarOverlay;"))
+    private void adventureOverlay(final BossEvent $this, final BossEvent.BossBarOverlay overlay, final Operation<Void> original) {
         this.bridge$asAdventure().overlay(SpongeAdventure.asAdventure(overlay));
     }
 
-    @Redirect(method = "setDarkenScreen", at = @At(value = "FIELD", target = "Lnet/minecraft/world/BossEvent;darkenScreen:Z"))
-    private void adventureDarkenScreen(final BossEvent $this, final boolean darkenScreen) {
+    @WrapOperation(method = "setDarkenScreen", at = @At(value = "FIELD", target = "Lnet/minecraft/world/BossEvent;darkenScreen:Z"))
+    private void adventureDarkenScreen(final BossEvent $this, final boolean darkenScreen, final Operation<Void> original) {
         if (darkenScreen) {
             this.bridge$asAdventure().addFlag(BossBar.Flag.DARKEN_SCREEN);
         } else {
@@ -112,8 +113,8 @@ public abstract class BossEventMixin implements BossEventBridge {
         }
     }
 
-    @Redirect(method = "setPlayBossMusic", at = @At(value = "FIELD", target = "Lnet/minecraft/world/BossEvent;playBossMusic:Z"))
-    private void adventurePlayBossMusic(final BossEvent $this, final boolean playBossMusic) {
+    @WrapOperation(method = "setPlayBossMusic", at = @At(value = "FIELD", target = "Lnet/minecraft/world/BossEvent;playBossMusic:Z"))
+    private void adventurePlayBossMusic(final BossEvent $this, final boolean playBossMusic, final Operation<Void> original) {
         if (playBossMusic) {
             this.bridge$asAdventure().addFlag(BossBar.Flag.PLAY_BOSS_MUSIC);
         } else {
@@ -121,8 +122,8 @@ public abstract class BossEventMixin implements BossEventBridge {
         }
     }
 
-    @Redirect(method = "setCreateWorldFog", at = @At(value = "FIELD", target = "Lnet/minecraft/world/BossEvent;createWorldFog:Z"))
-    private void adventureCreateWorldFog(final BossEvent $this, final boolean createWorldFog) {
+    @WrapOperation(method = "setCreateWorldFog", at = @At(value = "FIELD", target = "Lnet/minecraft/world/BossEvent;createWorldFog:Z"))
+    private void adventureCreateWorldFog(final BossEvent $this, final boolean createWorldFog, final Operation<Void> original) {
         if (createWorldFog) {
             this.bridge$asAdventure().addFlag(BossBar.Flag.CREATE_WORLD_FOG);
         } else {
@@ -132,38 +133,38 @@ public abstract class BossEventMixin implements BossEventBridge {
 
     // Redirect getters
 
-    @Redirect(method = "getName", at = @At(value = "FIELD", target = "Lnet/minecraft/world/BossEvent;name:Lnet/minecraft/network/chat/Component;"))
-    private Component nameRead(final BossEvent $this) {
+    @WrapOperation(method = "getName", at = @At(value = "FIELD", target = "Lnet/minecraft/world/BossEvent;name:Lnet/minecraft/network/chat/Component;"))
+    private Component nameRead(final BossEvent $this, final Operation<Component> original) {
         return SpongeAdventure.asVanilla(this.bridge$asAdventure().name());
     }
 
-    @Redirect(method = "getProgress", at = @At(value = "FIELD", target = "Lnet/minecraft/world/BossEvent;progress:F"))
-    private float percentRead(final BossEvent $this) {
+    @WrapOperation(method = "getProgress", at = @At(value = "FIELD", target = "Lnet/minecraft/world/BossEvent;progress:F"))
+    private float percentRead(final BossEvent $this, final Operation<Float> original) {
         return this.bridge$asAdventure().progress();
     }
 
-    @Redirect(method = "getColor", at = @At(value = "FIELD", target = "Lnet/minecraft/world/BossEvent;color:Lnet/minecraft/world/BossEvent$BossBarColor;"))
-    private BossEvent.BossBarColor colorRead(final BossEvent $this) {
+    @WrapOperation(method = "getColor", at = @At(value = "FIELD", target = "Lnet/minecraft/world/BossEvent;color:Lnet/minecraft/world/BossEvent$BossBarColor;"))
+    private BossEvent.BossBarColor colorRead(final BossEvent $this, final Operation<BossEvent.BossBarColor> original) {
         return SpongeAdventure.asVanilla(this.bridge$asAdventure().color());
     }
 
-    @Redirect(method = "getOverlay", at = @At(value = "FIELD", target = "Lnet/minecraft/world/BossEvent;overlay:Lnet/minecraft/world/BossEvent$BossBarOverlay;"))
-    private BossEvent.BossBarOverlay overlayRead(final BossEvent $this) {
+    @WrapOperation(method = "getOverlay", at = @At(value = "FIELD", target = "Lnet/minecraft/world/BossEvent;overlay:Lnet/minecraft/world/BossEvent$BossBarOverlay;"))
+    private BossEvent.BossBarOverlay overlayRead(final BossEvent $this, final Operation<BossEvent.BossBarOverlay> original) {
         return SpongeAdventure.asVanilla(this.bridge$asAdventure().overlay());
     }
 
-    @Redirect(method = "shouldDarkenScreen", at = @At(value = "FIELD", target = "Lnet/minecraft/world/BossEvent;darkenScreen:Z"))
-    private boolean darkenSkyRead(final BossEvent $this) {
+    @WrapOperation(method = "shouldDarkenScreen", at = @At(value = "FIELD", target = "Lnet/minecraft/world/BossEvent;darkenScreen:Z"))
+    private boolean darkenSkyRead(final BossEvent $this, final Operation<Boolean> original) {
         return this.bridge$asAdventure().hasFlag(BossBar.Flag.DARKEN_SCREEN);
     }
 
-    @Redirect(method = "shouldPlayBossMusic", at =@At(value = "FIELD", target = "Lnet/minecraft/world/BossEvent;playBossMusic:Z"))
-    private boolean playEndBossMusicRead(final BossEvent $this) {
+    @WrapOperation(method = "shouldPlayBossMusic", at =@At(value = "FIELD", target = "Lnet/minecraft/world/BossEvent;playBossMusic:Z"))
+    private boolean playEndBossMusicRead(final BossEvent $this, final Operation<Boolean> original) {
         return this.bridge$asAdventure().hasFlag(BossBar.Flag.PLAY_BOSS_MUSIC);
     }
 
-    @Redirect(method = "shouldCreateWorldFog", at = @At(value = "FIELD", target = "Lnet/minecraft/world/BossEvent;createWorldFog:Z"))
-    private boolean createFogRead(final BossEvent $this) {
+    @WrapOperation(method = "shouldCreateWorldFog", at = @At(value = "FIELD", target = "Lnet/minecraft/world/BossEvent;createWorldFog:Z"))
+    private boolean createFogRead(final BossEvent $this, final Operation<Boolean> original) {
         return this.bridge$asAdventure().hasFlag(BossBar.Flag.CREATE_WORLD_FOG);
     }
 }

@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.item.crafting;
 
 import net.minecraft.world.item.crafting.CustomRecipe;
-import org.spongepowered.api.item.recipe.crafting.SpecialCraftingRecipe;
+import org.spongepowered.api.content.item.recipe.crafting.SpecialCraftingRecipe;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(CustomRecipe.class)

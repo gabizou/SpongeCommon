@@ -32,7 +32,6 @@ import net.minecraft.world.level.storage.ServerLevelData;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.entity.living.trader.WanderingTrader;
 import org.spongepowered.api.util.MinecraftDayTime;
 import org.spongepowered.api.util.Ticks;
 import org.spongepowered.api.world.gamerule.GameRule;
@@ -155,7 +154,7 @@ public interface ServerLevelDataMixin_API extends ServerWorldProperties {
 
     @SuppressWarnings("removal")
     @Override
-    default void setWanderingTrader(@Nullable final WanderingTrader trader) {
+    default void setWanderingTrader(@Nullable final UUID uniqueId) {
         // Wandering trader is no longer tracked in WanderingTraderData as of 26.1-snapshot-6
     }
 

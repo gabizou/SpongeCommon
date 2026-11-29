@@ -32,7 +32,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.BaseCommandBlock;
 import net.minecraft.world.level.block.entity.CommandBlockEntity;
 import org.checkerframework.checker.nullness.qual.NonNull;
-import org.spongepowered.api.block.entity.CommandBlock;
+import org.spongepowered.api.content.block.entity.CommandBlock;
 import org.spongepowered.api.data.persistence.DataContainer;
 import org.spongepowered.api.data.value.Value;
 import org.spongepowered.asm.mixin.Mixin;

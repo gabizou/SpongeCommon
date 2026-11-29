@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.mixin.api.minecraft.world.entity.vehicle.minecart;
 
-import org.spongepowered.api.entity.vehicle.minecart.Minecart;
+import org.spongepowered.api.content.entity.vehicle.minecart.Minecart;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(net.minecraft.world.entity.vehicle.minecart.Minecart.class)

@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.data.provider.entity;
 
-import org.spongepowered.api.data.Keys;
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.common.accessor.world.entity.monster.RavagerAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.SpongeTicks;
@@ -38,7 +38,7 @@ public final class RavagerData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(RavagerAccessor.class)
-                    .create(Keys.ATTACK_TIME)
+                    .create(MinecraftKeys.ATTACK_TIME)
                         .get(x -> new SpongeTicks(x.accessor$attackTick()))
                         .setAnd((h, v) -> {
                             if (v.isInfinite()) {
@@ -47,13 +47,13 @@ public final class RavagerData {
                             h.accessor$attackTick(SpongeTicks.toSaturatedIntOrInfinite(v));
                             return true;
                         })
-                    .create(Keys.IS_IMMOBILIZED)
+                    .create(MinecraftKeys.IS_IMMOBILIZED)
                         .get(h -> h.accessor$attackTick() > 0 || h.accessor$stunnedTick() > 0 || h.accessor$roarTick() > 0)
-                    .create(Keys.IS_ROARING)
+                    .create(MinecraftKeys.IS_ROARING)
                         .get(h -> h.accessor$roarTick() > 0)
-                    .create(Keys.IS_STUNNED)
+                    .create(MinecraftKeys.IS_STUNNED)
                         .get(h -> h.accessor$stunnedTick() > 0)
-                    .create(Keys.ROARING_TIME)
+                    .create(MinecraftKeys.ROARING_TIME)
                         .get(x -> new SpongeTicks(x.accessor$roarTick()))
                         .setAnd((h, v) -> {
                             if (v.isInfinite()) {
@@ -62,7 +62,7 @@ public final class RavagerData {
                             h.accessor$roarTick(SpongeTicks.toSaturatedIntOrInfinite(v));
                             return true;
                         })
-                    .create(Keys.STUNNED_TIME)
+                    .create(MinecraftKeys.STUNNED_TIME)
                         .get(x -> new SpongeTicks(x.accessor$stunnedTick()))
                         .setAnd((h, v) -> {
                             if (v.isInfinite()) {

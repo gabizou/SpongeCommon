@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.level.block.state.properties;
 
 import net.minecraft.world.level.block.state.properties.SculkSensorPhase;
-import org.spongepowered.api.data.type.SculkSensorState;
+import org.spongepowered.api.content.data.type.SculkSensorState;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(SculkSensorPhase.class)

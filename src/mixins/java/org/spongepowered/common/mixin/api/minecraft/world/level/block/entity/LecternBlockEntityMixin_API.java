@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.level.block.entity;
 
 import net.minecraft.world.level.block.entity.LecternBlockEntity;
-import org.spongepowered.api.block.entity.Lectern;
+import org.spongepowered.api.content.block.entity.Lectern;
 import org.spongepowered.api.data.value.Value;
 import org.spongepowered.api.item.inventory.type.ViewableInventory;
 import org.spongepowered.asm.mixin.Mixin;

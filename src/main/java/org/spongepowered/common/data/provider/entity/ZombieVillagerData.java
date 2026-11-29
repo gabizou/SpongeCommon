@@ -27,9 +27,9 @@ package org.spongepowered.common.data.provider.entity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.monster.zombie.ZombieVillager;
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
-import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.ProfessionType;
-import org.spongepowered.api.data.type.VillagerType;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.data.type.ProfessionType;
+import org.spongepowered.api.content.data.type.VillagerType;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 
@@ -42,16 +42,16 @@ public final class ZombieVillagerData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(ZombieVillager.class)
-                    .create(Keys.PROFESSION_LEVEL)
+                    .create(MinecraftKeys.PROFESSION_LEVEL)
                         .get(h -> h.getVillagerData().level())
                         .set((h, v) -> h.setVillagerData(h.getVillagerData().withLevel(v)))
-                    .create(Keys.PROFESSION_TYPE)
+                    .create(MinecraftKeys.PROFESSION_TYPE)
                         .get(h -> (ProfessionType) (Object) h.getVillagerData().profession().value())
                         .set((h, v) -> {
                             final var villagerProfession = SpongeCommon.vanillaRegistry(Registries.VILLAGER_PROFESSION).wrapAsHolder((VillagerProfession) (Object) v);
                             h.setVillagerData(h.getVillagerData().withProfession(villagerProfession));
                         })
-                    .create(Keys.VILLAGER_TYPE)
+                    .create(MinecraftKeys.VILLAGER_TYPE)
                         .get(h -> (VillagerType) (Object) h.getVillagerData().type().value())
                         .set((h, v) -> {
                             final var villagerType = SpongeCommon.vanillaRegistry(Registries.VILLAGER_TYPE).wrapAsHolder((net.minecraft.world.entity.npc.villager.VillagerType) (Object) v);

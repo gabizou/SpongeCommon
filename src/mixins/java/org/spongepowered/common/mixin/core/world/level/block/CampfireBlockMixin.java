@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.world.level.block;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageSources;
@@ -31,21 +33,20 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import org.spongepowered.api.event.cause.entity.damage.DamageTypes;
+import org.spongepowered.api.content.event.cause.entity.damage.DamageTypes;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.mixin.core.block.BlockMixin;
 
 @Mixin(CampfireBlock.class)
 public abstract class CampfireBlockMixin extends BlockMixin {
 
 
-    @Redirect(method = "entityInside",
+    @WrapOperation(method = "entityInside",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/damagesource/DamageSources;campfire()Lnet/minecraft/world/damagesource/DamageSource;"))
-    private DamageSource impl$spongeRedirectForFireDamage(final DamageSources instance, final BlockState blockState, final Level world, final BlockPos blockPos, final Entity entity) {
+    private DamageSource impl$spongeRedirectForFireDamage(final DamageSources instance, final Operation<DamageSource> original, final BlockState blockState, final Level world, final BlockPos blockPos, final Entity entity) {
         final DamageSource source = instance.inFire();
         if (world.isClientSide()) { // Short Circuit
             return source;

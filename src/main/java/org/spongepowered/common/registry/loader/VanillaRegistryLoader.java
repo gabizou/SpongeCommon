@@ -103,14 +103,15 @@ import net.minecraft.world.scores.Team;
 import net.minecraft.world.scores.criteria.ObjectiveCriteria;
 import net.minecraft.world.ticks.TickPriority;
 import org.spongepowered.api.ResourceKey;
-import org.spongepowered.api.data.type.ItemTier;
-import org.spongepowered.api.data.type.ItemTiers;
+import org.spongepowered.api.content.data.type.ItemTier;
+import org.spongepowered.api.content.data.type.ItemTiers;
+import org.spongepowered.api.content.item.FireworkShapes;
+import org.spongepowered.api.content.registry.MinecraftRegistryTypes;
+import org.spongepowered.api.content.scoreboard.criteria.Criteria;
 import org.spongepowered.api.item.FireworkShape;
-import org.spongepowered.api.item.FireworkShapes;
 import org.spongepowered.api.registry.Registry;
 import org.spongepowered.api.registry.RegistryType;
 import org.spongepowered.api.registry.RegistryTypes;
-import org.spongepowered.api.scoreboard.criteria.Criteria;
 import org.spongepowered.api.scoreboard.criteria.Criterion;
 import org.spongepowered.api.world.generation.carver.CarverType;
 import org.spongepowered.api.world.generation.feature.FeatureType;
@@ -144,7 +145,7 @@ public final class VanillaRegistryLoader {
 
     private void loadInstanceRegistries() {
         this.holder.createRegistry(RegistryTypes.CRITERION, VanillaRegistryLoader.criterion());
-        this.manualOrAutomaticName(RegistryTypes.DRAGON_PHASE_TYPE, EnderDragonPhaseAccessor.accessor$PHASES(), map -> {
+        this.manualOrAutomaticName(MinecraftRegistryTypes.DRAGON_PHASE_TYPE, EnderDragonPhaseAccessor.accessor$PHASES(), map -> {
             map.put(EnderDragonPhase.HOLDING_PATTERN, "holding_pattern");
             map.put(EnderDragonPhase.STRAFE_PLAYER, "strafe_player");
             map.put(EnderDragonPhase.LANDING_APPROACH, "landing_approach");
@@ -167,8 +168,8 @@ public final class VanillaRegistryLoader {
             materials.put(armorMaterial, armorMaterial.assetId().identifier().toString());
         }
 
-        this.naming(RegistryTypes.ARMOR_MATERIAL, materials.keySet().toArray(new ArmorMaterial[]{}), materials);
-        this.holder.createRegistry(RegistryTypes.ITEM_TIER, VanillaRegistryLoader.itemTier());
+        this.naming(MinecraftRegistryTypes.ARMOR_MATERIAL, materials.keySet().toArray(new ArmorMaterial[]{}), materials);
+        this.holder.createRegistry(MinecraftRegistryTypes.ITEM_TIER, VanillaRegistryLoader.itemTier());
         this.holder.createRegistry(RegistryTypes.FEATURE_TYPE, VanillaRegistryLoader.featureType());
         this.holder.createRegistry(RegistryTypes.CARVER_TYPE, VanillaRegistryLoader.carverType());
         this.holder.createRegistry(RegistryTypes.PLACEMENT_MODIFIER, VanillaRegistryLoader.placementModifierType());
@@ -190,83 +191,83 @@ public final class VanillaRegistryLoader {
     }
 
     private void loadEnumRegistries() {
-        this.automaticName(RegistryTypes.ATTACHMENT_SURFACE, AttachFace.values());
-        this.automaticName(RegistryTypes.BAMBOO_LEAVES_TYPE, BambooLeaves.values());
-        this.automaticName(RegistryTypes.BELL_ATTACHMENT_TYPE, BellAttachType.values());
+        this.automaticName(MinecraftRegistryTypes.ATTACHMENT_SURFACE, AttachFace.values());
+        this.automaticName(MinecraftRegistryTypes.BAMBOO_LEAVES_TYPE, BambooLeaves.values());
+        this.automaticName(MinecraftRegistryTypes.BELL_ATTACHMENT_TYPE, BellAttachType.values());
         this.manualName(RegistryTypes.ATTRIBUTE_OPERATION, AttributeModifier.Operation.values(), map -> {
             // names come from net.minecraft.world.level.storage.loot.functions.SetAttributesFunction.Modifier#operationFromString
             map.put(AttributeModifier.Operation.ADD_VALUE, "addition");
             map.put(AttributeModifier.Operation.ADD_MULTIPLIED_BASE, "multiply_base");
             map.put(AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, "multiply_total");
         });
-        this.automaticName(RegistryTypes.CHEST_ATTACHMENT_TYPE, ChestType.values());
+        this.automaticName(MinecraftRegistryTypes.CHEST_ATTACHMENT_TYPE, ChestType.values());
         this.automaticName(RegistryTypes.COLLISION_RULE, Team.CollisionRule.values());
-        this.automaticName(RegistryTypes.COMPARATOR_MODE, ComparatorMode.values());
+        this.automaticName(MinecraftRegistryTypes.COMPARATOR_MODE, ComparatorMode.values());
         this.automaticName(RegistryTypes.DIFFICULTY, Difficulty.values());
         this.automaticName(RegistryTypes.DYE_COLOR, DyeColor.values());
-        this.automaticName(RegistryTypes.DOOR_HINGE, DoorHingeSide.values());
-        this.automaticName(RegistryTypes.DRIPSTONE_SEGMENT, SpeleothemThickness.values());
+        this.automaticName(MinecraftRegistryTypes.DOOR_HINGE, DoorHingeSide.values());
+        this.automaticName(MinecraftRegistryTypes.DRIPSTONE_SEGMENT, SpeleothemThickness.values());
         this.automaticName(RegistryTypes.EQUIPMENT_CONDITION, EquipmentSlotGroup.values());
         this.automaticName(RegistryTypes.EQUIPMENT_GROUP, EquipmentSlot.Type.values());
         this.automaticName(RegistryTypes.EQUIPMENT_TYPE, EquipmentSlot.values());
-        this.automaticName(RegistryTypes.FOX_TYPE, Fox.Variant.values());
+        this.automaticName(MinecraftRegistryTypes.FOX_TYPE, Fox.Variant.values());
         this.automaticName(RegistryTypes.GAME_MODE, GameType.values());
         this.automaticName(RegistryTypes.HAND_PREFERENCE, HumanoidArm.values());
         this.automaticName(RegistryTypes.HAND_TYPE, InteractionHand.values());
         this.automaticName(RegistryTypes.INSTRUMENT_TYPE, NoteBlockInstrument.values());
         this.automaticName(RegistryTypes.ITEM_RARITY, Rarity.values());
-        this.automaticName(RegistryTypes.JIGSAW_BLOCK_ORIENTATION, FrontAndTop.values());
-        this.automaticName(RegistryTypes.MOOSHROOM_TYPE, MushroomCow.Variant.values());
+        this.automaticName(MinecraftRegistryTypes.JIGSAW_BLOCK_ORIENTATION, FrontAndTop.values());
+        this.automaticName(MinecraftRegistryTypes.MOOSHROOM_TYPE, MushroomCow.Variant.values());
         this.automaticName(RegistryTypes.OBJECTIVE_DISPLAY_MODE, ObjectiveCriteria.RenderType.values());
-        this.automaticName(RegistryTypes.PANDA_GENE, Panda.Gene.values());
-        this.automaticName(RegistryTypes.PHANTOM_PHASE, Phantom.AttackPhase.values());
-        this.automaticName(RegistryTypes.PICKUP_RULE, AbstractArrow.Pickup.values());
+        this.automaticName(MinecraftRegistryTypes.PANDA_GENE, Panda.Gene.values());
+        this.automaticName(MinecraftRegistryTypes.PHANTOM_PHASE, Phantom.AttackPhase.values());
+        this.automaticName(MinecraftRegistryTypes.PICKUP_RULE, AbstractArrow.Pickup.values());
         this.automaticName(RegistryTypes.MIRROR, Mirror.values());
         this.automaticName(RegistryTypes.CHAT_VISIBILITY, ChatVisiblity.values());
-        this.automaticName(RegistryTypes.PISTON_TYPE, PistonType.values());
-        this.automaticName(RegistryTypes.PORTION_TYPE, Half.values());
-        this.automaticName(RegistryTypes.POTENT_SULFUR_STATE, PotentSulfurState.values());
+        this.automaticName(MinecraftRegistryTypes.PISTON_TYPE, PistonType.values());
+        this.automaticName(MinecraftRegistryTypes.PORTION_TYPE, Half.values());
+        this.automaticName(MinecraftRegistryTypes.POTENT_SULFUR_STATE, PotentSulfurState.values());
         this.automaticName(RegistryTypes.RAID_STATUS, Raid.RaidStatus.values());
         this.automaticName(RegistryTypes.ROTATION, Rotation.values());
-        this.automaticName(RegistryTypes.RAIL_DIRECTION, RailShape.values());
-        this.automaticName(RegistryTypes.SCULK_SENSOR_STATE, SculkSensorPhase.values());
-        this.automaticName(RegistryTypes.SLAB_PORTION, SlabType.values());
-        this.automaticName(RegistryTypes.SPELL_TYPE, SpellcasterIllager.IllagerSpell.values());
-        this.automaticName(RegistryTypes.STAIR_SHAPE, StairsShape.values());
-        this.automaticName(RegistryTypes.STRUCTURE_MODE, StructureMode.values());
-        this.automaticName(RegistryTypes.TILT, Tilt.values());
+        this.automaticName(MinecraftRegistryTypes.RAIL_DIRECTION, RailShape.values());
+        this.automaticName(MinecraftRegistryTypes.SCULK_SENSOR_STATE, SculkSensorPhase.values());
+        this.automaticName(MinecraftRegistryTypes.SLAB_PORTION, SlabType.values());
+        this.automaticName(MinecraftRegistryTypes.SPELL_TYPE, SpellcasterIllager.IllagerSpell.values());
+        this.automaticName(MinecraftRegistryTypes.STAIR_SHAPE, StairsShape.values());
+        this.automaticName(MinecraftRegistryTypes.STRUCTURE_MODE, StructureMode.values());
+        this.automaticName(MinecraftRegistryTypes.TILT, Tilt.values());
         this.automaticName(RegistryTypes.TASK_PRIORITY, TickPriority.values());
         this.automaticName(RegistryTypes.VISIBILITY, Team.Visibility.values());
-        this.automaticName(RegistryTypes.WIRE_ATTACHMENT_TYPE, RedstoneSide.values());
+        this.automaticName(MinecraftRegistryTypes.WIRE_ATTACHMENT_TYPE, RedstoneSide.values());
         this.automaticName(RegistryTypes.ADVANCEMENT_TYPE, AdvancementType.values());
-        this.automaticName(RegistryTypes.TROPICAL_FISH_SHAPE, TropicalFish.Pattern.values());
-        this.automaticName(RegistryTypes.SALMON_SIZE, Salmon.Variant.values());
+        this.automaticName(MinecraftRegistryTypes.TROPICAL_FISH_SHAPE, TropicalFish.Pattern.values());
+        this.automaticName(MinecraftRegistryTypes.SALMON_SIZE, Salmon.Variant.values());
         this.automaticName(RegistryTypes.HEIGHT_TYPE, Heightmap.Types.values());
         this.automaticName(RegistryTypes.ENTITY_CATEGORY, MobCategory.values());
-        this.automaticName(RegistryTypes.WALL_CONNECTION_STATE, WallSide.values());
+        this.automaticName(MinecraftRegistryTypes.WALL_CONNECTION_STATE, WallSide.values());
         this.automaticName(RegistryTypes.GRASS_COLOR_MODIFIER, BiomeSpecialEffects.GrassColorModifier.values());
         this.automaticName(RegistryTypes.PRECIPITATION, Biome.Precipitation.values());
         this.automaticName(RegistryTypes.TEMPERATURE_MODIFIER, Biome.TemperatureModifier.values());
         this.automaticName(RegistryTypes.DECORATION_STEP, GenerationStep.Decoration.values());
-        this.automaticName(RegistryTypes.PARROT_TYPE, Parrot.Variant.values());
-        this.automaticName(RegistryTypes.RABBIT_TYPE, Rabbit.Variant.values());
-        this.automaticName(RegistryTypes.LLAMA_TYPE, Llama.Variant.values());
-        this.automaticName(RegistryTypes.HORSE_COLOR, Variant.values());
-        this.automaticName(RegistryTypes.HORSE_STYLE, Markings.values());
+        this.automaticName(MinecraftRegistryTypes.PARROT_TYPE, Parrot.Variant.values());
+        this.automaticName(MinecraftRegistryTypes.RABBIT_TYPE, Rabbit.Variant.values());
+        this.automaticName(MinecraftRegistryTypes.LLAMA_TYPE, Llama.Variant.values());
+        this.automaticName(MinecraftRegistryTypes.HORSE_COLOR, Variant.values());
+        this.automaticName(MinecraftRegistryTypes.HORSE_STYLE, Markings.values());
         this.automaticName(RegistryTypes.DAMAGE_SCALING, DamageScaling.values());
         this.automaticName(RegistryTypes.DAMAGE_EFFECT, DamageEffects.values());
-        this.automaticName(RegistryTypes.ITEM_DISPLAY_TYPE, ItemDisplayContext.values());
-        this.automaticName(RegistryTypes.BILLBOARD_TYPE, Display.BillboardConstraints.values());
-        this.automaticName(RegistryTypes.TEXT_ALIGNMENT, Display.TextDisplay.Align.values());
-        this.automaticName(RegistryTypes.TEST_BLOCK_MODE, TestBlockMode.values());
+        this.automaticName(MinecraftRegistryTypes.ITEM_DISPLAY_TYPE, ItemDisplayContext.values());
+        this.automaticName(MinecraftRegistryTypes.BILLBOARD_TYPE, Display.BillboardConstraints.values());
+        this.automaticName(MinecraftRegistryTypes.TEXT_ALIGNMENT, Display.TextDisplay.Align.values());
+        this.automaticName(MinecraftRegistryTypes.TEST_BLOCK_MODE, TestBlockMode.values());
         this.automaticName(RegistryTypes.LIGHT_TYPE, LightLayer.values());
         this.automaticName(RegistryTypes.DISPLAY_SLOT, DisplaySlot.values());
-        this.automaticName(RegistryTypes.PUSH_REACTION, PushReaction.values());
-        this.automaticName(RegistryTypes.TRIAL_SPAWNER_STATE, TrialSpawnerState.values());
-        this.automaticName(RegistryTypes.VAULT_STATE, VaultState.values());
+        this.automaticName(MinecraftRegistryTypes.PUSH_REACTION, PushReaction.values());
+        this.automaticName(MinecraftRegistryTypes.TRIAL_SPAWNER_STATE, TrialSpawnerState.values());
+        this.automaticName(MinecraftRegistryTypes.VAULT_STATE, VaultState.values());
         this.automaticName(RegistryTypes.EXPLOSION_BLOCK_INTERACTION, Explosion.BlockInteraction.values());
-        this.automaticName(RegistryTypes.CREAKING_HEART_STATES, CreakingHeartState.values());
-        this.automaticName(RegistryTypes.AXOLOTL_VARIANT, Axolotl.Variant.values());
+        this.automaticName(MinecraftRegistryTypes.CREAKING_HEART_STATES, CreakingHeartState.values());
+        this.automaticName(MinecraftRegistryTypes.AXOLOTL_VARIANT, Axolotl.Variant.values());
     }
 
     private static RegistryLoader<Criterion> criterion() {

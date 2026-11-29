@@ -24,9 +24,10 @@
  */
 package org.spongepowered.common.mixin.api.minecraft.world.entity;
 
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.entity.AreaEffectCloud;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.AreaEffectCloud;
 import org.spongepowered.asm.mixin.Mixin;
 
 import java.util.Set;
@@ -39,17 +40,17 @@ public abstract class AreaEffectCloudMixin_API extends EntityMixin_API implement
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.COLOR).asImmutable());
-        values.add(this.requireValue(Keys.DURATION).asImmutable());
-        values.add(this.requireValue(Keys.DURATION_ON_USE).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.COLOR).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.DURATION).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.DURATION_ON_USE).asImmutable());
         // TODO MissingImplementationException
-        // values.add(this.requireValue(Keys.PARTICLE_EFFECT).asImmutable());
+        // values.add(this.requireValue(MinecraftKeys.PARTICLE_EFFECT).asImmutable());
         values.add(this.requireValue(Keys.POTION_EFFECTS).asImmutable());
-        values.add(this.requireValue(Keys.RADIUS).asImmutable());
-        values.add(this.requireValue(Keys.RADIUS_ON_USE).asImmutable());
-        values.add(this.requireValue(Keys.RADIUS_PER_TICK).asImmutable());
-        values.add(this.requireValue(Keys.REAPPLICATION_DELAY).asImmutable());
-        values.add(this.requireValue(Keys.WAIT_TIME).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.RADIUS).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.RADIUS_ON_USE).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.RADIUS_PER_TICK).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.REAPPLICATION_DELAY).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.WAIT_TIME).asImmutable());
 
         return values;
     }

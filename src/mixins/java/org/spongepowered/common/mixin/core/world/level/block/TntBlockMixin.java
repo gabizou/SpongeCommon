@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.world.level.block;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -33,15 +35,14 @@ import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.TntBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import org.spongepowered.api.content.event.cause.entity.damage.DamageTypes;
 import org.spongepowered.api.entity.living.Living;
 import org.spongepowered.api.event.CauseStackManager;
 import org.spongepowered.api.event.EventContextKeys;
-import org.spongepowered.api.event.cause.entity.damage.DamageTypes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
@@ -104,29 +105,29 @@ public abstract class TntBlockMixin extends BlockMixin {
 
     }
 
-    @Redirect(method = "onPlace", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;removeBlock(Lnet/minecraft/core/BlockPos;Z)Z"))
-    private boolean impl$removePostSetAir(final Level world, final BlockPos pos, final boolean isMoving) {
+    @WrapOperation(method = "onPlace", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;removeBlock(Lnet/minecraft/core/BlockPos;Z)Z"))
+    private boolean impl$removePostSetAir(final Level world, final BlockPos pos, final boolean isMoving, final Operation<Boolean> original) {
         // Called when TNT is placed next to a charge
         return this.impl$onRemove(world, pos, isMoving);
     }
 
-    @Redirect(method = "neighborChanged", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;removeBlock(Lnet/minecraft/core/BlockPos;Z)Z"))
-    private boolean impl$removeNeighbor(final Level world, final BlockPos pos, final boolean isMoving) {
+    @WrapOperation(method = "neighborChanged", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;removeBlock(Lnet/minecraft/core/BlockPos;Z)Z"))
+    private boolean impl$removeNeighbor(final Level world, final BlockPos pos, final boolean isMoving, final Operation<Boolean> original) {
         // Called when TNT receives charge
         return this.impl$onRemove(world, pos, isMoving);
     }
 
-    @Redirect(method = "useItemOn", at = @At(value = "INVOKE",
+    @WrapOperation(method = "useItemOn", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/level/Level;setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;I)Z"))
-    private boolean impl$removeActivated(final Level world, final BlockPos pos, final BlockState state, final int flag) {
+    private boolean impl$removeActivated(final Level world, final BlockPos pos, final BlockState state, final int flag, final Operation<Boolean> original) {
         // Called when player manually ignites TNT
-        final boolean removed = !this.impl$primeCancelled && world.setBlock(pos, state, flag);
+        final boolean removed = !this.impl$primeCancelled && original.call(world, pos, state, flag);
         this.impl$primeCancelled = false;
         return removed;
     }
 
-    @Redirect(method = "onProjectileHit", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;removeBlock(Lnet/minecraft/core/BlockPos;Z)Z"))
-    private boolean impl$removeonCollide(final Level world, final BlockPos pos, final boolean isMoving) {
+    @WrapOperation(method = "onProjectileHit", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;removeBlock(Lnet/minecraft/core/BlockPos;Z)Z"))
+    private boolean impl$removeonCollide(final Level world, final BlockPos pos, final boolean isMoving, final Operation<Boolean> original) {
         // Called when the TNT is hit with a flaming arrow
         return this.impl$onRemove(world, pos, isMoving);
     }

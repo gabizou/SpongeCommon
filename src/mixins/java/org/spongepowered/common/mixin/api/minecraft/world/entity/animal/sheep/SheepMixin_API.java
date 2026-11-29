@@ -24,9 +24,9 @@
  */
 package org.spongepowered.common.mixin.api.minecraft.world.entity.animal.sheep;
 
-import org.spongepowered.api.data.Keys;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.entity.living.animal.Sheep;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.animal.Sheep;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.animal.AnimalMixin_API;
 
@@ -39,8 +39,8 @@ public abstract class SheepMixin_API extends AnimalMixin_API implements Sheep {
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.DYE_COLOR).asImmutable());
-        values.add(this.requireValue(Keys.IS_SHEARED).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.DYE_COLOR).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.IS_SHEARED).asImmutable());
 
         return values;
     }

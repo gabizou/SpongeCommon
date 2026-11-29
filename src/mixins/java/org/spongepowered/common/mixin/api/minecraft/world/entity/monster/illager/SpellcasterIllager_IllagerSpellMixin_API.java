@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.monster.illager;
 
 import net.minecraft.world.entity.monster.illager.SpellcasterIllager;
-import org.spongepowered.api.data.type.SpellType;
+import org.spongepowered.api.content.data.type.SpellType;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(SpellcasterIllager.IllagerSpell.class)

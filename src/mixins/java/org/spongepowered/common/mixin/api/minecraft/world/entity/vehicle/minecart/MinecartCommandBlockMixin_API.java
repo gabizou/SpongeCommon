@@ -26,9 +26,9 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.vehicle.mineca
 
 import net.minecraft.world.entity.vehicle.minecart.MinecartCommandBlock;
 import net.minecraft.world.level.BaseCommandBlock;
-import org.spongepowered.api.data.Keys;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.entity.vehicle.minecart.CommandBlockMinecart;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.vehicle.minecart.CommandBlockMinecart;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
@@ -50,11 +50,11 @@ public abstract class MinecartCommandBlockMixin_API extends AbstractMinecartMixi
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.COMMAND).asImmutable());
-        values.add(this.requireValue(Keys.SUCCESS_COUNT).asImmutable());
-        values.add(this.requireValue(Keys.TRACKS_OUTPUT).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.COMMAND).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.SUCCESS_COUNT).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.TRACKS_OUTPUT).asImmutable());
 
-        this.getValue(Keys.LAST_COMMAND_OUTPUT).map(Value::asImmutable).ifPresent(values::add);
+        this.getValue(MinecraftKeys.LAST_COMMAND_OUTPUT).map(Value::asImmutable).ifPresent(values::add);
 
         return values;
     }

@@ -28,8 +28,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DirectionalBlock;
 import net.minecraft.world.level.block.piston.PistonBaseBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.PistonTypes;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.data.type.PistonTypes;
 import org.spongepowered.common.accessor.world.level.block.piston.PistonBaseBlockAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 
@@ -42,11 +42,11 @@ public final class PistonData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.IS_EXTENDED)
+                    .create(MinecraftKeys.IS_EXTENDED)
                         .get(h -> h.getValue(PistonBaseBlock.EXTENDED))
                         .set((h, v) -> h.setValue(PistonBaseBlock.EXTENDED, v))
                         .supports(h -> h.getBlock() instanceof PistonBaseBlock)
-                    .create(Keys.PISTON_TYPE)
+                    .create(MinecraftKeys.PISTON_TYPE)
                         .get(h -> ((PistonBaseBlockAccessor) h.getBlock()).accessor$isSticky() ? PistonTypes.STICKY.get() : PistonTypes.NORMAL.get())
                         .set((h, v) -> {
                             if (v == PistonTypes.NORMAL.get()) {

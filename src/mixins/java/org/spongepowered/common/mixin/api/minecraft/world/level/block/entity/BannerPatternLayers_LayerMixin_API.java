@@ -29,10 +29,11 @@ import net.minecraft.world.level.block.entity.BannerPattern;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.data.meta.BannerPatternLayer;
+import org.spongepowered.api.content.data.meta.BannerPatternLayer;
+import org.spongepowered.api.content.data.type.BannerPatternShape;
+import org.spongepowered.api.content.registry.MinecraftRegistryTypes;
 import org.spongepowered.api.data.persistence.DataContainer;
 import org.spongepowered.api.data.persistence.Queries;
-import org.spongepowered.api.data.type.BannerPatternShape;
 import org.spongepowered.api.data.type.DyeColor;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.asm.mixin.Final;
@@ -64,7 +65,7 @@ public abstract class BannerPatternLayers_LayerMixin_API implements BannerPatter
 
     @Override
     public DataContainer toContainer() {
-        final ResourceKey idKey = Sponge.game().registry(RegistryTypes.BANNER_PATTERN_SHAPE).valueKey(this.shape());
+        final ResourceKey idKey = Sponge.game().registry(MinecraftRegistryTypes.BANNER_PATTERN_SHAPE).valueKey(this.shape());
         final ResourceKey colorKey = Sponge.game().registry(RegistryTypes.DYE_COLOR).valueKey(this.color());
         return DataContainer.createNew()
                 .set(Queries.CONTENT_VERSION, this.contentVersion())

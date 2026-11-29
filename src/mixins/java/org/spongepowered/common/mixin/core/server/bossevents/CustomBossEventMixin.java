@@ -24,21 +24,22 @@
  */
 package org.spongepowered.common.mixin.core.server.bossevents;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.server.bossevents.CustomBossEvent;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.mixin.core.server.level.ServerBossEventMixin;
 
 @Mixin(CustomBossEvent.class)
 public abstract class CustomBossEventMixin extends ServerBossEventMixin {
     @Shadow private int max;
 
-    @Redirect(method = {"value"},
+    @WrapOperation(method = {"value"},
         at = @At(value = "FIELD", target = "Lnet/minecraft/server/bossevents/CustomBossEvent;value:I", opcode = Opcodes.GETFIELD))
-    private int impl$valueRead(final CustomBossEvent $this) {
+    private int impl$valueRead(final CustomBossEvent $this, final Operation<Integer> original) {
         return (int) (this.bridge$asAdventure().progress() * this.max);
     }
 }

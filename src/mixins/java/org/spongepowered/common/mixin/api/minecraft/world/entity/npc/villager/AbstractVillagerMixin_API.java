@@ -25,9 +25,9 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.npc.villager;
 
 import net.minecraft.world.entity.npc.villager.AbstractVillager;
+import org.spongepowered.api.content.entity.living.trader.VillagerLike;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.trader.VillagerLike;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.AgeableMobMixin_API;
 

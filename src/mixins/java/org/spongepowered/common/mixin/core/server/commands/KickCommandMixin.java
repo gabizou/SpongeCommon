@@ -24,12 +24,13 @@
  */
 package org.spongepowered.common.mixin.core.server.commands;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.commands.KickCommand;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.adventure.SpongeAdventure;
 import org.spongepowered.common.bridge.server.level.ServerPlayerBridge;
 
@@ -37,9 +38,9 @@ import org.spongepowered.common.bridge.server.level.ServerPlayerBridge;
 public abstract class KickCommandMixin {
 
     // Multi-target, any disconnection in the command should have an event associated with it.
-    @Redirect(method = "kickPlayers", at =
+    @WrapOperation(method = "kickPlayers", at =
         @At(value = "INVOKE", target = "Lnet/minecraft/server/network/ServerGamePacketListenerImpl;disconnect(Lnet/minecraft/network/chat/Component;)V"))
-    private static void impl$fireEventOnDisconnect(final ServerGamePacketListenerImpl netHandlerPlayServer, final Component textComponent) {
+    private static void impl$fireEventOnDisconnect(final ServerGamePacketListenerImpl netHandlerPlayServer, final Component textComponent, final Operation<Void> original) {
         ((ServerPlayerBridge) netHandlerPlayServer.player).bridge$kick(SpongeAdventure.asAdventure(textComponent));
     }
 

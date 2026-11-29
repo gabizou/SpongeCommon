@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.commands.arguments.selector;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.brigadier.StringReader;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.arguments.selector.EntitySelectorParser;
@@ -37,7 +39,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.common.accessor.commands.arguments.selector.options.EntitySelectorOptionsAccessor;
 import org.spongepowered.common.accessor.commands.arguments.selector.options.EntitySelectorOptions_OptionAccessor;
@@ -95,14 +96,14 @@ public abstract class EntitySelectorParserMixin implements EntitySelectorParserB
     }
 
     // This intended to redirect ALL accesses.
-    @Redirect(method = "parseSelector",
+    @WrapOperation(method = "parseSelector",
             at = @At(value = "FIELD", opcode = Opcodes.GETFIELD,
                     target = "Lnet/minecraft/commands/arguments/selector/EntitySelectorParser;reader:Lcom/mojang/brigadier/StringReader;"))
-    private StringReader impl$redirectParseSelectorReaderAccesses(final EntitySelectorParser entitySelectorParser) {
+    private StringReader impl$redirectParseSelectorReaderAccesses(final EntitySelectorParser entitySelectorParser, final Operation<StringReader> original) {
         if (this.impl$readerOverride != null) {
             return this.impl$readerOverride;
         }
-        return this.reader;
+        return original.call(entitySelectorParser);
     }
 
     @Inject(method = "allowSelectors(Ljava/lang/Object;)Z", at = @At("HEAD"), cancellable = true)

@@ -34,10 +34,10 @@ import net.minecraft.world.item.component.BrewingFuel;
 import net.minecraft.world.level.block.entity.BrewingStandBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.block.entity.carrier.BrewingStand;
+import org.spongepowered.api.content.block.entity.carrier.BrewingStand;
+import org.spongepowered.api.content.event.SpongeContentEventFactory;
+import org.spongepowered.api.content.event.block.entity.BrewingEvent;
 import org.spongepowered.api.event.Cause;
-import org.spongepowered.api.event.SpongeEventFactory;
-import org.spongepowered.api.event.block.entity.BrewingEvent;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
 import org.spongepowered.api.item.inventory.Slot;
 import org.spongepowered.api.item.inventory.transaction.SlotTransaction;
@@ -89,7 +89,7 @@ public class BrewingStandBlockEntityMixin {
         );
         final ItemStackSnapshot ingredientStack = ItemStackUtil.snapshotOf(((BrewingStandBlockEntityMixin) (Object) entity).items.get(3));
         final BrewingEvent.ConsumeFuel
-                event = SpongeEventFactory.createBrewingEventConsumeFuel(currentCause, (BrewingStand) entity, ingredientStack, Collections.singletonList(fuelTransaction));
+                event = SpongeContentEventFactory.createBrewingEventConsumeFuel(currentCause, (BrewingStand) entity, ingredientStack, Collections.singletonList(fuelTransaction));
         if (Sponge.eventManager().post(event)) {
             fuelStack.grow(1);
             ((BrewingStandBlockEntityMixin) (Object) entity).fuel = 0;
@@ -136,18 +136,18 @@ public class BrewingStandBlockEntityMixin {
                         ItemStackUtil.snapshotOf(replace)
                     ));
                 }
-                final BrewingEvent.Finish event = SpongeEventFactory.createBrewingEventFinish(currentCause, (BrewingStand) entity, ItemStackUtil.snapshotOf(ingredientStack), Collections.unmodifiableList(transactions));
+                final BrewingEvent.Finish event = SpongeContentEventFactory.createBrewingEventFinish(currentCause, (BrewingStand) entity, ItemStackUtil.snapshotOf(ingredientStack), Collections.unmodifiableList(transactions));
                 Sponge.eventManager().post(event);
                 for (final SlotTransaction transaction : transactions) {
                     transaction.custom().ifPresent(item ->
                         mixinSelf.items.set(((SlotAdapter) transaction.slot()).getOrdinal(), ItemStackUtil.fromSnapshotToNative(item)));
                 }
             } else if (!isBrewable || mixinSelf.ingredient != ingredientStack.getItem()) {
-                final BrewingEvent.Interrupt event = SpongeEventFactory.createBrewingEventInterrupt(currentCause, (BrewingStand) entity, ItemStackUtil.snapshotOf(ingredientStack));
+                final BrewingEvent.Interrupt event = SpongeContentEventFactory.createBrewingEventInterrupt(currentCause, (BrewingStand) entity, ItemStackUtil.snapshotOf(ingredientStack));
                 Sponge.eventManager().post(event);
             }
         } else if (isBrewable && mixinSelf.fuel > 0) {
-            final BrewingEvent.Start event = SpongeEventFactory.createBrewingEventStart(currentCause, (BrewingStand) entity, ItemStackUtil.snapshotOf(ingredientStack));
+            final BrewingEvent.Start event = SpongeContentEventFactory.createBrewingEventStart(currentCause, (BrewingStand) entity, ItemStackUtil.snapshotOf(ingredientStack));
             if (Sponge.eventManager().post(event)) {
                 mixinSelf.brewTime = 0;
                 mixinSelf.ingredient = Items.AIR;
@@ -164,7 +164,7 @@ public class BrewingStandBlockEntityMixin {
         if (((BrewingStandBlockEntityMixin) (Object) entity).brewTime != 0 && isBrewable &&
                 ((BrewingStandBlockEntityMixin) (Object) entity).ingredient == ingredientStack.getItem()) {
             final Cause currentCause = PhaseTracker.getInstance().currentCause();
-            final BrewingEvent.Tick event = SpongeEventFactory.createBrewingEventTick(currentCause, (BrewingStand) entity, ItemStackUtil.snapshotOf(ingredientStack));
+            final BrewingEvent.Tick event = SpongeContentEventFactory.createBrewingEventTick(currentCause, (BrewingStand) entity, ItemStackUtil.snapshotOf(ingredientStack));
             if (Sponge.eventManager().post(event)) {
                 ((BrewingStandBlockEntityMixin) (Object) entity).brewTime++;
             }

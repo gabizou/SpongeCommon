@@ -24,24 +24,26 @@
  */
 package org.spongepowered.test.entity;
 
+import org.spongepowered.api.content.data.MinecraftKeys;
+
 import com.google.inject.Inject;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
-import org.spongepowered.api.block.BlockTypes;
+import org.spongepowered.api.content.block.BlockTypes;
 import org.spongepowered.api.command.Command;
 import org.spongepowered.api.command.Command.Parameterized;
 import org.spongepowered.api.command.CommandResult;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.entity.Entity;
 import org.spongepowered.api.entity.EntityType;
-import org.spongepowered.api.entity.EntityTypes;
-import org.spongepowered.api.entity.display.BillboardTypes;
-import org.spongepowered.api.entity.display.DisplayEntity;
-import org.spongepowered.api.entity.display.TextAlignments;
+import org.spongepowered.api.content.entity.EntityTypes;
+import org.spongepowered.api.content.entity.display.BillboardTypes;
+import org.spongepowered.api.content.entity.display.DisplayEntity;
+import org.spongepowered.api.content.entity.display.TextAlignments;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.event.Listener;
 import org.spongepowered.api.event.lifecycle.RegisterCommandEvent;
-import org.spongepowered.api.item.ItemTypes;
+import org.spongepowered.api.content.item.ItemTypes;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.api.registry.DefaultedRegistryReference;
 import org.spongepowered.api.util.Color;
@@ -87,45 +89,45 @@ public class DisplayEntityTest {
                         final int col8 = 7;
                         var textDisplay = spawnEntity(player.world(), EntityTypes.TEXT_DISPLAY, centerPos, forwardDir, -4, -1);
                         textDisplay.offer(Keys.DISPLAY_NAME, Component.text("DisplayEntityTest").color(NamedTextColor.GOLD));
-                        textDisplay.offer(Keys.SEE_THROUGH_BLOCKS, true);
-                        textDisplay.offer(Keys.TEXT_BACKGROUND_COLOR, Color.CYAN);
+                        textDisplay.offer(MinecraftKeys.SEE_THROUGH_BLOCKS, true);
+                        textDisplay.offer(MinecraftKeys.TEXT_BACKGROUND_COLOR, Color.CYAN);
                         textDisplay.offer(Keys.TEXT_BACKGROUND_OPACITY, (byte) 255);
 
                         textDisplay = spawnEntity(player.world(), EntityTypes.TEXT_DISPLAY, centerPos, forwardDir, col0, 0);
                         textDisplay.offer(Keys.DISPLAY_NAME, Component.text("Fixed"));
-                        textDisplay.offer(Keys.BILLBOARD_TYPE, BillboardTypes.FIXED.get());
+                        textDisplay.offer(MinecraftKeys.BILLBOARD_TYPE, BillboardTypes.FIXED.get());
                         textDisplay.offer(Keys.TEXT_BACKGROUND_OPACITY, (byte) 0);
 
                         var itemDisplay = spawnEntity(player.world(), EntityTypes.ITEM_DISPLAY, centerPos, forwardDir, col2, 0);
                         itemDisplay.offer(Keys.ITEM_STACK_SNAPSHOT, ItemStack.of(ItemTypes.NETHERITE_INGOT).asImmutable());
-                        itemDisplay.offer(Keys.BILLBOARD_TYPE, BillboardTypes.FIXED.get());
+                        itemDisplay.offer(MinecraftKeys.BILLBOARD_TYPE, BillboardTypes.FIXED.get());
 
                         textDisplay = spawnEntity(player.world(), EntityTypes.TEXT_DISPLAY, centerPos, forwardDir, col1, 0);
                         textDisplay.offer(Keys.DISPLAY_NAME, Component.text("default\nlight"));
-                        textDisplay.offer(Keys.TEXT_ALIGNMENT, TextAlignments.RIGHT.get());
+                        textDisplay.offer(MinecraftKeys.TEXT_ALIGNMENT, TextAlignments.RIGHT.get());
 
                         textDisplay = spawnEntity(player.world(), EntityTypes.TEXT_DISPLAY, centerPos, forwardDir, col0, 1);
                         textDisplay.offer(Keys.DISPLAY_NAME, Component.text("Center"));
-                        textDisplay.offer(Keys.BILLBOARD_TYPE, BillboardTypes.CENTER.get());
+                        textDisplay.offer(MinecraftKeys.BILLBOARD_TYPE, BillboardTypes.CENTER.get());
 
                         itemDisplay = spawnEntity(player.world(), EntityTypes.ITEM_DISPLAY, centerPos, forwardDir, col2, 1);
                         itemDisplay.offer(Keys.ITEM_STACK_SNAPSHOT, ItemStack.of(ItemTypes.DIAMOND).asImmutable());
-                        itemDisplay.offer(Keys.BLOCK_LIGHT, 15);
-                        itemDisplay.offer(Keys.SKY_LIGHT, 15);
-                        itemDisplay.offer(Keys.BILLBOARD_TYPE, BillboardTypes.CENTER.get());
+                        itemDisplay.offer(MinecraftKeys.BLOCK_LIGHT, 15);
+                        itemDisplay.offer(MinecraftKeys.SKY_LIGHT, 15);
+                        itemDisplay.offer(MinecraftKeys.BILLBOARD_TYPE, BillboardTypes.CENTER.get());
 
                         textDisplay = spawnEntity(player.world(), EntityTypes.TEXT_DISPLAY, centerPos, forwardDir, col1, 1);
                         textDisplay.offer(Keys.DISPLAY_NAME, Component.text("Full\nlight"));
 
                         textDisplay = spawnEntity(player.world(), EntityTypes.TEXT_DISPLAY, centerPos, forwardDir, col0, 2);
                         textDisplay.offer(Keys.DISPLAY_NAME, Component.text("Horizontal"));
-                        textDisplay.offer(Keys.BILLBOARD_TYPE, BillboardTypes.HORIZONTAL.get());
+                        textDisplay.offer(MinecraftKeys.BILLBOARD_TYPE, BillboardTypes.HORIZONTAL.get());
 
                         itemDisplay = spawnEntity(player.world(), EntityTypes.ITEM_DISPLAY, centerPos, forwardDir, col2, 2);
                         itemDisplay.offer(Keys.ITEM_STACK_SNAPSHOT, ItemStack.of(ItemTypes.IRON_INGOT).asImmutable());
-                        itemDisplay.offer(Keys.BLOCK_LIGHT, 15);
-                        itemDisplay.offer(Keys.SKY_LIGHT, 0);
-                        itemDisplay.offer(Keys.BILLBOARD_TYPE, BillboardTypes.HORIZONTAL.get());
+                        itemDisplay.offer(MinecraftKeys.BLOCK_LIGHT, 15);
+                        itemDisplay.offer(MinecraftKeys.SKY_LIGHT, 0);
+                        itemDisplay.offer(MinecraftKeys.BILLBOARD_TYPE, BillboardTypes.HORIZONTAL.get());
 
                         textDisplay = spawnEntity(player.world(), EntityTypes.TEXT_DISPLAY, centerPos, forwardDir, col1, 2);
                         textDisplay.offer(Keys.DISPLAY_NAME, Component.text("block\nlight"));
@@ -133,13 +135,13 @@ public class DisplayEntityTest {
 
                         textDisplay = spawnEntity(player.world(), EntityTypes.TEXT_DISPLAY, centerPos, forwardDir, col0, 3);
                         textDisplay.offer(Keys.DISPLAY_NAME, Component.text("Vertical"));
-                        textDisplay.offer(Keys.BILLBOARD_TYPE, BillboardTypes.VERTICAL.get());
+                        textDisplay.offer(MinecraftKeys.BILLBOARD_TYPE, BillboardTypes.VERTICAL.get());
 
                         itemDisplay = spawnEntity(player.world(), EntityTypes.ITEM_DISPLAY, centerPos, forwardDir, col2, 3);
                         itemDisplay.offer(Keys.ITEM_STACK_SNAPSHOT, ItemStack.of(ItemTypes.GOLD_INGOT).asImmutable());
-                        itemDisplay.offer(Keys.BLOCK_LIGHT, 0);
-                        itemDisplay.offer(Keys.SKY_LIGHT, 15);
-                        itemDisplay.offer(Keys.BILLBOARD_TYPE, BillboardTypes.VERTICAL.get());
+                        itemDisplay.offer(MinecraftKeys.BLOCK_LIGHT, 0);
+                        itemDisplay.offer(MinecraftKeys.SKY_LIGHT, 15);
+                        itemDisplay.offer(MinecraftKeys.BILLBOARD_TYPE, BillboardTypes.VERTICAL.get());
 
                         textDisplay = spawnEntity(player.world(), EntityTypes.TEXT_DISPLAY, centerPos, forwardDir, col1, 3);
                         textDisplay.offer(Keys.DISPLAY_NAME, Component.text("sky\nlight"));
@@ -149,40 +151,40 @@ public class DisplayEntityTest {
 
                         itemDisplay = spawnEntity(player.world(), EntityTypes.ITEM_DISPLAY, centerPos, forwardDir, col2, 4);
                         itemDisplay.offer(Keys.ITEM_STACK_SNAPSHOT, ItemStack.of(ItemTypes.EMERALD).asImmutable());
-                        itemDisplay.offer(Keys.VIEW_RANGE, 0.02); // 1 is supposed to be view range for fireballs in vanilla, 0.02 seems to be around a block
+                        itemDisplay.offer(MinecraftKeys.VIEW_RANGE, 0.02); // 1 is supposed to be view range for fireballs in vanilla, 0.02 seems to be around a block
 
 
                         textDisplay = spawnEntity(player.world(), EntityTypes.TEXT_DISPLAY, centerPos, forwardDir, col3, 0);
                         textDisplay.offer(Keys.DISPLAY_NAME, Component.text("Translation"));
-                        textDisplay.offer(Keys.BILLBOARD_TYPE, BillboardTypes.FIXED.get());
+                        textDisplay.offer(MinecraftKeys.BILLBOARD_TYPE, BillboardTypes.FIXED.get());
 
                         var blockDisplay = spawnEntity(player.world(), EntityTypes.BLOCK_DISPLAY, centerPos, forwardDir, col4, 0);
-                        blockDisplay.offer(Keys.BLOCK_STATE, BlockTypes.NETHERITE_BLOCK.get().defaultState());
+                        blockDisplay.offer(MinecraftKeys.BLOCK_STATE, BlockTypes.NETHERITE_BLOCK.get().defaultState());
                         final Vector3d blockCenterOffset = Vector3d.ONE.mul(-0.5);
-                        blockDisplay.offer(Keys.TRANSFORM,
+                        blockDisplay.offer(MinecraftKeys.TRANSFORM,
                                 Transform.of(blockCenterOffset.add(Vector3d.RIGHT.mul(-0.2).add(Vector3d.FORWARD.mul(-0.1)))));
 
                         blockDisplay = spawnEntity(player.world(), EntityTypes.BLOCK_DISPLAY, centerPos, forwardDir, col4, 0);
-                        blockDisplay.offer(Keys.BLOCK_STATE, BlockTypes.NETHERITE_BLOCK.get().defaultState());
-                        blockDisplay.offer(Keys.TRANSFORM, Transform.of(blockCenterOffset));
+                        blockDisplay.offer(MinecraftKeys.BLOCK_STATE, BlockTypes.NETHERITE_BLOCK.get().defaultState());
+                        blockDisplay.offer(MinecraftKeys.TRANSFORM, Transform.of(blockCenterOffset));
 
                         textDisplay = spawnEntity(player.world(), EntityTypes.TEXT_DISPLAY, centerPos, forwardDir, col3, 1);
                         textDisplay.offer(Keys.DISPLAY_NAME, Component.text("& Scale"));
-                        textDisplay.offer(Keys.BILLBOARD_TYPE, BillboardTypes.FIXED.get());
+                        textDisplay.offer(MinecraftKeys.BILLBOARD_TYPE, BillboardTypes.FIXED.get());
 
                         blockDisplay = spawnEntity(player.world(), EntityTypes.BLOCK_DISPLAY, centerPos, forwardDir, col4, 1);
-                        blockDisplay.offer(Keys.BLOCK_STATE, BlockTypes.DIAMOND_BLOCK.get().defaultState());
-                        blockDisplay.offer(Keys.TRANSFORM, Transform.of(blockCenterOffset.mul(0.75)).scale(Vector3d.ONE.mul(0.75)));
+                        blockDisplay.offer(MinecraftKeys.BLOCK_STATE, BlockTypes.DIAMOND_BLOCK.get().defaultState());
+                        blockDisplay.offer(MinecraftKeys.TRANSFORM, Transform.of(blockCenterOffset.mul(0.75)).scale(Vector3d.ONE.mul(0.75)));
 
                         blockDisplay = spawnEntity(player.world(), EntityTypes.BLOCK_DISPLAY, centerPos, forwardDir, col4, 1);
-                        blockDisplay.offer(Keys.BLOCK_STATE, BlockTypes.DIAMOND_BLOCK.get().defaultState());
-                        blockDisplay.offer(Keys.TRANSFORM,
+                        blockDisplay.offer(MinecraftKeys.BLOCK_STATE, BlockTypes.DIAMOND_BLOCK.get().defaultState());
+                        blockDisplay.offer(MinecraftKeys.TRANSFORM,
                                 Transform.of(blockCenterOffset.mul(0.75).add(Vector3d.RIGHT.mul(-0.25)), Vector3d.ZERO,
                                         Vector3d.ONE.mul(0.25)));
 
                         textDisplay = spawnEntity(player.world(), EntityTypes.TEXT_DISPLAY, centerPos, forwardDir, col3, 2);
                         textDisplay.offer(Keys.DISPLAY_NAME, Component.text("& Rotation"));
-                        textDisplay.offer(Keys.BILLBOARD_TYPE, BillboardTypes.FIXED.get());
+                        textDisplay.offer(MinecraftKeys.BILLBOARD_TYPE, BillboardTypes.FIXED.get());
 
 
                         var rotY = Quaterniond.fromAxesAnglesDeg(0, 45, 0);
@@ -190,71 +192,71 @@ public class DisplayEntityTest {
                         var transform = Transform.of(rotatedOffset).rotate(rotY);
 
                         blockDisplay = spawnEntity(player.world(), EntityTypes.BLOCK_DISPLAY, centerPos, forwardDir, col4, 2);
-                        blockDisplay.offer(Keys.BLOCK_STATE, BlockTypes.GREEN_STAINED_GLASS.get().defaultState());
-                        blockDisplay.offer(Keys.TRANSFORM, transform);
+                        blockDisplay.offer(MinecraftKeys.BLOCK_STATE, BlockTypes.GREEN_STAINED_GLASS.get().defaultState());
+                        blockDisplay.offer(MinecraftKeys.TRANSFORM, transform);
 
                         var rotX = Quaterniond.fromAxesAnglesDeg(45, 0, 0);
                         rotatedOffset = rotX.rotate(blockCenterOffset);
                         transform = Transform.of(rotatedOffset).rotate(rotX);
 
                         blockDisplay = spawnEntity(player.world(), EntityTypes.BLOCK_DISPLAY, centerPos, forwardDir, col4, 2);
-                        blockDisplay.offer(Keys.BLOCK_STATE, BlockTypes.RED_STAINED_GLASS.get().defaultState());
-                        blockDisplay.offer(Keys.TRANSFORM, transform);
+                        blockDisplay.offer(MinecraftKeys.BLOCK_STATE, BlockTypes.RED_STAINED_GLASS.get().defaultState());
+                        blockDisplay.offer(MinecraftKeys.TRANSFORM, transform);
 
                         var rotZ = Quaterniond.fromAxesAnglesDeg(0, 0, 45);
                         rotatedOffset = rotZ.rotate(blockCenterOffset);
                         transform = Transform.of(rotatedOffset).rotate(rotZ);
 
                         blockDisplay = spawnEntity(player.world(), EntityTypes.BLOCK_DISPLAY, centerPos, forwardDir, col4, 2);
-                        blockDisplay.offer(Keys.BLOCK_STATE, BlockTypes.BLUE_STAINED_GLASS.get().defaultState());
-                        blockDisplay.offer(Keys.TRANSFORM, transform);
+                        blockDisplay.offer(MinecraftKeys.BLOCK_STATE, BlockTypes.BLUE_STAINED_GLASS.get().defaultState());
+                        blockDisplay.offer(MinecraftKeys.TRANSFORM, transform);
 
                         var rot = Quaterniond.fromAngleDegAxis(-54.736, 1, 0, -1);
                         rotatedOffset = rot.rotate(blockCenterOffset);
                         transform = Transform.of(rotatedOffset).rotate(rot);
 
                         blockDisplay = spawnEntity(player.world(), EntityTypes.BLOCK_DISPLAY, centerPos, forwardDir, col4, 2);
-                        blockDisplay.offer(Keys.BLOCK_STATE, BlockTypes.WHITE_STAINED_GLASS.get().defaultState());
-                        blockDisplay.offer(Keys.TRANSFORM, transform);
+                        blockDisplay.offer(MinecraftKeys.BLOCK_STATE, BlockTypes.WHITE_STAINED_GLASS.get().defaultState());
+                        blockDisplay.offer(MinecraftKeys.TRANSFORM, transform);
 
                         // Interpolations...
                         blockDisplay = createEntity(player.world(), EntityTypes.BLOCK_DISPLAY, centerPos, forwardDir, col5, 0);
-                        blockDisplay.offer(Keys.BLOCK_STATE, BlockTypes.GOLD_BLOCK.get().defaultState());
-                        blockDisplay.offer(Keys.TRANSFORM, Transform.of(blockCenterOffset)); // set initial value before spawning
-                        blockDisplay.offer(Keys.SHADOW_RADIUS, 2d); // set initial value before spawning
-                        blockDisplay.offer(Keys.SHADOW_STRENGTH, 5d); // set initial value before spawning
+                        blockDisplay.offer(MinecraftKeys.BLOCK_STATE, BlockTypes.GOLD_BLOCK.get().defaultState());
+                        blockDisplay.offer(MinecraftKeys.TRANSFORM, Transform.of(blockCenterOffset)); // set initial value before spawning
+                        blockDisplay.offer(MinecraftKeys.SHADOW_RADIUS, 2d); // set initial value before spawning
+                        blockDisplay.offer(MinecraftKeys.SHADOW_STRENGTH, 5d); // set initial value before spawning
                         player.world().spawnEntity(blockDisplay);
-                        blockDisplay.offer(Keys.TRANSFORM, Transform.of(Vector3d.UNIT_Y.mul(3).add(blockCenterOffset.mul(-1)), Vector3d.from(0, 180, 0)));
-                        blockDisplay.offer(Keys.SHADOW_RADIUS, 1d); // set initial value before spawning
-                        blockDisplay.offer(Keys.SHADOW_STRENGTH, 0d); // set initial value before spawning
-                        blockDisplay.offer(Keys.INTERPOLATION_DURATION, Ticks.of(20));
-                        blockDisplay.offer(Keys.INTERPOLATION_DELAY, Ticks.of(20));
+                        blockDisplay.offer(MinecraftKeys.TRANSFORM, Transform.of(Vector3d.UNIT_Y.mul(3).add(blockCenterOffset.mul(-1)), Vector3d.from(0, 180, 0)));
+                        blockDisplay.offer(MinecraftKeys.SHADOW_RADIUS, 1d); // set initial value before spawning
+                        blockDisplay.offer(MinecraftKeys.SHADOW_STRENGTH, 0d); // set initial value before spawning
+                        blockDisplay.offer(MinecraftKeys.INTERPOLATION_DURATION, Ticks.of(20));
+                        blockDisplay.offer(MinecraftKeys.INTERPOLATION_DELAY, Ticks.of(20));
 
                         blockDisplay = createEntity(player.world(), EntityTypes.BLOCK_DISPLAY, centerPos, forwardDir, col6, 0);
-                        blockDisplay.offer(Keys.BLOCK_STATE, BlockTypes.OBSIDIAN.get().defaultState());
-                        blockDisplay.offer(Keys.TRANSFORM, Transform.of(blockCenterOffset)); // set initial value before spawning
-                        blockDisplay.offer(Keys.SHADOW_RADIUS, 2d); // set initial value before spawning
-                        blockDisplay.offer(Keys.SHADOW_STRENGTH, 5d); // set initial value before spawning
+                        blockDisplay.offer(MinecraftKeys.BLOCK_STATE, BlockTypes.OBSIDIAN.get().defaultState());
+                        blockDisplay.offer(MinecraftKeys.TRANSFORM, Transform.of(blockCenterOffset)); // set initial value before spawning
+                        blockDisplay.offer(MinecraftKeys.SHADOW_RADIUS, 2d); // set initial value before spawning
+                        blockDisplay.offer(MinecraftKeys.SHADOW_STRENGTH, 5d); // set initial value before spawning
                         player.world().spawnEntity(blockDisplay);
-                        blockDisplay.offer(Keys.TELEPORT_DURATION, Ticks.of(20));
+                        blockDisplay.offer(MinecraftKeys.TELEPORT_DURATION, Ticks.of(20));
                         blockDisplay.setLocation(((ServerLocation) blockDisplay.location().add(0.0, 4.0, 0.0)));
                         blockDisplay.setScale(new Vector3d(1.0,5.0,1.0));
 
 
                         textDisplay = createEntity(player.world(), EntityTypes.TEXT_DISPLAY, centerPos, forwardDir, col7, 0);
                         textDisplay.offer(Keys.DISPLAY_NAME, Component.text("Look at these interpolations").color(NamedTextColor.RED));
-                        textDisplay.offer(Keys.LINE_WIDTH, 100);
-                        textDisplay.offer(Keys.SEE_THROUGH_BLOCKS, true);
-                        textDisplay.offer(Keys.TEXT_BACKGROUND_COLOR, Color.BLACK); // set initial value before spawning
+                        textDisplay.offer(MinecraftKeys.LINE_WIDTH, 100);
+                        textDisplay.offer(MinecraftKeys.SEE_THROUGH_BLOCKS, true);
+                        textDisplay.offer(MinecraftKeys.TEXT_BACKGROUND_COLOR, Color.BLACK); // set initial value before spawning
                         player.world().spawnEntity(textDisplay);
-                        textDisplay.offer(Keys.TEXT_BACKGROUND_COLOR, Color.WHITE);
+                        textDisplay.offer(MinecraftKeys.TEXT_BACKGROUND_COLOR, Color.WHITE);
                         // TODO force interpolator start value update?
-                        textDisplay.offer(Keys.INTERPOLATION_DURATION, Ticks.of(20));
-                        textDisplay.offer(Keys.INTERPOLATION_DELAY, Ticks.of(20));
+                        textDisplay.offer(MinecraftKeys.INTERPOLATION_DURATION, Ticks.of(20));
+                        textDisplay.offer(MinecraftKeys.INTERPOLATION_DELAY, Ticks.of(20));
 
                         blockDisplay = createEntity(player.world(), EntityTypes.BLOCK_DISPLAY, centerPos, forwardDir, col8, 0);
-                        blockDisplay.offer(Keys.BLOCK_STATE, BlockTypes.CHERRY_SAPLING.get().defaultState());
-                        blockDisplay.offer(Keys.MATRIX, Matrix4d
+                        blockDisplay.offer(MinecraftKeys.BLOCK_STATE, BlockTypes.CHERRY_SAPLING.get().defaultState());
+                        blockDisplay.offer(MinecraftKeys.MATRIX, Matrix4d
                             .createRotation(Quaterniond.fromAxesAnglesDeg(0, 45, 0))
                             .scale(0.5)
                             .rotate(Quaterniond.fromAxesAnglesDeg(45, 0, 0)));

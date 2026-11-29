@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.world.level;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.player.Player;
@@ -34,7 +36,6 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.bridge.world.entity.player.PlayerBridge;
 import org.spongepowered.common.bridge.world.level.BaseSpawnerBridge;
 
@@ -105,10 +106,10 @@ public abstract class BaseSpawnerMixin implements BaseSpawnerBridge {
         this.shadow$setNextSpawnData(level, blockPos, spawnData);
     }
 
-    @Redirect(method = "isNearPlayer",
+    @WrapOperation(method = "isNearPlayer",
         at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/level/Level;hasNearbyAlivePlayer(DDDD)Z"))
-    public boolean impl$checkPlayerSpawningStateForActivation(final Level world, final double x, final double y, final double z, final double distance) {
+    public boolean impl$checkPlayerSpawningStateForActivation(final Level world, final double x, final double y, final double z, final double distance, final Operation<Boolean> original) {
         // Like vanilla but filter out players with !bridge$affectsSpawning
         for (final Player playerentity : world.players()) {
             if (EntitySelector.NO_SPECTATORS.test(playerentity)

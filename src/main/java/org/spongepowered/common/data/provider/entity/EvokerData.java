@@ -24,8 +24,8 @@
  */
 package org.spongepowered.common.data.provider.entity;
 
-import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.entity.living.animal.Sheep;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.entity.living.animal.Sheep;
 import org.spongepowered.common.accessor.world.entity.monster.illager.EvokerAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 
@@ -38,7 +38,7 @@ public final class EvokerData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(EvokerAccessor.class)
-                    .create(Keys.WOLOLO_TARGET)
+                    .create(MinecraftKeys.WOLOLO_TARGET)
                         .get(h -> (Sheep) h.accessor$wololoTarget())
                         .set((h, v) -> h.accessor$wololoTarget((net.minecraft.world.entity.animal.sheep.Sheep) v));
     }

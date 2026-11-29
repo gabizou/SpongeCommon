@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.tracker.server.level;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.server.level.ChunkMap;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -34,7 +36,6 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.event.tracking.PhaseContext;
 import org.spongepowered.common.event.tracking.PhasePrinter;
@@ -49,10 +50,10 @@ public abstract class ChunkMapMixin_Tracker {
 
     @Shadow @Final private ServerLevel level;
 
-    @Redirect(method = "addEntity(Lnet/minecraft/world/entity/Entity;)V",
+    @WrapOperation(method = "addEntity(Lnet/minecraft/world/entity/Entity;)V",
         at = @At(value = "NEW", args = "class=java/lang/IllegalStateException", remap = false))
-    private IllegalStateException tracker$reportEntityAlreadyTrackedWithWorld(final String string, final Entity entityIn) {
-        final IllegalStateException exception = new IllegalStateException(String.format("Entity %s is already tracked for world: %s", entityIn,
+    private IllegalStateException tracker$reportEntityAlreadyTrackedWithWorld(final String string, final Operation<IllegalStateException> original, final Entity entityIn) {
+        final IllegalStateException exception = original.call(String.format("Entity %s is already tracked for world: %s", entityIn,
                 ((org.spongepowered.api.world.server.ServerWorld) this.level).key()));
         if (SpongeConfigs.getCommon().get().phaseTracker.verboseErrors) {
             PhasePrinter.printMessageWithCaughtException(PhaseTracker.getInstance(), "Exception tracking entity", "An entity that was already tracked was added to the tracker!", exception);
@@ -60,9 +61,9 @@ public abstract class ChunkMapMixin_Tracker {
         return exception;
     }
 
-    @Redirect(method = "lambda$prepareTickingChunk$2",
+    @WrapOperation(method = "lambda$prepareTickingChunk$2",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;startTickingChunk(Lnet/minecraft/world/level/chunk/LevelChunk;)V"))
-    private void tracker$wrapUnpackTicks(final ServerLevel level, final LevelChunk chunk) {
+    private void tracker$wrapUnpackTicks(final ServerLevel level, final LevelChunk chunk, final Operation<Void> original) {
         final PhaseTracker phaseTracker = PhaseTracker.getWorldInstance(level);
         if (!phaseTracker.onSidedThread()) {
             new PrettyPrinter(60).add("Illegal Async Chunk Unpacking").centre().hr()

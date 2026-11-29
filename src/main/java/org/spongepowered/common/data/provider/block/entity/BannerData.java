@@ -31,8 +31,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BannerBlockEntity;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import org.checkerframework.checker.nullness.qual.Nullable;
-import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.meta.BannerPatternLayer;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.data.meta.BannerPatternLayer;
 import org.spongepowered.api.data.type.DyeColor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 
@@ -47,7 +47,7 @@ public final class BannerData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(BannerBlockEntity.class)
-                    .create(Keys.BANNER_PATTERN_LAYERS)
+                    .create(MinecraftKeys.BANNER_PATTERN_LAYERS)
                         .get(h -> h.getPatterns().layers().stream().map(BannerPatternLayer.class::cast).toList())
                         .setAnd((h, v) -> {
                             final @Nullable Level world = h.getLevel();
@@ -58,7 +58,7 @@ public final class BannerData {
                             return false;
                         })
             .asImmutable(BannerBlockEntity.class)
-                    .create(Keys.DYE_COLOR)
+                    .create(MinecraftKeys.DYE_COLOR)
                         .get(h -> (DyeColor) (Object) h.getBaseColor())
         ;
     }

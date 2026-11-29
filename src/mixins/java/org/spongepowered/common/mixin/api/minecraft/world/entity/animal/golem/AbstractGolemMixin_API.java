@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.animal.golem;
 
 import net.minecraft.world.entity.animal.golem.AbstractGolem;
-import org.spongepowered.api.entity.living.golem.Golem;
+import org.spongepowered.api.content.entity.living.golem.Golem;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.PathfinderMobMixin_API;
 

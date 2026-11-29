@@ -24,17 +24,17 @@
  */
 package org.spongepowered.common.mixin.core.commands;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.server.commands.AdvancementCommands;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
 import org.spongepowered.api.event.CauseStackManager;
 import org.spongepowered.api.registry.RegistryHolder;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.bridge.commands.CommandsBridge;
 import org.spongepowered.common.command.brigadier.dispatcher.DelegatingCommandDispatcher;
 import org.spongepowered.common.command.manager.SpongeCommandManager;
@@ -48,14 +48,14 @@ public abstract class CommandsMixin implements CommandsBridge {
     private @MonotonicNonNull SpongeCommandManager impl$commandManager;
 
     // We prepare our own dispatcher and commands manager, to redirect registrations to our system
-    @Redirect(method = "<init>", at = @At(
+    @WrapOperation(method = "<init>", at = @At(
         value = "NEW",
         args = "class=com/mojang/brigadier/CommandDispatcher",
         remap = false
     ))
-    private CommandDispatcher<CommandSourceStack> impl$useSpongeDispatcher(final Commands.CommandSelection selection, final CommandBuildContext context) {
+    private CommandDispatcher<CommandSourceStack> impl$useSpongeDispatcher(final Operation<CommandDispatcher<CommandSourceStack>> original, final Commands.CommandSelection selection, final CommandBuildContext context) {
         if (!Launch.instance().pluginManager().isReady()) {
-            return new CommandDispatcher<>();
+            return original.call();
         }
         final SpongeCommandManager manager = Launch.instance().lifecycle().platformInjector().getInstance(SpongeCommandManager.class);
         manager.init((RegistryHolder) context);
@@ -63,14 +63,14 @@ public abstract class CommandsMixin implements CommandsBridge {
         return new DelegatingCommandDispatcher(manager.getBrigadierRegistrar());
     }
 
-    @Redirect(method = "<init>", at = @At(value = "INVOKE",
+    @WrapOperation(method = "<init>", at = @At(value = "INVOKE",
         target = "Lnet/minecraft/server/commands/AdvancementCommands;register(Lcom/mojang/brigadier/CommandDispatcher;)V"))
-    private void impl$setupStackFrameOnInit(final CommandDispatcher<CommandSourceStack> dispatcher) {
+    private void impl$setupStackFrameOnInit(final CommandDispatcher<CommandSourceStack> dispatcher, final Operation<Void> original) {
         if (Launch.instance().pluginManager().isReady()) {
             this.impl$initFrame = PhaseTracker.getInstance().pushCauseFrame();
             this.impl$initFrame.pushCause(Launch.instance().minecraftPlugin());
         }
-        AdvancementCommands.register(dispatcher);
+        original.call(dispatcher);
     }
 
     public void bridge$endVanillaRegistration() {

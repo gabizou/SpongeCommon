@@ -25,10 +25,10 @@
 package org.spongepowered.common.map.canvas;
 
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
+import org.spongepowered.api.content.map.color.MapColorTypes;
 import org.spongepowered.api.data.persistence.DataContainer;
 import org.spongepowered.api.map.MapCanvas;
 import org.spongepowered.api.map.color.MapColor;
-import org.spongepowered.api.map.color.MapColorTypes;
 import org.spongepowered.common.util.Constants;
 
 import java.awt.Color;

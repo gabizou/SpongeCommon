@@ -28,7 +28,7 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
 import net.minecraft.world.item.component.BlocksAttacks;
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.data.type.ShieldDamageReduction;
+import org.spongepowered.api.content.data.type.ShieldDamageReduction;
 import org.spongepowered.api.event.cause.entity.damage.DamageType;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.api.tag.Tag;

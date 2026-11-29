@@ -64,9 +64,10 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.Platform;
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.block.BlockState;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.data.type.ItemAction;
 import org.spongepowered.api.data.DataTransactionResult;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.ItemAction;
 import org.spongepowered.api.data.value.Value;
 import org.spongepowered.api.entity.attribute.ItemAttribute;
 import org.spongepowered.api.item.ItemRarity;
@@ -253,21 +254,21 @@ public final class ItemStackData {
                         })
                         .set((h, v) -> h.update(DataComponents.FOOD, DEFAULT_FOOD_PROPERTIES,
                                 fp -> new FoodProperties(fp.nutrition(), fp.saturation(), v)))
-                    .create(Keys.EATING_TIME)
+                    .create(MinecraftKeys.EATING_TIME)
                         .get(h -> {
                             final var consumable = h.get(DataComponents.CONSUMABLE);
                             return consumable == null ? null : Ticks.of(consumable.consumeTicks());
                         })
                         .set((h, v) -> h.update(DataComponents.CONSUMABLE, DEFAULT_CONSUMABLE_PROPERTIES,
                                 c -> new Consumable(v.ticks() / 20f, c.animation(), c.sound(), c.hasConsumeParticles(), c.onConsumeEffects())))
-                    .create(Keys.CONSUME_ACTIONS)
+                    .create(MinecraftKeys.CONSUME_ACTIONS)
                         .get(h -> {
                             final var consumable = h.get(DataComponents.CONSUMABLE);
                             return consumable == null ? null : (List<ItemAction>) (Object) consumable.onConsumeEffects();
                         })
                         .set((h, v) -> h.update(DataComponents.CONSUMABLE, DEFAULT_CONSUMABLE_PROPERTIES,
                                 c -> new Consumable(c.consumeSeconds(), c.animation(), c.sound(), c.hasConsumeParticles(), (List<ConsumeEffect>) (Object) v)))
-                    .create(Keys.DEATH_PROTECTION_ACTIONS)
+                    .create(MinecraftKeys.DEATH_PROTECTION_ACTIONS)
                         .get(h -> {
                             final var deathProtection = h.get(DataComponents.DEATH_PROTECTION);
                             return deathProtection == null ? null : (List<ItemAction>) (Object) deathProtection.deathEffects();
@@ -358,7 +359,7 @@ public final class ItemStackData {
                             h.set(DataComponents.USE_COOLDOWN, new UseCooldown(1, Optional.of((Identifier) (Object) value)));
                         })
                         .deleteAndGet(ItemStackData::deleteAndTransactUseCooldown)
-                    .create(Keys.COOLDOWN)
+                    .create(MinecraftKeys.COOLDOWN)
                         .get(h -> {
                             final @Nullable UseCooldown cooldown = h.get(DataComponents.USE_COOLDOWN);
                             if (cooldown == null) {
@@ -372,18 +373,18 @@ public final class ItemStackData {
                             }
                             final var existing = h.get(DataComponents.USE_COOLDOWN);
                             var builder = DataTransactionResult.builder()
-                                .success(Value.immutableOf(Keys.COOLDOWN, value));
+                                .success(Value.immutableOf(MinecraftKeys.COOLDOWN, value));
                             if (existing != null) {
                                 h.set(DataComponents.USE_COOLDOWN, new UseCooldown(value.ticks(), existing.cooldownGroup()));
                                 builder.replace(existing.cooldownGroup().map(ResourceKey.class::cast)
                                     .map(group ->
                                         List.of(
-                                            Value.immutableOf(Keys.COOLDOWN, Ticks.of(existing.ticks())),
+                                            Value.immutableOf(MinecraftKeys.COOLDOWN, Ticks.of(existing.ticks())),
                                             Value.immutableOf(Keys.COOLDOWN_GROUP, group)
                                         )
                                     )
                                     .orElseGet(() -> List.of(
-                                        Value.immutableOf(Keys.COOLDOWN, Ticks.of(existing.ticks()))
+                                        Value.immutableOf(MinecraftKeys.COOLDOWN, Ticks.of(existing.ticks()))
                                     )));
                             } else {
                                 h.set(DataComponents.USE_COOLDOWN, new UseCooldown(value.ticks(), Optional.empty()));
@@ -456,7 +457,7 @@ public final class ItemStackData {
                             stack.set(DataComponents.ATTRIBUTE_MODIFIERS, new ItemAttributeModifiers(attributes));
                         })
                         .resetOnDelete(List.of())
-                    .create(Keys.BLOCK_STATE)
+                    .create(MinecraftKeys.BLOCK_STATE)
                         .get(stack -> {
                             if (!(stack.getItem() instanceof final BlockItem block)) {
                                 return null;
@@ -516,10 +517,10 @@ public final class ItemStackData {
         }
         return cooldown.cooldownGroup()
                 .map(group -> DataTransactionResult.successRemove(List.of(
-                        Value.immutableOf(Keys.COOLDOWN, Ticks.of(cooldown.ticks())),
+                        Value.immutableOf(MinecraftKeys.COOLDOWN, Ticks.of(cooldown.ticks())),
                         Value.immutableOf(Keys.COOLDOWN_GROUP, (ResourceKey) (Object) group)
                 ))).orElseGet(() -> DataTransactionResult.successRemove(List.of(
-                        Value.immutableOf(Keys.COOLDOWN, Ticks.of(cooldown.ticks()))
+                        Value.immutableOf(MinecraftKeys.COOLDOWN, Ticks.of(cooldown.ticks()))
                 )));
     }
 

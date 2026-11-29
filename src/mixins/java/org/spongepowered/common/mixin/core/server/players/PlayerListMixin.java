@@ -94,7 +94,6 @@ import org.spongepowered.asm.mixin.Mutable;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -328,19 +327,18 @@ public abstract class PlayerListMixin implements PlayerListBridge {
         }
     }
 
-    @Redirect(method = "placeNewPlayer",
+    @WrapOperation(method = "placeNewPlayer",
         at = @At(value = "INVOKE",
             target = "Lorg/slf4j/Logger;info(Ljava/lang/String;[Ljava/lang/Object;)V",
             remap = false
         )
     )
-    private void impl$onInitPlayer_printPlayerWorldInJoinFeedback(final org.slf4j.Logger logger, final String s, final Object[] objects,
-                                                                  final Connection conn, final net.minecraft.server.level.ServerPlayer player) {
-        logger.info("{}[{}] logged in to world '{}' with entity id {} at ({}, {}, {})", player.getName().getString(), player,
+    private void impl$onInitPlayer_printPlayerWorldInJoinFeedback(final org.slf4j.Logger logger, final String s, final Object[] objects, final Operation<Void> original, final Connection conn, final net.minecraft.server.level.ServerPlayer player) {
+        original.call(logger, "{}[{}] logged in to world '{}' with entity id {} at ({}, {}, {})", player.getName().getString(), player,
             ((ServerWorld) player.level()).key(), player.getId(), player.getX(), player.getY(), player.getZ());
     }
 
-    @Redirect(method = "placeNewPlayer",
+    @WrapOperation(method = "placeNewPlayer",
         slice = @Slice(
             from = @At(
                 value = "INVOKE",
@@ -357,60 +355,55 @@ public abstract class PlayerListMixin implements PlayerListBridge {
             target = "Ljava/lang/String;equalsIgnoreCase(Ljava/lang/String;)Z"
         )
     )
-    private boolean impl$onInitPlayer_dontClassSpongeNameAsModified(final String currentName, final String originalName) {
+    private boolean impl$onInitPlayer_dontClassSpongeNameAsModified(final String currentName, final Operation<Boolean> original, final String originalName) {
         if (originalName.equals(Constants.GameProfile.DUMMY_NAME)) {
             return true;
         }
         return currentName.equalsIgnoreCase(originalName);
     }
 
-    @Redirect(method = "placeNewPlayer",
+    @WrapOperation(method = "placeNewPlayer",
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/server/players/PlayerList;broadcastSystemMessage(Lnet/minecraft/network/chat/Component;Z)V"
         )
     )
-    private void impl$onInitPlayer_delaySendMessage(final PlayerList instance, final net.minecraft.network.chat.Component message,
-                                                    final boolean $$1, final Connection manager, final net.minecraft.server.level.ServerPlayer playerIn
-    ) {
+    private void impl$onInitPlayer_delaySendMessage(final PlayerList instance, final net.minecraft.network.chat.Component message, final boolean $$1, final Operation<Void> original, final Connection manager, final net.minecraft.server.level.ServerPlayer playerIn) {
         // Don't send here, will be done later. We cache the expected message.
         ((ServerPlayerBridge) playerIn).bridge$setConnectionMessageToSend(message);
     }
 
-    @Redirect(method = "placeNewPlayer", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/players/PlayerList;getViewDistance()I"))
-    private int impl$usePerWorldViewDistance(final PlayerList self, final Connection co, final net.minecraft.server.level.ServerPlayer player, final CommonListenerCookie cookie) {
-        return ((ServerLevelDataBridge) player.level().getLevelData()).bridge$viewDistance().orElse(self.getViewDistance());
+    @WrapOperation(method = "placeNewPlayer", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/players/PlayerList;getViewDistance()I"))
+    private int impl$usePerWorldViewDistance(final PlayerList self, final Operation<Integer> original, final Connection co, final net.minecraft.server.level.ServerPlayer player, final CommonListenerCookie cookie) {
+        return ((ServerLevelDataBridge) player.level().getLevelData()).bridge$viewDistance().orElse(original.call(self));
     }
 
-    @Redirect(method = "placeNewPlayer", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/MinecraftServer;getCustomBossEvents()Lnet/minecraft/server/bossevents/CustomBossEvents;"))
-    private CustomBossEvents impl$getPerWorldBossBarManager(
-        final MinecraftServer minecraftServer, final Connection netManager, final net.minecraft.server.level.ServerPlayer playerIn) {
+    @WrapOperation(method = "placeNewPlayer", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/MinecraftServer;getCustomBossEvents()Lnet/minecraft/server/bossevents/CustomBossEvents;"))
+    private CustomBossEvents impl$getPerWorldBossBarManager(final MinecraftServer minecraftServer, final Operation<CustomBossEvents> original, final Connection netManager, final net.minecraft.server.level.ServerPlayer playerIn) {
         return ((ServerLevelBridge) playerIn.level()).bridge$getBossBarManager();
     }
 
-    @Redirect(method = "placeNewPlayer", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/players/PlayerList;updateEntireScoreboard(Lnet/minecraft/server/ServerScoreboard;Lnet/minecraft/server/level/ServerPlayer;)V"))
-    private void impl$sendScoreboard(final PlayerList playerList, final ServerScoreboard scoreboardIn, final net.minecraft.server.level.ServerPlayer playerIn) {
+    @WrapOperation(method = "placeNewPlayer", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/players/PlayerList;updateEntireScoreboard(Lnet/minecraft/server/ServerScoreboard;Lnet/minecraft/server/level/ServerPlayer;)V"))
+    private void impl$sendScoreboard(final PlayerList playerList, final ServerScoreboard scoreboardIn, final net.minecraft.server.level.ServerPlayer playerIn, final Operation<Void> original) {
         ((ServerPlayerBridge) playerIn).bridge$initScoreboard();
     }
 
-    @Redirect(
+    @WrapOperation(
         method = "placeNewPlayer",
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/server/players/PlayerList;broadcastAll(Lnet/minecraft/network/protocol/Packet;)V"
         )
     )
-    private void impl$onlySendSelfAddPlayerOnVanished(final PlayerList playerList, final Packet<?> addPlayer,
-                                                      final Connection playerConnection, final net.minecraft.server.level.ServerPlayer serverPlayer
-    ) {
+    private void impl$onlySendSelfAddPlayerOnVanished(final PlayerList playerList, final Packet<?> addPlayer, final Operation<Void> original, final Connection playerConnection, final net.minecraft.server.level.ServerPlayer serverPlayer) {
         if (((VanishableBridge) serverPlayer).bridge$vanishState().hidesTabListEntry()) {
             serverPlayer.connection.send(addPlayer);
             return;
         }
-        playerList.broadcastAll(addPlayer);
+        original.call(playerList, addPlayer);
     }
 
-    @Redirect(
+    @WrapOperation(
         method = "placeNewPlayer",
         at = @At(
             value = "INVOKE",
@@ -418,10 +411,10 @@ public abstract class PlayerListMixin implements PlayerListBridge {
             ordinal = 0
         )
     )
-    private ClientboundPlayerInfoUpdatePacket impl$onlySendAddPlayerForUnvanishedPlayers(final Collection<net.minecraft.server.level.ServerPlayer> $$0) {
+    private ClientboundPlayerInfoUpdatePacket impl$onlySendAddPlayerForUnvanishedPlayers(final Collection<net.minecraft.server.level.ServerPlayer> $$0, final Operation<ClientboundPlayerInfoUpdatePacket> original) {
         // Effectively, don't notify new players of vanished players
         final List<net.minecraft.server.level.ServerPlayer> vanishFiltered = $$0.stream().filter(p -> !((VanishableBridge) p).bridge$vanishState().hidesTabListEntry()).toList();
-        return ClientboundPlayerInfoUpdatePacket.createPlayerInitializing(vanishFiltered);
+        return original.call(vanishFiltered);
     }
 
     @Inject(method = "placeNewPlayer", at = @At(value = "RETURN"))
@@ -452,8 +445,8 @@ public abstract class PlayerListMixin implements PlayerListBridge {
         }
     }
 
-    @Redirect(method = "remove", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/MinecraftServer;getCustomBossEvents()Lnet/minecraft/server/bossevents/CustomBossEvents;"))
-    private CustomBossEvents impl$getPerWorldBossBarManager(final MinecraftServer minecraftServer, final net.minecraft.server.level.ServerPlayer playerIn) {
+    @WrapOperation(method = "remove", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/MinecraftServer;getCustomBossEvents()Lnet/minecraft/server/bossevents/CustomBossEvents;"))
+    private CustomBossEvents impl$getPerWorldBossBarManager(final MinecraftServer minecraftServer, final Operation<CustomBossEvents> original, final net.minecraft.server.level.ServerPlayer playerIn) {
         return ((ServerLevelBridge) playerIn.level()).bridge$getBossBarManager();
     }
 
@@ -464,14 +457,14 @@ public abstract class PlayerListMixin implements PlayerListBridge {
         ((ServerPlayer) player).offer(Keys.LAST_DATE_PLAYED, Instant.now());
     }
 
-    @Redirect(method = "addWorldborderListener",
+    @WrapOperation(method = "addWorldborderListener",
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/world/level/border/WorldBorder;addListener(Lnet/minecraft/world/level/border/BorderChangeListener;)V"
         )
     )
-    private void impl$usePerWorldBorderListener(final WorldBorder worldBorder, final BorderChangeListener listener, final ServerLevel serverWorld) {
-        worldBorder.addListener(new PerWorldBorderListener(serverWorld));
+    private void impl$usePerWorldBorderListener(final WorldBorder worldBorder, final BorderChangeListener listener, final Operation<Void> original, final ServerLevel serverWorld) {
+        original.call(worldBorder, new PerWorldBorderListener(serverWorld));
     }
 
     @Inject(method = "respawn",
@@ -484,7 +477,7 @@ public abstract class PlayerListMixin implements PlayerListBridge {
         this.impl$isRespawnWithPosition = $$0.getRespawnConfig() != null;
     }
 
-    @Redirect(
+    @WrapOperation(
         method = "respawn",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;getX()D"),
         slice = @Slice(
@@ -492,8 +485,7 @@ public abstract class PlayerListMixin implements PlayerListBridge {
             to = @At(value = "NEW", target = "(Lnet/minecraft/world/level/storage/LevelData$RespawnData;)Lnet/minecraft/network/protocol/game/ClientboundSetDefaultSpawnPositionPacket;")
         )
     )
-    private double impl$callRespawnPlayerRecreateEvent(final net.minecraft.server.level.ServerPlayer newPlayer,
-                                                       final net.minecraft.server.level.ServerPlayer player, final boolean keepAllPlayerData, final @Local TeleportTransition dimensionTransition) {
+    private double impl$callRespawnPlayerRecreateEvent(final net.minecraft.server.level.ServerPlayer newPlayer, final Operation<Double> original, final net.minecraft.server.level.ServerPlayer player, final boolean keepAllPlayerData, final @Local TeleportTransition dimensionTransition) {
         final ServerPlayer originalPlayer = (ServerPlayer) player;
         final ServerPlayer recreatedPlayer = (ServerPlayer) newPlayer;
 
@@ -527,7 +519,7 @@ public abstract class PlayerListMixin implements PlayerListBridge {
             }
         }
 
-        return newPlayer.getX();
+        return original.call(newPlayer);
     }
 
     @Inject(method = "respawn", at = @At("RETURN"))
@@ -654,12 +646,12 @@ public abstract class PlayerListMixin implements PlayerListBridge {
         }
     }
 
-    @Redirect(method = "remove", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;hasExactlyOnePlayerPassenger()Z"))
-    private boolean impl$skipUnserializableRootVehicle(final Entity instance) {
+    @WrapOperation(method = "remove", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;hasExactlyOnePlayerPassenger()Z"))
+    private boolean impl$skipUnserializableRootVehicle(final Entity instance, final Operation<Boolean> original) {
         //Intentionally only checking for the entity type and
         //not for the TRANSIENT key. This ensures that arbitrary
         //entities are removed with the player but players are ignored.
-        return instance.hasExactlyOnePlayerPassenger() && instance.getType().canSerialize();
+        return original.call(instance) && instance.getType().canSerialize();
     }
 
     @ModifyExpressionValue(method = "placeNewPlayer", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/MinecraftServer;levelKeys()Ljava/util/Set;"))

@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.mixin.api.minecraft.world.entity;
 
-import org.spongepowered.api.entity.Marker;
+import org.spongepowered.api.content.entity.Marker;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(net.minecraft.world.entity.Marker.class)

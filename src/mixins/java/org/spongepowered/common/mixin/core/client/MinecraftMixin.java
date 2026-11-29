@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.client;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.main.GameConfig;
@@ -35,7 +37,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.bridge.client.MinecraftBridge;
@@ -84,8 +85,8 @@ public abstract class MinecraftMixin extends ReentrantBlockableEventLoop<Runnabl
         lifecycle.callLoadedGameEvent();
     }
 
-    @Redirect(method = "runTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;runAllTasks()V"))
-    private void impl$tickClientScheduler(final Minecraft minecraft) {
+    @WrapOperation(method = "runTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;runAllTasks()V"))
+    private void impl$tickClientScheduler(final Minecraft minecraft, final Operation<Void> original) {
         this.scheduler().tick();
         this.runAllTasks();
     }
@@ -105,11 +106,11 @@ public abstract class MinecraftMixin extends ReentrantBlockableEventLoop<Runnabl
         Launch.instance().lifecycle().callStoppingEngineEvent(this);
     }
 
-    @Redirect(method = "disconnect(Lnet/minecraft/client/gui/screens/Screen;ZZ)V", at = @At(value = "FIELD", target = "Lnet/minecraft/client/Minecraft;singleplayerServer:Lnet/minecraft/client/server/IntegratedServer;", opcode =
+    @WrapOperation(method = "disconnect(Lnet/minecraft/client/gui/screens/Screen;ZZ)V", at = @At(value = "FIELD", target = "Lnet/minecraft/client/Minecraft;singleplayerServer:Lnet/minecraft/client/server/IntegratedServer;", opcode =
             Opcodes.PUTFIELD))
-    private void impl$storeTemporaryServerRef(Minecraft minecraft, IntegratedServer server) {
+    private void impl$storeTemporaryServerRef(Minecraft minecraft, IntegratedServer server, final Operation<Void> original) {
         ((MinecraftBridge) minecraft).bridge$setTemporaryIntegratedServer(this.singleplayerServer);
-        this.singleplayerServer = null;
+        original.call(minecraft, null);
     }
 
     @Inject(method = "disconnect(Lnet/minecraft/client/gui/screens/Screen;ZZ)V", at = @At("TAIL"))

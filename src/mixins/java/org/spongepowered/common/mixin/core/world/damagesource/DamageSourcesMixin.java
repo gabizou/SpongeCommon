@@ -24,13 +24,14 @@
  */
 package org.spongepowered.common.mixin.core.world.damagesource;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.damagesource.DamageSources;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Explosion;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.accessor.world.level.ServerExplosionAccessor;
 import org.spongepowered.common.bridge.CreatorTrackedBridge;
 import org.spongepowered.common.bridge.world.level.LevelBridge;
@@ -38,12 +39,12 @@ import org.spongepowered.common.bridge.world.level.LevelBridge;
 @Mixin(DamageSources.class)
 public abstract class DamageSourcesMixin {
 
-    @Redirect(method = "explosion(Lnet/minecraft/world/level/Explosion;)Lnet/minecraft/world/damagesource/DamageSource;",
+    @WrapOperation(method = "explosion(Lnet/minecraft/world/level/Explosion;)Lnet/minecraft/world/damagesource/DamageSource;",
             at = @At(value = "INVOKE",
                     target = "Lnet/minecraft/world/level/Explosion;getIndirectSourceEntity()Lnet/minecraft/world/entity/LivingEntity;"))
-    private LivingEntity onSetExplosionSource(final Explosion explosion) {
+    private LivingEntity onSetExplosionSource(final Explosion explosion, final Operation<LivingEntity> original) {
         // When indirect source is not set
-        if (explosion.getIndirectSourceEntity() == null
+        if (original.call(explosion) == null
                 && explosion.getDirectSourceEntity() instanceof CreatorTrackedBridge creatorBridge
                 && !((LevelBridge) ((ServerExplosionAccessor) explosion).accessor$level()).bridge$isFake()) {
             // check creator
@@ -52,7 +53,7 @@ public abstract class DamageSourcesMixin {
                 return (LivingEntity) indirectSource.get();
             }
         }
-        return explosion.getIndirectSourceEntity();
+        return original.call(explosion);
     }
 
 

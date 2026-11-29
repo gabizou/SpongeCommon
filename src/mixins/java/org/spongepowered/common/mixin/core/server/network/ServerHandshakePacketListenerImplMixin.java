@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.server.network;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.kyori.adventure.text.Component;
 import net.minecraft.network.Connection;
 import net.minecraft.network.ProtocolInfo;
@@ -41,7 +43,6 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.common.adventure.SpongeAdventure;
@@ -92,15 +93,15 @@ public abstract class ServerHandshakePacketListenerImplMixin implements ServerHa
         }
     }
 
-    @Redirect(method = "handleIntention", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/MinecraftServer;acceptsTransfers()Z"))
-    private boolean impl$onTransfer(final MinecraftServer instance) {
+    @WrapOperation(method = "handleIntention", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/MinecraftServer;acceptsTransfers()Z"))
+    private boolean impl$onTransfer(final MinecraftServer instance, final Operation<Boolean> original) {
         this.connection.setupOutboundProtocol(LoginProtocols.CLIENTBOUND);
         this.impl$transferred = true;
         final SpongeEngineConnection connection = ((ConnectionBridge) this.connection).bridge$getEngineConnection();
         final Component message = Component.translatable("multiplayer.disconnect.transfers_disabled");
         final ServerSideConnectionEvent.Intent event = SpongeEventFactory.createServerSideConnectionEventIntent(
                 PhaseTracker.getInstance().currentCause(), message, message, (ServerSideConnection) connection, true);
-        event.setCancelled(!instance.acceptsTransfers());
+        event.setCancelled(!original.call(instance));
         if (connection.postGuardedEvent(event)) {
             ((ConnectionBridge) this.connection).bridge$setKickReason(SpongeAdventure.asVanilla(event.message()));
         }
@@ -112,16 +113,16 @@ public abstract class ServerHandshakePacketListenerImplMixin implements ServerHa
         return ((ConnectionBridge) this.connection).bridge$getKickReason();
     }
 
-    @Redirect(method = "handleIntention", at = @At(
+    @WrapOperation(method = "handleIntention", at = @At(
         value = "INVOKE",
         target = "Lnet/minecraft/network/Connection;setupOutboundProtocol(Lnet/minecraft/network/ProtocolInfo;)V"),
         slice = @Slice(from = @At(value = "INVOKE", target = "Lnet/minecraft/server/MinecraftServer;acceptsTransfers()Z")))
-    private void impl$onSetupOutboundProtocol(final Connection instance, final ProtocolInfo<?> $$0) {
+    private void impl$onSetupOutboundProtocol(final Connection instance, final ProtocolInfo<?> $$0, final Operation<Void> original) {
         //Moved to impl$onTransfer
     }
 
-    @Redirect(method = "beginLogin", at = @At(value = "INVOKE", target = "Lnet/minecraft/network/Connection;setupOutboundProtocol(Lnet/minecraft/network/ProtocolInfo;)V"))
-    private void impl$onSetupOutboundProtocol2(final Connection instance, final ProtocolInfo<?> $$0) {
+    @WrapOperation(method = "beginLogin", at = @At(value = "INVOKE", target = "Lnet/minecraft/network/Connection;setupOutboundProtocol(Lnet/minecraft/network/ProtocolInfo;)V"))
+    private void impl$onSetupOutboundProtocol2(final Connection instance, final ProtocolInfo<?> $$0, final Operation<Void> original) {
         //Moved to impl$onLogin
     }
 }

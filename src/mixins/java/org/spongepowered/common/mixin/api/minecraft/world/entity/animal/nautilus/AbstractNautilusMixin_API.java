@@ -26,9 +26,9 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.animal.nautilu
 
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.animal.nautilus.AbstractNautilus;
+import org.spongepowered.api.content.entity.living.animal.NautilusLike;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.animal.NautilusLike;
 import org.spongepowered.api.item.inventory.Carrier;
 import org.spongepowered.api.item.inventory.type.CarriedInventory;
 import org.spongepowered.asm.mixin.Mixin;

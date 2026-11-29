@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.mixin.core.world.entity.decoration;
 
-import org.spongepowered.api.entity.Mannequin;
+import org.spongepowered.api.content.entity.Mannequin;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.core.world.entity.AvatarMixin;
 

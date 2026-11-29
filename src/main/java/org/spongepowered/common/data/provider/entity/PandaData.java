@@ -25,8 +25,8 @@
 package org.spongepowered.common.data.provider.entity;
 
 import net.minecraft.world.entity.animal.panda.Panda;
-import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.PandaGene;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.data.type.PandaGene;
 import org.spongepowered.common.accessor.world.entity.animal.panda.PandaAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.SpongeTicks;
@@ -40,29 +40,29 @@ public final class PandaData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(Panda.class)
-                    .create(Keys.HIDDEN_GENE)
+                    .create(MinecraftKeys.HIDDEN_GENE)
                         .get(h -> ((PandaGene) (Object) h.getHiddenGene()))
                         .set((h, v) -> h.setHiddenGene((Panda.Gene) (Object) v))
-                    .create(Keys.IS_EATING)
+                    .create(MinecraftKeys.IS_EATING)
                         .get(Panda::isEating)
                         .set(Panda::eat)
-                    .create(Keys.IS_FRIGHTENED)
+                    .create(MinecraftKeys.IS_FRIGHTENED)
                         .get(Panda::isScared)
-                    .create(Keys.IS_LYING_ON_BACK)
+                    .create(MinecraftKeys.IS_LYING_ON_BACK)
                         .get(Panda::isOnBack)
                         .set(Panda::setOnBack)
-                    .create(Keys.IS_ROLLING_AROUND)
+                    .create(MinecraftKeys.IS_ROLLING_AROUND)
                         .get(Panda::isRolling)
                         .set(Panda::roll)
-                    .create(Keys.IS_SNEEZING)
+                    .create(MinecraftKeys.IS_SNEEZING)
                         .get(Panda::isSneezing)
                         .set(Panda::sneeze)
-                    .create(Keys.IS_UNHAPPY)
+                    .create(MinecraftKeys.IS_UNHAPPY)
                         .get(h -> h.getUnhappyCounter() > 0)
-                    .create(Keys.KNOWN_GENE)
+                    .create(MinecraftKeys.KNOWN_GENE)
                         .get(h -> ((PandaGene) (Object) h.getMainGene()))
                         .set((h, v) -> h.setMainGene((Panda.Gene) (Object) v))
-                    .create(Keys.SNEEZING_TIME)
+                    .create(MinecraftKeys.SNEEZING_TIME)
                         .get(x -> new SpongeTicks(x.getSneezeCounter()))
                         .setAnd((h, v) -> {
                             if (v.isInfinite()) {
@@ -71,7 +71,7 @@ public final class PandaData {
                             h.setSneezeCounter(SpongeTicks.toSaturatedIntOrInfinite(v));
                             return true;
                         })
-                    .create(Keys.UNHAPPY_TIME)
+                    .create(MinecraftKeys.UNHAPPY_TIME)
                         .get(x -> new SpongeTicks(x.getUnhappyCounter()))
                         .setAnd((h, v) -> {
                             if (v.isInfinite()) {
@@ -81,7 +81,7 @@ public final class PandaData {
                             return true;
                         })
                 .asMutable(PandaAccessor.class)
-                    .create(Keys.EATING_TIME)
+                    .create(MinecraftKeys.EATING_TIME)
                         .get(x -> new SpongeTicks(x.invoker$getEatCounter()))
                         .setAnd((h, v) -> {
                             if (v.isInfinite()) {

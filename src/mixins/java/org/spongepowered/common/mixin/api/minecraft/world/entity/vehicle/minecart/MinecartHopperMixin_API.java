@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.vehicle.minecart;
 
 import net.minecraft.world.entity.vehicle.minecart.MinecartHopper;
-import org.spongepowered.api.entity.vehicle.minecart.carrier.HopperMinecart;
+import org.spongepowered.api.content.entity.vehicle.minecart.carrier.HopperMinecart;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(MinecartHopper.class)

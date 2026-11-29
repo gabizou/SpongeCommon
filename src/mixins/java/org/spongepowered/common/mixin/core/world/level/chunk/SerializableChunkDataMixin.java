@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.world.level.chunk;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.LevelHeightAccessor;
@@ -36,7 +38,6 @@ import org.spongepowered.api.world.SerializationBehavior;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.common.bridge.data.DataCompoundHolder;
 import org.spongepowered.common.bridge.data.SpongeDataHolderBridge;
@@ -117,10 +118,10 @@ public abstract class SerializableChunkDataMixin implements SerializableChunkDat
         this.impl$dataContainer = DataUtil.convertTagToContainer(tag);
     }
 
-    @Redirect(method = "read",
+    @WrapOperation(method = "read",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/chunk/ChunkAccess;setLightCorrect(Z)V"))
-    private void impl$readSpongeLevelData(final ChunkAccess chunkAccess, final boolean lightCorrect) {
-        chunkAccess.setLightCorrect(lightCorrect);
+    private void impl$readSpongeLevelData(final ChunkAccess chunkAccess, final boolean lightCorrect, final Operation<Void> original) {
+        original.call(chunkAccess, lightCorrect);
 
         if (!(chunkAccess instanceof LevelChunk levelChunk)) {
             return;

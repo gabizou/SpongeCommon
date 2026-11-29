@@ -120,7 +120,6 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -437,14 +436,14 @@ public abstract class ServerPlayerMixin extends PlayerMixin implements SubjectBr
         this.impl$fireTeleportCrossDimensionAfter(oldLevel, transition.newLevel(), originalNewLevel.get());
     }
 
-    @Redirect(
+    @WrapOperation(
         method = {"openMenu", "openHorseInventory"},
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/server/level/ServerPlayer;closeContainer()V"
         )
     )
-    private void impl$closePreviousContainer(final net.minecraft.server.level.ServerPlayer self) {
+    private void impl$closePreviousContainer(final net.minecraft.server.level.ServerPlayer self, final Operation<Void> original) {
         this.shadow$doCloseContainer();
     }
 
@@ -839,9 +838,9 @@ public abstract class ServerPlayerMixin extends PlayerMixin implements SubjectBr
         this.impl$respawnLevel = null;
     }
 
-    @Redirect(method = "saveParentVehicle", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;hasExactlyOnePlayerPassenger()Z"))
-    private boolean impl$skipUnserializableRootVehicle(final Entity instance) {
-        return instance.hasExactlyOnePlayerPassenger() && !((TransientBridge) instance).bridge$isTransient();
+    @WrapOperation(method = "saveParentVehicle", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;hasExactlyOnePlayerPassenger()Z"))
+    private boolean impl$skipUnserializableRootVehicle(final Entity instance, final Operation<Boolean> original) {
+        return original.call(instance) && !((TransientBridge) instance).bridge$isTransient();
     }
 
     /**

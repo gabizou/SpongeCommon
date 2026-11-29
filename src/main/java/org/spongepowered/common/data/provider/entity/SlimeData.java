@@ -25,6 +25,7 @@
 package org.spongepowered.common.data.provider.entity;
 
 import net.minecraft.world.entity.monster.cubemob.Slime;
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 
@@ -39,7 +40,7 @@ public final class SlimeData {
                 .asMutable(Slime.class)
                     .create(Keys.SCALE)
                         .get(h -> (double) (0.255F * (float) h.getSize()))
-                    .create(Keys.SIZE)
+                    .create(MinecraftKeys.SIZE)
                         .get(h -> h.getSize() - 1)
                         .set((h, v) ->  h.setSize(v + 1, false));
     }

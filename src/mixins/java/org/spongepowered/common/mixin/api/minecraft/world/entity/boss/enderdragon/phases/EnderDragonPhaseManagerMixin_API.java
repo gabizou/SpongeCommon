@@ -27,9 +27,9 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.boss.enderdrag
 import net.minecraft.world.entity.boss.enderdragon.phases.DragonPhaseInstance;
 import net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase;
 import net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhaseManager;
-import org.spongepowered.api.entity.living.monster.boss.dragon.phase.DragonPhase;
-import org.spongepowered.api.entity.living.monster.boss.dragon.phase.DragonPhaseManager;
-import org.spongepowered.api.entity.living.monster.boss.dragon.phase.DragonPhaseType;
+import org.spongepowered.api.content.entity.living.monster.boss.dragon.phase.DragonPhase;
+import org.spongepowered.api.content.entity.living.monster.boss.dragon.phase.DragonPhaseManager;
+import org.spongepowered.api.content.entity.living.monster.boss.dragon.phase.DragonPhaseType;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 

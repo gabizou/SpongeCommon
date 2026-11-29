@@ -28,10 +28,10 @@ package org.spongepowered.common.mixin.inventory.api.world.inventory;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.crafting.CraftingInput;
 import org.spongepowered.api.Sponge;
+import org.spongepowered.api.content.item.recipe.RecipeTypes;
 import org.spongepowered.api.item.inventory.crafting.CraftingGridInventory;
 import org.spongepowered.api.item.inventory.type.GridInventory;
-import org.spongepowered.api.item.recipe.RecipeTypes;
-import org.spongepowered.api.item.recipe.crafting.CraftingRecipe;
+import org.spongepowered.api.item.recipe.Recipe;
 import org.spongepowered.api.item.recipe.crafting.RecipeInput;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.asm.mixin.Mixin;
@@ -62,8 +62,8 @@ public interface CraftingContainerMixin_Inventory_API extends CraftingGridInvent
     }
 
     @Override
-    default Optional<CraftingRecipe> recipe(ServerWorld world) {
-        return Sponge.server().recipeManager().findMatchingRecipe(RecipeTypes.CRAFTING, this.asRecipeInput(), Objects.requireNonNull(world, "world")).map(CraftingRecipe.class::cast);
+    default Optional<Recipe<?>> recipe(ServerWorld world) {
+        return Sponge.server().recipeManager().findMatchingRecipe(RecipeTypes.CRAFTING, this.asRecipeInput(), Objects.requireNonNull(world, "world")).map(r -> (Recipe<?>) r);
     }
 
 }

@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.server.level;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
 import net.minecraft.network.protocol.game.ClientboundBossEventPacket;
@@ -35,7 +37,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.common.adventure.SpongeAdventure;
@@ -96,9 +97,9 @@ public abstract class ServerBossEventMixin extends BossEventMixin implements Bos
 
     // Convert to using BossBar.Listener
 
-    @Redirect(method = {"setProgress", "setColor", "setOverlay", "setDarkenScreen", "setPlayBossMusic", "setCreateWorldFog", "setName"},
+    @WrapOperation(method = {"setProgress", "setColor", "setOverlay", "setDarkenScreen", "setPlayBossMusic", "setCreateWorldFog", "setName"},
         at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerBossEvent;broadcast(Ljava/util/function/Function;)V"))
-    private void redirectUpdatePacket(final ServerBossEvent self, final Function<BossEvent, ClientboundBossEventPacket> var1) {
+    private void redirectUpdatePacket(final ServerBossEvent self, final Function<BossEvent, ClientboundBossEventPacket> var1, final Operation<Void> original) {
         // This becomes a no-op, the Adventure BossBar's listener calls this update operation
     }
 

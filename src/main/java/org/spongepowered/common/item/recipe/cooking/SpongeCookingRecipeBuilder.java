@@ -36,10 +36,10 @@ import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.item.crafting.SmokingRecipe;
 import org.checkerframework.checker.nullness.qual.Nullable;
+import org.spongepowered.api.content.item.recipe.cooking.CookingRecipe;
 import org.spongepowered.api.item.ItemType;
 import org.spongepowered.api.item.inventory.ItemStackLike;
 import org.spongepowered.api.item.recipe.RecipeType;
-import org.spongepowered.api.item.recipe.cooking.CookingRecipe;
 import org.spongepowered.api.item.recipe.crafting.RecipeInput;
 import org.spongepowered.api.util.Ticks;
 import org.spongepowered.common.inventory.util.InventoryUtil;
@@ -67,7 +67,7 @@ public final class SpongeCookingRecipeBuilder implements CookingRecipe.Builder.R
     private CookingBookCategory cookingCategory = CookingBookCategory.MISC; // TODO support category
 
     @Override
-    public ResultStep ingredient(final org.spongepowered.api.item.recipe.crafting.Ingredient ingredient) {
+    public ResultStep ingredient(final org.spongepowered.api.content.item.recipe.crafting.Ingredient ingredient) {
         this.ingredient = (Ingredient) (Object) ingredient;
         return this;
     }

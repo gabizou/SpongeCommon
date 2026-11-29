@@ -25,6 +25,7 @@
 package org.spongepowered.common.data.provider.entity;
 
 import net.minecraft.world.entity.monster.Shulker;
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.bridge.world.entity.monster.ShulkerBridge;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
@@ -38,7 +39,7 @@ public final class ShulkerData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(Shulker.class)
-                    .create(Keys.DYE_COLOR)
+                    .create(MinecraftKeys.DYE_COLOR)
                         .get(h -> ((ShulkerBridge) h).bridge$getColor())
                         .set((h, v) -> ((ShulkerBridge) h).bridge$setColor(v))
                         .delete(h -> ((ShulkerBridge) h).bridge$setColor(null))

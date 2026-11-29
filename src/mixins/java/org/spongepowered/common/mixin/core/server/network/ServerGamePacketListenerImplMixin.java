@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.server.network;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.brigadier.ParseResults;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
@@ -71,10 +73,12 @@ import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.block.BlockSnapshot;
-import org.spongepowered.api.block.entity.Sign;
 import org.spongepowered.api.command.CommandCause;
 import org.spongepowered.api.command.manager.CommandMapping;
-import org.spongepowered.api.data.Keys;
+import org.spongepowered.api.content.block.entity.Sign;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.event.SpongeContentEventFactory;
+import org.spongepowered.api.content.event.block.entity.ChangeSignEvent;
 import org.spongepowered.api.data.type.HandType;
 import org.spongepowered.api.data.value.ListValue;
 import org.spongepowered.api.entity.living.Humanoid;
@@ -84,7 +88,6 @@ import org.spongepowered.api.event.CauseStackManager;
 import org.spongepowered.api.event.EventContextKeys;
 import org.spongepowered.api.event.SpongeEventFactory;
 import org.spongepowered.api.event.block.InteractBlockEvent;
-import org.spongepowered.api.event.block.entity.ChangeSignEvent;
 import org.spongepowered.api.event.cause.entity.MovementTypes;
 import org.spongepowered.api.event.entity.InteractEntityEvent;
 import org.spongepowered.api.event.entity.living.AnimateHandEvent;
@@ -93,7 +96,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.common.SpongeCommon;
@@ -394,9 +396,8 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
         this.impl$ignorePackets++;
     }
 
-    @Redirect(method = "handlePlayerAction", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayerGameMode;handleBlockBreakAction(Lnet/minecraft/core/BlockPos;Lnet/minecraft/network/protocol/game/ServerboundPlayerActionPacket$Action;Lnet/minecraft/core/Direction;II)V"))
-    public void impl$callInteractBlockPrimaryEvent(final ServerPlayerGameMode playerInteractionManager, final BlockPos pos,
-            final ServerboundPlayerActionPacket.Action act, final Direction dir, final int maxBuildHeight, final int sequence) {
+    @WrapOperation(method = "handlePlayerAction", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayerGameMode;handleBlockBreakAction(Lnet/minecraft/core/BlockPos;Lnet/minecraft/network/protocol/game/ServerboundPlayerActionPacket$Action;Lnet/minecraft/core/Direction;II)V"))
+    public void impl$callInteractBlockPrimaryEvent(final ServerPlayerGameMode playerInteractionManager, final BlockPos pos, final ServerboundPlayerActionPacket.Action act, final Direction dir, final int maxBuildHeight, final int sequence, final Operation<Void> original) {
         final InteractBlockEvent.@MonotonicNonNull Primary event;
         // Block destroying can be delayed for lag compensation.
         if (act != ServerboundPlayerActionPacket.Action.STOP_DESTROY_BLOCK) {
@@ -428,17 +429,17 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
             if (event != null) {
                 frame.pushCause(event);
             }
-            playerInteractionManager.handleBlockBreakAction(pos, act, dir, maxBuildHeight, sequence);
+            original.call(playerInteractionManager, pos, act, dir, maxBuildHeight, sequence);
             if (act == ServerboundPlayerActionPacket.Action.START_DESTROY_BLOCK) {
                 this.impl$ignorePackets++;
             }
         }
     }
 
-    @Redirect(method = "removePlayerFromWorld", at = @At(value = "INVOKE",
+    @WrapOperation(method = "removePlayerFromWorld", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/server/players/PlayerList;broadcastSystemMessage(Lnet/minecraft/network/chat/Component;Z)V"))
     @SuppressWarnings("deprecation")
-    public void impl$handlePlayerDisconnect(final PlayerList instance, final net.minecraft.network.chat.Component $$0, final boolean $$1) {
+    public void impl$handlePlayerDisconnect(final PlayerList instance, final net.minecraft.network.chat.Component $$0, final boolean $$1, final Operation<Void> original) {
         // If this happens, the connection has not been fully established yet so we've kicked them during ClientConnectionEvent.Login,
         // but FML has created this handler earlier to send their handshake. No message should be sent, no disconnection event should
         // be fired either.
@@ -463,19 +464,19 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
         ((ServerPlayerBridge) this.player).bridge$getWorldBorderListener().onPlayerDisconnect();
     }
 
-    @Redirect(method = "handleSignUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/network/ServerGamePacketListenerImpl;filterTextPacket(Ljava/util/List;)Ljava/util/concurrent/CompletableFuture;"))
-    private CompletableFuture<List<FilteredText>> impl$switchToSignPhaseState(final ServerGamePacketListenerImpl instance, final List<String> $$0) {
+    @WrapOperation(method = "handleSignUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/network/ServerGamePacketListenerImpl;filterTextPacket(Ljava/util/List;)Ljava/util/concurrent/CompletableFuture;"))
+    private CompletableFuture<List<FilteredText>> impl$switchToSignPhaseState(final ServerGamePacketListenerImpl instance, final List<String> $$0, final Operation<CompletableFuture<List<FilteredText>>> original) {
         try (final BasicPacketContext context = PacketPhase.General.UPDATE_SIGN.createPhaseContext(PhaseTracker.getInstance())
                 .packetPlayer(this.player)
                 .buildAndSwitch()
         ) {
-            return this.shadow$filterTextPacket($$0);
+            return original.call(instance, $$0);
         }
     }
 
-    @Redirect(method = "updateSignText",
+    @WrapOperation(method = "updateSignText",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/entity/SignBlockEntity;updateSignText(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/level/block/entity/SignTextSlot;Ljava/util/List;)V"))
-    private void impl$callChangeSignEvent(final SignBlockEntity sign, final Player player, final SignTextSlot slot, final List<FilteredText> list) {
+    private void impl$callChangeSignEvent(final SignBlockEntity sign, final Player player, final SignTextSlot slot, final List<FilteredText> list, final Operation<Void> original) {
         final SignText oldText = sign.getText(slot);
         final ListValue.Immutable<Component> originalLines = ((Sign.SignText) oldText).lines().asImmutable();
 
@@ -489,8 +490,8 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 
         try (final CauseStackManager.StackFrame frame = PhaseTracker.getInstance().pushCauseFrame()) {
             frame.pushCause(this.player);
-            final ListValue.Mutable<Component> newLinesValue = ListValue.mutableOf(Keys.SIGN_LINES, newLines);
-            final ChangeSignEvent event = SpongeEventFactory.createChangeSignEvent(PhaseTracker.getInstance().currentCause(),
+            final ListValue.Mutable<Component> newLinesValue = ListValue.mutableOf(MinecraftKeys.SIGN_LINES, newLines);
+            final ChangeSignEvent event = SpongeContentEventFactory.createChangeSignEvent(PhaseTracker.getInstance().currentCause(),
                     originalLines, newLinesValue,
                     (Sign) sign,
                     slot == SignTextSlot.FRONT);
@@ -525,21 +526,21 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
         }
     }
 
-    @Redirect(method = "lambda$handleChatCommand$0", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/network/ServerGamePacketListenerImpl;performUnsignedChatCommand(Ljava/lang/String;)V"))
-    public void impl$onPerformChatCommand(final ServerGamePacketListenerImpl instance, final String $$0) {
+    @WrapOperation(method = "lambda$handleChatCommand$0", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/network/ServerGamePacketListenerImpl;performUnsignedChatCommand(Ljava/lang/String;)V"))
+    public void impl$onPerformChatCommand(final ServerGamePacketListenerImpl instance, final String $$0, final Operation<Void> original) {
         try (final CauseStackManager.StackFrame frame = PhaseTracker.getInstance().pushCauseFrame()) {
             frame.pushCause(this.player);
             frame.addContext(EventContextKeys.COMMAND, $$0);
-            this.shadow$performUnsignedChatCommand($$0);
+            original.call(instance, $$0);
         }
     }
 
-    @Redirect(method = "lambda$handleSignedChatCommand$0", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/network/ServerGamePacketListenerImpl;performSignedChatCommand(Lnet/minecraft/network/protocol/game/ServerboundChatCommandSignedPacket;Lnet/minecraft/network/chat/LastSeenMessages;)V"))
-    public void impl$onPerformSignedChatCommand(final ServerGamePacketListenerImpl instance, final ServerboundChatCommandSignedPacket $$0, final LastSeenMessages $$1) {
+    @WrapOperation(method = "lambda$handleSignedChatCommand$0", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/network/ServerGamePacketListenerImpl;performSignedChatCommand(Lnet/minecraft/network/protocol/game/ServerboundChatCommandSignedPacket;Lnet/minecraft/network/chat/LastSeenMessages;)V"))
+    public void impl$onPerformSignedChatCommand(final ServerGamePacketListenerImpl instance, final ServerboundChatCommandSignedPacket $$0, final LastSeenMessages $$1, final Operation<Void> original) {
         try (final CauseStackManager.StackFrame frame = PhaseTracker.getInstance().pushCauseFrame()) {
             frame.pushCause(this.player);
             frame.addContext(EventContextKeys.COMMAND, $$0.command());
-            this.shadow$performSignedChatCommand($$0, $$1);
+            original.call(instance, $$0, $$1);
         }
     }
 

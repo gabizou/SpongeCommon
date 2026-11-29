@@ -27,6 +27,7 @@ package org.spongepowered.common.data.provider.entity;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.accessor.world.entity.EntityAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
@@ -61,7 +62,7 @@ public final class EnderCrystalData {
                             }
                             return true;
                         })
-                    .create(Keys.SHOW_BOTTOM)
+                    .create(MinecraftKeys.SHOW_BOTTOM)
                         .get(EndCrystal::showsBottom)
                         .set(EndCrystal::setShowBottom)
                     .create(Keys.TARGET_POSITION)

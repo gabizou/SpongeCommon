@@ -30,6 +30,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.component.ResolvableProfile;
 import net.minecraft.world.level.block.entity.SkullBlockEntity;
 import org.spongepowered.api.ResourceKey;
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.accessor.world.level.block.entity.SkullBlockEntityAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
@@ -46,7 +47,7 @@ public final class SkullData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(SkullBlockEntity.class)
-                    .create(Keys.GAME_PROFILE)
+                    .create(MinecraftKeys.GAME_PROFILE)
                         .get(h -> {
                             if (h.getOwnerProfile() != null) {
                                 return SpongeGameProfile.of(h.getOwnerProfile().partialProfile());

@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.world.entity.ai.goal;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.EatBlockGoal;
@@ -36,7 +38,6 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.common.bridge.world.entity.GrieferBridge;
 
@@ -55,7 +56,7 @@ public abstract class EatBlockGoalMixin extends Goal {
      * point where Sponge can add the griefer checks. The original redirect aimed
      * at the gamerule check, but this can suffice for now.
      */
-    @Redirect(
+    @WrapOperation(
         method = "tick()V",
         at = @At(
             value = "INVOKE",
@@ -64,8 +65,8 @@ public abstract class EatBlockGoalMixin extends Goal {
         )
     )
     @SuppressWarnings({"unchecked", "rawtypes"})
-    private boolean impl$onTallGrassApplyForGriefing(final Predicate predicate, final Object object) {
-        return ((GrieferBridge) this.mob).bridge$canGrief() && predicate.test(object);
+    private boolean impl$onTallGrassApplyForGriefing(final Predicate predicate, final Object object, final Operation<Boolean> original) {
+        return ((GrieferBridge) this.mob).bridge$canGrief() && original.call(predicate, object);
     }
 
     /**
@@ -74,7 +75,7 @@ public abstract class EatBlockGoalMixin extends Goal {
      * point where Sponge can add the griefer checks. The original redirect aimed
      * at the gamerule check, but this can suffice for now.
      */
-    @Redirect(
+    @WrapOperation(
         method = "tick()V",
         slice = @Slice(
             from = @At(
@@ -92,7 +93,7 @@ public abstract class EatBlockGoalMixin extends Goal {
             target = "Lnet/minecraft/world/level/Level;getBlockState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;"
         )
     )
-    private BlockState impl$onSpongeGetBlockForGriefing(Level world, BlockPos pos) {
+    private BlockState impl$onSpongeGetBlockForGriefing(Level world, final Operation<BlockState> original, BlockPos pos) {
         return ((GrieferBridge) this.mob).bridge$canGrief() ? world.getBlockState(pos) : Blocks.AIR.defaultBlockState();
     }
 }

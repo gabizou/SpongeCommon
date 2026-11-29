@@ -25,9 +25,9 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.projectile.hurtingprojectile;
 
 import net.minecraft.world.level.Level;
+import org.spongepowered.api.content.entity.projectile.explosive.WitherSkull;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.projectile.explosive.WitherSkull;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.bridge.world.entity.projectile.WitherSkullBridge;
 

@@ -23,6 +23,7 @@ plugins {
 dependencyResolutionManagement {
     repositoriesMode = RepositoriesMode.PREFER_PROJECT // needed for ForgeGradle, unfortunately
     repositories {
+        mavenLocal() // event-impl-gen 8.1.0 is only installed locally for now
         mavenCentral() {
             content {
                 excludeGroup("org.lwjgl")
@@ -73,6 +74,7 @@ includeBuild("build-logic")
 includeBuild("SpongeAPI") {
     dependencySubstitution {
         substitute(module("org.spongepowered:spongeapi")).using(project(":"))
+        substitute(module("org.spongepowered:spongeapi-content")).using(project(":content"))
     }
 }
 include("library-manager")

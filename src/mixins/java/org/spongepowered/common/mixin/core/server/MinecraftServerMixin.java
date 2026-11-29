@@ -27,6 +27,7 @@ package org.spongepowered.common.mixin.core.server;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.datafixers.DataFixer;
 import net.kyori.adventure.resource.ResourcePackRequest;
@@ -78,7 +79,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -267,8 +267,8 @@ public abstract class MinecraftServerMixin implements SpongeServer, MinecraftSer
         SpongeCommon.post(loadWorldEvent);
     }
 
-    @Redirect(method = "createLevels", at = @At(value = "INVOKE", target = "Lnet/minecraft/core/Registry;entrySet()Ljava/util/Set;"))
-    private Set<Map.Entry<ResourceKey<LevelStem>, LevelStem>> impl$onCreateOtherLevels(final Registry<LevelStem> stemRegistry) {
+    @WrapOperation(method = "createLevels", at = @At(value = "INVOKE", target = "Lnet/minecraft/core/Registry;entrySet()Ljava/util/Set;"))
+    private Set<Map.Entry<ResourceKey<LevelStem>, LevelStem>> impl$onCreateOtherLevels(final Registry<LevelStem> stemRegistry, final Operation<Set<Map.Entry<ResourceKey<LevelStem>, LevelStem>>> original) {
         this.worldManager().createNonDefaultLevels();
         // prevent vanilla code, except for the overworld as its special cased
         return Set.of(Map.entry(LevelStem.OVERWORLD, stemRegistry.getValueOrThrow(LevelStem.OVERWORLD)));

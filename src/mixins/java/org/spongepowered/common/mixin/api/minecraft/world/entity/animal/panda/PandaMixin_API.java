@@ -24,9 +24,9 @@
  */
 package org.spongepowered.common.mixin.api.minecraft.world.entity.animal.panda;
 
-import org.spongepowered.api.data.Keys;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.entity.living.animal.Panda;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.animal.Panda;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.animal.AnimalMixin_API;
 
@@ -39,17 +39,17 @@ public abstract class PandaMixin_API extends AnimalMixin_API implements Panda {
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.EATING_TIME).asImmutable());
-        values.add(this.requireValue(Keys.HIDDEN_GENE).asImmutable());
-        values.add(this.requireValue(Keys.IS_EATING).asImmutable());
-        values.add(this.requireValue(Keys.IS_FRIGHTENED).asImmutable());
-        values.add(this.requireValue(Keys.IS_LYING_ON_BACK).asImmutable());
-        values.add(this.requireValue(Keys.IS_ROLLING_AROUND).asImmutable());
-        values.add(this.requireValue(Keys.IS_SNEEZING).asImmutable());
-        values.add(this.requireValue(Keys.IS_UNHAPPY).asImmutable());
-        values.add(this.requireValue(Keys.KNOWN_GENE).asImmutable());
-        values.add(this.requireValue(Keys.SNEEZING_TIME).asImmutable());
-        values.add(this.requireValue(Keys.UNHAPPY_TIME).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.EATING_TIME).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.HIDDEN_GENE).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.IS_EATING).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.IS_FRIGHTENED).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.IS_LYING_ON_BACK).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.IS_ROLLING_AROUND).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.IS_SNEEZING).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.IS_UNHAPPY).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.KNOWN_GENE).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.SNEEZING_TIME).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.UNHAPPY_TIME).asImmutable());
 
         return values;
     }

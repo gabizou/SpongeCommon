@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.level.block.entity;
 
 import net.minecraft.world.level.block.entity.BannerPattern;
-import org.spongepowered.api.data.type.BannerPatternShape;
+import org.spongepowered.api.content.data.type.BannerPatternShape;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(BannerPattern.class)

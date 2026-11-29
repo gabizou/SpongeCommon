@@ -27,6 +27,7 @@ package org.spongepowered.common.data.provider.block.state;
 import net.minecraft.world.level.block.AbstractBannerBlock;
 import net.minecraft.world.level.block.WallBannerBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.type.DyeColor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
@@ -40,7 +41,7 @@ public final class AbstractBannerData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.DYE_COLOR)
+                    .create(MinecraftKeys.DYE_COLOR)
                         .get(h -> (DyeColor) (Object) ((AbstractBannerBlock) h.getBlock()).getColor())
                         .supports(h -> h.getBlock() instanceof AbstractBannerBlock)
                     .create(Keys.IS_ATTACHED)

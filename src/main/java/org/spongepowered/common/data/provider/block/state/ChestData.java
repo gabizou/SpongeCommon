@@ -27,8 +27,9 @@ package org.spongepowered.common.data.provider.block.state;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.ChestType;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.data.type.ChestAttachmentType;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.ChestAttachmentType;
 import org.spongepowered.api.util.Direction;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.Constants;
@@ -45,7 +46,7 @@ public final class ChestData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.CHEST_ATTACHMENT_TYPE)
+                    .create(MinecraftKeys.CHEST_ATTACHMENT_TYPE)
                         .get(h -> (ChestAttachmentType) (Object) h.getValue(ChestBlock.TYPE))
                         .set((h, v) -> h.setValue(ChestBlock.TYPE, (ChestType) (Object) v))
                         .supports(h -> h.getBlock() instanceof ChestBlock)

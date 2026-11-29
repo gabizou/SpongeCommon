@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.world.item;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemCooldowns;
@@ -35,7 +37,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Coerce;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
@@ -85,10 +86,11 @@ public abstract class ItemCooldownsMixin implements ItemCooldownsBridge {
         return this.impl$lastSetCooldownResult;
     }
 
-    @Redirect(method = "tick", at = @At(value = "INVOKE", target = "Ljava/util/Map$Entry;getKey()Ljava/lang/Object;", remap = false))
-    private Object onTick(final Map.Entry<Identifier, ?> entry) {
-        this.impl$throwEndCooldownEvent(entry.getKey());
-        return entry.getKey();
+    @WrapOperation(method = "tick", at = @At(value = "INVOKE", target = "Ljava/util/Map$Entry;getKey()Ljava/lang/Object;", remap = false))
+    private Object onTick(final Map.Entry<Identifier, ?> entry, final Operation<Object> original) {
+        final Identifier key = (Identifier) original.call(entry);
+        this.impl$throwEndCooldownEvent(key);
+        return key;
     }
 
     protected int impl$throwSetCooldownEvent(final Identifier group, final int ticks) {
@@ -113,8 +115,8 @@ public abstract class ItemCooldownsMixin implements ItemCooldownsBridge {
         }
     }
 
-    @Redirect(method = "tick", at = @At(value = "FIELD", target = "Lnet/minecraft/world/item/ItemCooldowns$CooldownInstance;endTime:I"))
-    private int impl$dontRemoveInfiniteCooldown(final @Coerce ItemCooldowns_CooldownInstanceAccessor instance) {
+    @WrapOperation(method = "tick", at = @At(value = "FIELD", target = "Lnet/minecraft/world/item/ItemCooldowns$CooldownInstance;endTime:I"))
+    private int impl$dontRemoveInfiniteCooldown(final @Coerce ItemCooldowns_CooldownInstanceAccessor instance, final Operation<Integer> original) {
         if (instance.accessor$endTime() != instance.accessor$startTime() - 1) {
             return instance.accessor$endTime();
         }

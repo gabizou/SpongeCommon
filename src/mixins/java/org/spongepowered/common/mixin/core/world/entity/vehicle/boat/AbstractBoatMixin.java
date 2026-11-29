@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.core.world.entity.vehicle.boat;
 
 import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
-import org.spongepowered.api.data.Keys;
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
@@ -66,9 +66,9 @@ public abstract class AbstractBoatMixin extends EntityMixin implements AbstractB
     public void bridge$setMoveOnLand(boolean impl$moveOnLand) {
         this.impl$moveOnLand = impl$moveOnLand;
         if (impl$moveOnLand) {
-            ((SpongeDataHolderBridge) this).bridge$offer(Keys.CAN_MOVE_ON_LAND, true);
+            ((SpongeDataHolderBridge) this).bridge$offer(MinecraftKeys.CAN_MOVE_ON_LAND, true);
         } else {
-            ((SpongeDataHolderBridge) this).bridge$remove(Keys.CAN_MOVE_ON_LAND);
+            ((SpongeDataHolderBridge) this).bridge$remove(MinecraftKeys.CAN_MOVE_ON_LAND);
         }
     }
 
@@ -81,9 +81,9 @@ public abstract class AbstractBoatMixin extends EntityMixin implements AbstractB
     public void bridge$setOccupiedDecelerationSpeed(double impl$occupiedDecelerationSpeed) {
         this.impl$occupiedDecelerationSpeed = impl$occupiedDecelerationSpeed;
         if (impl$occupiedDecelerationSpeed == Constants.Entity.Boat.OCCUPIED_DECELERATION_SPEED) {
-            ((SpongeDataHolderBridge) this).bridge$remove(Keys.OCCUPIED_DECELERATION);
+            ((SpongeDataHolderBridge) this).bridge$remove(MinecraftKeys.OCCUPIED_DECELERATION);
         } else {
-            ((SpongeDataHolderBridge) this).bridge$offer(Keys.OCCUPIED_DECELERATION, impl$occupiedDecelerationSpeed);
+            ((SpongeDataHolderBridge) this).bridge$offer(MinecraftKeys.OCCUPIED_DECELERATION, impl$occupiedDecelerationSpeed);
         }
     }
 
@@ -96,9 +96,9 @@ public abstract class AbstractBoatMixin extends EntityMixin implements AbstractB
     public void bridge$setUnoccupiedDecelerationSpeed(double impl$unoccupiedDecelerationSpeed) {
         this.impl$unoccupiedDecelerationSpeed = impl$unoccupiedDecelerationSpeed;
         if (impl$unoccupiedDecelerationSpeed == Constants.Entity.Boat.UNOCCUPIED_DECELERATION_SPEED) {
-            ((SpongeDataHolderBridge) this).bridge$remove(Keys.UNOCCUPIED_DECELERATION);
+            ((SpongeDataHolderBridge) this).bridge$remove(MinecraftKeys.UNOCCUPIED_DECELERATION);
         } else {
-            ((SpongeDataHolderBridge) this).bridge$offer(Keys.UNOCCUPIED_DECELERATION, impl$unoccupiedDecelerationSpeed);
+            ((SpongeDataHolderBridge) this).bridge$offer(MinecraftKeys.UNOCCUPIED_DECELERATION, impl$unoccupiedDecelerationSpeed);
         }
     }
 }

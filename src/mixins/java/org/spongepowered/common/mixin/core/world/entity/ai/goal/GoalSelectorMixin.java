@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.world.entity.ai.goal;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.GoalSelector;
@@ -39,7 +41,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.bridge.world.entity.EntityBridge;
 import org.spongepowered.common.bridge.world.entity.ai.GoalBridge;
@@ -67,12 +68,12 @@ public abstract class GoalSelectorMixin implements GoalSelectorBridge {
      * Purpose: Rewrites the overwrite to use a redirect when an entry is being added
      * to the task entries. We throw an event for plugins to potentially cancel.
      */
-    @Redirect(method = "addGoal", at = @At(value = "INVOKE", target =  "Ljava/util/Set;add(Ljava/lang/Object;)Z", remap = false))
-    private boolean onAddEntityTask(final Set<WrappedGoal> goals, final Object task, final int priority, final Goal base) {
+    @WrapOperation(method = "addGoal", at = @At(value = "INVOKE", target =  "Ljava/util/Set;add(Ljava/lang/Object;)Z", remap = false))
+    private boolean onAddEntityTask(final Set<WrappedGoal> goals, final Object task, final Operation<Boolean> original, final int priority, final Goal base) {
         ((GoalBridge) base).bridge$setGoalExecutor((GoalExecutor<?>) this);
         if (!ShouldFire.GOAL_EVENT_ADD || this.owner == null || ((EntityBridge) this.owner).bridge$isConstructing()) {
             // Event is fired in bridge$fireConstructors
-            return goals.add(new WrappedGoal(priority, base));
+            return original.call(goals, new WrappedGoal(priority, base));
         }
         final GoalEvent.Add event = SpongeEventFactory.createGoalEventAdd(PhaseTracker.getInstance().currentCause(), priority, priority,
                 (Agent) this.owner, (GoalExecutor<?>) this, (org.spongepowered.api.entity.ai.goal.Goal<?>) base);
@@ -81,7 +82,7 @@ public abstract class GoalSelectorMixin implements GoalSelectorBridge {
             ((GoalBridge) base).bridge$setGoalExecutor(null);
             return false;
         }
-        return goals.add(new WrappedGoal(event.priority(), base));
+        return original.call(goals, new WrappedGoal(event.priority(), base));
     }
 
     @Override

@@ -27,6 +27,7 @@ package org.spongepowered.common.data.provider.block.state;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.type.DyeColor;
 import org.spongepowered.common.accessor.world.level.block.BedBlockAccessor;
@@ -42,7 +43,7 @@ public final class BedData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(Block.class)
-                    .create(Keys.DYE_COLOR)
+                    .create(MinecraftKeys.DYE_COLOR)
                         .get(h -> (DyeColor) (Object) ((BedBlockAccessor) h).accessor$color())
                         .supports(h -> h instanceof BedBlock)
                 .asImmutable(BlockState.class)
@@ -50,7 +51,7 @@ public final class BedData {
                         .get(h -> h.getValue(BedBlock.OCCUPIED))
                         .set((h, v) -> h.setValue(BedBlock.OCCUPIED, v))
                         .supports(h -> h.getBlock() instanceof BedBlock)
-                    .create(Keys.PORTION_TYPE)
+                    .create(MinecraftKeys.PORTION_TYPE)
                         .get(h -> PortionTypeUtil.getFromBedBlock(h, BedBlock.PART))
                         .set((h, v) -> PortionTypeUtil.setForBedBlock(h, v, BedBlock.PART))
                         .supports(h -> h.getBlock() instanceof BedBlock);

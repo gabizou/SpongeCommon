@@ -43,9 +43,9 @@ import org.spongepowered.api.util.Direction;
 import org.spongepowered.api.util.blockray.RayTrace;
 import org.spongepowered.api.world.LocatableBlock;
 import org.spongepowered.api.world.generation.feature.Feature;
-import org.spongepowered.api.world.generation.feature.Features;
+import org.spongepowered.api.content.world.generation.feature.Features;
 import org.spongepowered.api.world.generation.feature.PlacedFeature;
-import org.spongepowered.api.world.generation.feature.PlacedFeatures;
+import org.spongepowered.api.content.world.generation.feature.PlacedFeatures;
 import org.spongepowered.api.world.server.ServerLocation;
 
 import java.util.Optional;

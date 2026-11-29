@@ -33,11 +33,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import org.checkerframework.checker.nullness.qual.Nullable;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.data.meta.BannerPatternLayer;
+import org.spongepowered.api.content.data.type.ShieldDamageReduction;
+import org.spongepowered.api.content.data.type.ShieldItemDamageFunction;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.meta.BannerPatternLayer;
 import org.spongepowered.api.data.type.DyeColor;
-import org.spongepowered.api.data.type.ShieldDamageReduction;
-import org.spongepowered.api.data.type.ShieldItemDamageFunction;
 import org.spongepowered.api.effect.sound.SoundType;
 import org.spongepowered.api.event.cause.entity.damage.DamageType;
 import org.spongepowered.api.tag.Tag;
@@ -59,10 +60,10 @@ public final class ShieldItemStackData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(ItemStack.class)
-                    .create(Keys.DYE_COLOR)
+                    .create(MinecraftKeys.DYE_COLOR)
                         .get(h -> (DyeColor) (Object) h.getOrDefault(DataComponents.BASE_COLOR, net.minecraft.world.item.DyeColor.WHITE))
                         .set((h, v) -> h.set(DataComponents.BASE_COLOR, (net.minecraft.world.item.DyeColor) (Object) v))
-                    .create(Keys.BANNER_PATTERN_LAYERS)
+                    .create(MinecraftKeys.BANNER_PATTERN_LAYERS)
                         .get(h -> h.getOrDefault(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY).layers()
                                 .stream().map(BannerPatternLayer.class::cast).toList())
                         .set((h, v) -> {
@@ -109,7 +110,7 @@ public final class ShieldItemStackData {
                                 blocksAttacks.disableSound()
                             ));
                         })
-                    .create(Keys.SHIELD_DAMAGE_REDUCTIONS)
+                    .create(MinecraftKeys.SHIELD_DAMAGE_REDUCTIONS)
                         .get(h -> {
                             final @Nullable BlocksAttacks blocksAttacks = h.get(DataComponents.BLOCKS_ATTACKS);
                             if (blocksAttacks == null) {
@@ -129,7 +130,7 @@ public final class ShieldItemStackData {
                                 blocksAttacks.disableSound()
                             ));
                         })
-                    .create(Keys.SHIELD_ITEM_DAMAGE_FUNCTION)
+                    .create(MinecraftKeys.SHIELD_ITEM_DAMAGE_FUNCTION)
                         .get(h -> {
                             final @Nullable BlocksAttacks blocksAttacks = h.get(DataComponents.BLOCKS_ATTACKS);
                             if (blocksAttacks == null) {

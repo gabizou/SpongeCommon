@@ -25,8 +25,8 @@
 package org.spongepowered.common.data.provider.entity;
 
 import net.minecraft.world.entity.animal.rabbit.Rabbit;
-import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.RabbitType;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.data.type.RabbitType;
 import org.spongepowered.common.accessor.world.entity.animal.rabbit.RabbitAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 
@@ -39,7 +39,7 @@ public final class RabbitData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(Rabbit.class)
-                    .create(Keys.RABBIT_TYPE)
+                    .create(MinecraftKeys.RABBIT_TYPE)
                         .get(h -> (RabbitType) (Object) h.getVariant())
                         .set((h, v) -> ((RabbitAccessor) h).invoker$setVariant((Rabbit.Variant) (Object) v));
     }

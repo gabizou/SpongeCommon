@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.server.level;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.server.level.ChunkHolder;
 import net.minecraft.server.level.ChunkMap;
 import net.minecraft.server.level.ServerChunkCache;
@@ -36,7 +38,6 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.accessor.server.level.ChunkMapAccessor;
 import org.spongepowered.common.bridge.server.level.ChunkHolderBridge;
 import org.spongepowered.common.mixin.core.world.level.chunk.ChunkSourceMixin;
@@ -50,8 +51,8 @@ public abstract class ServerChunkCacheMixin extends ChunkSourceMixin {
     @Shadow @Nullable protected abstract ChunkHolder shadow$getVisibleChunkIfPresent(long $$0);
     // @formatter:on
 
-    @Redirect(method = "save", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ChunkMap;saveAllChunks(Z)V"))
-    private void impl$useSerializationBehaviorWhenSaving(final ChunkMap chunkManager, final boolean flush) {
+    @WrapOperation(method = "save", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ChunkMap;saveAllChunks(Z)V"))
+    private void impl$useSerializationBehaviorWhenSaving(final ChunkMap chunkManager, final boolean flush, final Operation<Void> original) {
         final ServerLevel world = this.level;
         final SerializationBehavior serializationBehavior = ((ServerWorldProperties) world.getLevelData()).serializationBehavior();
         if (serializationBehavior == SerializationBehavior.AUTOMATIC || serializationBehavior == SerializationBehavior.MANUAL) {

@@ -24,18 +24,19 @@
  */
 package org.spongepowered.common.mixin.core.world.entity.animal.wolf;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.NeutralMob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import org.spongepowered.api.entity.living.animal.Wolf;
+import org.spongepowered.api.content.entity.living.animal.Wolf;
 import org.spongepowered.api.event.SpongeEventFactory;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.bridge.world.entity.AggressiveEntityBridge;
@@ -66,16 +67,16 @@ public abstract class WolfMixin extends AgableMobMixin implements AggressiveEnti
         }
     }
 
-    @Redirect(method = "mobInteract",
+    @WrapOperation(method = "mobInteract",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/animal/wolf/Wolf;tryToTame(Lnet/minecraft/world/entity/player/Player;)V"))
-    private void impl$onTame(final net.minecraft.world.entity.animal.wolf.Wolf instance, final Player player, final Player $$0, final InteractionHand $$1) {
+    private void impl$onTame(final net.minecraft.world.entity.animal.wolf.Wolf instance, final Player player, final Operation<Void> original, final Player $$0, final InteractionHand $$1) {
         try {
             final ItemStack handStack = player.getItemInHand($$1);
             handStack.grow(1);
             final ItemStackSnapshot snapshot = ItemStackUtil.snapshotOf(handStack);
             handStack.shrink(1);
             PhaseTracker.getInstance().pushCause(snapshot);
-            this.shadow$tryToTame(player);
+            original.call(instance, player);
         } finally {
             PhaseTracker.getInstance().popCause();
         }

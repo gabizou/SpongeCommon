@@ -27,8 +27,8 @@ package org.spongepowered.common.data.provider.block.state;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.SlabType;
-import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.SlabPortion;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.data.type.SlabPortion;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 
 public final class SlabData {
@@ -40,7 +40,7 @@ public final class SlabData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.SLAB_PORTION)
+                    .create(MinecraftKeys.SLAB_PORTION)
                         .get(h -> (SlabPortion) (Object) h.getValue(SlabBlock.TYPE))
                         .set((h, v) -> h.setValue(SlabBlock.TYPE, (SlabType) (Object) v))
                         .supports(h -> h.getBlock() instanceof SlabBlock);

@@ -25,9 +25,9 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.vehicle.minecart;
 
 import net.minecraft.world.entity.vehicle.minecart.MinecartTNT;
+import org.spongepowered.api.content.entity.vehicle.minecart.TNTMinecart;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.vehicle.minecart.TNTMinecart;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.bridge.explosives.FusedExplosiveBridge;
 

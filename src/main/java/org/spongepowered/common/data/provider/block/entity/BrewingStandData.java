@@ -26,7 +26,7 @@ package org.spongepowered.common.data.provider.block.entity;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.entity.BrewingStandBlockEntity;
-import org.spongepowered.api.data.Keys;
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.common.accessor.world.level.block.entity.BrewingStandBlockEntityAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.SpongeTicks;
@@ -40,7 +40,7 @@ public final class BrewingStandData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(BrewingStandBlockEntityAccessor.class)
-                    .create(Keys.FUEL)
+                    .create(MinecraftKeys.FUEL)
                         .get(BrewingStandBlockEntityAccessor::accessor$fuel)
                         .setAnd((h, v) -> {
                             if (v < 0) {
@@ -49,7 +49,7 @@ public final class BrewingStandData {
                             h.accessor$fuel(v);
                             return true;
                         })
-                    .create(Keys.REMAINING_BREW_TIME)
+                    .create(MinecraftKeys.REMAINING_BREW_TIME)
                         .get(h -> BrewingStandData.isBrewable(h) ? new SpongeTicks(h.accessor$brewTime()) : null)
                         .setAnd((h, v) -> {
                             if (v.isInfinite()) {

@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.mixin.api.minecraft.world.entity.ai.goal;
 
-import org.spongepowered.api.entity.ai.goal.builtin.SwimGoal;
+import org.spongepowered.api.content.entity.ai.goal.builtin.SwimGoal;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;

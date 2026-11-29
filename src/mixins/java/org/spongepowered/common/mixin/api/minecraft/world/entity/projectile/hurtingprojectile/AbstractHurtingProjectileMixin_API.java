@@ -25,9 +25,9 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.projectile.hurtingprojectile;
 
 import net.minecraft.world.entity.projectile.hurtingprojectile.AbstractHurtingProjectile;
+import org.spongepowered.api.content.entity.projectile.AcceleratingProjectile;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.projectile.AcceleratingProjectile;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.projectile.ProjectileMixin_API;
 

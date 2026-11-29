@@ -24,19 +24,20 @@
  */
 package org.spongepowered.common.mixin.core.world.entity.vehicle.minecart;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 import net.minecraft.world.entity.vehicle.minecart.OldMinecartBehavior;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.bridge.world.entity.vehicle.AbstractMinecartBridge;
 
 @Mixin(OldMinecartBehavior.class)
 public abstract class OldMinecartBehaviourMixin {
 
-    @Redirect(method = "getSlowdownFactor", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/vehicle/minecart/AbstractMinecart;isVehicle()Z"))
-    private boolean impl$applyDragIfEmpty(final AbstractMinecart minecart) {
-        return !((AbstractMinecartBridge) minecart).bridge$getSlowWhenEmpty() || minecart.isVehicle();
+    @WrapOperation(method = "getSlowdownFactor", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/vehicle/minecart/AbstractMinecart;isVehicle()Z"))
+    private boolean impl$applyDragIfEmpty(final AbstractMinecart minecart, final Operation<Boolean> original) {
+        return !((AbstractMinecartBridge) minecart).bridge$getSlowWhenEmpty() || original.call(minecart);
     }
 
 }

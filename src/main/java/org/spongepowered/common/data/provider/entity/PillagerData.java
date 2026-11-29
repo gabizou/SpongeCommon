@@ -25,7 +25,7 @@
 package org.spongepowered.common.data.provider.entity;
 
 import net.minecraft.world.entity.monster.illager.Pillager;
-import org.spongepowered.api.data.Keys;
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.common.accessor.world.entity.monster.illager.PillagerAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 
@@ -38,7 +38,7 @@ public final class PillagerData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(Pillager.class)
-                    .create(Keys.IS_CHARGING_CROSSBOW)
+                    .create(MinecraftKeys.IS_CHARGING_CROSSBOW)
                         .get(h -> h.getEntityData().get(PillagerAccessor.accessor$IS_CHARGING_CROSSBOW()))
                         .set(Pillager::setChargingCrossbow);
     }

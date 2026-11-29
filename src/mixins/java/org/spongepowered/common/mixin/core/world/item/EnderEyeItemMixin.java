@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.world.item;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
@@ -35,9 +37,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import org.checkerframework.checker.nullness.qual.Nullable;
+import org.spongepowered.api.content.entity.EntityTypes;
+import org.spongepowered.api.content.entity.projectile.EyeOfEnder;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.entity.EntityTypes;
-import org.spongepowered.api.entity.projectile.EyeOfEnder;
 import org.spongepowered.api.event.SpongeEventFactory;
 import org.spongepowered.api.event.entity.ConstructEntityEvent;
 import org.spongepowered.api.projectile.source.ProjectileSource;
@@ -46,7 +48,6 @@ import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.Surrogate;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
@@ -119,13 +120,13 @@ public abstract class EnderEyeItemMixin {
         }
     }
 
-    @Redirect(method = "use", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;addFreshEntity(Lnet/minecraft/world/entity/Entity;)Z"))
-    private boolean impl$setShooter(final Level world, final Entity entity, final Level p_77659_1_, final Player p_77659_2_) {
+    @WrapOperation(method = "use", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;addFreshEntity(Lnet/minecraft/world/entity/Entity;)Z"))
+    private boolean impl$setShooter(final Level world, final Entity entity, final Operation<Boolean> original, final Level p_77659_1_, final Player p_77659_2_) {
         if (((LevelBridge) world).bridge$isFake()) {
-            return world.addFreshEntity(entity);
+            return original.call(world, entity);
         }
 
         ((EyeOfEnder) entity).offer(Keys.SHOOTER, (ProjectileSource) p_77659_2_);
-        return world.addFreshEntity(entity);
+        return original.call(world, entity);
     }
 }

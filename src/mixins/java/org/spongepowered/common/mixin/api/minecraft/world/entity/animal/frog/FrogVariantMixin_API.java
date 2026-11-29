@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.animal.frog;
 
 import net.minecraft.world.entity.animal.frog.FrogVariant;
-import org.spongepowered.api.data.type.FrogType;
+import org.spongepowered.api.content.data.type.FrogType;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(FrogVariant.class)

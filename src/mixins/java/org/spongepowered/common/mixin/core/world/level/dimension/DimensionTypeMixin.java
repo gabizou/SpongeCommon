@@ -24,13 +24,13 @@
  */
 package org.spongepowered.common.mixin.core.world.level.dimension;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.serialization.Codec;
-import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.dimension.DimensionType;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.bridge.world.level.dimension.DimensionTypeBridge;
 import org.spongepowered.common.world.server.SpongeDimensionTypes;
 
@@ -58,8 +58,8 @@ public abstract class DimensionTypeMixin implements DimensionTypeBridge {
         return this.impl$createDragonFight;
     }
 
-    @Redirect(method = "createDirectCodec", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/ExtraCodecs;catchDecoderException(Lcom/mojang/serialization/Codec;)Lcom/mojang/serialization/Codec;"))
-    private static Codec<DimensionType> impl$onWrapCodec(final Codec<DimensionType> codec) {
-        return ExtraCodecs.catchDecoderException(SpongeDimensionTypes.injectCodec(codec));
+    @WrapOperation(method = "createDirectCodec", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/ExtraCodecs;catchDecoderException(Lcom/mojang/serialization/Codec;)Lcom/mojang/serialization/Codec;"))
+    private static Codec<DimensionType> impl$onWrapCodec(final Codec<DimensionType> codec, final Operation<Codec<DimensionType>> original) {
+        return original.call(SpongeDimensionTypes.injectCodec(codec));
     }
 }

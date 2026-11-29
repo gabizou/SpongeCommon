@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.world.entity;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.GoalSelector;
@@ -40,7 +42,6 @@ import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.common.bridge.world.entity.GrieferBridge;
 import org.spongepowered.common.bridge.world.entity.ai.goal.GoalSelectorBridge;
@@ -60,10 +61,10 @@ public abstract class MobMixin extends LivingEntityMixin {
     @Shadow public abstract boolean shadow$isSaddled();
     // @formatter:on
 
-    @Redirect(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Mob;registerGoals()V"))
-    private void impl$registerGoals(final Mob this$0) {
+    @WrapOperation(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Mob;registerGoals()V"))
+    private void impl$registerGoals(final Mob this$0, final Operation<Void> original) {
         this.impl$setupGoalSelectors();
-        this.shadow$registerGoals();
+        original.call(this$0);
     }
 
     private void impl$setupGoalSelectors() {
@@ -135,15 +136,15 @@ public abstract class MobMixin extends LivingEntityMixin {
      * to avoid compatibility issues with Forge's change of the gamerule check to an
      * event check that doesn't exist in sponge except in the case of griefing data.
      */
-    @Redirect(method = "aiStep()V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Mob;canPickUpLoot()Z"))
-    private boolean impl$onCanGrief(final Mob thisEntity) {
-        return thisEntity.canPickUpLoot() && ((GrieferBridge) this).bridge$canGrief();
+    @WrapOperation(method = "aiStep()V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Mob;canPickUpLoot()Z"))
+    private boolean impl$onCanGrief(final Mob thisEntity, final Operation<Boolean> original) {
+        return original.call(thisEntity) && ((GrieferBridge) this).bridge$canGrief();
     }
 
     @Nullable
-    @Redirect(method = "checkDespawn()V", at = @At(value = "INVOKE",
+    @WrapOperation(method = "checkDespawn()V", at = @At(value = "INVOKE",
                 target = "Lnet/minecraft/world/level/Level;getNearestPlayer(Lnet/minecraft/world/entity/Entity;D)Lnet/minecraft/world/entity/player/Player;"))
-    private Player impl$getClosestPlayerForSpawning(final Level world, final net.minecraft.world.entity.Entity entityIn, final double distance) {
+    private Player impl$getClosestPlayerForSpawning(final Level world, final net.minecraft.world.entity.Entity entityIn, final double distance, final Operation<Player> original) {
         double bestDistance = -1.0D;
         Player result = null;
 

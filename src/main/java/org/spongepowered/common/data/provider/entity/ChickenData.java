@@ -26,8 +26,8 @@ package org.spongepowered.common.data.provider.entity;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.animal.chicken.Chicken;
-import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.ChickenVariant;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.data.type.ChickenVariant;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.SpongeTicks;
 
@@ -40,7 +40,7 @@ public final class ChickenData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(Chicken.class)
-                    .create(Keys.EGG_TIME)
+                    .create(MinecraftKeys.EGG_TIME)
                         .get(h -> new SpongeTicks(h.eggTime))
                         .setAnd((h, v) -> {
                             final int ticks = SpongeTicks.toSaturatedIntOrInfinite(v);
@@ -50,7 +50,7 @@ public final class ChickenData {
                             h.eggTime = ticks;
                             return true;
                         })
-                    .create(Keys.CHICKEN_VARIANT)
+                    .create(MinecraftKeys.CHICKEN_VARIANT)
                         .get(h -> (ChickenVariant) (Object) h.getVariant().value())
                         .set((h, v) -> {
                             final var holder = h.level().registryAccess().lookupOrThrow(Registries.CHICKEN_VARIANT)

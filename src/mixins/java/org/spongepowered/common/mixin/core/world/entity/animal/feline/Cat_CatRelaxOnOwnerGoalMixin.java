@@ -24,13 +24,14 @@
  */
 package org.spongepowered.common.mixin.core.world.entity.animal.feline;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.animal.feline.Cat;
 import net.minecraft.world.level.block.Block;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(targets = "net/minecraft/world/entity/animal/feline/Cat$CatRelaxOnOwnerGoal")
@@ -38,10 +39,10 @@ public abstract class Cat_CatRelaxOnOwnerGoalMixin {
 
     private boolean impl$teleportResult;
 
-    @Redirect(method = "giveMorningGift()V",
+    @WrapOperation(method = "giveMorningGift()V",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/animal/feline/Cat;randomTeleport(DDDZLnet/minecraft/tags/TagKey;)Z"))
-    private boolean impl$storeTeleportResult(Cat entity, double x, double y, double z, boolean changeState, TagKey<Block> avoidanceTag) {
-        this.impl$teleportResult = entity.randomTeleport(x, y, z, changeState, avoidanceTag);
+    private boolean impl$storeTeleportResult(Cat entity, double x, double y, double z, boolean changeState, TagKey<Block> avoidanceTag, final Operation<Boolean> original) {
+        this.impl$teleportResult = original.call(entity, x, y, z, changeState, avoidanceTag);
         return this.impl$teleportResult;
     }
 

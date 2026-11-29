@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.monster.piglin;
 
 import net.minecraft.world.entity.monster.piglin.AbstractPiglin;
-import org.spongepowered.api.entity.living.monster.piglin.PiglinLike;
+import org.spongepowered.api.content.entity.living.monster.piglin.PiglinLike;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(AbstractPiglin.class)

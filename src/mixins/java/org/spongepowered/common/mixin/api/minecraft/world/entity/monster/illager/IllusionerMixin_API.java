@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.mixin.api.minecraft.world.entity.monster.illager;
 
-import org.spongepowered.api.entity.living.monster.raider.illager.spellcaster.Illusioner;
+import org.spongepowered.api.content.entity.living.monster.raider.illager.spellcaster.Illusioner;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(net.minecraft.world.entity.monster.illager.Illusioner.class)

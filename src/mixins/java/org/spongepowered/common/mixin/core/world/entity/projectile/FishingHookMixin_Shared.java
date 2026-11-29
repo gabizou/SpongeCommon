@@ -24,12 +24,13 @@
  */
 package org.spongepowered.common.mixin.core.world.entity.projectile;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.entity.projectile.ProjectileDeflection;
 import net.minecraft.world.phys.HitResult;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.bridge.world.level.LevelBridge;
 import org.spongepowered.common.event.SpongeCommonEventFactory;
 
@@ -37,8 +38,8 @@ import org.spongepowered.common.event.SpongeCommonEventFactory;
 @Mixin(FishingHook.class)
 public abstract class FishingHookMixin_Shared extends ProjectileMixin {
 
-    @Redirect(method = "checkCollision", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/projectile/FishingHook;hitTargetOrDeflectSelf(Lnet/minecraft/world/phys/HitResult;)Lnet/minecraft/world/entity/projectile/ProjectileDeflection;"))
-    private ProjectileDeflection impl$callCollideImpactEvent(final FishingHook self, final HitResult hitResult) {
+    @WrapOperation(method = "checkCollision", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/projectile/FishingHook;hitTargetOrDeflectSelf(Lnet/minecraft/world/phys/HitResult;)Lnet/minecraft/world/entity/projectile/ProjectileDeflection;"))
+    private ProjectileDeflection impl$callCollideImpactEvent(final FishingHook self, final HitResult hitResult, final Operation<ProjectileDeflection> original) {
         if (hitResult.getType() == HitResult.Type.MISS || ((LevelBridge) this.shadow$level()).bridge$isFake()) {
             return ProjectileDeflection.NONE;
         }
@@ -47,6 +48,6 @@ public abstract class FishingHookMixin_Shared extends ProjectileMixin {
             this.shadow$discard();
             return ProjectileDeflection.NONE;
         }
-        return this.shadow$hitTargetOrDeflectSelf(hitResult);
+        return original.call(self, hitResult);
     }
 }

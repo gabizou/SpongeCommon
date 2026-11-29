@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.server.commands;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.minecraft.commands.CommandSourceStack;
@@ -36,7 +38,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.bridge.server.level.ServerLevelBridge;
 
 @Mixin(BossBarCommands.class)
@@ -46,23 +47,23 @@ public abstract class BossBarCommandsMixin {
     @Shadow @Mutable @Final public static SuggestionProvider<CommandSourceStack> SUGGEST_BOSS_BAR = ((context, builder) -> SharedSuggestionProvider.suggestResource(((ServerLevelBridge) context.getSource().getLevel()).bridge$getBossBarManager().getIds(), builder));
     // @formatter:on
 
-    @Redirect(method = "listBars", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/MinecraftServer;getCustomBossEvents()Lnet/minecraft/server/bossevents/CustomBossEvents;"))
-    private static CustomBossEvents impl$getBossBarManagerForWorldOnList(final MinecraftServer server, final CommandSourceStack source) {
+    @WrapOperation(method = "listBars", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/MinecraftServer;getCustomBossEvents()Lnet/minecraft/server/bossevents/CustomBossEvents;"))
+    private static CustomBossEvents impl$getBossBarManagerForWorldOnList(final MinecraftServer server, final Operation<CustomBossEvents> original, final CommandSourceStack source) {
         return ((ServerLevelBridge) source.getLevel()).bridge$getBossBarManager();
     }
 
-    @Redirect(method = "createBar", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/MinecraftServer;getCustomBossEvents()Lnet/minecraft/server/bossevents/CustomBossEvents;"))
-    private static CustomBossEvents impl$getBossBarManagerForWorldOnCreate(final MinecraftServer server, final CommandSourceStack source) {
+    @WrapOperation(method = "createBar", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/MinecraftServer;getCustomBossEvents()Lnet/minecraft/server/bossevents/CustomBossEvents;"))
+    private static CustomBossEvents impl$getBossBarManagerForWorldOnCreate(final MinecraftServer server, final Operation<CustomBossEvents> original, final CommandSourceStack source) {
         return ((ServerLevelBridge) source.getLevel()).bridge$getBossBarManager();
     }
 
-    @Redirect(method = "removeBar", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/MinecraftServer;getCustomBossEvents()Lnet/minecraft/server/bossevents/CustomBossEvents;"))
-    private static CustomBossEvents impl$getBossBarManagerForWorldOnRemove(final MinecraftServer server, final CommandSourceStack source) {
+    @WrapOperation(method = "removeBar", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/MinecraftServer;getCustomBossEvents()Lnet/minecraft/server/bossevents/CustomBossEvents;"))
+    private static CustomBossEvents impl$getBossBarManagerForWorldOnRemove(final MinecraftServer server, final Operation<CustomBossEvents> original, final CommandSourceStack source) {
         return ((ServerLevelBridge) source.getLevel()).bridge$getBossBarManager();
     }
 
-    @Redirect(method = "getBossBar", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/MinecraftServer;getCustomBossEvents()Lnet/minecraft/server/bossevents/CustomBossEvents;"))
-    private static CustomBossEvents impl$getBossBarManagerForWorldOnGet(final MinecraftServer server, final CommandContext<CommandSourceStack> source) {
+    @WrapOperation(method = "getBossBar", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/MinecraftServer;getCustomBossEvents()Lnet/minecraft/server/bossevents/CustomBossEvents;"))
+    private static CustomBossEvents impl$getBossBarManagerForWorldOnGet(final MinecraftServer server, final Operation<CustomBossEvents> original, final CommandContext<CommandSourceStack> source) {
         return ((ServerLevelBridge) source.getSource().getLevel()).bridge$getBossBarManager();
     }
 }

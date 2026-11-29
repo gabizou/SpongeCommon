@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.world.scores;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -42,7 +44,6 @@ import org.spongepowered.asm.mixin.Mutable;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.common.adventure.SpongeAdventure;
 import org.spongepowered.common.bridge.world.scores.PlayerTeamBridge;
@@ -82,16 +83,16 @@ public abstract class PlayerTeamMixin implements PlayerTeamBridge {
         this.bridge$color = this.color.map(SpongeAdventure::asAdventureNamed).orElse(NamedTextColor.WHITE);
     }
 
-    @Redirect(
+    @WrapOperation(
         method = "*",
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/world/scores/Scoreboard;onTeamChanged(Lnet/minecraft/world/scores/PlayerTeam;)V"
         )
     )
-    private void impl$nullCheckScoreboard(@Nullable final Scoreboard scoreboard, final PlayerTeam team) {
+    private void impl$nullCheckScoreboard(@Nullable final Scoreboard scoreboard, final PlayerTeam team, final Operation<Void> original) {
         if (scoreboard != null) {
-            scoreboard.onTeamChanged(team);
+            original.call(scoreboard, team);
         }
     }
 

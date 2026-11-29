@@ -38,12 +38,12 @@ import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import org.checkerframework.checker.nullness.qual.NonNull;
+import org.spongepowered.api.content.fluid.FluidTypes;
 import org.spongepowered.api.data.Key;
 import org.spongepowered.api.data.persistence.DataView;
 import org.spongepowered.api.data.persistence.InvalidDataException;
 import org.spongepowered.api.data.value.Value;
 import org.spongepowered.api.fluid.FluidType;
-import org.spongepowered.api.fluid.FluidTypes;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.util.Constants;
 

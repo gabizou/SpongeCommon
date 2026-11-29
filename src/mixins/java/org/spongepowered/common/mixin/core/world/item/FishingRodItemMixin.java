@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.world.item;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import net.minecraft.server.level.ServerLevel;
@@ -36,13 +38,12 @@ import net.minecraft.world.item.FishingRodItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
-import org.spongepowered.api.entity.projectile.FishingBobber;
+import org.spongepowered.api.content.entity.projectile.FishingBobber;
+import org.spongepowered.api.content.event.SpongeContentEventFactory;
 import org.spongepowered.api.event.CauseStackManager;
-import org.spongepowered.api.event.SpongeEventFactory;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.common.SpongeCommon;
@@ -84,7 +85,7 @@ public abstract class FishingRodItemMixin {
 
             try (final CauseStackManager.StackFrame frame = PhaseTracker.getInstance().pushCauseFrame()) {
                 frame.pushCause(player);
-                if (SpongeCommon.post(SpongeEventFactory.createFishingEventStart(PhaseTracker.getInstance().currentCause(), (FishingBobber) fishHook))) {
+                if (SpongeCommon.post(SpongeContentEventFactory.createFishingEventStart(PhaseTracker.getInstance().currentCause(), (FishingBobber) fishHook))) {
                     fishHook.remove(Entity.RemovalReason.DISCARDED); // Bye
                     cir.setReturnValue(InteractionResult.SUCCESS);
                 } else {
@@ -94,9 +95,8 @@ public abstract class FishingRodItemMixin {
         }
     }
 
-    @Redirect(method = "use", at = @At(value = "NEW", target = "net/minecraft/world/entity/projectile/FishingHook"))
-    private FishingHook impl$onNewEntityFishHook(final Player $$0, final Level $$1, final int $$2, final int $$3,
-            @Share("entity") LocalRef<FishingHook> entityRef) {
+    @WrapOperation(method = "use", at = @At(value = "NEW", target = "net/minecraft/world/entity/projectile/FishingHook"))
+    private FishingHook impl$onNewEntityFishHook(final Operation<FishingHook> original, final Player $$0, final Level $$1, final int $$2, final int $$3, @Share("entity") LocalRef<FishingHook> entityRef) {
         // Use the fish hook we created for the event
         return entityRef.get();
     }

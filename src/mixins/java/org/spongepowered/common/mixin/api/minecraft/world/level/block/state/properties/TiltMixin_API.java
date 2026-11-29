@@ -29,7 +29,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(Tilt.class)
-public abstract class TiltMixin_API implements org.spongepowered.api.data.type.Tilt {
+public abstract class TiltMixin_API implements org.spongepowered.api.content.data.type.Tilt {
 
     @Shadow public abstract boolean shadow$causesVibration();
 

@@ -25,8 +25,8 @@
 package org.spongepowered.common.data.provider.entity;
 
 import net.minecraft.world.entity.animal.parrot.Parrot;
-import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.ParrotType;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.data.type.ParrotType;
 import org.spongepowered.common.accessor.world.entity.animal.parrot.ParrotAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 
@@ -39,7 +39,7 @@ public final class ParrotData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(Parrot.class)
-                    .create(Keys.PARROT_TYPE)
+                    .create(MinecraftKeys.PARROT_TYPE)
                         .get(h -> (ParrotType) (Object) h.getVariant())
                         .set((h, v) -> ((ParrotAccessor) h).invoker$setVariant((Parrot.Variant) (Object) v));
     }

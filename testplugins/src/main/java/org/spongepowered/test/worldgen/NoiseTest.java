@@ -34,11 +34,11 @@ import org.spongepowered.api.command.parameter.CommandContext;
 import org.spongepowered.api.command.parameter.Parameter;
 import org.spongepowered.api.event.lifecycle.RegisterRegistryValueEvent;
 import org.spongepowered.api.registry.RegistryTypes;
-import org.spongepowered.api.world.generation.config.noise.DensityFunctions;
+import org.spongepowered.api.content.world.generation.config.noise.DensityFunctions;
 import org.spongepowered.api.world.generation.config.noise.Noise;
 import org.spongepowered.api.world.generation.config.noise.NoiseGeneratorConfig;
-import org.spongepowered.api.world.generation.config.noise.NoiseGeneratorConfigs;
-import org.spongepowered.api.world.generation.config.noise.Noises;
+import org.spongepowered.api.content.world.generation.config.noise.NoiseGeneratorConfigs;
+import org.spongepowered.api.content.world.generation.config.noise.Noises;
 
 import java.util.Optional;
 

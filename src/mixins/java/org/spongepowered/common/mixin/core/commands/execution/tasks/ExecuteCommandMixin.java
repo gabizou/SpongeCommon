@@ -24,9 +24,10 @@
  */
 package org.spongepowered.common.mixin.core.commands.execution.tasks;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.brigadier.ResultConsumer;
 import com.mojang.brigadier.context.CommandContext;
-import com.mojang.brigadier.context.ContextChain;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.execution.tasks.ExecuteCommand;
@@ -44,7 +45,6 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.bridge.commands.CommandSourceStackBridge;
 import org.spongepowered.common.event.tracking.PhaseTracker;
@@ -60,9 +60,9 @@ public abstract class ExecuteCommandMixin {
     @Shadow @Final private String commandInput;
     // @formatter:on
 
-    @Redirect(method = "execute(Lnet/minecraft/commands/ExecutionCommandSource;Lnet/minecraft/commands/execution/ExecutionContext;Lnet/minecraft/commands/execution/Frame;)V",
+    @WrapOperation(method = "execute(Lnet/minecraft/commands/ExecutionCommandSource;Lnet/minecraft/commands/execution/ExecutionContext;Lnet/minecraft/commands/execution/Frame;)V",
             at = @At(value = "INVOKE", target = "Lcom/mojang/brigadier/context/ContextChain;runExecutable(Lcom/mojang/brigadier/context/CommandContext;Ljava/lang/Object;Lcom/mojang/brigadier/ResultConsumer;Z)I"))
-    private <S> int impl$onRunExecutable(final CommandContext<S> executable, final S source, final ResultConsumer<S> resultConsumer, final boolean forkedMode) throws CommandSyntaxException {
+    private <S> int impl$onRunExecutable(final CommandContext<S> executable, final S source, final ResultConsumer<S> resultConsumer, final boolean forkedMode, final Operation<Integer> original) throws CommandSyntaxException {
         final @Nullable ServerPlayer player = ((CommandSourceStack) source).getPlayer();
 
         final Cause cause = ((CommandSourceStackBridge) source).bridge$getCause();
@@ -94,7 +94,7 @@ public abstract class ExecuteCommandMixin {
                 }
                 context.buildAndSwitch();
 
-                final int result =  ContextChain.runExecutable(executable.copyFor((S) commandCause), source, resultConsumer, forkedMode);
+                final int result =  original.call(executable.copyFor((S) commandCause), source, resultConsumer, forkedMode);
                 SpongeCommon.post(SpongeEventFactory.createExecuteCommandEventPost(
                         commandCause.cause(),
                         originalArgs,
@@ -106,11 +106,11 @@ public abstract class ExecuteCommandMixin {
                 ));
                 return result;
             }
-            catch (CommandSyntaxException e)
-            {
-                throw e;
-            }
             catch (Exception e) {
+                // Operation.call() rethrows checked exceptions sneakily, so CommandSyntaxException lands here too
+                if (e instanceof CommandSyntaxException) {
+                    throw e;
+                }
                 var owner = Optional.ofNullable(mapping)
                         .flatMap(CommandMapping::plugin)
                         .map(pc -> pc.metadata().id())

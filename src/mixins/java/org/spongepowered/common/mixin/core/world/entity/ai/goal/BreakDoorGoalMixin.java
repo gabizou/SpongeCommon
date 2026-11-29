@@ -24,12 +24,13 @@
  */
 package org.spongepowered.common.mixin.core.world.entity.ai.goal;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.BreakDoorGoal;
 import net.minecraft.world.entity.ai.goal.DoorInteractGoal;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.bridge.world.entity.GrieferBridge;
 
 @Mixin(BreakDoorGoal.class)
@@ -45,14 +46,14 @@ public abstract class BreakDoorGoalMixin extends DoorInteractGoal {
      * point where Sponge can add the griefer checks. The original redirect aimed
      * at the gamerule check, but this can suffice for now.
      */
-    @Redirect(
+    @WrapOperation(
         method = "canUse",
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/world/entity/ai/goal/DoorInteractGoal;canUse()Z"
         )
     )
-    private boolean spongeShouldExecuteForGriefer(final DoorInteractGoal entityAIDoorInteract) {
+    private boolean spongeShouldExecuteForGriefer(final DoorInteractGoal entityAIDoorInteract, final Operation<Boolean> original) {
         return super.canUse() && ((GrieferBridge) this.mob).bridge$canGrief();
     }
 }

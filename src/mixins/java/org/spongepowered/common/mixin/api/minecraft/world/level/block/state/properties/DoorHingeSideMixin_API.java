@@ -26,7 +26,7 @@ package org.spongepowered.common.mixin.api.minecraft.world.level.block.state.pro
 
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoorHingeSide;
-import org.spongepowered.api.data.type.DoorHinge;
+import org.spongepowered.api.content.data.type.DoorHinge;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.accessor.world.level.block.state.StateHolderAccessor;
 

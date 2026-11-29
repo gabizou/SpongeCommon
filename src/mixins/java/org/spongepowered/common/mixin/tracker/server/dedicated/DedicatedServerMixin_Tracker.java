@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.tracker.server.dedicated;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
@@ -39,7 +41,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.bridge.server.level.ServerLevelBridge;
 import org.spongepowered.common.event.ShouldFire;
 import org.spongepowered.common.event.SpongeCommonEventFactory;
@@ -78,12 +79,12 @@ public abstract class DedicatedServerMixin_Tracker {
                 && !((ServerPlayer) playerIn).hasPermission("minecraft.spawn-protection.override");
     }
 
-    @Redirect(method = "handleConsoleInputs", at = @At(value = "INVOKE", target = "Lnet/minecraft/commands/Commands;performPrefixedCommand(Lnet/minecraft/commands/CommandSourceStack;Ljava/lang/String;)V"))
-    private void tracker$onPerformConsoleCommand(final Commands instance, final CommandSourceStack source, final String command) {
+    @WrapOperation(method = "handleConsoleInputs", at = @At(value = "INVOKE", target = "Lnet/minecraft/commands/Commands;performPrefixedCommand(Lnet/minecraft/commands/CommandSourceStack;Ljava/lang/String;)V"))
+    private void tracker$onPerformConsoleCommand(final Commands instance, final CommandSourceStack source, final String command, final Operation<Void> original) {
         try (final CauseStackManager.StackFrame frame = PhaseTracker.getInstance().pushCauseFrame()) {
             frame.pushCause(Sponge.systemSubject());
             frame.addContext(EventContextKeys.COMMAND, command);
-            instance.performPrefixedCommand(source, command);
+            original.call(instance, source, command);
         }
     }
 }

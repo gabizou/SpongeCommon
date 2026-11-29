@@ -26,7 +26,7 @@ package org.spongepowered.common.entity.ai.goal.builtin.creature;
 
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
-import org.spongepowered.api.entity.ai.goal.builtin.creature.AttackLivingGoal;
+import org.spongepowered.api.content.entity.ai.goal.builtin.creature.AttackLivingGoal;
 import org.spongepowered.api.entity.living.PathfinderAgent;
 
 import java.util.Objects;

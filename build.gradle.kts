@@ -20,6 +20,7 @@ plugins {
 }
 
 val apiVersion: String by project
+val apiContentVersion: String by project
 val apiJavaTarget: String by project
 val minecraftVersion: String by project
 val recommendedVersion: String by project
@@ -134,6 +135,7 @@ dependencies {
     service(libs.mixinextras.common)
 
     api("org.spongepowered:spongeapi:${apiVersion}")
+    api("org.spongepowered:spongeapi-content:${apiContentVersion}")
     val game = gameLibrariesConfig.name
     game(libs.javaxInject)
     game(platform(apiLibs.adventure.bom))

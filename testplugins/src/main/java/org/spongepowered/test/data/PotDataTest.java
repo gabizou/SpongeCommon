@@ -24,11 +24,13 @@
  */
 package org.spongepowered.test.data;
 
+import org.spongepowered.api.content.data.MinecraftKeys;
+
 import com.google.inject.Inject;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.HoverEvent;
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.block.BlockTypes;
+import org.spongepowered.api.content.block.BlockTypes;
 import org.spongepowered.api.command.parameter.CommandContext;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
@@ -64,16 +66,16 @@ public class PotDataTest implements LoadableModule {
             player.world().blockEntity(event.block().position())
                 .ifPresentOrElse(be -> {
                     final var pos = be.blockPosition();
-                    final var front = be.get(Keys.POT_FRONT_DECORATION).get();
+                    final var front = be.get(MinecraftKeys.POT_FRONT_DECORATION).get();
                     final var frontResourceKey = front.key(RegistryTypes.ITEM_TYPE);
                     final var frontItem = HoverEvent.showItem(frontResourceKey, 1);
-                    final var back = be.get(Keys.POT_BACK_DECORATION).get();
+                    final var back = be.get(MinecraftKeys.POT_BACK_DECORATION).get();
                     final var backResourceKey = back.key(RegistryTypes.ITEM_TYPE);
                     final var backItem = HoverEvent.showItem(backResourceKey, 1);
-                    final var left = be.get(Keys.POT_LEFT_DECORATION).get();
+                    final var left = be.get(MinecraftKeys.POT_LEFT_DECORATION).get();
                     final var leftResourceKey = left.key(RegistryTypes.ITEM_TYPE);
                     final var leftItem = HoverEvent.showItem(leftResourceKey, 1);
-                    final var right = be.get(Keys.POT_RIGHT_DECORATION).get();
+                    final var right = be.get(MinecraftKeys.POT_RIGHT_DECORATION).get();
                     final var rightResourceKey = right.key(RegistryTypes.ITEM_TYPE);
                     final var rightItem = HoverEvent.showItem(rightResourceKey, 1);
                     final var message = Component.text("Here's the block decorations"

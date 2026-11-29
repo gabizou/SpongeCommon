@@ -24,16 +24,17 @@
  */
 package org.spongepowered.common.mixin.core.world.entity.animal.feline;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import org.spongepowered.api.entity.living.animal.Ocelot;
+import org.spongepowered.api.content.entity.living.animal.Ocelot;
 import org.spongepowered.api.event.CauseStackManager;
 import org.spongepowered.api.event.SpongeEventFactory;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.event.tracking.PhaseTracker;
 import org.spongepowered.common.mixin.core.world.entity.AgableMobMixin;
@@ -41,10 +42,10 @@ import org.spongepowered.common.mixin.core.world.entity.AgableMobMixin;
 @Mixin(net.minecraft.world.entity.animal.feline.Ocelot.class)
 public abstract class OcelotMixin extends AgableMobMixin {
 
-    @Redirect(method = "mobInteract", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/RandomSource;nextInt(I)I"))
-    private int impl$ThrowTameEvent(RandomSource rand, int bound, Player player, InteractionHand hand) {
+    @WrapOperation(method = "mobInteract", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/RandomSource;nextInt(I)I"))
+    private int impl$ThrowTameEvent(RandomSource rand, int bound, final Operation<Integer> original, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        int random = rand.nextInt(bound);
+        int random = original.call(rand, bound);
         if (random == 0) {
             stack.setCount(stack.getCount() + 1);
             try (CauseStackManager.StackFrame frame = PhaseTracker.getInstance().pushCauseFrame()) {

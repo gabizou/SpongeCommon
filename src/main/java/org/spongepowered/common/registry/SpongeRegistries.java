@@ -28,6 +28,7 @@ import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.flag.FeatureFlagSet;
 import org.spongepowered.api.advancement.Advancement;
+import org.spongepowered.api.content.registry.MinecraftRegistryTypes;
 import org.spongepowered.api.item.recipe.Recipe;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.api.service.economy.Currency;
@@ -66,7 +67,7 @@ public final class SpongeRegistries {
         holder.createFrozenRegistry(RegistryTypes.DISMOUNT_TYPE, SpongeRegistryLoader.dismountType());
         holder.createFrozenRegistry(RegistryTypes.GOAL_EXECUTOR_TYPE, SpongeRegistryLoader.goalExecutorType());
         holder.createFrozenRegistry(RegistryTypes.GOAL_TYPE, SpongeRegistryLoader.goalType());
-        holder.createFrozenRegistry(RegistryTypes.MATTER_TYPE, SpongeRegistryLoader.matterType());
+        holder.createFrozenRegistry(MinecraftRegistryTypes.MATTER_TYPE, SpongeRegistryLoader.matterType());
         holder.createFrozenRegistry(RegistryTypes.MOVEMENT_TYPE, SpongeRegistryLoader.movementType());
         holder.createFrozenRegistry(RegistryTypes.NOTE_PITCH, SpongeRegistryLoader.notePitch());
         holder.createFrozenRegistry(RegistryTypes.OPERATION, SpongeRegistryLoader.operation());

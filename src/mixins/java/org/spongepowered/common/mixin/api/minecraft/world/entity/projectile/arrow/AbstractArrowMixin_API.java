@@ -25,9 +25,9 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.projectile.arrow;
 
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
-import org.spongepowered.api.data.Keys;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.entity.projectile.arrow.ArrowLike;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.projectile.arrow.ArrowLike;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.projectile.ProjectileMixin_API;
 
@@ -40,10 +40,10 @@ public abstract class AbstractArrowMixin_API extends ProjectileMixin_API impleme
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.ATTACK_DAMAGE).asImmutable());
-        values.add(this.requireValue(Keys.IS_CRITICAL_HIT).asImmutable());
-        values.add(this.requireValue(Keys.KNOCKBACK_STRENGTH).asImmutable());
-        values.add(this.requireValue(Keys.PICKUP_RULE).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.ATTACK_DAMAGE).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.IS_CRITICAL_HIT).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.KNOCKBACK_STRENGTH).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.PICKUP_RULE).asImmutable());
 
         return values;
     }

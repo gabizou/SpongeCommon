@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.world.entity.boss.enderdragon;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.boss.enderdragon.phases.DragonHoverPhase;
@@ -35,7 +37,6 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.common.bridge.world.entity.GrieferBridge;
 import org.spongepowered.common.mixin.core.world.entity.MobMixin;
@@ -49,7 +50,7 @@ public abstract class EnderDragonMixin extends MobMixin {
      * would fail in forge environments. This changes the injection to a predictable
      * place where we still can forcibly call things but still cancel as needed.
      */
-    @Redirect(
+    @WrapOperation(
         method = "checkWalls",
         at = @At(
             value = "INVOKE",
@@ -68,8 +69,8 @@ public abstract class EnderDragonMixin extends MobMixin {
         ),
         require = 0 // Forge rewrites the material request to block.isAir
     )
-    private boolean impl$onCanGrief(final BlockState state, final TagKey<Block> tag) {
-        return ((GrieferBridge) this).bridge$canGrief() && state.is(tag);
+    private boolean impl$onCanGrief(final BlockState state, final TagKey<Block> tag, final Operation<Boolean> original) {
+        return ((GrieferBridge) this).bridge$canGrief() && original.call(state, tag);
     }
 
     /**
@@ -78,10 +79,10 @@ public abstract class EnderDragonMixin extends MobMixin {
      *
      * @author JBYoshi
      */
-    @Redirect(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/boss/enderdragon/phases/DragonPhaseInstance;getFlyTargetLocation()Lnet/minecraft/world/phys/Vec3;"))
+    @WrapOperation(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/boss/enderdragon/phases/DragonPhaseInstance;getFlyTargetLocation()Lnet/minecraft/world/phys/Vec3;"))
     @Nullable
-    private Vec3 impl$getTargetLocationOrNull(final DragonPhaseInstance phase) {
-        final Vec3 target = phase.getFlyTargetLocation();
+    private Vec3 impl$getTargetLocationOrNull(final DragonPhaseInstance phase, final Operation<Vec3> original) {
+        final Vec3 target = original.call(phase);
         if (target != null && target.x == this.shadow$getX() && target.z == this.shadow$getZ()) {
             return null; // Skips the movement code
         }

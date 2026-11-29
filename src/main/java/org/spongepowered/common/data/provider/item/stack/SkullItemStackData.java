@@ -30,6 +30,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.PlayerHeadItem;
 import net.minecraft.world.item.component.ResolvableProfile;
 import org.spongepowered.api.ResourceKey;
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.profile.SpongeGameProfile;
@@ -43,7 +44,7 @@ public final class SkullItemStackData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(ItemStack.class)
-                    .create(Keys.GAME_PROFILE)
+                    .create(MinecraftKeys.GAME_PROFILE)
                         .get(h -> {
                             final ResolvableProfile resolvableProfile = h.get(DataComponents.PROFILE);
                             return resolvableProfile == null ? null : SpongeGameProfile.of(resolvableProfile.partialProfile());

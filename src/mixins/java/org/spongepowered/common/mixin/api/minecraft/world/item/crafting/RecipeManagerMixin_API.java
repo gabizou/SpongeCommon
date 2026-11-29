@@ -36,7 +36,6 @@ import org.spongepowered.api.item.inventory.ItemStackLike;
 import org.spongepowered.api.item.recipe.Recipe;
 import org.spongepowered.api.item.recipe.RecipeManager;
 import org.spongepowered.api.item.recipe.RecipeType;
-import org.spongepowered.api.item.recipe.cooking.CookingRecipe;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -119,7 +118,7 @@ public abstract class RecipeManagerMixin_API implements RecipeManager {
 
     @Override
     @SuppressWarnings(value = {"unchecked", "rawtypes"})
-    public <T extends CookingRecipe> Optional<T> findCookingRecipe(final RecipeType<T> type, final ItemStackLike ingredient) {
+    public <T extends Recipe<?>> Optional<T> findCookingRecipe(final RecipeType<T> type, final ItemStackLike ingredient) {
         Objects.requireNonNull(type);
         Objects.requireNonNull(ingredient);
 

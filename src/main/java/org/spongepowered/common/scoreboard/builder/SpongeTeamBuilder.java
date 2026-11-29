@@ -29,10 +29,10 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.minecraft.world.scores.PlayerTeam;
 import org.checkerframework.checker.nullness.qual.Nullable;
+import org.spongepowered.api.content.scoreboard.CollisionRules;
+import org.spongepowered.api.content.scoreboard.Visibilities;
 import org.spongepowered.api.scoreboard.CollisionRule;
-import org.spongepowered.api.scoreboard.CollisionRules;
 import org.spongepowered.api.scoreboard.Team;
-import org.spongepowered.api.scoreboard.Visibilities;
 import org.spongepowered.api.scoreboard.Visibility;
 import org.spongepowered.common.util.Preconditions;
 

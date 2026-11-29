@@ -32,7 +32,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.NetworkRegistryLoadTask;
 import net.minecraft.resources.RegistryLoadTask;
 import net.minecraft.resources.ResourceKey;
-import org.spongepowered.api.adventure.ChatTypes;
+import org.spongepowered.api.content.adventure.ChatTypes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;

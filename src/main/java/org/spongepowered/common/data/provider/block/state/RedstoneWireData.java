@@ -29,8 +29,9 @@ import net.minecraft.world.level.block.RedstoneWireBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.RedstoneSide;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.data.type.WireAttachmentType;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.WireAttachmentType;
 import org.spongepowered.api.util.Direction;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.BoundedUtil;
@@ -94,23 +95,23 @@ public final class RedstoneWireData {
                         .get(h -> h.getValue(RedstoneWireBlock.POWER))
                         .set((h, v) -> BoundedUtil.setInteger(h, v, RedstoneWireBlock.POWER))
                         .supports(h -> h.getBlock() instanceof RedstoneWireBlock)
-                    .create(Keys.WIRE_ATTACHMENT_EAST)
+                    .create(MinecraftKeys.WIRE_ATTACHMENT_EAST)
                         .get(h -> (WireAttachmentType) (Object) h.getValue(RedstoneWireBlock.EAST))
                         .set((h, v) -> h.setValue(RedstoneWireBlock.EAST, (RedstoneSide) (Object) v))
                         .supports(h -> h.getBlock() instanceof RedstoneWireBlock)
-                    .create(Keys.WIRE_ATTACHMENT_NORTH)
+                    .create(MinecraftKeys.WIRE_ATTACHMENT_NORTH)
                         .get(h -> (WireAttachmentType) (Object) h.getValue(RedstoneWireBlock.NORTH))
                         .set((h, v) -> h.setValue(RedstoneWireBlock.NORTH, (RedstoneSide) (Object) v))
                         .supports(h -> h.getBlock() instanceof RedstoneWireBlock)
-                    .create(Keys.WIRE_ATTACHMENT_SOUTH)
+                    .create(MinecraftKeys.WIRE_ATTACHMENT_SOUTH)
                         .get(h -> (WireAttachmentType) (Object) h.getValue(RedstoneWireBlock.SOUTH))
                         .set((h, v) -> h.setValue(RedstoneWireBlock.SOUTH, (RedstoneSide) (Object) v))
                         .supports(h -> h.getBlock() instanceof RedstoneWireBlock)
-                    .create(Keys.WIRE_ATTACHMENT_WEST)
+                    .create(MinecraftKeys.WIRE_ATTACHMENT_WEST)
                         .get(h -> (WireAttachmentType) (Object) h.getValue(RedstoneWireBlock.WEST))
                         .set((h, v) -> h.setValue(RedstoneWireBlock.WEST, (RedstoneSide) (Object) v))
                         .supports(h -> h.getBlock() instanceof RedstoneWireBlock)
-                    .create(Keys.WIRE_ATTACHMENTS)
+                    .create(MinecraftKeys.WIRE_ATTACHMENTS)
                         .get(h -> {
                             final Map<Direction, WireAttachmentType> attachments = new HashMap<>();
                             for (final Map.Entry<Direction, EnumProperty<RedstoneSide>> entry : RedstoneWireData.sides.entrySet()) {

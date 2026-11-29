@@ -24,12 +24,13 @@
  */
 package org.spongepowered.common.mixin.core.world.entity.projectile.hurtingprojectile;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.projectile.hurtingprojectile.SmallFireball;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.bridge.world.entity.GrieferBridge;
 
 @Mixin(SmallFireball.class)
@@ -47,14 +48,14 @@ public abstract class SmallFireballMixin extends AbstractHurtingProjectileMixin 
      * @param pos
      * @return
      */
-    @Redirect(
+    @WrapOperation(
         method = "onHitBlock",
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/world/level/Level;isEmptyBlock(Lnet/minecraft/core/BlockPos;)Z"
         )
     )
-    private boolean onCanGrief(final Level world, final BlockPos pos) {
-        return ((GrieferBridge) this).bridge$canGrief() && world.isEmptyBlock(pos);
+    private boolean onCanGrief(final Level world, final BlockPos pos, final Operation<Boolean> original) {
+        return ((GrieferBridge) this).bridge$canGrief() && original.call(world, pos);
     }
 }

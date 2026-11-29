@@ -25,9 +25,9 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.animal.cow;
 
 import net.minecraft.world.entity.animal.cow.MushroomCow;
-import org.spongepowered.api.data.Keys;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.entity.living.animal.cow.Mooshroom;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.animal.cow.Mooshroom;
 import org.spongepowered.asm.mixin.Mixin;
 
 import java.util.Set;
@@ -39,7 +39,7 @@ public abstract class MushroomCowMixin_API extends AbstractCowMixin_API implemen
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.MOOSHROOM_TYPE).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.MOOSHROOM_TYPE).asImmutable());
 
         return values;
     }

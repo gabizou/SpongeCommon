@@ -24,6 +24,8 @@
  */
 package org.spongepowered.common.mixin.core.world.entity;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -42,7 +44,6 @@ import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.bridge.world.entity.PortalProcessorBridge;
 import org.spongepowered.common.event.tracking.PhaseTracker;
@@ -63,19 +64,19 @@ public abstract class PortalProcessorMixin implements PortalProcessorBridge {
     private Level impl$level;
     private Integer impl$customPortalTransitionTime;
 
-    @Redirect(method = "processPortalTeleportation",
+    @WrapOperation(method = "processPortalTeleportation",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/Portal;getPortalTransitionTime(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;)I"))
-    public int impl$onGetPortalDestination(final Portal instance, final ServerLevel $$0, final Entity $$1) {
+    public int impl$onGetPortalDestination(final Portal instance, final ServerLevel $$0, final Entity $$1, final Operation<Integer> original) {
         if (this.impl$customPortalTransitionTime != null) {
             return this.impl$customPortalTransitionTime;
         }
-        return instance.getPortalTransitionTime($$0, $$1);
+        return original.call(instance, $$0, $$1);
     }
 
 
-    @Redirect(method = "getPortalDestination",
+    @WrapOperation(method = "getPortalDestination",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/Portal;getPortalDestination(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/portal/TeleportTransition;"))
-    public TeleportTransition impl$onGetPortalDestination(final Portal instance, final ServerLevel serverLevel, final Entity entity, final BlockPos blockPos) {
+    public TeleportTransition impl$onGetPortalDestination(final Portal instance, final ServerLevel serverLevel, final Entity entity, final BlockPos blockPos, final Operation<TeleportTransition> original) {
         final var spongeEntity = (org.spongepowered.api.entity.Entity) entity;
         var finalPortal = instance;
 

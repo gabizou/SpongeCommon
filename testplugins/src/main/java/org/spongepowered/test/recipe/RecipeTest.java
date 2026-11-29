@@ -24,6 +24,8 @@
  */
 package org.spongepowered.test.recipe;
 
+import org.spongepowered.api.content.data.MinecraftKeys;
+
 import com.google.inject.Inject;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent;
@@ -32,27 +34,27 @@ import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.command.parameter.CommandContext;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.meta.BannerPatternLayer;
-import org.spongepowered.api.data.type.BannerPatternShapes;
+import org.spongepowered.api.content.data.meta.BannerPatternLayer;
+import org.spongepowered.api.content.data.type.BannerPatternShapes;
 import org.spongepowered.api.data.type.DyeColor;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.event.Listener;
 import org.spongepowered.api.event.lifecycle.RegisterRegistryValueEvent;
 import org.spongepowered.api.item.ItemType;
-import org.spongepowered.api.item.ItemTypes;
+import org.spongepowered.api.content.item.ItemTypes;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.api.item.inventory.ItemStackLike;
 import org.spongepowered.api.item.inventory.Slot;
 import org.spongepowered.api.item.inventory.query.QueryTypes;
-import org.spongepowered.api.item.recipe.RecipeTypes;
-import org.spongepowered.api.item.recipe.cooking.CookingRecipe;
-import org.spongepowered.api.item.recipe.crafting.CraftingRecipe;
-import org.spongepowered.api.item.recipe.crafting.Ingredient;
-import org.spongepowered.api.item.recipe.crafting.ShapedCraftingRecipe;
-import org.spongepowered.api.item.recipe.crafting.ShapelessCraftingRecipe;
-import org.spongepowered.api.item.recipe.crafting.SpecialCraftingRecipe;
-import org.spongepowered.api.item.recipe.single.StoneCutterRecipe;
-import org.spongepowered.api.item.recipe.smithing.SmithingRecipe;
+import org.spongepowered.api.content.item.recipe.RecipeTypes;
+import org.spongepowered.api.content.item.recipe.cooking.CookingRecipe;
+import org.spongepowered.api.content.item.recipe.crafting.CraftingRecipe;
+import org.spongepowered.api.content.item.recipe.crafting.Ingredient;
+import org.spongepowered.api.content.item.recipe.crafting.ShapedCraftingRecipe;
+import org.spongepowered.api.content.item.recipe.crafting.ShapelessCraftingRecipe;
+import org.spongepowered.api.content.item.recipe.crafting.SpecialCraftingRecipe;
+import org.spongepowered.api.content.item.recipe.single.StoneCutterRecipe;
+import org.spongepowered.api.content.item.recipe.smithing.SmithingRecipe;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.api.util.Ticks;
 import org.spongepowered.api.world.biome.Biome;
@@ -332,7 +334,7 @@ public final class RecipeTest implements LoadableModule {
 
                     if (type00 == type01 && type01 == type20 && type20 == type21 && type10 == type11) {
                         if (type00.isAnyOf(ItemTypes.WHITE_WOOL)) {
-                            if (middleItem.get(Keys.DYE_COLOR).isPresent()) {
+                            if (middleItem.get(MinecraftKeys.DYE_COLOR).isPresent()) {
                                 return true;
                             }
                         }
@@ -341,10 +343,10 @@ public final class RecipeTest implements LoadableModule {
                     return false;
                 })
                 .result((inv -> {
-                    final DyeColor dyeColor = inv.peekAt(1).get().get(Keys.DYE_COLOR).get();
+                    final DyeColor dyeColor = inv.peekAt(1).get().get(MinecraftKeys.DYE_COLOR).get();
                     final ItemStack banner = ItemStack.of(ItemTypes.WHITE_BANNER);
                     final BannerPatternLayer pattern = BannerPatternLayer.of(BannerPatternShapes.STRIPE_CENTER, dyeColor);
-                    banner.offer(Keys.BANNER_PATTERN_LAYERS, Arrays.asList(pattern));
+                    banner.offer(MinecraftKeys.BANNER_PATTERN_LAYERS, Arrays.asList(pattern));
                     return banner;
                 }))
                 .build();

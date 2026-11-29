@@ -24,6 +24,8 @@
  */
 package org.spongepowered.test.trades;
 
+import org.spongepowered.api.content.data.MinecraftKeys;
+
 import com.google.inject.Inject;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -33,12 +35,12 @@ import org.spongepowered.api.Sponge;
 import org.spongepowered.api.command.parameter.CommandContext;
 import org.spongepowered.api.data.DataManipulator;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.ProfessionTypes;
-import org.spongepowered.api.entity.EntityTypes;
+import org.spongepowered.api.content.data.type.ProfessionTypes;
+import org.spongepowered.api.content.entity.EntityTypes;
 import org.spongepowered.api.event.Listener;
 import org.spongepowered.api.event.entity.SpawnEntityEvent;
 import org.spongepowered.api.item.ItemType;
-import org.spongepowered.api.item.ItemTypes;
+import org.spongepowered.api.content.item.ItemTypes;
 import org.spongepowered.api.item.inventory.ItemStackGenerator;
 import org.spongepowered.api.item.merchant.TradeOfferGenerator;
 import org.spongepowered.api.util.Ticks;
@@ -156,7 +158,7 @@ public class TradeTest implements LoadableModule {
                 .filter(entity1 -> entity1.type().equals(EntityTypes.VILLAGER.get()) && Math.random() > 0.7)
                 .forEach(villager -> {
                     final DataManipulator.Mutable container = DataManipulator.mutableOf()
-                        .set(Keys.PROFESSION_TYPE, ProfessionTypes.CLERIC.get(villager.world()))
+                        .set(MinecraftKeys.PROFESSION_TYPE, ProfessionTypes.CLERIC.get(villager.world()))
                         .set(Keys.CUSTOM_NAME, TradeTest.FLARDIAN)
                         .set(Keys.INVULNERABILITY_TICKS, Ticks.of(10000))
                         // We have to specify the experience and level because otherwise the villager's brains reset

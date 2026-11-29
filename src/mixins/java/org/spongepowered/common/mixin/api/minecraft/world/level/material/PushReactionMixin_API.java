@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.mixin.api.minecraft.world.level.material;
 
-import org.spongepowered.api.data.type.PushReaction;
+import org.spongepowered.api.content.data.type.PushReaction;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(net.minecraft.world.level.material.PushReaction.class)

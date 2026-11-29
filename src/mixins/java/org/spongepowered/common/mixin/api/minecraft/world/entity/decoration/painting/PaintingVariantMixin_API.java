@@ -24,8 +24,8 @@
  */
 package org.spongepowered.common.mixin.api.minecraft.world.entity.decoration.painting;
 
+import org.spongepowered.api.content.data.type.ArtType;
 import org.spongepowered.api.data.persistence.DataContainer;
-import org.spongepowered.api.data.type.ArtType;
 import org.spongepowered.api.registry.RegistryHolder;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.util.DataPackUtil;

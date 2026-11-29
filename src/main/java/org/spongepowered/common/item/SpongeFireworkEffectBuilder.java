@@ -28,9 +28,9 @@ package org.spongepowered.common.item;
 import com.google.common.collect.Lists;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import net.minecraft.world.item.component.FireworkExplosion;
+import org.spongepowered.api.content.item.FireworkShapes;
 import org.spongepowered.api.item.FireworkEffect;
 import org.spongepowered.api.item.FireworkShape;
-import org.spongepowered.api.item.FireworkShapes;
 import org.spongepowered.api.util.Color;
 
 import java.util.Collections;

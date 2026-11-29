@@ -24,9 +24,9 @@
  */
 package org.spongepowered.common.mixin.api.minecraft.world.entity.monster;
 
-import org.spongepowered.api.data.Keys;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.entity.living.monster.Vex;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.monster.Vex;
 import org.spongepowered.asm.mixin.Mixin;
 
 import java.util.Set;
@@ -38,7 +38,7 @@ public abstract class VexMixin_API extends MonsterMixin_API implements Vex {
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.LIFE_TICKS).asImmutable());
+        values.add(this.requireValue(MinecraftKeys.LIFE_TICKS).asImmutable());
 
         return values;
     }

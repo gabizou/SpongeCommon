@@ -24,9 +24,9 @@
  */
 package org.spongepowered.common.mixin.api.minecraft.world.entity.projectile.arrow;
 
+import org.spongepowered.api.content.entity.projectile.arrow.Arrow;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.projectile.arrow.Arrow;
 import org.spongepowered.asm.mixin.Mixin;
 
 import java.util.Set;

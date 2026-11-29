@@ -25,6 +25,7 @@
 package org.spongepowered.common.data.provider.entity;
 
 import net.minecraft.world.entity.animal.turtle.Turtle;
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.accessor.world.entity.animal.turtle.TurtleAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
@@ -39,20 +40,20 @@ public final class TurtleData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(Turtle.class)
-                    .create(Keys.HAS_EGG)
+                    .create(MinecraftKeys.HAS_EGG)
                         .get(Turtle::hasEgg)
                         .set((h, v) -> ((TurtleAccessor) h).invoker$setHasEgg(v))
-                    .create(Keys.HOME_POSITION)
+                    .create(MinecraftKeys.HOME_POSITION)
                         .get(h -> VecHelper.toVector3i(((TurtleAccessor) h).invoker$getHomePos()))
                         .set((h, v) -> h.setHomePos(VecHelper.toBlockPos(v)))
-                    .create(Keys.IS_LAYING_EGG)
+                    .create(MinecraftKeys.IS_LAYING_EGG)
                         .get(Turtle::isLayingEgg)
                         .set((h, v) -> ((TurtleAccessor) h).invoker$setLayingEgg(v))
                 .asMutable(TurtleAccessor.class)
-                    .create(Keys.IS_GOING_HOME)
+                    .create(MinecraftKeys.IS_GOING_HOME)
                         .get(TurtleAccessor::invoker$isGoingHome)
                         .set(TurtleAccessor::invoker$setGoingHome)
-                    .create(Keys.IS_TRAVELING)
+                    .create(MinecraftKeys.IS_TRAVELING)
                         .get(t -> t.invoker$getTravelPos() != null)
                     .create(Keys.TARGET_POSITION)
                         .get(h -> VecHelper.toVector3i(h.invoker$getTravelPos()))

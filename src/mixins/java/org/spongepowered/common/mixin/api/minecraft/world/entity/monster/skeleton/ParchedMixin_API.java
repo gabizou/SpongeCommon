@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.mixin.api.minecraft.world.entity.monster.skeleton;
 
-import org.spongepowered.api.entity.living.monster.skeleton.Parched;
+import org.spongepowered.api.content.entity.living.monster.skeleton.Parched;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(net.minecraft.world.entity.monster.skeleton.Parched.class)

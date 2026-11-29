@@ -24,10 +24,11 @@
  */
 package org.spongepowered.common.mixin.core.world.level.levelgen.flat;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.level.levelgen.flat.FlatLevelGeneratorSettings;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.Slice;
 
 import java.util.List;
@@ -35,13 +36,13 @@ import java.util.List;
 @Mixin(FlatLevelGeneratorSettings.class)
 public abstract class FlatLevelGeneratorSettingsMixin {
 
-    @Redirect(method = "adjustGenerationSettings", at = @At(value = "INVOKE", target = "Ljava/util/List;set(ILjava/lang/Object;)Ljava/lang/Object;"),
+    @WrapOperation(method = "adjustGenerationSettings", at = @At(value = "INVOKE", target = "Ljava/util/List;set(ILjava/lang/Object;)Ljava/lang/Object;"),
             slice = @Slice(
                     from = @At(value = "FIELD", target = "Lnet/minecraft/world/level/levelgen/Heightmap$Types;MOTION_BLOCKING:Lnet/minecraft/world/level/levelgen/Heightmap$Types;"),
                     to = @At(value = "FIELD", target = "Lnet/minecraft/world/level/levelgen/GenerationStep$Decoration;TOP_LAYER_MODIFICATION:Lnet/minecraft/world/level/levelgen/GenerationStep$Decoration;")
             )
     )
-    private <E> E impl$preventLayerOverwrite(final List<?> instance, final int index, final E element) {
+    private <E> E impl$preventLayerOverwrite(final List<?> instance, final int index, final E element, final Operation<E> original) {
         //Not really sure what vanilla is trying to do here but this doesn't make much sense and,
         //we hit NPE on the next call to this method. This doesn't happen on vanilla as it always
         //creates a new instance.

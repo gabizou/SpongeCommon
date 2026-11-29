@@ -26,6 +26,7 @@ package org.spongepowered.common.mixin.tracker.server.level;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Cancellable;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
@@ -58,7 +59,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.common.accessor.server.level.ServerPlayerAccessor;
 import org.spongepowered.common.accessor.world.item.context.UseOnContextAccessor;
@@ -133,12 +133,8 @@ public abstract class ServerPlayerGameModeMixin_Tracker {
         }
     }
 
-    @Redirect(method = "useItemOn", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;useItemOn(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/phys/BlockHitResult;)Lnet/minecraft/world/InteractionResult;"))
-    private InteractionResult impl$onBlockInteraction(
-        final BlockState block, final ItemStack stack, final Level level, final Player player, final InteractionHand hand, final BlockHitResult blockHit,
-        @Share("useBlock") final LocalRef<Tristate> useBlockRef, @Share("useBlockCancelled") final LocalBooleanRef useBlockCancelledRef,
-        @Share("context") final LocalRef<PhaseContext<?>> contextRef
-    ) {
+    @WrapOperation(method = "useItemOn", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;useItemOn(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/phys/BlockHitResult;)Lnet/minecraft/world/InteractionResult;"))
+    private InteractionResult impl$onBlockInteraction(final BlockState block, final ItemStack stack, final Level level, final Player player, final InteractionHand hand, final BlockHitResult blockHit, final Operation<InteractionResult> original, @Share("useBlock") final LocalRef<Tristate> useBlockRef, @Share("useBlockCancelled") final LocalBooleanRef useBlockCancelledRef, @Share("context") final LocalRef<PhaseContext<?>> contextRef) {
         if (useBlockRef.get() == Tristate.FALSE) {
             useBlockCancelledRef.set(true);
             return InteractionResult.FAIL;
@@ -152,13 +148,8 @@ public abstract class ServerPlayerGameModeMixin_Tracker {
         return pipeline.processInteraction(contextRef.get());
     }
 
-    @Redirect(method = "useItemOn", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;useWithoutItem(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/phys/BlockHitResult;)Lnet/minecraft/world/InteractionResult;"))
-    private InteractionResult impl$onDefaultBlockInteraction(
-        final BlockState block, final Level level, final Player player, final BlockHitResult blockHit,
-        @Local(argsOnly = true) final InteractionHand hand, @Local(argsOnly = true) final ItemStack stack,
-        @Share("context") final LocalRef<PhaseContext<?>> contextRef,
-        @Cancellable final CallbackInfoReturnable<InteractionResult> cir
-    ) {
+    @WrapOperation(method = "useItemOn", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;useWithoutItem(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/phys/BlockHitResult;)Lnet/minecraft/world/InteractionResult;"))
+    private InteractionResult impl$onDefaultBlockInteraction(final BlockState block, final Level level, final Player player, final BlockHitResult blockHit, final Operation<InteractionResult> original, @Local(argsOnly = true) final InteractionHand hand, @Local(argsOnly = true) final ItemStack stack, @Share("context") final LocalRef<PhaseContext<?>> contextRef, @Cancellable final CallbackInfoReturnable<InteractionResult> cir) {
         final AbstractContainerMenu lastOpenContainer = player.containerMenu;
         final int containerCounter = ((ServerPlayerAccessor) player).accessor$containerCounter();
 
@@ -179,20 +170,17 @@ public abstract class ServerPlayerGameModeMixin_Tracker {
         }
     }
 
-    @Redirect(method = "useItemOn", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;hasInfiniteMaterials()Z"))
-    private boolean impl$removeCreativeBranch(final ServerPlayer self) {
+    @WrapOperation(method = "useItemOn", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;hasInfiniteMaterials()Z"))
+    private boolean impl$removeCreativeBranch(final ServerPlayer self, final Operation<Boolean> original) {
         return false;
     }
 
-    @Redirect(method = "useItemOn", at = @At(
+    @WrapOperation(method = "useItemOn", at = @At(
         value = "INVOKE",
         target = "Lnet/minecraft/world/item/ItemStack;useOn(Lnet/minecraft/world/item/context/UseOnContext;)Lnet/minecraft/world/InteractionResult;",
         ordinal = 1
     ))
-    private InteractionResult impl$onItemInteraction(
-        final ItemStack stack, final UseOnContext useOnContext,
-        @Share("context") final LocalRef<PhaseContext<?>> contextRef
-    ) {
+    private InteractionResult impl$onItemInteraction(final ItemStack stack, final UseOnContext useOnContext, final Operation<InteractionResult> original, @Share("context") final LocalRef<PhaseContext<?>> contextRef) {
         final Level level = useOnContext.getLevel();
         final var pipeline = ((TrackedWorldBridge) level).bridge$startItemInteractionChange(level, (ServerPlayer) useOnContext.getPlayer(), useOnContext.getHand(), stack, ((UseOnContextAccessor) useOnContext).accessor$hitResult(), this.shadow$isCreative());
         return pipeline.processInteraction(contextRef.get());

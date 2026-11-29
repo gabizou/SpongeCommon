@@ -26,8 +26,8 @@ package org.spongepowered.common.data.provider.entity;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.animal.cow.Cow;
-import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.CowVariant;
+import org.spongepowered.api.content.data.MinecraftKeys;
+import org.spongepowered.api.content.data.type.CowVariant;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 
 public final class CowData {
@@ -39,7 +39,7 @@ public final class CowData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(Cow.class)
-                    .create(Keys.COW_VARIANT)
+                    .create(MinecraftKeys.COW_VARIANT)
                         .get(h -> (CowVariant) (Object) h.getVariant().value())
                         .set((h, v) -> {
                             final var holder = h.level().registryAccess().lookupOrThrow(Registries.COW_VARIANT)

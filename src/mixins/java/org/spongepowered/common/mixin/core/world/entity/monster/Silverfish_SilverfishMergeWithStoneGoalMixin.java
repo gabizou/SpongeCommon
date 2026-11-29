@@ -24,13 +24,13 @@
  */
 package org.spongepowered.common.mixin.core.world.entity.monster;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import net.minecraft.world.level.block.InfestedBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.bridge.world.entity.GrieferBridge;
 
 @Mixin(targets = "net/minecraft/world/entity/monster/Silverfish$SilverfishMergeWithStoneGoal")
@@ -40,9 +40,9 @@ public abstract class Silverfish_SilverfishMergeWithStoneGoalMixin extends Rando
         super(creatureIn, speedIn);
     }
 
-    @Redirect(method = "canUse()Z",
+    @WrapOperation(method = "canUse()Z",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/InfestedBlock;isCompatibleHostBlock(Lnet/minecraft/world/level/block/state/BlockState;)Z"))
-    private boolean impl$onCanGrief(final BlockState blockState) {
-        return InfestedBlock.isCompatibleHostBlock(blockState) && ((GrieferBridge) this.mob).bridge$canGrief();
+    private boolean impl$onCanGrief(final BlockState blockState, final Operation<Boolean> original) {
+        return original.call(blockState) && ((GrieferBridge) this.mob).bridge$canGrief();
     }
 }

@@ -25,7 +25,7 @@
 package org.spongepowered.common.data.provider.entity;
 
 import net.minecraft.world.entity.projectile.FireworkRocketEntity;
-import org.spongepowered.api.data.Keys;
+import org.spongepowered.api.content.data.MinecraftKeys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.FireworkUtil;
 import org.spongepowered.common.util.SpongeTicks;
@@ -41,11 +41,11 @@ public final class FireworkRocketData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(FireworkRocketEntity.class)
-                    .create(Keys.FIREWORK_EFFECTS)
+                    .create(MinecraftKeys.FIREWORK_EFFECTS)
                         .get(h -> FireworkUtil.getFireworkEffects(h).orElse(null))
                         .setAnd(FireworkUtil::setFireworkEffects)
                         .deleteAnd(FireworkUtil::removeFireworkEffects)
-                    .create(Keys.FIREWORK_FLIGHT_MODIFIER)
+                    .create(MinecraftKeys.FIREWORK_FLIGHT_MODIFIER)
                         .get(h -> {
                             final OptionalInt modifier = FireworkUtil.getFlightModifier(h);
                             if (modifier.isEmpty()) {

@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.animal.panda;
 
 import net.minecraft.world.entity.animal.panda.Panda;
-import org.spongepowered.api.data.type.PandaGene;
+import org.spongepowered.api.content.data.type.PandaGene;
 import org.spongepowered.asm.mixin.Implements;
 import org.spongepowered.asm.mixin.Interface;
 import org.spongepowered.asm.mixin.Interface.Remap;

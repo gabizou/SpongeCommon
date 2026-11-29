@@ -239,7 +239,7 @@ public final class VolumeStreamTest implements LoadableModule {
                 .permission(this.plugin.metadata().id() + ".command.paste")
                 .addParameter(fileName)
                 .executor(src -> {
-                    if (!(src.cause().root() instanceof ServerPlayer)) {
+                    if (!(src.cause().root() instanceof final ServerPlayer player)) {
                         src.sendMessage(Identity.nil(), Component.text("Player only.", NamedTextColor.RED));
                         return CommandResult.success();
                     }
@@ -252,7 +252,6 @@ public final class VolumeStreamTest implements LoadableModule {
                         throw new CommandException(Component.text(file + "is a directory, please use a file name", NamedTextColor.RED));
                     }
 
-                    final ServerPlayer player = (ServerPlayer) src.cause().root();
                     final PlayerData data = VolumeStreamTest.get(player);
                     final ArchetypeVolume volume = data.getClipboard();
                     if (volume == null) {

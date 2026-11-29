@@ -1,0 +1,4 @@
+[tools]
+# Gradle 9 needs JDK 17+ to run; the Java 8 compile toolchain is found via org.gradle.java.installations.paths
+java = "temurin-21"
+gradle = "9.9.1"

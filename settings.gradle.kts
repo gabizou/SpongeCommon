@@ -66,6 +66,7 @@ include("modlauncher-transformers")
 include("library-manager")
 include("bootstrap")
 include("generator")
+include("checkstyle-rules")
 // The gametest framework plugins test against, published as org.spongepowered:sponge-gametest
 include("sponge-gametest")
 project(":sponge-gametest").projectDir = file("gametest")

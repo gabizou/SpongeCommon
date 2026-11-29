@@ -1,41 +1,165 @@
 <?xml version="1.0"?>
-<!DOCTYPE module PUBLIC
-        "-//Puppy Crawl//DTD Check Configuration 1.3//EN"
-        "http://checkstyle.sourceforge.net/dtds/configuration_1_3.dtd">
+<!DOCTYPE module PUBLIC "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN" "https://checkstyle.org/dtds/configuration_1_3.dtd">
+<!-- Draft from style-miner. Spotless owns indent width, trailing whitespace, imports and the header. -->
+<module name="Checker">
+  <property name="severity" value="error"/>
+  <property name="fileExtensions" value="java"/>
+  <module name="SuppressWarningsFilter"/>
+  <module name="SuppressionFilter">
+    <property name="file" value="${config_loc}/suppressions.xml"/>
+    <property name="optional" value="true"/>
+  </module>
 
-<!--
-    Checkstyle configuration that checks the Google coding conventions from Google Java Style
-    that can be found at https://google.github.io/styleguide/javaguide.html.
+  <!-- 160 hard. Mixin annotation members and descriptor strings are exempt. -->
+  <module name="LineLength">
+    <property name="id" value="LineLengthHard"/>
+    <property name="max" value="160"/>
+    <property name="ignorePattern" value="^(package|import) |https?://|^\s*(@\w+\(|(method|target|desc|args|value|slice|at|from|to)\s*=)|&quot;[^&quot;]*L[a-z]+/[\w/$]+;|&quot;[^&quot; ]{60,}&quot;"/>
+  </module>
+  <!-- 120 soft: warning only. Comments are held to 120 too. Same mixin lines exempt. -->
+  <module name="LineLength">
+    <property name="id" value="LineLengthSoft"/>
+    <property name="severity" value="warning"/>
+    <property name="max" value="120"/>
+    <property name="ignorePattern" value="^(package|import) |https?://|^\s*(@\w+\(|(method|target|desc|args|value|slice|at|from|to)\s*=)|&quot;[^&quot;]*L[a-z]+/[\w/$]+;|&quot;[^&quot; ]{60,}&quot;"/>
+  </module>
+  <!-- Code between // @formatter:off and on is laid out by hand, so the length limits leave it alone -->
+  <module name="SuppressWithPlainTextCommentFilter">
+    <property name="offCommentFormat" value="//\s*@formatter:off"/>
+    <property name="onCommentFormat" value="//\s*@formatter:on"/>
+    <property name="checkFormat" value="LineLength"/>
+  </module>
+  <module name="NewlineAtEndOfFile"/>
 
-    Checkstyle is very configurable. Be sure to read the documentation at
-    http://checkstyle.sf.net (or in your downloaded distribution).
-
-    To completely disable a check, just comment it out or delete it from the file.
-
-    Authors: Max Vetrenko, Ruslan Diachenko, Roman Ivanov.
- -->
-
-<module name = "Checker">
-    <property name="charset" value="UTF-8"/>
-
-    <!--<property name="severity" value="warning"/>-->
-    <property name="severity" value="${severity}"/>
-
-    <property name="fileExtensions" value="java, properties, xml"/>
-    <!-- Checks for whitespace                               -->
-    <!-- See http://checkstyle.sf.net/config_whitespace.html -->
-    <module name="FileTabCharacter">
-        <property name="eachLine" value="true"/>
+  <module name="TreeWalker">
+    <module name="SuppressWarningsHolder"/>
+    <module name="SuppressionCommentFilter"/>
+    <!-- ...and so do the wrapping checks -->
+    <module name="SuppressionCommentFilter">
+      <property name="offCommentFormat" value="\s*@formatter:off"/>
+      <property name="onCommentFormat" value="\s*@formatter:on"/>
+      <property name="checkFormat" value="ArgumentListWrap|OperatorWrap|SeparatorWrap|Indentation"/>
     </module>
 
-    <module name="TreeWalker">
-        <module name="OuterTypeFilename"/>
+    <!-- Qualification and finality -->
+    <module name="RequireThis">
+      <property name="validateOnlyOverlapping" value="false"/>
+      <property name="checkMethods" value="true"/>
+    </module>
+    <module name="FinalParameters">
+      <property name="tokens" value="METHOD_DEF, CTOR_DEF, LITERAL_CATCH"/>
+    </module>
+    <module name="FinalLocalVariable">
+      <property name="validateEnhancedForLoopVariable" value="true"/>
     </module>
 
-    <module name="NewlineAtEndOfFile"/>
-    <module name="SuppressionFilter">
-        <property name="file" value="${suppressions}"/>
+    <!-- Braces and blocks -->
+    <module name="LeftCurly"/>
+    <module name="RightCurly">
+      <property name="id" value="RightCurlySame"/>
+      <property name="tokens" value="LITERAL_TRY, LITERAL_CATCH, LITERAL_FINALLY, LITERAL_IF, LITERAL_ELSE, LITERAL_DO"/>
+    </module>
+    <module name="RightCurly">
+      <property name="id" value="RightCurlyAlone"/>
+      <property name="option" value="alone_or_singleline"/>
+      <property name="tokens" value="CLASS_DEF, METHOD_DEF, CTOR_DEF, LITERAL_FOR, LITERAL_WHILE, STATIC_INIT, INSTANCE_INIT, ENUM_DEF, INTERFACE_DEF, RECORD_DEF"/>
+    </module>
+    <module name="NeedBraces"/>
+    <module name="EmptyBlock">
+      <property name="option" value="TEXT"/>
+    </module>
+    <module name="EmptyCatchBlock"/>
+    <module name="AvoidNestedBlocks">
+      <property name="allowInSwitchCase" value="true"/>
     </module>
 
-    <property name="basedir" value="${basedir}"/>
+    <!-- Blank lines; stacked @Shadow/@Accessor/@Invoker members are exempt -->
+    <module name="EmptyLineSeparator">
+      <property name="tokens" value="IMPORT, STATIC_IMPORT, CLASS_DEF, INTERFACE_DEF, ENUM_DEF, STATIC_INIT, INSTANCE_INIT, METHOD_DEF, CTOR_DEF, VARIABLE_DEF, RECORD_DEF, COMPACT_CTOR_DEF"/>
+      <property name="allowNoEmptyLineBetweenFields" value="true"/>
+    </module>
+    <module name="SuppressionXpathSingleFilter">
+      <property name="checks" value="EmptyLineSeparator"/>
+      <property name="query" value="//*[self::METHOD_DEF or self::VARIABLE_DEF][./MODIFIERS/ANNOTATION/IDENT[@text='Shadow' or @text='Accessor' or @text='Invoker' or @text='Final' or @text='Mutable']]"/>
+    </module>
+
+    <!-- Whitespace -->
+    <module name="MethodParamPad"/>
+    <module name="ParenPad"/>
+    <module name="TypecastParenPad"/>
+    <module name="GenericWhitespace"/>
+    <module name="WhitespaceAfter"/>
+    <module name="WhitespaceAround">
+      <property name="allowEmptyConstructors" value="true"/>
+      <property name="allowEmptyLambdas" value="true"/>
+      <property name="allowEmptyMethods" value="true"/>
+      <property name="allowEmptyTypes" value="true"/>
+      <property name="allowEmptyLoops" value="true"/>
+    </module>
+    <module name="NoWhitespaceBefore"/>
+    <module name="NoWhitespaceAfter"/>
+
+    <!-- Wrapping -->
+    <module name="OperatorWrap">
+      <property name="option" value="nl"/>
+      <property name="tokens" value="QUESTION, COLON, EQUAL, NOT_EQUAL, DIV, PLUS, MINUS, STAR, MOD, SR, BSR, GE, GT, SL, LE, LT, BXOR, BOR, LOR, BAND, LAND, TYPE_EXTENSION_AND, LITERAL_INSTANCEOF"/>
+    </module>
+    <module name="SeparatorWrap">
+      <property name="id" value="SeparatorWrapDot"/>
+      <property name="tokens" value="DOT"/>
+      <property name="option" value="nl"/>
+    </module>
+    <module name="SeparatorWrap">
+      <property name="id" value="SeparatorWrapComma"/>
+      <property name="tokens" value="COMMA"/>
+      <property name="option" value="eol"/>
+    </module>
+    <module name="SeparatorWrap">
+      <property name="id" value="SeparatorWrapMethodRef"/>
+      <property name="tokens" value="METHOD_REF"/>
+      <property name="option" value="nl"/>
+    </module>
+    <module name="org.spongepowered.checkstyle.ArgumentListWrapCheck"/>
+    <module name="org.spongepowered.checkstyle.ShadowBlockCheck"/>
+    <module name="org.spongepowered.checkstyle.ShadowBlockCheck">
+      <property name="id" value="ShadowPrefix"/>
+      <property name="prefixOnly" value="true"/>
+      <property name="severity" value="warning"/>
+    </module>
+    <module name="org.spongepowered.checkstyle.ArgumentListWrapCheck">
+      <property name="id" value="FitsOnOneLine"/>
+      <property name="severity" value="warning"/>
+      <property name="fits" value="120"/>
+    </module>
+    <module name="Indentation">
+      <property name="basicOffset" value="4"/>
+      <property name="caseIndent" value="4"/>
+      <property name="throwsIndent" value="4"/>
+      <property name="arrayInitIndent" value="4"/>
+      <property name="lineWrappingIndentation" value="4"/>
+      <property name="forceStrictCondition" value="false"/>
+    </module>
+
+    <!-- Misc that already holds -->
+    <module name="AnnotationLocation">
+      <property name="allowSamelineMultipleAnnotations" value="true"/>
+    </module>
+    <module name="AvoidStarImport"/>
+    <module name="OneStatementPerLine"/>
+    <module name="MultipleVariableDeclarations"/>
+    <module name="ArrayTypeStyle"/>
+    <module name="UpperEll"/>
+    <module name="MissingSwitchDefault"/>
+    <module name="FallThrough"/>
+    <module name="InnerAssignment"/>
+    <module name="MissingOverride"/>
+    <module name="EqualsHashCode"/>
+    <module name="StringLiteralEquality"/>
+    <module name="TypeName">
+      <property name="format" value="^[A-Z][a-zA-Z0-9]*(_[A-Z][a-zA-Z0-9]*)*$"/>
+    </module>
+    <module name="MethodName">
+      <property name="format" value="^[a-z][a-zA-Z0-9]*(\$[a-zA-Z0-9_]+)*$"/>
+    </module>
+  </module>
 </module>

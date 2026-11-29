@@ -13,6 +13,7 @@ plugins {
     alias(libs.plugins.shadow)
     alias(apiLibs.plugins.spongeGradle.convention) apply false // for version json generation
     alias(libs.plugins.indra.licenserSpotless) version apiLibs.versions.indra.get()
+    alias(libs.plugins.spotless) apply false // newer than the one indra brings, for Eclipse JDT 4.41
     id("implementation-structure")
     id(apiLibs.plugins.ideaExt.get().pluginId)
     alias(libs.plugins.versions)
@@ -222,8 +223,14 @@ allprojects {
     }
 
     spotless {
+        // Optional: -PspotlessRatchetFrom=origin/api-12 formats only the files a branch changed
+        providers.gradleProperty("spotlessRatchetFrom").orNull?.takeIf { it.isNotEmpty() }?.let { ratchetFrom(it) }
         java {
-            toggleOffOn("@formatter:off", "@formatter:on")
+            // No toggleOffOn: it would undo the shadow step inside the blocks, and Eclipse already skips them
+            addStep(org.spongepowered.gradle.impl.spotless.ShadowBlockStep.create())
+            eclipse("4.41").configFile(rootProject.file("config/spotless/eclipse-formatter.xml"))
+            // Eclipse has one continuation indent, so a chain in a try header gets its +8 here
+            addStep(org.spongepowered.gradle.impl.spotless.TryChainStep.create())
             endWithNewline()
             indentWithSpaces(4)
             trimTrailingWhitespace()
@@ -456,5 +463,27 @@ publishing {
                 }
             }
         }
+    }
+}
+
+// Checkstyle runs on the lines a change adds only, see config/checkstyle/checkstyle-changed.sh
+val checkstyle by configurations.registering
+dependencies {
+    checkstyle(libs.checkstyle)
+    checkstyle(project(":checkstyle-rules"))
+}
+tasks.register("checkstyleChanged", Exec::class) {
+    group = "verification"
+    description = "Runs Checkstyle on the lines added since the merge base with -PcheckstyleBase (default origin/api-12)"
+    val classpath = checkstyle.get()
+    inputs.files(classpath)
+    val launcher = javaToolchains.launcherFor(java.toolchain)
+    val base = providers.gradleProperty("checkstyleBase").orElse("origin/api-12")
+    workingDir(rootDir)
+    executable("sh")
+    doFirst {
+        environment("CHECKSTYLE_CP", classpath.asPath)
+        environment("JAVA", launcher.get().executablePath.asFile.absolutePath)
+        args("config/checkstyle/checkstyle-changed.sh", base.get(), "config/checkstyle/checkstyle.xml")
     }
 }

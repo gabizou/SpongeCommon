@@ -25,14 +25,12 @@
 package org.spongepowered.api.state;
 
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 
 /**
  * Represents a type of {@link StateProperty} that allows only {@link Boolean} of
  * which two possible values may exist: <code>true</code> and
  * <code>false</code>.
  */
-@CatalogedBy(BooleanStateProperties.class)
 public interface BooleanStateProperty extends StateProperty<Boolean> {
 
     static BooleanStateProperty of(String name) {

@@ -29,7 +29,6 @@ import org.spongepowered.api.Sponge;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.persistence.DataSerializable;
 import org.spongepowered.api.data.persistence.DataView;
-import org.spongepowered.api.entity.hanging.ItemFrame;
 import org.spongepowered.api.entity.living.player.Player;
 import org.spongepowered.api.map.MapCanvas;
 import org.spongepowered.api.map.MapInfo;
@@ -139,7 +138,7 @@ public interface MapDecoration extends DataSerializable {
      * <ul>
      * <li>  - MapDecorations marking a {@link Player}'s current location,
      *          (if {@link Keys#MAP_TRACKS_PLAYERS} is true and if they are in range).</li>
-     * <li>  - MapDecorations marking a {@link ItemFrame}'s position.</li>
+     * <li>  - MapDecorations marking a {@code ItemFrame}'s position.</li>
      * </ul>
      *
      * <p>This affects whether this will be serialized in {@link MapCanvas#toContainer()}.

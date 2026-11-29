@@ -27,14 +27,13 @@ package org.spongepowered.api.map;
 import org.spongepowered.api.data.DataHolder;
 import org.spongepowered.api.data.persistence.DataContainer;
 import org.spongepowered.api.data.persistence.DataSerializable;
-import org.spongepowered.api.item.ItemTypes;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.api.map.decoration.MapDecoration;
 import org.spongepowered.api.util.Identifiable;
 import org.spongepowered.api.world.server.ServerLocation;
 
 /**
- * Represents data that may be viewed on a {@link ItemTypes#FILLED_MAP map}.
+ * Represents data that may be viewed on a {@code ItemTypes#FILLED_MAP}.
  * A MapInfo may be attached to multiple maps.
  *
  * @see org.spongepowered.api.data.Keys#MAP_INFO
@@ -47,7 +46,7 @@ public interface MapInfo extends DataHolder.Mutable, Identifiable, DataSerializa
      * stack.
      *
      * <p>This will always return {@code false} if the supplied
-     * {@link ItemStack} is not of type {@link ItemTypes#FILLED_MAP}.</p>
+     * {@link ItemStack} is not of type {@code ItemTypes#FILLED_MAP}.</p>
      *
      * @param itemStack The {@link ItemStack} to check
      * @return {@code true} if this MapInfo backs the supplied {@link ItemStack}

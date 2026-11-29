@@ -30,7 +30,6 @@ import org.spongepowered.api.data.DataHolder;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.api.registry.DefaultedRegistryValue;
 import org.spongepowered.api.tag.Taggable;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 
 import java.util.Optional;
 import java.util.function.Supplier;
@@ -38,7 +37,6 @@ import java.util.function.Supplier;
 /**
  * A type of item.
  */
-@CatalogedBy(ItemTypes.class)
 public interface ItemType extends DefaultedRegistryValue<ItemType>, ComponentLike, DataHolder.Immutable<ItemType>, Taggable<ItemType> {
 
     /**
@@ -50,7 +48,7 @@ public interface ItemType extends DefaultedRegistryValue<ItemType>, ComponentLik
 
     /**
      * Gets the container item of this item if one exists.
-     * <p>e.g. {@link ItemTypes#BUCKET} for {@link ItemTypes#WATER_BUCKET}</p>
+     * <p>e.g. {@code ItemTypes#BUCKET} for {@code ItemTypes#WATER_BUCKET}</p>
      *
      * @return The container item.
      */

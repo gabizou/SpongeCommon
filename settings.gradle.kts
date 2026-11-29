@@ -14,5 +14,8 @@ plugins {
 
 dependencyResolutionManagement {
     repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
+    repositories.mavenLocal() // event-impl-gen 8.1.0 is only installed locally for now
     pluginManagement.repositories.forEach(repositories::add)
 }
+
+include("content")

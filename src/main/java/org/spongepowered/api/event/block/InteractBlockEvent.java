@@ -26,7 +26,6 @@ package org.spongepowered.api.event.block;
 
 import org.spongepowered.api.block.BlockSnapshot;
 import org.spongepowered.api.block.BlockState;
-import org.spongepowered.api.block.BlockTypes;
 import org.spongepowered.api.entity.living.player.Player;
 import org.spongepowered.api.event.Cancellable;
 import org.spongepowered.api.event.CompositeEvent;
@@ -44,7 +43,7 @@ import org.spongepowered.math.vector.Vector3d;
  * Base event for all interactions involving a {@link BlockSnapshot} at a
  * {@link ServerLocation}.
  *
- * <p>Note: Any interaction that occurs within {@link BlockTypes#AIR} where the
+ * <p>Note: Any interaction that occurs within {@code BlockTypes#AIR} where the
  * {@link ServerLocation} is not known, will contain a {@link BlockSnapshot#empty()}.</p>
  */
 public interface InteractBlockEvent extends InteractEvent {

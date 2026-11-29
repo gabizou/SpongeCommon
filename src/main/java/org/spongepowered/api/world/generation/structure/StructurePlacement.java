@@ -50,7 +50,7 @@ public interface StructurePlacement {
 
         /**
          * Starts building a random spread structure placement.
-         * <p>This type of placement is used for most vanilla {@link StructureSets}</p>
+         * <p>This type of placement is used for most vanilla {@code StructureSets}</p>
          *
          * @param locateOffset The locate offset
          * @param salt The salt to assist randomization
@@ -60,7 +60,7 @@ public interface StructurePlacement {
 
         /**
          * Starts building a random spread structure placement.
-         * <p>This type of placement is used for most vanilla {@link StructureSets}</p>
+         * <p>This type of placement is used for most vanilla {@code StructureSets}</p>
          *
          * @param salt The salt to assist randomization
          * @return This builder, for chaining
@@ -69,7 +69,7 @@ public interface StructurePlacement {
 
         /**
          * Starts building a concentric rings structure placement.
-         * <p>This type of placement is used for placing vanilla {@link StructureSets#STRONGHOLDS}</p>
+         * <p>This type of placement is used for placing vanilla {@code StructureSets#STRONGHOLDS}</p>
          *
          * @param locateOffset The locate offset
          * @param salt The salt to assist randomization

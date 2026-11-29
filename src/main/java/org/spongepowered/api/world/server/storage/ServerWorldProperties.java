@@ -32,7 +32,6 @@ import org.spongepowered.api.ResourceKeyed;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.entity.living.player.gamemode.GameMode;
-import org.spongepowered.api.entity.living.trader.WanderingTrader;
 import org.spongepowered.api.util.Identifiable;
 import org.spongepowered.api.util.MinecraftDayTime;
 import org.spongepowered.api.util.Nameable;
@@ -271,7 +270,7 @@ public interface ServerWorldProperties extends WorldProperties, GameRuleHolder, 
     }
 
     /**
-     * Gets the delay before a {@link WanderingTrader} will be spawned, in ticks.
+     * Gets the delay before a {@code WanderingTrader} will be spawned, in ticks.
      *
      * <p>
      *     In vanilla minecraft, 24,000 ticks is the default delay.
@@ -283,7 +282,7 @@ public interface ServerWorldProperties extends WorldProperties, GameRuleHolder, 
     Ticks wanderingTraderSpawnDelay();
 
     /**
-     * Sets the delay before a {@link WanderingTrader} will be spawned.
+     * Sets the delay before a {@code WanderingTrader} will be spawned.
      *
      * @param delay The delay, in ticks
      */
@@ -291,7 +290,7 @@ public interface ServerWorldProperties extends WorldProperties, GameRuleHolder, 
     void setWanderingTraderSpawnDelay(Ticks delay);
 
     /**
-     * Gets the chance that a {@link WanderingTrader} will be spawned, as a percentage
+     * Gets the chance that a {@code WanderingTrader} will be spawned, as a percentage
      *
      * <p>
      *     In vanilla Minecraft, 25% is the default chance
@@ -303,7 +302,7 @@ public interface ServerWorldProperties extends WorldProperties, GameRuleHolder, 
     int wanderingTraderSpawnChance();
 
     /**
-     * Sets the chance that a {@link WanderingTrader} will be spawned.
+     * Sets the chance that a {@code WanderingTrader} will be spawned.
      *
      * @param chance The chance, as a percentage
      */
@@ -311,7 +310,7 @@ public interface ServerWorldProperties extends WorldProperties, GameRuleHolder, 
     void setWanderingTraderSpawnChance(int chance);
 
     /**
-     * Gets the {@link UUID unique id} of the {@link WanderingTrader} that has been spawned.
+     * Gets the {@link UUID unique id} of the {@code WanderingTrader} that has been spawned.
      *
      * @return The unique id or {@link Optional#empty()} if one has not been spawned
      */
@@ -319,16 +318,16 @@ public interface ServerWorldProperties extends WorldProperties, GameRuleHolder, 
     Optional<UUID> wanderTraderUniqueId();
 
     /**
-     * Sets the {@link WanderingTrader}.
+     * Sets the wandering trader by its unique id.
      *
      * <p>
      *     In vanilla Minecraft, this will become the spawned trader.
      * </p>
      *
-     * @param trader The trader
+     * @param uniqueId The unique id of the trader, or {@code null} to clear it
      */
     @Deprecated(forRemoval = true, since = "19.0")
-    void setWanderingTrader(@Nullable WanderingTrader trader);
+    void setWanderingTrader(@Nullable UUID uniqueId);
 
     /**
      * Gets the custom {@link BossBar bars}.

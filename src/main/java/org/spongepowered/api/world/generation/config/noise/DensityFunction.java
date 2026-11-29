@@ -26,11 +26,9 @@ package org.spongepowered.api.world.generation.config.noise;
 
 import org.spongepowered.api.datapack.DataPackSerializable;
 import org.spongepowered.api.registry.DefaultedRegistryValue;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.math.vector.Vector3i;
 
-@CatalogedBy(DensityFunctions.class)
 public interface DensityFunction extends DefaultedRegistryValue<DensityFunction>, DataPackSerializable {
 
     /**

@@ -108,7 +108,7 @@ public interface DisplayInfo {
 
         /**
          * Sets the {@link AdvancementType}. Defaults
-         * to {@link AdvancementTypes#TASK}.
+         * to {@code AdvancementTypes#TASK}.
          *
          * @param advancementType The advancement type
          * @return This builder, for chaining
@@ -119,7 +119,7 @@ public interface DisplayInfo {
 
         /**
          * Sets the {@link AdvancementType}. Defaults
-         * to {@link AdvancementTypes#TASK}.
+         * to {@code AdvancementTypes#TASK}.
          *
          * @param advancementType The advancement type
          * @return This builder, for chaining

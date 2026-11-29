@@ -28,7 +28,6 @@ import net.kyori.adventure.bossbar.BossBar;
 import org.spongepowered.api.data.type.RaidStatus;
 import org.spongepowered.api.entity.living.Living;
 import org.spongepowered.api.entity.living.monster.raider.Raider;
-import org.spongepowered.api.world.difficulty.Difficulties;
 
 import java.util.List;
 import java.util.Optional;
@@ -69,9 +68,9 @@ public interface Raid {
      * <p>
      *     In vanilla, a raid determines wave amounts based on difficulty:
      *     <ul>
-     *         <li>{@link Difficulties#EASY}: 3</li>
-     *         <li>{@link Difficulties#NORMAL}: 5</li>
-     *         <li>{@link Difficulties#HARD}: 7</li>
+     *         <li>{@code Difficulties#EASY}: 3</li>
+     *         <li>{@code Difficulties#NORMAL}: 5</li>
+     *         <li>{@code Difficulties#HARD}: 7</li>
      *     </ul>
      *     Keep in mind that wave amount will be affected by waves added by plugins
      * @return The total wave amount

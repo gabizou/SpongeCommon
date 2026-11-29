@@ -24,6 +24,7 @@
  */
 package org.spongepowered.api.data.type;
 
+
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.registry.DefaultedRegistryReference;

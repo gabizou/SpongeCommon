@@ -30,7 +30,6 @@ import org.spongepowered.api.datapack.DataPackSerializable;
 import org.spongepowered.api.registry.DefaultedRegistryValue;
 import org.spongepowered.api.util.Builder;
 import org.spongepowered.api.util.CopyableBuilder;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 import org.spongepowered.api.world.biome.BiomeAttributes;
 import org.spongepowered.api.world.generation.ConfigurableChunkGenerator;
 import org.spongepowered.api.world.generation.config.ChunkGeneratorConfig;
@@ -42,7 +41,6 @@ import java.util.List;
 /**
  * Noise generator config used in {@link ConfigurableChunkGenerator configurable chunk generators}.
  */
-@CatalogedBy(NoiseGeneratorConfigs.class)
 public interface NoiseGeneratorConfig extends ChunkGeneratorConfig, DefaultedRegistryValue<NoiseGeneratorConfig>, DataPackSerializable {
 
     /**

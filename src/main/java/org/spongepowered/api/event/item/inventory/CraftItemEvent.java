@@ -31,7 +31,6 @@ import org.spongepowered.api.item.inventory.Slot;
 import org.spongepowered.api.item.inventory.crafting.CraftingInventory;
 import org.spongepowered.api.item.inventory.transaction.SlotTransaction;
 import org.spongepowered.api.item.recipe.Recipe;
-import org.spongepowered.api.item.recipe.crafting.CraftingRecipe;
 
 import java.util.Optional;
 
@@ -50,7 +49,7 @@ public interface CraftItemEvent extends ChangeInventoryEvent {
      *
      * @return The recipe
      */
-    Optional<CraftingRecipe> recipe();
+    Optional<Recipe<?>> recipe();
 
     Optional<ResourceKey> recipeKey();
 

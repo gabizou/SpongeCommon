@@ -24,10 +24,8 @@
  */
 package org.spongepowered.api.event.entity.living.player;
 
-import org.spongepowered.api.block.entity.EndPortal;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.event.entity.ChangeEntityWorldEvent;
-import org.spongepowered.api.world.WorldTypes;
 import org.spongepowered.api.world.server.ServerWorld;
 
 /**
@@ -37,7 +35,7 @@ import org.spongepowered.api.world.server.ServerWorld;
  *
  * <ul>
  *     <li>Death</li>
- *     <li>Returning from {@link WorldTypes#THE_END} via an {@link EndPortal} (Vanilla Minecraft)</li>
+ *     <li>Returning from {@code WorldTypes#THE_END} via an {@code EndPortal} (Vanilla Minecraft)</li>
  * </ul>
  */
 public interface RespawnPlayerEvent extends ChangeEntityWorldEvent {

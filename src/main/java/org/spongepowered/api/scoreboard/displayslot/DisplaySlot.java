@@ -29,14 +29,12 @@ import org.spongepowered.api.Sponge;
 import org.spongepowered.api.data.type.StringRepresentable;
 import org.spongepowered.api.registry.DefaultedRegistryValue;
 import org.spongepowered.api.scoreboard.Team;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 
 import java.util.Optional;
 
 /**
  * Represents an area to display an objective.
  */
-@CatalogedBy(DisplaySlots.class)
 public interface DisplaySlot extends DefaultedRegistryValue<DisplaySlot>, StringRepresentable {
 
     /**

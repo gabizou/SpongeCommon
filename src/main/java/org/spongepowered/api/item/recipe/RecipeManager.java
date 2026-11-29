@@ -26,7 +26,6 @@ package org.spongepowered.api.item.recipe;
 
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.item.inventory.ItemStackLike;
-import org.spongepowered.api.item.recipe.cooking.CookingRecipe;
 import org.spongepowered.api.item.recipe.crafting.RecipeInput;
 import org.spongepowered.api.world.server.ServerWorld;
 
@@ -128,7 +127,7 @@ public interface RecipeManager {
      *
      * @return The matching recipe.
      */
-    <T extends CookingRecipe> Optional<T> findCookingRecipe(RecipeType<T> type, ItemStackLike ingredient);
+    <T extends Recipe<?>> Optional<T> findCookingRecipe(RecipeType<T> type, ItemStackLike ingredient);
 
     /**
      * Finds a matching cooking recipe for given type and ingredient
@@ -138,7 +137,7 @@ public interface RecipeManager {
      *
      * @return The matching recipe.
      */
-    default <T extends CookingRecipe> Optional<T> findCookingRecipe(Supplier<? extends RecipeType<T>> supplier, ItemStackLike ingredient) {
+    default <T extends Recipe<?>> Optional<T> findCookingRecipe(Supplier<? extends RecipeType<T>> supplier, ItemStackLike ingredient) {
         return this.findCookingRecipe(supplier.get(), ingredient);
     }
 

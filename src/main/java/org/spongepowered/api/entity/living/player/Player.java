@@ -26,7 +26,6 @@ package org.spongepowered.api.entity.living.player;
 
 import net.kyori.adventure.bossbar.BossBarViewer;
 import net.kyori.adventure.identity.Identified;
-import org.spongepowered.api.block.entity.EnderChest;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.type.HandPreference;
 import org.spongepowered.api.data.value.Value;
@@ -60,7 +59,7 @@ public interface Player extends Humanoid, Identified, LocaleSource, Viewer, Boss
     PlayerInventory inventory();
 
     /**
-     * Gets the {@link Inventory} available for this Player's shared {@link EnderChest}
+     * Gets the {@link Inventory} available for this Player's shared {@code EnderChest}
      * contents.
      *
      * @return The ender chest inventory

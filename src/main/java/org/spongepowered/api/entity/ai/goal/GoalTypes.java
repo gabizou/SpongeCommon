@@ -30,7 +30,6 @@ import org.spongepowered.api.entity.living.Agent;
 import org.spongepowered.api.entity.living.Humanoid;
 import org.spongepowered.api.entity.living.Living;
 import org.spongepowered.api.entity.living.PathfinderAgent;
-import org.spongepowered.api.entity.living.animal.horse.Horse;
 import org.spongepowered.api.registry.DefaultedRegistryReference;
 import org.spongepowered.api.registry.Registry;
 import org.spongepowered.api.registry.RegistryKey;
@@ -69,7 +68,7 @@ public final class GoalTypes {
     public static final DefaultedRegistryReference<GoalType> RANGED_ATTACK_AGAINST_AGENT = GoalTypes.key(ResourceKey.sponge("ranged_attack_against_agent"));
 
     /**
-     * {@link Goal} where {@link Horse}s run around while {@link Humanoid}s attempt to tame them.
+     * {@link Goal} where {@code Horse}s run around while {@link Humanoid}s attempt to tame them.
      */
     public static final DefaultedRegistryReference<GoalType> RUN_AROUND_LIKE_CRAZY = GoalTypes.key(ResourceKey.sponge("run_around_like_crazy"));
 

@@ -26,14 +26,8 @@ package org.spongepowered.api.event.cause.entity;
 
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.block.BlockTypes;
 import org.spongepowered.api.entity.Entity;
-import org.spongepowered.api.entity.EntityTypes;
-import org.spongepowered.api.entity.ExperienceOrb;
-import org.spongepowered.api.entity.FallingBlock;
-import org.spongepowered.api.entity.Item;
 import org.spongepowered.api.entity.living.animal.Animal;
-import org.spongepowered.api.entity.vehicle.minecart.SpawnerMinecart;
 import org.spongepowered.api.item.merchant.Merchant;
 import org.spongepowered.api.registry.DefaultedRegistryReference;
 import org.spongepowered.api.registry.Registry;
@@ -56,8 +50,8 @@ public final class SpawnTypes {
 
     /**
      * This is the equivalent to when a block break causes a normal entity to
-     * spawn, such as {@link BlockTypes#INFESTED_STONE} where a
-     * {@link EntityTypes#SILVERFISH} may spawn.
+     * spawn, such as {@code BlockTypes#INFESTED_STONE} where a
+     * {@code EntityTypes#SILVERFISH} may spawn.
      */
     public static final DefaultedRegistryReference<SpawnType> BLOCK_SPAWNING = SpawnTypes.key(ResourceKey.sponge("block_spawning"));
 
@@ -80,32 +74,32 @@ public final class SpawnTypes {
     public static final DefaultedRegistryReference<SpawnType> CUSTOM = SpawnTypes.key(ResourceKey.sponge("custom"));
 
     /**
-     * When a {@link BlockTypes#DISPENSER} or {@link BlockTypes#DROPPER} or
+     * When a {@code BlockTypes#DISPENSER} or {@code BlockTypes#DROPPER} or
      * equivalent spawns an entity as it's normal function of "dispensing".
      */
     public static final DefaultedRegistryReference<SpawnType> DISPENSE = SpawnTypes.key(ResourceKey.sponge("dispense"));
 
     /**
-     * When an {@link Item} entity is "dropped" as when a block is broken or
+     * When an {@link org.spongepowered.api.entity.Item} entity is "dropped" as when a block is broken or
      * an {@link Entity} is killed.
      */
     public static final DefaultedRegistryReference<SpawnType> DROPPED_ITEM = SpawnTypes.key(ResourceKey.sponge("dropped_item"));
 
     /**
-     * When an {@link ExperienceOrb} is spawned as a result of a "reward" from
+     * When an {@code ExperienceOrb} is spawned as a result of a "reward" from
      * an {@link Entity} granting experience for the kill, or a {@link Merchant}
      * granting experience for a successful trade, or a block being mined.
      */
     public static final DefaultedRegistryReference<SpawnType> EXPERIENCE = SpawnTypes.key(ResourceKey.sponge("experience"));
 
     /**
-     * When a block becomes a {@link FallingBlock} entity due to normal gravity.
+     * When a block becomes a {@code FallingBlock} entity due to normal gravity.
      */
     public static final DefaultedRegistryReference<SpawnType> FALLING_BLOCK = SpawnTypes.key(ResourceKey.sponge("falling_block"));
 
     /**
      * When an {@link Entity} is spawned as a result of a
-     * {@link BlockTypes#SPAWNER} or {@link SpawnerMinecart} entity
+     * {@code BlockTypes#SPAWNER} or {@code SpawnerMinecart} entity
      * performs it's normal spawning.
      */
     public static final DefaultedRegistryReference<SpawnType> MOB_SPAWNER = SpawnTypes.key(ResourceKey.sponge("mob_spawner"));
@@ -143,7 +137,7 @@ public final class SpawnTypes {
     public static final DefaultedRegistryReference<SpawnType> STRUCTURE = SpawnTypes.key(ResourceKey.sponge("structure"));
 
     /**
-     * When an entity is spawned from {@link BlockTypes#TNT}.
+     * When an entity is spawned from {@code BlockTypes#TNT}.
      */
     public static final DefaultedRegistryReference<SpawnType> TNT_IGNITE = SpawnTypes.key(ResourceKey.sponge("tnt_ignite"));
 

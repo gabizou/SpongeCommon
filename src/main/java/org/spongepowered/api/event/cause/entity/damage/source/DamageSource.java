@@ -25,6 +25,7 @@
 package org.spongepowered.api.event.cause.entity.damage.source;
 
 import org.checkerframework.checker.nullness.qual.Nullable;
+import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.block.BlockSnapshot;
 import org.spongepowered.api.entity.Entity;
@@ -32,8 +33,8 @@ import org.spongepowered.api.event.Cause;
 import org.spongepowered.api.event.cause.entity.damage.DamageScaling;
 import org.spongepowered.api.event.cause.entity.damage.DamageScalings;
 import org.spongepowered.api.event.cause.entity.damage.DamageType;
-import org.spongepowered.api.event.cause.entity.damage.DamageTypes;
-import org.spongepowered.api.tag.DamageTypeTags;
+import org.spongepowered.api.registry.RegistryTypes;
+import org.spongepowered.api.tag.DefaultedTag;
 import org.spongepowered.api.util.CopyableBuilder;
 import org.spongepowered.api.world.difficulty.Difficulty;
 import org.spongepowered.api.world.server.ServerLocation;
@@ -77,7 +78,7 @@ public interface DamageSource {
      */
     @Deprecated
     default boolean isAbsolute() {
-        return this.type().is(DamageTypeTags.BYPASSES_EFFECTS) && this.type().is(DamageTypeTags.BYPASSES_ENCHANTMENTS);
+        return this.type().is(DefaultedTag.of(RegistryTypes.DAMAGE_TYPE, ResourceKey.minecraft("bypasses_effects"))) && this.type().is(DefaultedTag.of(RegistryTypes.DAMAGE_TYPE, ResourceKey.minecraft("bypasses_enchantments")));
     }
 
     /**
@@ -87,7 +88,7 @@ public interface DamageSource {
      * @return True if this damage source bypasses armor
      */
     default boolean isBypassingArmor() {
-        return this.type().is(DamageTypeTags.BYPASSES_ARMOR);
+        return this.type().is(DefaultedTag.of(RegistryTypes.DAMAGE_TYPE, ResourceKey.minecraft("bypasses_armor")));
     }
 
     /**
@@ -107,7 +108,7 @@ public interface DamageSource {
      * @return True if this damage source is an explosion
      */
     default boolean isExplosive() {
-        return this.type().is(DamageTypeTags.IS_EXPLOSION);
+        return this.type().is(DefaultedTag.of(RegistryTypes.DAMAGE_TYPE, ResourceKey.minecraft("is_explosion")));
     }
 
     /**
@@ -118,13 +119,13 @@ public interface DamageSource {
      */
     default boolean isMagic() {
         // TODO replace with BYPASSES_EFFECTS/BYPASSES_RESISTANCE/BYPASS_ARMOR
-        return this.type().equals(DamageTypes.MAGIC.get());
+        return this.type().equals(RegistryTypes.DAMAGE_TYPE.defaultReferenced(ResourceKey.minecraft("magic")).get());
     }
 
     /**
      * Gets whether this {@link DamageSource} is considered to damage creative, or
      * otherwise "normally unharmable" players. Usually associated with
-     * {@link DamageTypes#OUT_OF_WORLD}.
+     * {@code DamageTypes#OUT_OF_WORLD}.
      *
      * @return If this damage should affect creative players
      */
@@ -134,13 +135,13 @@ public interface DamageSource {
      * Gets whether this {@link DamageSource} is considered to be "fire" based,
      * can be from flames or blocks that are flaming, or the entity being on fire.
      * Usually is possible to bypass or ignore this damage if the owning entity has
-     * {@link org.spongepowered.api.effect.potion.PotionEffectTypes#FIRE_RESISTANCE}
+     * {@code PotionEffectTypes#FIRE_RESISTANCE}
      * active.
      *
      * @return If this damage is considered fire
      */
     default boolean isFire() {
-        return this.type().is(DamageTypeTags.IS_FIRE);
+        return this.type().is(DefaultedTag.of(RegistryTypes.DAMAGE_TYPE, ResourceKey.minecraft("is_fire")));
     }
 
     /**
@@ -160,14 +161,14 @@ public interface DamageSource {
     /**
      * Gets the {@link Entity} that is the source.
      * <p>
-     * Note that a {@link org.spongepowered.api.entity.FallingBlock falling block entity} has some
+     * Note that a {@code FallingBlock} has some
      * additional information available as data including
-     * - {@link org.spongepowered.api.data.Keys#DAMAGE_PER_BLOCK}
-     * - {@link org.spongepowered.api.data.Keys#MAX_FALL_DAMAGE}
-     * - {@link org.spongepowered.api.data.Keys#CAN_HURT_ENTITIES}
-     * - {@link org.spongepowered.api.data.Keys#FALL_TIME}
-     * - {@link org.spongepowered.api.data.Keys#CAN_DROP_AS_ITEM}
-     * - {@link org.spongepowered.api.data.Keys#CAN_PLACE_AS_BLOCK}
+     * - {@code MinecraftKeys#DAMAGE_PER_BLOCK}
+     * - {@code MinecraftKeys#MAX_FALL_DAMAGE}
+     * - {@code MinecraftKeys#CAN_HURT_ENTITIES}
+     * - {@code MinecraftKeys#FALL_TIME}
+     * - {@code MinecraftKeys#CAN_DROP_AS_ITEM}
+     * - {@code MinecraftKeys#CAN_PLACE_AS_BLOCK}
      * </p>
      *
      * @return The entity source

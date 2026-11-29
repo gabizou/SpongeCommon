@@ -31,15 +31,12 @@ import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
 import org.spongepowered.api.datapack.DataPackSerializable;
 import org.spongepowered.api.effect.sound.SoundType;
-import org.spongepowered.api.entity.EntityCategories;
 import org.spongepowered.api.entity.EntityCategory;
 import org.spongepowered.api.entity.EntityType;
-import org.spongepowered.api.entity.living.golem.SnowGolem;
 import org.spongepowered.api.registry.DefaultedRegistryValue;
 import org.spongepowered.api.tag.Taggable;
 import org.spongepowered.api.util.Color;
 import org.spongepowered.api.util.CopyableBuilder;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 import org.spongepowered.api.world.biome.ambient.ParticleConfig;
 import org.spongepowered.api.world.biome.ambient.SoundConfig;
 import org.spongepowered.api.world.biome.climate.GrassColorModifier;
@@ -58,7 +55,6 @@ import java.util.Optional;
 /**
  * Represents a biome.
  */
-@CatalogedBy(Biomes.class)
 public interface Biome extends DefaultedRegistryValue<Biome>, DataHolder, Taggable<Biome>, DataPackSerializable {
 
     /**
@@ -75,7 +71,7 @@ public interface Biome extends DefaultedRegistryValue<Biome>, DataHolder, Taggab
     /**
      * Gets the temperature of this biome.
      * <p>May influence grass and foliage color
-     * and {@link SnowGolem} temperature damage</p>
+     * and {@code SnowGolem} temperature damage</p>
      *
      * @return The temperature
      */
@@ -86,7 +82,7 @@ public interface Biome extends DefaultedRegistryValue<Biome>, DataHolder, Taggab
     /**
      * Gets the humidity of this biome.
      * <p>May influence grass and foliage color
-     * and {@link org.spongepowered.api.block.BlockTypes#FIRE} blocks burning out faster.</p>
+     * and {@code BlockTypes#FIRE} blocks burning out faster.</p>
      *
      * @return The humidity
      */
@@ -148,7 +144,7 @@ public interface Biome extends DefaultedRegistryValue<Biome>, DataHolder, Taggab
 
     /**
      * Gets spawn chance during world generation.
-     * <p>The entity to spawn is picked randomly from {@link #spawners()} of type {@link EntityCategories#CREATURE}</p>
+     * <p>The entity to spawn is picked randomly from {@link #spawners()} of type {@code EntityCategories#CREATURE}</p>
      *
      * @return The spawn chance
      */

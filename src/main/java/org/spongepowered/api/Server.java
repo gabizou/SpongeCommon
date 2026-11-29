@@ -28,7 +28,6 @@ import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.audience.ForwardingAudience;
 import net.kyori.adventure.resource.ResourcePackRequest;
 import net.kyori.adventure.text.Component;
-import org.spongepowered.api.block.entity.CommandBlock;
 import org.spongepowered.api.command.manager.CommandManager;
 import org.spongepowered.api.entity.living.Hostile;
 import org.spongepowered.api.entity.living.animal.Animal;
@@ -183,7 +182,7 @@ public interface Server extends ForwardingAudience, Engine, LocaleSource {
     boolean isPVPEnabled();
 
     /**
-     * Gets if {@link CommandBlock command blocks} will run commands.
+     * Gets if {@code CommandBlock} will run commands.
      *
      * @return True if enabled, false if not
      */

@@ -24,9 +24,7 @@
  */
 package org.spongepowered.api.world;
 
-import org.spongepowered.api.block.BlockTypes;
 import org.spongepowered.api.block.entity.BlockEntity;
-import org.spongepowered.api.block.entity.carrier.chest.Chest;
 
 /**
  * A flag of sorts that determines whether a block change will perform various
@@ -64,7 +62,7 @@ public interface BlockChangeFlag {
      * Gets whether this flag will update observer blocks, different
      * from notifying neighbors in that neighbor notifications
      * can cause further block notification loops (like redstone),
-     * whereas this focuses on {@link BlockTypes#OBSERVER} blocks
+     * whereas this focuses on {@code BlockTypes#OBSERVER} blocks
      * being told of updates.
      *
      * @return True if this is set to update observers.
@@ -138,7 +136,7 @@ public interface BlockChangeFlag {
      * Gets whatever this block change is going to perform natural
      * block destruction logic, which can potentially cause other
      * side effects like block drops from a {@link BlockEntity},
-     * like a {@link Chest chest} dropping its contents.
+     * like a {@code Chest} dropping its contents.
      * The behaviors are dependent on the block in particular.
      *
      * @return True if the block change should perform

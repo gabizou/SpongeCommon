@@ -27,9 +27,7 @@ package org.spongepowered.api.map;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.data.persistence.DataSerializable;
 import org.spongepowered.api.data.persistence.DataView;
-import org.spongepowered.api.item.ItemTypes;
 import org.spongepowered.api.map.color.MapColor;
-import org.spongepowered.api.map.color.MapColorTypes;
 import org.spongepowered.api.util.ResettableBuilder;
 import org.spongepowered.math.vector.Vector2i;
 
@@ -37,7 +35,7 @@ import java.awt.Image;
 
 /**
  * A {@code MapCanvas} represents the image that is drawn on a
- * {@link ItemTypes#FILLED_MAP}.
+ * {@code ItemTypes#FILLED_MAP}.
  *
  * <p>A canvas in vanilla Minecraft is 128x128 pixels.</p>
  */
@@ -54,7 +52,7 @@ public interface MapCanvas extends DataSerializable {
 
     /**
      * Creates a {@link MapCanvas} where all pixels are set to
-     * {@link MapColorTypes#NONE}.
+     * {@code MapColorTypes#NONE}.
      *
      * @return A blank canvas
      */
@@ -82,11 +80,11 @@ public interface MapCanvas extends DataSerializable {
 
     /**
      * Generates an {@link Image} from this {@link MapCanvas}, where any pixels
-     * that represent {@link MapColorTypes#NONE} will be replaced with the
+     * that represent {@code MapColorTypes#NONE} will be replaced with the
      * supplied {@link java.awt.Color}.
      *
      * @param color the {@link java.awt.Color} used in place of
-     *      {@link MapColorTypes#NONE}
+     *      {@code MapColorTypes#NONE}
      * @return An {@link Image}
      */
     Image toImage(final java.awt.Color color);
@@ -169,7 +167,7 @@ public interface MapCanvas extends DataSerializable {
          * @param image to take from
          * @return This Builder, for chaining
          * @throws IllegalArgumentException if width/height is wrong or not known yet
-         * @throws IllegalArgumentException if color found is not in the palette {@link MapColorTypes}
+         * @throws IllegalArgumentException if color found is not in the palette {@code MapColorTypes}
          */
         Builder fromImage(final Image image) throws IllegalArgumentException;
 

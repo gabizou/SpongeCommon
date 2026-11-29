@@ -25,7 +25,6 @@
 package org.spongepowered.api.world.chunk;
 
 import org.spongepowered.api.registry.DefaultedRegistryValue;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 import org.spongepowered.api.world.World;
 
 /**
@@ -36,7 +35,6 @@ import org.spongepowered.api.world.World;
  * <li>{@link WorldChunk}s already existing and loaded in a {@link World}</li>
  * </ul>
  */
-@CatalogedBy(ChunkStates.class)
 public interface ChunkState extends DefaultedRegistryValue<ChunkState> {
 
     /**

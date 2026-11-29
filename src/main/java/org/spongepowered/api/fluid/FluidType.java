@@ -33,7 +33,6 @@ import org.spongepowered.api.item.ItemType;
 import org.spongepowered.api.registry.DefaultedRegistryValue;
 import org.spongepowered.api.state.StateContainer;
 import org.spongepowered.api.tag.Taggable;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 
 /**
  * The functional equivalent of an {@link ItemType} or {@link BlockType},
@@ -47,7 +46,6 @@ import org.spongepowered.api.util.annotation.CatalogedBy;
  * fluids. Depending on the implementation, a fluid stack may be used differently
  * than how vanilla implementations handle them.</p>
  */
-@CatalogedBy(FluidTypes.class)
 public interface FluidType extends DefaultedRegistryValue<FluidType>, StateContainer<FluidState>, DataHolder.Immutable<FluidType>, Taggable<FluidType> {
 
 }

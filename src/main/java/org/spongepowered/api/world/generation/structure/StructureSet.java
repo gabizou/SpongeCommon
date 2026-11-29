@@ -29,13 +29,11 @@ import org.spongepowered.api.datapack.DataPackSerializable;
 import org.spongepowered.api.registry.DefaultedRegistryValue;
 import org.spongepowered.api.util.Builder;
 import org.spongepowered.api.util.CopyableBuilder;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 import org.spongepowered.api.util.weighted.WeightedTable;
 
 /**
  * A weighted list of {@link Structure structures}.
  */
-@CatalogedBy(StructureSets.class)
 public interface StructureSet extends DefaultedRegistryValue<StructureSet>, DataPackSerializable {
 
     /**

@@ -5,6 +5,7 @@ import org.jetbrains.gradle.ext.settings
 
 plugins {
     eclipse
+    id("org.gradlex.extra-java-module-info") version "1.9"
     alias(libs.plugins.spongeGradle.convention)
     alias(libs.plugins.indra.checkstyle)
     alias(libs.plugins.indra.crossdoc)
@@ -23,13 +24,9 @@ val ap by sourceSets.registering {
     compileClasspath += sourceSets.main.get().compileClasspath + sourceSets.main.get().output
 }
 
-configurations {
-    sequenceOf(apiElements, runtimeElements).forEach {
-       it.configure {
-           exclude(group = "org.jetbrains",  module = "annotations")
-       }
-    }
-}
+// JPMS note: org.jetbrains:annotations used to be excluded from apiElements/runtimeElements, but
+// plugin-spi and plugin-meta declare `requires static org.jetbrains.annotations`, which any
+// modular consumer (the content module, modular plugins) must be able to resolve at compile time.
 
 nexusPublishing {
     repositories {
@@ -182,10 +179,11 @@ tasks {
             attributes("Specification-Vendor" to "SpongePowered")
             attributes("Specification-Title" to "SpongeAPI")
             attributes("Specification-Version" to project.version)
-            if (!indraGit.isPresent) {
-              throw InvalidUserDataException("SpongeAPI must be built as a Git checkout, rather than through a zip/tar export")
+            if (indraGit.isPresent) {
+                indraGit.applyVcsInformationToManifest(this)
+            } else {
+                logger.warn("SpongeAPI: no Git metadata found (linked worktree?), manifest will lack VCS information")
             }
-            indraGit.applyVcsInformationToManifest(this)
         }
     }
     checkstyleMain {
@@ -309,4 +307,11 @@ spotless {
         indentWithSpaces(4)
         trimTrailingWhitespace()
     }
+}
+
+// JPMS: jars without a module descriptor or Automatic-Module-Name (maven-artifact, aopalliance, osgi...)
+// still need a module name to be placed on the module path.
+extraJavaModuleInfo {
+    deriveAutomaticModuleNamesFromFileNames = true
+    failOnMissingModuleInfo = false
 }

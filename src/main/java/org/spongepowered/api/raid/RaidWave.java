@@ -24,7 +24,6 @@
  */
 package org.spongepowered.api.raid;
 
-import org.spongepowered.api.effect.potion.PotionEffectTypes;
 import org.spongepowered.api.entity.living.monster.raider.Raider;
 import org.spongepowered.api.world.difficulty.Difficulty;
 
@@ -44,7 +43,7 @@ public interface RaidWave {
      *
      * <p>Bonus waves are always spawned after the final wave.
      *
-     * <p>Bonus waves exist because {@link PotionEffectTypes#BAD_OMEN} had a level greater than 1.
+     * <p>Bonus waves exist because {@code PotionEffectTypes#BAD_OMEN} had a level greater than 1.
      *
      * @return True if bonus, false if not
      */

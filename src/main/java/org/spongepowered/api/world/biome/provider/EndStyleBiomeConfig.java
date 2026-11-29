@@ -27,12 +27,10 @@ package org.spongepowered.api.world.biome.provider;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.registry.RegistryReference;
 import org.spongepowered.api.util.CopyableBuilder;
-import org.spongepowered.api.world.WorldTypes;
 import org.spongepowered.api.world.biome.Biome;
-import org.spongepowered.api.world.biome.Biomes;
 
 /**
- * {@link BiomeProvider} with defined biomes for a world of type {@link WorldTypes#THE_END}.
+ * {@link BiomeProvider} with defined biomes for a world of type {@code WorldTypes#THE_END}.
  */
 public interface EndStyleBiomeConfig extends BiomeProviderConfig {
 
@@ -42,7 +40,7 @@ public interface EndStyleBiomeConfig extends BiomeProviderConfig {
 
     /**
      * Returns the configured end biome,
-     * by default {@link Biomes#THE_END}
+     * by default {@code Biomes#THE_END}
      *
      * @return The configured end biome
      */
@@ -50,7 +48,7 @@ public interface EndStyleBiomeConfig extends BiomeProviderConfig {
 
     /**
      * Returns the configured end highlands biome,
-     * by default {@link Biomes#END_HIGHLANDS}
+     * by default {@code Biomes#END_HIGHLANDS}
      *
      * @return The configured end highlands biome
      */
@@ -58,7 +56,7 @@ public interface EndStyleBiomeConfig extends BiomeProviderConfig {
 
     /**
      * Returns the configured end midlands biome,
-     * by default {@link Biomes#END_MIDLANDS}
+     * by default {@code Biomes#END_MIDLANDS}
      *
      * @return The configured end midlands biome
      */
@@ -66,7 +64,7 @@ public interface EndStyleBiomeConfig extends BiomeProviderConfig {
 
     /**
      * Returns the configured end islands biome,
-     * by default {@link Biomes#SMALL_END_ISLANDS}
+     * by default {@code Biomes#SMALL_END_ISLANDS}
      *
      * @return The configured end islands biome
      */
@@ -74,7 +72,7 @@ public interface EndStyleBiomeConfig extends BiomeProviderConfig {
 
     /**
      * Returns the configured end barrens biome,
-     * by default {@link Biomes#END_BARRENS}
+     * by default {@code Biomes#END_BARRENS}
      *
      * @return The configured end barrens biome
      */

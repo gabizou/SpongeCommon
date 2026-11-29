@@ -26,7 +26,6 @@ package org.spongepowered.api.entity.living.player;
 
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Server;
-import org.spongepowered.api.block.entity.EnderChest;
 import org.spongepowered.api.data.DataHolder;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.MapValue;
@@ -149,7 +148,7 @@ public interface User extends DataHolder.Mutable, ArmorEquipable, Tamer, Subject
 
     /**
      * Gets the {@link Inventory} available for this Player's shared
-     * {@link EnderChest} contents.
+     * {@code EnderChest} contents.
      *
      * @return The ender chest inventory
      */

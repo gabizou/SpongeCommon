@@ -24,16 +24,13 @@
  */
 package org.spongepowered.api.effect.sound.music;
 
-import org.spongepowered.api.block.entity.Jukebox;
 import org.spongepowered.api.effect.sound.SoundType;
 import org.spongepowered.api.registry.DefaultedRegistryValue;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 
 /**
  * Represents the type of music disc that can be
- * played by a {@link Jukebox}.
+ * played by a {@code Jukebox}.
  */
-@CatalogedBy(MusicDiscs.class)
 public interface MusicDisc extends DefaultedRegistryValue<MusicDisc> {
 
     /**

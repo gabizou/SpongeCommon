@@ -105,8 +105,8 @@ public interface PlayerChatEvent extends MessageEvent {
 
         /**
          * Sets the chat type.
-         * To control the full message format use one of {@link org.spongepowered.api.adventure.ChatTypes#CUSTOM_CHAT}
-         * or {@link org.spongepowered.api.adventure.ChatTypes#CUSTOM_MESSAGE}
+         * To control the full message format use one of {@code ChatTypes#CUSTOM_CHAT}
+         * or {@code ChatTypes#CUSTOM_MESSAGE}
          * <p>To modify the chat message itself it is recommended to use {@link PlayerChatEvent.Decorate}.</p>
          *
          * @param chatType the chat type to use.

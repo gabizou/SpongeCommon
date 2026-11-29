@@ -27,7 +27,6 @@ package org.spongepowered.api.event.block;
 import org.spongepowered.api.block.BlockSnapshot;
 import org.spongepowered.api.block.BlockState;
 import org.spongepowered.api.block.BlockType;
-import org.spongepowered.api.block.BlockTypes;
 import org.spongepowered.api.block.entity.BlockEntity;
 import org.spongepowered.api.block.transaction.BlockTransaction;
 import org.spongepowered.api.block.transaction.BlockTransactionReceipt;
@@ -71,7 +70,7 @@ public interface ChangeBlockEvent extends Event {
 
     /**
      * Called before running specific block logic at one or more
-     * {@link ServerLocation}'s such as {@link BlockTypes#WATER}.
+     * {@link ServerLocation}'s such as {@code BlockTypes#WATER}.
      */
     interface Pre extends ChangeBlockEvent, Cancellable {
 

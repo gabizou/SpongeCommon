@@ -76,21 +76,21 @@ public interface PortalLogic {
     interface Factory {
 
         /**
-         * The default vanilla {@link org.spongepowered.api.block.BlockTypes#END_PORTAL}.
+         * The default vanilla {@code BlockTypes#END_PORTAL}.
          *
          * @return the portal type
          */
         PortalLogic endPortal();
 
         /**
-         * The default vanilla {@link org.spongepowered.api.block.BlockTypes#END_GATEWAY}.
+         * The default vanilla {@code BlockTypes#END_GATEWAY}.
          *
          * @return the portal type
          */
         PortalLogic endGateway();
 
         /**
-         * The default vanilla {@link org.spongepowered.api.block.BlockTypes#NETHER_PORTAL}.
+         * The default vanilla {@code BlockTypes#NETHER_PORTAL}.
          *
          * @return the portal type
          */

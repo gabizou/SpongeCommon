@@ -25,17 +25,10 @@
 package org.spongepowered.api.world;
 
 import org.spongepowered.api.block.BlockType;
-import org.spongepowered.api.block.BlockTypes;
 import org.spongepowered.api.data.DataHolder;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.effect.potion.PotionEffectTypes;
 import org.spongepowered.api.entity.Entity;
-import org.spongepowered.api.entity.living.monster.boss.dragon.EnderDragon;
-import org.spongepowered.api.entity.living.monster.piglin.Piglin;
-import org.spongepowered.api.entity.living.monster.zombie.ZombifiedPiglin;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
-import org.spongepowered.api.fluid.FluidTypes;
-import org.spongepowered.api.item.ItemTypes;
 import org.spongepowered.api.raid.Raid;
 import org.spongepowered.api.tag.Tag;
 import org.spongepowered.api.util.MinecraftDayTime;
@@ -59,8 +52,8 @@ public interface WorldTypeDataFetcher extends DataHolder {
     }
 
     /**
-     * Gets if {@link BlockTypes#WATER} will evaporate or {@link BlockTypes#WET_SPONGE} will
-     * become a {@link BlockTypes#SPONGE}. Additionally {@link FluidTypes#FLOWING_LAVA} will
+     * Gets if {@code BlockTypes#WATER} will evaporate or {@code BlockTypes#WET_SPONGE} will
+     * become a {@code BlockTypes#SPONGE}. Additionally {@code FluidTypes#FLOWING_LAVA} will
      * spread faster and thinner.
      *
      * @return True if scorching, false if not
@@ -73,8 +66,8 @@ public interface WorldTypeDataFetcher extends DataHolder {
      * Gets if the world type is considered natural.
      * <p>Natural worlds allow
      * sleeping in beds and setting the respawn point,
-     * {@link BlockTypes#NETHER_PORTAL} portals to spawn {@link ZombifiedPiglin} and
-     * {@link ItemTypes#COMPASS} to work</p>
+     * {@code BlockTypes#NETHER_PORTAL} portals to spawn {@code ZombifiedPiglin} and
+     * {@code ItemTypes#COMPASS} to work</p>
      *
      * @return True if natural, false if not
      */
@@ -108,8 +101,8 @@ public interface WorldTypeDataFetcher extends DataHolder {
 
     /**
      * Gets if a {@link ServerWorld world} of this type is generated with a ceiling at some
-     * pre-determined y value composed of {@link BlockTypes#BEDROCK}. Most notable usage of
-     * this is for the {@link WorldTypes#THE_NETHER type}.
+     * pre-determined y value composed of {@code BlockTypes#BEDROCK}. Most notable usage of
+     * this is for the {@code WorldTypes#THE_NETHER}.
      *
      * <p>In Vanilla, used in weather, map items, and respawning mechanics</p>
      *
@@ -142,7 +135,7 @@ public interface WorldTypeDataFetcher extends DataHolder {
     }
 
     /**
-     * Gets if, when {@code False}, a {@link Piglin} will transform into a {@link ZombifiedPiglin},
+     * Gets if, when {@code False}, a {@code Piglin} will transform into a {@code ZombifiedPiglin},
      * over time, while existing in a {@link ServerWorld world} of this type.
      *
      * @return True if piglin are safe, false if they will zombify
@@ -163,7 +156,7 @@ public interface WorldTypeDataFetcher extends DataHolder {
     }
 
     /**
-     * Gets if {@link ServerPlayer players} can charge and use {@link BlockTypes#RESPAWN_ANCHOR}
+     * Gets if {@link ServerPlayer players} can charge and use {@code BlockTypes#RESPAWN_ANCHOR}
      * while existing in a {@link ServerWorld world} of this type.
      *
      * @return True if respawn anchors are usable, false if not
@@ -173,7 +166,7 @@ public interface WorldTypeDataFetcher extends DataHolder {
     }
 
     /**
-     * Gets if {@link ServerPlayer players} who have the {@link PotionEffectTypes#BAD_OMEN} effect
+     * Gets if {@link ServerPlayer players} who have the {@code PotionEffectTypes#BAD_OMEN} effect
      * could cause a {@link Raid} while existing in a {@link ServerWorld world} of this type.
      *
      * @return True if bad omens could case a raid, false if not
@@ -204,7 +197,7 @@ public interface WorldTypeDataFetcher extends DataHolder {
 
     /**
      * Gets the maximum height that teleportation logic performed via
-     * {@link ItemTypes#CHORUS_FRUIT} or {@link PortalLogic portal types} may use to determine
+     * {@code ItemTypes#CHORUS_FRUIT} or {@link PortalLogic portal types} may use to determine
      * the exit {@link ServerLocation location} of the teleport or the generation of a portal
      * itself.
      *
@@ -224,7 +217,7 @@ public interface WorldTypeDataFetcher extends DataHolder {
     }
 
     /**
-     * Gets if {@link ServerWorld worlds} of this type will spawn the {@link EnderDragon dragon}
+     * Gets if {@link ServerWorld worlds} of this type will spawn the {@code EnderDragon}
      * fight mechanics.
      *
      * @return True if dragon fight spawns, false if not

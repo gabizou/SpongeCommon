@@ -31,7 +31,6 @@ import org.spongepowered.api.datapack.DataPackSerializable;
 import org.spongepowered.api.registry.DefaultedRegistryValue;
 import org.spongepowered.api.util.Builder;
 import org.spongepowered.api.util.CopyableBuilder;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.math.vector.Vector3i;
@@ -40,7 +39,6 @@ import org.spongepowered.math.vector.Vector3i;
  * Features include smaller objects placed in the world like trees, flowers, ore etc.
  * <p>Features are used in world generation as a part of {@link PlacedFeature placed features}</p>
  */
-@CatalogedBy(Features.class)
 public interface Feature extends DefaultedRegistryValue<Feature>, DataPackSerializable {
 
     /**

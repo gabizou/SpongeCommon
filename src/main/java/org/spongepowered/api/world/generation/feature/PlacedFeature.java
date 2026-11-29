@@ -29,7 +29,6 @@ import org.spongepowered.api.datapack.DataPackSerializable;
 import org.spongepowered.api.registry.DefaultedRegistryValue;
 import org.spongepowered.api.util.Builder;
 import org.spongepowered.api.util.CopyableBuilder;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.math.vector.Vector3i;
@@ -40,7 +39,6 @@ import java.util.List;
  * Placed Features are a combination of a {@link Feature} with a list of {@link PlacementModifier placement modifiers}.
  * <p>Modifiers can impact position, rarity, count and more.</p>
  */
-@CatalogedBy(PlacedFeatures.class)
 public interface PlacedFeature extends DefaultedRegistryValue<PlacedFeature>, DataPackSerializable {
 
     /**

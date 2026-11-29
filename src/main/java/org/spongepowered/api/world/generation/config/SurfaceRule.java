@@ -29,7 +29,6 @@ import org.spongepowered.api.block.BlockState;
 import org.spongepowered.api.registry.RegistryReference;
 import org.spongepowered.api.world.biome.Biome;
 import org.spongepowered.api.world.generation.config.noise.Noise;
-import org.spongepowered.api.world.generation.config.noise.Noises;
 
 import java.util.List;
 
@@ -233,7 +232,7 @@ public interface SurfaceRule {
 
         /**
          * Returns the surface condition for holes.
-         * Holes are located where the {@link Noises#SURFACE surface noise} results in depth of zero or less.
+         * Holes are located where the {@code Noises#SURFACE} results in depth of zero or less.
          *
          * @return The surface condition
          */

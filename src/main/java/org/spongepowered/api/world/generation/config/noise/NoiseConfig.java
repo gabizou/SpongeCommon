@@ -26,12 +26,10 @@ package org.spongepowered.api.world.generation.config.noise;
 
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.util.CopyableBuilder;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 
 /**
  * Noise Parameters for world generation.
  */
-@CatalogedBy(NoiseConfigs.class)
 public interface NoiseConfig {
 
     static Builder builder() {

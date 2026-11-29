@@ -29,7 +29,6 @@ import org.spongepowered.api.entity.living.Living;
 import org.spongepowered.api.event.Cancellable;
 import org.spongepowered.api.event.message.AudienceMessageEvent;
 import org.spongepowered.api.event.message.MessageCancellable;
-import org.spongepowered.api.world.gamerule.GameRules;
 import org.spongepowered.eventgen.annotations.GenerateFactoryMethod;
 
 /**
@@ -65,7 +64,7 @@ public interface DestructEntityEvent extends AudienceMessageEvent, MessageCancel
         Living entity();
 
         /**
-         * Applies the {@link GameRules#KEEP_INVENTORY} gamerule to this
+         * Applies the {@code GameRules#KEEP_INVENTORY} gamerule to this
          * entity alone.
          *
          * <p>This only works for players</p>
@@ -78,7 +77,7 @@ public interface DestructEntityEvent extends AudienceMessageEvent, MessageCancel
          * Returns whether the inventory is kept after death.
          *
          * <p>By default this is the same as the
-         * {@link GameRules#KEEP_INVENTORY} gamerule.</p>
+         * {@code GameRules#KEEP_INVENTORY} gamerule.</p>
          *
          * @return Whether the inventory is kept after death.
          */

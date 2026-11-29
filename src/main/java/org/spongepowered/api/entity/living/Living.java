@@ -51,7 +51,7 @@ public interface Living extends AttributeHolder, Entity, Attackable {
     /**
      * {@link Keys#ABSORPTION}
      *
-     * @return The amount of {@link org.spongepowered.api.effect.potion.PotionEffectTypes#ABSORPTION}
+     * @return The amount of {@code PotionEffectTypes#ABSORPTION}
      */
     default Value.Mutable<Double> absorption() {
         return this.requireValue(Keys.ABSORPTION).asMutable();

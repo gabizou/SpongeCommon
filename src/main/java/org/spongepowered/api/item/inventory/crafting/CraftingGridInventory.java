@@ -26,7 +26,7 @@ package org.spongepowered.api.item.inventory.crafting;
 
 import org.spongepowered.api.item.inventory.Inventory;
 import org.spongepowered.api.item.inventory.type.GridInventory;
-import org.spongepowered.api.item.recipe.crafting.CraftingRecipe;
+import org.spongepowered.api.item.recipe.Recipe;
 import org.spongepowered.api.item.recipe.crafting.RecipeInput;
 import org.spongepowered.api.world.server.ServerWorld;
 
@@ -43,7 +43,7 @@ public interface CraftingGridInventory extends Inventory {
      * @param world The world where the item would be crafted in
      * @return The recipe or {@link Optional#empty()} if no recipe is formed
      */
-    Optional<CraftingRecipe> recipe(ServerWorld world);
+    Optional<Recipe<?>> recipe(ServerWorld world);
 
     /**
      * Returns this inventory as a grid.

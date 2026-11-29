@@ -24,24 +24,11 @@
  */
 package org.spongepowered.api.item.recipe;
 
-import org.spongepowered.api.block.BlockTypes;
-import org.spongepowered.api.block.entity.carrier.Campfire;
-import org.spongepowered.api.block.entity.carrier.furnace.BlastFurnace;
-import org.spongepowered.api.block.entity.carrier.furnace.Furnace;
-import org.spongepowered.api.block.entity.carrier.furnace.Smoker;
 import org.spongepowered.api.datapack.DataPackSerializable;
-import org.spongepowered.api.item.ItemTypes;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
 import org.spongepowered.api.item.inventory.crafting.CraftingInventory;
-import org.spongepowered.api.item.recipe.cooking.CookingRecipe;
-import org.spongepowered.api.item.recipe.crafting.CraftingRecipe;
 import org.spongepowered.api.item.recipe.crafting.RecipeInput;
 import org.spongepowered.api.item.recipe.crafting.RecipeResult;
-import org.spongepowered.api.item.recipe.crafting.ShapedCraftingRecipe;
-import org.spongepowered.api.item.recipe.crafting.ShapelessCraftingRecipe;
-import org.spongepowered.api.item.recipe.crafting.SpecialCraftingRecipe;
-import org.spongepowered.api.item.recipe.single.StoneCutterRecipe;
-import org.spongepowered.api.item.recipe.smithing.SmithingRecipe;
 import org.spongepowered.api.registry.DefaultedRegistryValue;
 import org.spongepowered.api.world.server.ServerWorld;
 
@@ -51,12 +38,12 @@ import java.util.Optional;
 /**
  * A general interface for recipes.
  * <p>Currently supported recipe types are:</p>
- * <p>{@link ShapelessCraftingRecipe} for recipes with simple ingredients/result without pattern in a {@link CraftingInventory}</p>
- * <p>{@link ShapedCraftingRecipe} for recipes with simple ingredients/result in a pattern in a {@link CraftingInventory}</p>
- * <p>{@link SpecialCraftingRecipe} for recipes with complex ingredients and result in a {@link CraftingInventory}</p>
- * <p>{@link CookingRecipe} for recipes in {@link Furnace}, {@link BlastFurnace}, {@link Smoker} and {@link Campfire}</p>
- * <p>{@link StoneCutterRecipe} for recipes in a {@link BlockTypes#STONECUTTER} block</p>
- * <p>{@link SmithingRecipe} for recipes in a {@link BlockTypes#SMITHING_TABLE} block</p>
+ * <p>{@code ShapelessCraftingRecipe} for recipes with simple ingredients/result without pattern in a {@link CraftingInventory}</p>
+ * <p>{@code ShapedCraftingRecipe} for recipes with simple ingredients/result in a pattern in a {@link CraftingInventory}</p>
+ * <p>{@code SpecialCraftingRecipe} for recipes with complex ingredients and result in a {@link CraftingInventory}</p>
+ * <p>{@code CookingRecipe} for recipes in {@code Furnace}, {@code BlastFurnace}, {@code Smoker} and {@code Campfire}</p>
+ * <p>{@code StoneCutterRecipe} for recipes in a {@code BlockTypes#STONECUTTER} block</p>
+ * <p>{@code SmithingRecipe} for recipes in a {@code BlockTypes#SMITHING_TABLE} block</p>
  */
 public interface Recipe<T extends RecipeInput> extends DefaultedRegistryValue<Recipe<?>>, DataPackSerializable {
 
@@ -74,7 +61,7 @@ public interface Recipe<T extends RecipeInput> extends DefaultedRegistryValue<Re
      * The result of this recipe. This method should only be called if
      * {@link #isValid(RecipeInput, ServerWorld)} returns {@code true}.
      *
-     * <p>This method is preferred over the {@link CraftingRecipe#exemplaryResult()} method,
+     * <p>This method is preferred over the {@code CraftingRecipe#exemplaryResult()} method,
      * as it may customize the result further depending on the context.</p>
      *
      * @param inventory The input inventory
@@ -96,7 +83,7 @@ public interface Recipe<T extends RecipeInput> extends DefaultedRegistryValue<Re
      * This method should only be called if {@link #isValid(RecipeInput, ServerWorld)} returns {@code true}.
      *
      * <p>A list of items to be added to the inventory of the player when they craft the result.
-     * For example, if a player crafts a {@link ItemTypes#CAKE}, the empty buckets are returned to
+     * For example, if a player crafts a {@code ItemTypes#CAKE}, the empty buckets are returned to
      * their inventory.</p>
      *
      * @param inventory The input inventory

@@ -29,12 +29,10 @@ import org.spongepowered.api.ResourceKeyed;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.registry.DefaultedRegistryValue;
 import org.spongepowered.api.util.ResourceKeyedBuilder;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 
 /**
  * Represents a sound that can be heard on clients.
  */
-@CatalogedBy(SoundTypes.class)
 public interface SoundType extends DefaultedRegistryValue<SoundType>, ResourceKeyed, Sound.Type {
 
     /**

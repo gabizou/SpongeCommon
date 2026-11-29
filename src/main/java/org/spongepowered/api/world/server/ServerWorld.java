@@ -36,7 +36,6 @@ import org.spongepowered.api.world.BlockChangeFlag;
 import org.spongepowered.api.world.SerializationBehavior;
 import org.spongepowered.api.world.World;
 import org.spongepowered.api.world.WorldType;
-import org.spongepowered.api.world.WorldTypes;
 import org.spongepowered.api.world.chunk.OfflineChunk;
 import org.spongepowered.api.world.chunk.WorldChunk;
 import org.spongepowered.api.world.explosion.Explosion;
@@ -229,7 +228,7 @@ public interface ServerWorld extends World<ServerWorld, ServerLocation>, Identif
     /**
      * Gets all {@link Raid}s occuring in this {@link ServerWorld}.
      *
-     * <p>Please note by default, some {@link WorldType}s such as {@link WorldTypes#THE_NETHER}
+     * <p>Please note by default, some {@link WorldType}s such as {@code WorldTypes#THE_NETHER}
      * will not contain any Raids because the game prevents Raids from starting in the nether.</p>
      *
      * @return All the raids in this world.

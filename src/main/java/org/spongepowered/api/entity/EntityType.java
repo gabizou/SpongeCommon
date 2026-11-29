@@ -28,12 +28,10 @@ import net.kyori.adventure.text.ComponentLike;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.registry.DefaultedRegistryValue;
 import org.spongepowered.api.tag.Taggable;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 
 /**
  * Describes a type of entity.
  */
-@CatalogedBy(EntityTypes.class)
 public interface EntityType<A extends Entity> extends DefaultedRegistryValue<EntityType<?>>, ComponentLike, Taggable<EntityType<?>> {
 
     /**

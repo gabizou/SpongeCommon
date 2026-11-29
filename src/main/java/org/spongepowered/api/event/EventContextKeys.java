@@ -29,7 +29,6 @@ import net.kyori.adventure.audience.Audience;
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.block.BlockSnapshot;
 import org.spongepowered.api.block.BlockState;
-import org.spongepowered.api.block.BlockTypes;
 import org.spongepowered.api.block.transaction.BlockTransaction;
 import org.spongepowered.api.data.type.HandType;
 import org.spongepowered.api.entity.Entity;
@@ -189,12 +188,12 @@ public final class EventContextKeys {
     public static final EventContextKey<UUID> NOTIFIER = EventContextKeys.key(ResourceKey.sponge("notifier"), UUID.class);
 
     /**
-     * Used when a {@link BlockTypes#PISTON_HEAD} extends.
+     * Used when a {@code BlockTypes#PISTON_HEAD} extends.
      */
     public static final EventContextKey<ServerWorld> PISTON_EXTEND = EventContextKeys.key(ResourceKey.sponge("piston_extend"), ServerWorld.class);
 
     /**
-     * Used when a {@link BlockTypes#PISTON_HEAD} retracts.
+     * Used when a {@code BlockTypes#PISTON_HEAD} retracts.
      */
     public static final EventContextKey<ServerWorld> PISTON_RETRACT = EventContextKeys.key(ResourceKey.sponge("piston_retract"), ServerWorld.class);
 

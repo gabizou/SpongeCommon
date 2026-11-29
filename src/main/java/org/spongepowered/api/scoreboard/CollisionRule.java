@@ -26,7 +26,6 @@ package org.spongepowered.api.scoreboard;
 
 import net.kyori.adventure.text.ComponentLike;
 import org.spongepowered.api.registry.DefaultedRegistryValue;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 
 /**
  * Represents a collision rule.
@@ -34,7 +33,6 @@ import org.spongepowered.api.util.annotation.CatalogedBy;
  * <p>A collision rule controls how {@link TeamMember}s on
  * a {@link Team} collide with other entities.</p>
  */
-@CatalogedBy(CollisionRules.class)
 public interface CollisionRule extends DefaultedRegistryValue<CollisionRule>, ComponentLike {
 
 }

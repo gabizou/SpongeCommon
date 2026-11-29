@@ -26,7 +26,6 @@ package org.spongepowered.api.util.orientation;
 
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.entity.hanging.ItemFrame;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.api.registry.DefaultedRegistryReference;
 import org.spongepowered.api.registry.Registry;
@@ -37,7 +36,7 @@ import org.spongepowered.api.registry.RegistryTypes;
 
 /**
  * An enumeration of possible rotations for something that can rotate,
- * such as an {@link ItemStack} within an {@link ItemFrame}.
+ * such as an {@link ItemStack} within an {@code ItemFrame}.
  */
 @SuppressWarnings("unused")
 @RegistryScopes(scopes = RegistryScope.GAME)

@@ -27,14 +27,13 @@ package org.spongepowered.api.fluid;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.data.SerializableDataHolder;
 import org.spongepowered.api.data.SerializableDataHolderBuilder;
-import org.spongepowered.api.item.ItemTypes;
 
 import java.util.function.Supplier;
 
 /**
  * Represents a stack of a particular {@link FluidType} and
  * volume measured in "milliBuckets" where <code>1000</code>mB is equal to
- * 1 {@link ItemTypes#BUCKET}.
+ * 1 {@code ItemTypes#BUCKET}.
  */
 public interface FluidStack extends SerializableDataHolder.Mutable {
 

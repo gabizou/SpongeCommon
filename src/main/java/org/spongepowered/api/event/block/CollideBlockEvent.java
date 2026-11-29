@@ -26,7 +26,6 @@ package org.spongepowered.api.event.block;
 
 import org.spongepowered.api.block.BlockSnapshot;
 import org.spongepowered.api.block.BlockState;
-import org.spongepowered.api.block.BlockTypes;
 import org.spongepowered.api.entity.Entity;
 import org.spongepowered.api.event.action.CollideEvent;
 import org.spongepowered.api.util.Direction;
@@ -71,7 +70,7 @@ public interface CollideBlockEvent extends CollideEvent {
     /**
      * Fires when an {@link Entity} falls on a block.
      * <p>Cancelling this event will prevent the fall-logic to run.
-     * e.g. fall-damage or trampling {@link BlockTypes#FARMLAND}
+     * e.g. fall-damage or trampling {@code BlockTypes#FARMLAND}
      * </p>
      */
     interface Fall extends CollideBlockEvent {}
@@ -79,7 +78,7 @@ public interface CollideBlockEvent extends CollideEvent {
     /**
      * Fires when an {@link Entity} steps on a block.
      * <p>Cancelling this event will prevent the step-on-logic to run.
-     * e.g. breaking {@link BlockTypes#TURTLE_EGG}s or damage by {@link BlockTypes#MAGMA_BLOCK}s
+     * e.g. breaking {@code BlockTypes#TURTLE_EGG}s or damage by {@code BlockTypes#MAGMA_BLOCK}s
      * </p>
      */
     interface StepOn extends CollideBlockEvent {}
@@ -87,7 +86,7 @@ public interface CollideBlockEvent extends CollideEvent {
     /**
      * Fires when an {@link Entity} is inside a block.
      * <p>Cancelling this event will prevent the inside-block-logic to run.
-     * e.g. {@link BlockTypes#END_PORTAL } teleporting or {@link BlockTypes#COBWEB} slowing movement.
+     * e.g. {@code BlockTypes#END_PORTAL} teleporting or {@code BlockTypes#COBWEB} slowing movement.
      * </p>
      */
     interface Inside extends CollideBlockEvent {}

@@ -24,6 +24,7 @@
  */
 package org.spongepowered.api.entity.living;
 
+
 import org.spongepowered.api.entity.Ranger;
 import org.spongepowered.api.entity.projectile.Projectile;
 

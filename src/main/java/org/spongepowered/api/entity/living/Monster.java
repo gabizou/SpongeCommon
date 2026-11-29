@@ -24,10 +24,9 @@
  */
 package org.spongepowered.api.entity.living;
 
-import org.spongepowered.api.entity.living.monster.skeleton.Skeleton;
 
 /**
- * Represents a hostile Creature, such as a {@link Skeleton}.
+ * Represents a hostile Creature, such as a {@code Skeleton}.
  */
 public interface Monster extends Hostile, PathfinderAgent {
 

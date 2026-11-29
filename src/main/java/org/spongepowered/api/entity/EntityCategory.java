@@ -25,20 +25,15 @@
 package org.spongepowered.api.entity;
 
 import org.spongepowered.api.data.type.StringRepresentable;
-import org.spongepowered.api.entity.living.animal.Chicken;
-import org.spongepowered.api.entity.living.monster.Creeper;
-import org.spongepowered.api.entity.living.monster.zombie.Zombie;
 import org.spongepowered.api.registry.DefaultedRegistryValue;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 
 /**
  * A category of entities that conveys a variety of meanings to
  * consider a group of entities that may differ in {@link EntityType}
  * are the "same category" grouping. Examples can be for monsters
- * to include {@link Zombie}, {@link Creeper}, while a creature
- * may include {@link Chicken}.
+ * to include {@code Zombie}, {@code Creeper}, while a creature
+ * may include {@code Chicken}.
  */
-@CatalogedBy(EntityCategories.class)
 public interface EntityCategory extends DefaultedRegistryValue<EntityCategory>, StringRepresentable {
 
     /**

@@ -32,7 +32,6 @@ import org.spongepowered.api.registry.DefaultedRegistryValue;
 import org.spongepowered.api.tag.Taggable;
 import org.spongepowered.api.util.CopyableBuilder;
 import org.spongepowered.api.util.Nameable;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 
 /**
  * A {@link DamageType} is a type of "grouping" for {@link DamageSource}s since a {@link DamageSource} instance can be inherently different from
@@ -40,7 +39,6 @@ import org.spongepowered.api.util.annotation.CatalogedBy;
  * statically due to the nature of constructing them. It is possible however, that the parent {@link Object} being referred to as the "damage source"
  * can damage an {@link Entity} with varying {@link DamageType}s depending on the circumstances.
  */
-@CatalogedBy(DamageTypes.class)
 public interface DamageType extends DefaultedRegistryValue<DamageType>, Nameable, Taggable<DamageType>, DataPackSerializable {
 
     /**

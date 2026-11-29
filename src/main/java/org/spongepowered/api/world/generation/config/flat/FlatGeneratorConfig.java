@@ -29,7 +29,6 @@ import org.spongepowered.api.Sponge;
 import org.spongepowered.api.registry.DefaultedRegistryValue;
 import org.spongepowered.api.registry.RegistryReference;
 import org.spongepowered.api.util.CopyableBuilder;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 import org.spongepowered.api.world.biome.Biome;
 import org.spongepowered.api.world.generation.config.ChunkGeneratorConfig;
 import org.spongepowered.api.world.generation.structure.StructureSet;
@@ -39,9 +38,8 @@ import java.util.Optional;
 
 /**
  * {@link ChunkGeneratorConfig} used by the vanilla flat worlds.
- * See {@link FlatGeneratorConfigs} for the vanilla provided presets.
+ * See {@code FlatGeneratorConfigs} for the vanilla provided presets.
  */
-@CatalogedBy(FlatGeneratorConfigs.class)
 public interface FlatGeneratorConfig extends ChunkGeneratorConfig, DefaultedRegistryValue<FlatGeneratorConfig> {
 
     static Builder builder() {

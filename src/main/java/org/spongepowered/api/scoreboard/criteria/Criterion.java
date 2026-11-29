@@ -26,13 +26,11 @@ package org.spongepowered.api.scoreboard.criteria;
 
 import org.spongepowered.api.registry.DefaultedRegistryValue;
 import org.spongepowered.api.scoreboard.objective.displaymode.ObjectiveDisplayMode;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 
 /**
  * Represents a set of behaviours for an objective, which may cause it to be
  * automatically updated.
  */
-@CatalogedBy(Criteria.class)
 public interface Criterion extends DefaultedRegistryValue<Criterion> {
 
     ObjectiveDisplayMode displayMode();

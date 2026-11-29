@@ -55,11 +55,11 @@ public final class ParticleOptions {
      * {@link ParticleType}s that this option is applicable to are:
      *
      * <ul>
-     *   <li>{@link ParticleTypes#BLOCK}</li>
-     *   <li>{@link ParticleTypes#BLOCK_MARKER}</li>
-     *   <li>{@link ParticleTypes#DUST_PILLAR}</li>
-     *   <li>{@link ParticleTypes#FALLING_DUST}</li>
-     *   <li>{@link ParticleTypes#BLOCK_CRUMBLE}</li>
+     *   <li>{@code ParticleTypes#BLOCK}</li>
+     *   <li>{@code ParticleTypes#BLOCK_MARKER}</li>
+     *   <li>{@code ParticleTypes#DUST_PILLAR}</li>
+     *   <li>{@code ParticleTypes#FALLING_DUST}</li>
+     *   <li>{@code ParticleTypes#BLOCK_CRUMBLE}</li>
      * </ul>
      */
     public static final DefaultedRegistryReference<ParticleOption<BlockState>> BLOCK_STATE = ParticleOptions.key(ResourceKey.sponge("block_state"));
@@ -69,10 +69,10 @@ public final class ParticleOptions {
      * {@link ParticleType}s this option is applicable to are:
      *
      * <ul>
-     *   <li>{@link ParticleTypes#ENTITY_EFFECT}</li>
-     *   <li>{@link ParticleTypes#DUST}</li>
-     *   <li>{@link ParticleTypes#DUST_COLOR_TRANSITION}</li>
-     *   <li>{@link ParticleTypes#TRAIL}</li>
+     *   <li>{@code ParticleTypes#ENTITY_EFFECT}</li>
+     *   <li>{@code ParticleTypes#DUST}</li>
+     *   <li>{@code ParticleTypes#DUST_COLOR_TRANSITION}</li>
+     *   <li>{@code ParticleTypes#TRAIL}</li>
      * </ul>
      */
     public static final DefaultedRegistryReference<ParticleOption<Color>> COLOR = ParticleOptions.key(ResourceKey.sponge("color"));
@@ -82,7 +82,7 @@ public final class ParticleOptions {
      * The only vanilla {@link ParticleType} this option is applicable to is:
      *
      * <ul>
-     *   <li>{@link ParticleTypes#SHRIEK}</li>
+     *   <li>{@code ParticleTypes#SHRIEK}</li>
      * </ul>
      */
     public static final DefaultedRegistryReference<ParticleOption<Integer>> DELAY = ParticleOptions.key(ResourceKey.sponge("delay"));
@@ -92,7 +92,7 @@ public final class ParticleOptions {
      * The only vanilla {@link ParticleType} this option is applicable to is:
      *
      * <ul>
-     *   <li>{@link ParticleTypes#VIBRATION}</li>
+     *   <li>{@code ParticleTypes#VIBRATION}</li>
      * </ul>
      */
     public static final DefaultedRegistryReference<ParticleOption<PositionSource>> DESTINATION = ParticleOptions.key(ResourceKey.sponge("destination"));
@@ -102,7 +102,7 @@ public final class ParticleOptions {
      * {@link ParticleType} this option is applicable to is:
      *
      * <ul>
-     *   <li>{@link ParticleTypes#ITEM}</li>
+     *   <li>{@code ParticleTypes#ITEM}</li>
      * </ul>
      *
      * <p>The item stack snapshot may never be empty, or a {@link IllegalArgumentException}
@@ -120,7 +120,7 @@ public final class ParticleOptions {
      * The only vanilla {@link ParticleType} this option is applicable to is:
      *
      * <ul>
-     *   <li>{@link ParticleTypes#ENTITY_EFFECT}</li>
+     *   <li>{@code ParticleTypes#ENTITY_EFFECT}</li>
      * </ul>
      *
      * <p>The opacity must be between 0 and 1, or a {@link IllegalArgumentException}
@@ -141,7 +141,7 @@ public final class ParticleOptions {
      * vanilla {@link ParticleType} this option is applicable to is:
      *
      * <ul>
-     *   <li>{@link ParticleTypes#SCULK_CHARGE}</li>
+     *   <li>{@code ParticleTypes#SCULK_CHARGE}</li>
      * </ul>
      */
     public static final DefaultedRegistryReference<ParticleOption<Double>> ROLL = ParticleOptions.key(ResourceKey.sponge("roll"));
@@ -151,8 +151,8 @@ public final class ParticleOptions {
      * vanilla {@link ParticleType}s this option is applicable to are:
      *
      * <ul>
-     *   <li>{@link ParticleTypes#DUST}</li>
-     *   <li>{@link ParticleTypes#DUST_COLOR_TRANSITION}</li>
+     *   <li>{@code ParticleTypes#DUST}</li>
+     *   <li>{@code ParticleTypes#DUST_COLOR_TRANSITION}</li>
      * </ul>
      *
      * <p>The scale may never be negative, or a {@link IllegalArgumentException}
@@ -165,7 +165,7 @@ public final class ParticleOptions {
      * The only vanilla {@link ParticleType} this option is applicable to is:
      *
      * <ul>
-     *   <li>{@link ParticleTypes#TRAIL}</li>
+     *   <li>{@code ParticleTypes#TRAIL}</li>
      * </ul>
      */
     public static final DefaultedRegistryReference<ParticleOption<Vector3d>> TARGET = ParticleOptions.key(ResourceKey.sponge("target"));
@@ -175,7 +175,7 @@ public final class ParticleOptions {
      * The only vanilla {@link ParticleType} this option is applicable to is:
      *
      * <ul>
-     *   <li>{@link ParticleTypes#DUST_COLOR_TRANSITION}</li>
+     *   <li>{@code ParticleTypes#DUST_COLOR_TRANSITION}</li>
      * </ul>
      */
     public static final DefaultedRegistryReference<ParticleOption<Color>> TO_COLOR = ParticleOptions.key(ResourceKey.sponge("to_color"));
@@ -185,8 +185,8 @@ public final class ParticleOptions {
      * The only vanilla {@link ParticleType} this option is applicable to is:
      *
      * <ul>
-     *   <li>{@link ParticleTypes#VIBRATION}</li>
-     *   <li>{@link ParticleTypes#TRAIL}</li>
+     *   <li>{@code ParticleTypes#VIBRATION}</li>
+     *   <li>{@code ParticleTypes#TRAIL}</li>
      * </ul>
      */
     public static final DefaultedRegistryReference<ParticleOption<Ticks>> TRAVEL_TIME = ParticleOptions.key(ResourceKey.sponge("travel_time"));

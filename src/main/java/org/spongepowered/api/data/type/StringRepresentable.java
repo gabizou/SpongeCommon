@@ -27,8 +27,8 @@ package org.spongepowered.api.data.type;
 /**
  * Represents a type that has a stable string representation, usually an enumerated
  * set of values, like most catalog types:
- * {@link org.spongepowered.api.data.type.ArtType},
- * {@link RabbitType}, {@link RailDirection}, etc.
+ * {@code ArtType},
+ * {@code RabbitType}, {@code RailDirection}, etc.
  */
 public interface StringRepresentable {
 

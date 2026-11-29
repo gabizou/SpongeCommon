@@ -28,7 +28,6 @@ import org.spongepowered.api.data.persistence.DataView;
 import org.spongepowered.api.datapack.DataPackSerializable;
 import org.spongepowered.api.entity.EntityCategory;
 import org.spongepowered.api.registry.DefaultedRegistryValue;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 import org.spongepowered.api.world.biome.Biome;
 import org.spongepowered.api.world.biome.spawner.NaturalSpawner;
 import org.spongepowered.api.world.generation.feature.DecorationStep;
@@ -43,7 +42,6 @@ import java.util.Map;
 /**
  * A structure used in world generation.
  */
-@CatalogedBy(Structures.class)
 public interface Structure extends DefaultedRegistryValue<Structure>, DataPackSerializable {
 
     /**

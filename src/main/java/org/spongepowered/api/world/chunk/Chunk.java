@@ -77,7 +77,7 @@ public interface Chunk<P extends Chunk<P>> extends
      * The {@link ChunkState} stipulates the potential validity of various
      * operations that can be performed.
      *
-     * <p>A fully generated chunk will return {@link ChunkStates#FULL} - though
+     * <p>A fully generated chunk will return {@code ChunkStates#FULL} - though
      * care should be taken as the chunk may be an {@link #isEmpty() empty} one.
      * </p>
      *

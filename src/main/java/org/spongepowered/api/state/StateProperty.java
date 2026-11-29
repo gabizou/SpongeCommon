@@ -24,7 +24,6 @@
  */
 package org.spongepowered.api.state;
 
-import org.spongepowered.api.block.BlockTypes;
 import org.spongepowered.api.util.Nameable;
 
 import java.util.Collection;
@@ -39,18 +38,18 @@ import java.util.function.Predicate;
  * represents the current value at the time the {@link State} was taken.
  * </p>
  *
- * <p>For example, a {@link BlockTypes#RED_BED} contains three possible
+ * <p>For example, a {@code BlockTypes#RED_BED} contains three possible
  * {@link StateProperty}s :</p>
  *
  * <ul>
- *     <li>{@link EnumStateProperties#property_FACING()}</li>
- *     <li>{@link BooleanStateProperties#property_OCCUPIED()}</li>
- *     <li>{@link EnumStateProperties#property_BED_PART()}</li>
+ *     <li>{@code EnumStateProperties#property_FACING()}</li>
+ *     <li>{@code BooleanStateProperties#property_OCCUPIED()}</li>
+ *     <li>{@code EnumStateProperties#property_BED_PART()}</li>
  * </ul>
  *
- * <p>If you query a {@link BlockTypes#RED_BED}'s {@link StateProperty} you have two
+ * <p>If you query a {@code BlockTypes#RED_BED}'s {@link StateProperty} you have two
  * possible outcomes for each {@link StateProperty}. The
- * {@link BooleanStateProperties#property_OCCUPIED()} has the following possible values:</p>
+ * {@code BooleanStateProperties#property_OCCUPIED()} has the following possible values:</p>
  *
  * <ul>
  *     <li><code>true</code></li>
@@ -59,7 +58,7 @@ import java.util.function.Predicate;
  *
  * <p>As 'OCCUPIED' is a {@link BooleanStateProperty}, it can only be <code>true</code>
  * or <code>false</code>.
- * The {@link EnumStateProperties#property_BED_PART()} has the following possible values:</p>
+ * The {@code EnumStateProperties#property_BED_PART()} has the following possible values:</p>
  *
  * <ul>
  *     <li><code>HEAD</code></li>
@@ -72,7 +71,7 @@ import java.util.function.Predicate;
  * {@link State#stateProperties()}.</p>
  *
  * <p>As stated above, a {@link StateContainer} may not always have one or more
- * {@link StateProperty}s. An example of such a block is {@link BlockTypes#BOOKSHELF}.</p>
+ * {@link StateProperty}s. An example of such a block is {@code BlockTypes#BOOKSHELF}.</p>
  */
 public interface StateProperty<T extends Comparable<T>> extends Nameable {
 

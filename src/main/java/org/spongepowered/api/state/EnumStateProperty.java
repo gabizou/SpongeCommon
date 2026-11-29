@@ -26,14 +26,12 @@ package org.spongepowered.api.state;
 
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.data.type.StringRepresentable;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 
 /**
  * Represents a type of {@link StateProperty} that accepts an unknown {@link Enum}
  * set of values. Due to type erasure and implementation, most all enum types
  * may not be exposed in the API.
  */
-@CatalogedBy(EnumStateProperties.class)
 public interface EnumStateProperty<E extends Comparable<E> & StringRepresentable> extends StateProperty<E> {
 
     static <E extends Comparable<E> & StringRepresentable> EnumStateProperty<E> of(String name) {

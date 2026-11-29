@@ -31,14 +31,12 @@ import org.spongepowered.api.registry.DefaultedRegistryValue;
 import org.spongepowered.api.registry.RegistryReference;
 import org.spongepowered.api.util.Builder;
 import org.spongepowered.api.util.CopyableBuilder;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 import org.spongepowered.api.util.weighted.WeightedTable;
 import org.spongepowered.api.world.generation.structure.Structure;
 
 /**
  * A pool to generate {@link Structure structures} using jigsaw blocks.
  */
-@CatalogedBy(JigsawPools.class)
 public interface JigsawPool extends DefaultedRegistryValue<JigsawPool>, DataPackSerializable {
 
     /**
@@ -52,7 +50,7 @@ public interface JigsawPool extends DefaultedRegistryValue<JigsawPool>, DataPack
 
     /**
      * Returns the fallback pool, used when the selec
-     * e.g. {@link JigsawPools#EMPTY}
+     * e.g. {@code JigsawPools#EMPTY}
      *
      * @return The fallback pool.
      */

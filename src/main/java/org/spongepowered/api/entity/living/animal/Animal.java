@@ -30,14 +30,13 @@ import org.spongepowered.api.entity.Ageable;
 import org.spongepowered.api.entity.Breedable;
 import org.spongepowered.api.entity.EntityType;
 import org.spongepowered.api.entity.living.PathfinderAgent;
-import org.spongepowered.api.entity.living.animal.cow.Cow;
 import org.spongepowered.api.item.inventory.ItemStack;
 
 import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Represents an animal, such as a {@link Cow}.
+ * Represents an animal, such as a {@code Cow}.
  */
 public interface Animal extends PathfinderAgent, Ageable, Breedable {
 

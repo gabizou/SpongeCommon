@@ -25,12 +25,10 @@
 package org.spongepowered.api.map.color;
 
 import org.spongepowered.api.registry.DefaultedRegistryValue;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 
 /**
  * Represents a shade that can be combined with a {@link MapColorType}
  * to form a {@link MapColor}
  */
-@CatalogedBy(MapShades.class)
 public interface MapShade extends DefaultedRegistryValue<MapShade> {
 }

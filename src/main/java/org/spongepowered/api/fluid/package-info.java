@@ -34,9 +34,9 @@
  *
  * <p>In vanilla, there are very few items that contain a {@code FluidStack}.
  * The first item that comes to mind is a
- * {@link org.spongepowered.api.item.ItemTypes#WATER_BUCKET} will always contain
+ * {@code ItemTypes#WATER_BUCKET} will always contain
  * a {@code FluidStack} of
- * {@link org.spongepowered.api.fluid.FluidTypes#WATER} with the quantity
+ * {@code FluidTypes#WATER} with the quantity
  * of exactly {@code 1000mB}. The {@code FluidStack} itself on the bucket cannot
  * be changed, but the {@code ItemStack} would be changed from being a water
  * bucket to just a normal empty bucket. This is also the case for lava buckets.

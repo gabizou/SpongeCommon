@@ -198,7 +198,7 @@ public interface VanishState {
      * Gets if the {@link Entity} will trigger vibrations
      * from various actions while vanished. These vibrations
      * are generally measured/reacted by
-     * {@link org.spongepowered.api.block.entity.SculkSensor SculkSensors}
+     * {@code SculkSensor}
      * and potentially create particles.
      *
      * @return Whether the {@link Entity} will trigger vibrations

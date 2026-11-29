@@ -24,6 +24,7 @@
  */
 package org.spongepowered.api.item.recipe.crafting;
 
+
 import org.spongepowered.api.item.inventory.ItemStackLike;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
 import org.spongepowered.api.item.inventory.crafting.CraftingGridInventory;
@@ -33,7 +34,7 @@ import java.util.Objects;
 import java.util.StringJoiner;
 
 /**
- * The result of fulfilling a {@link CraftingRecipe}.
+ * The result of fulfilling a {@code CraftingRecipe}.
  */
 public final class RecipeResult {
 
@@ -67,14 +68,14 @@ public final class RecipeResult {
 
     /**
      * This method should be used instead of the
-     * {@link CraftingRecipe#exemplaryResult()} method, as it customizes the
+     * {@code CraftingRecipe#exemplaryResult()} method, as it customizes the
      * result further depending on the specified ingredient
      * {@link ItemStackSnapshot}. It is advised to use the output of
-     * {@link CraftingRecipe#exemplaryResult()}, modify it accordingly, and
+     * {@code CraftingRecipe#exemplaryResult()}, modify it accordingly, and
      * {@code return} it.
      *
      * @return The result of fulfilling the requirements of a
-     *         {@link CraftingRecipe}
+     *         {@code CraftingRecipe}
      */
     public ItemStackSnapshot result() {
         return this.result;

@@ -26,9 +26,7 @@ package org.spongepowered.api.world.generation.feature;
 
 import org.spongepowered.api.data.persistence.DataView;
 import org.spongepowered.api.registry.DefaultedRegistryValue;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 
-@CatalogedBy(FeatureTypes.class)
 public interface FeatureType extends DefaultedRegistryValue<FeatureType> {
 
     /**

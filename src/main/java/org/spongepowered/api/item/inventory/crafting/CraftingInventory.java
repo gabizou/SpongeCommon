@@ -25,7 +25,7 @@
 package org.spongepowered.api.item.inventory.crafting;
 
 import org.spongepowered.api.item.inventory.Inventory;
-import org.spongepowered.api.item.recipe.crafting.CraftingRecipe;
+import org.spongepowered.api.item.recipe.Recipe;
 import org.spongepowered.api.world.server.ServerWorld;
 
 import java.util.Optional;
@@ -56,7 +56,7 @@ public interface CraftingInventory extends Inventory {
      * @param world The world where the item would be crafted in
      * @return The recipe or {@link Optional#empty()} if no recipe is formed
      */
-    default Optional<CraftingRecipe> recipe(ServerWorld world) {
+    default Optional<Recipe<?>> recipe(ServerWorld world) {
         return this.craftingGrid().recipe(world);
     }
 

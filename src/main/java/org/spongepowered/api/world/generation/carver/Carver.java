@@ -30,12 +30,10 @@ import org.spongepowered.api.datapack.DataPackSerializable;
 import org.spongepowered.api.registry.DefaultedRegistryValue;
 import org.spongepowered.api.util.Builder;
 import org.spongepowered.api.util.CopyableBuilder;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 
 /**
  * A carver used in world generation.
  */
-@CatalogedBy(Carvers.class)
 public interface Carver extends DefaultedRegistryValue<Carver>, DataPackSerializable {
 
     /**

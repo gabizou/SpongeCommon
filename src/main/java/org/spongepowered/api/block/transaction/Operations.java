@@ -43,7 +43,7 @@ public final class Operations {
     /**
      * An {@link Operation} that signifies a {@link org.spongepowered.api.block.BlockState block} is either:
      * <ul>
-     *     <li>Replacing {@link org.spongepowered.api.block.BlockTypes#AIR an air} block</li>
+     *     <li>Replacing {@code BlockTypes#AIR} block</li>
      *     <li>A {@link org.spongepowered.api.block.BlockState} that is replaceable when moved, or an
      *     {@link org.spongepowered.api.item.inventory.ItemStack} can replace it</li>
      * </ul>
@@ -51,8 +51,8 @@ public final class Operations {
     public static final DefaultedRegistryReference<Operation> PLACE = Operations.key(ResourceKey.sponge("place"));
 
     /**
-     * An {@link Operation} that signifies a non {@link org.spongepowered.api.block.BlockTypes#AIR air block} being
-     * broken and replaced with {@link org.spongepowered.api.block.BlockTypes#AIR an air block}.
+     * An {@link Operation} that signifies a non {@code BlockTypes#AIR} being
+     * broken and replaced with {@code BlockTypes#AIR}.
      */
     public static final DefaultedRegistryReference<Operation> BREAK = Operations.key(ResourceKey.sponge("break"));
 

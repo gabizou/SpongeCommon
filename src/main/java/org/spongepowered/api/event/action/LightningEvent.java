@@ -29,7 +29,7 @@ import org.spongepowered.api.event.Event;
 import org.spongepowered.api.event.entity.AffectEntityEvent;
 
 /**
- * Base event for {@link org.spongepowered.api.entity.EntityTypes#LIGHTNING_BOLT}s.
+ * Base event for {@code EntityTypes#LIGHTNING_BOLT}s.
  */
 public interface LightningEvent extends Event {
 

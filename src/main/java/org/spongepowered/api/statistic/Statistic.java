@@ -26,7 +26,6 @@ package org.spongepowered.api.statistic;
 
 import org.spongepowered.api.registry.DefaultedRegistryValue;
 import org.spongepowered.api.scoreboard.criteria.Criterion;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 
 import java.text.NumberFormat;
 import java.util.Optional;
@@ -34,7 +33,6 @@ import java.util.Optional;
 /**
  * Represents some statistic in minecraft.
  */
-@CatalogedBy(Statistics.class)
 public interface Statistic extends DefaultedRegistryValue<Statistic> {
 
     /**

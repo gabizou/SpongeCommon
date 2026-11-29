@@ -24,13 +24,11 @@
  */
 package org.spongepowered.api.item.recipe.crafting;
 
+
 import org.spongepowered.api.item.inventory.Inventory;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.api.item.inventory.ItemStackLike;
 import org.spongepowered.api.item.inventory.type.GridInventory;
-import org.spongepowered.api.item.recipe.cooking.CookingRecipe;
-import org.spongepowered.api.item.recipe.single.StoneCutterRecipe;
-import org.spongepowered.api.item.recipe.smithing.SmithingRecipe;
 
 /**
  * A special inventory used as an input for a {@link org.spongepowered.api.item.recipe.Recipe}.
@@ -40,8 +38,8 @@ public interface RecipeInput extends Inventory {
 
     /**
      * A recipe input with a single {@link ItemStack} e.g.
-     * for {@link CookingRecipe}
-     * and {@link StoneCutterRecipe}
+     * for {@code CookingRecipe}
+     * and {@code StoneCutterRecipe}
      */
     interface Single extends RecipeInput {
 
@@ -49,14 +47,14 @@ public interface RecipeInput extends Inventory {
 
     /**
      * A recipe input with the 3 input stacks for the template, base item and additional item.
-     * Used in {@link SmithingRecipe}
+     * Used in {@code SmithingRecipe}
      */
     interface Smithing extends RecipeInput {
 
     }
 
     /**
-     * A recipe input with a crafting grid used for {@link CraftingRecipe}
+     * A recipe input with a crafting grid used for {@code CraftingRecipe}
      */
     interface Crafting extends RecipeInput {
 
@@ -68,8 +66,8 @@ public interface RecipeInput extends Inventory {
 
         /**
          * Creates a recipe input for
-         * {@link CookingRecipe} and
-         * {@link StoneCutterRecipe}
+         * {@code CookingRecipe} and
+         * {@code StoneCutterRecipe}
          *
          * @param stack the single input stack
          *
@@ -78,7 +76,7 @@ public interface RecipeInput extends Inventory {
         RecipeInput.Single single(ItemStackLike stack);
 
         /**
-         * Creates a recipe input for {@link SmithingRecipe}
+         * Creates a recipe input for {@code SmithingRecipe}
          *
          * @param templateStack the template item to use
          * @param baseStack the base item to use
@@ -89,7 +87,7 @@ public interface RecipeInput extends Inventory {
         RecipeInput.Smithing smithing(ItemStackLike templateStack, ItemStackLike baseStack, ItemStackLike additionStack);
 
         /**
-         * Creates a recipe input for {@link CraftingRecipe}
+         * Creates a recipe input for {@code CraftingRecipe}
          *
          * @param grid the grid inventory
          *

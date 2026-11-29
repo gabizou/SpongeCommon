@@ -28,7 +28,6 @@ import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.block.BlockSnapshot;
 import org.spongepowered.api.block.BlockType;
-import org.spongepowered.api.block.BlockTypes;
 import org.spongepowered.api.data.DataHolder;
 import org.spongepowered.api.data.DirectionRelativeDataHolder;
 import org.spongepowered.api.data.persistence.DataSerializable;
@@ -164,7 +163,7 @@ public interface ServerLocation extends DataHolder.Mutable, DirectionRelativeDat
 
     /**
      * Remove the block at this position by replacing it with
-     * {@link BlockTypes#AIR}.
+     * {@code BlockTypes#AIR}.
      *
      * <p>This will remove any extended block data at the given position.</p>
      * @return True if the block change was successful

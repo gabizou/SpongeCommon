@@ -28,7 +28,6 @@ import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.effect.potion.PotionEffect;
 import org.spongepowered.api.effect.potion.PotionEffectType;
-import org.spongepowered.api.effect.potion.PotionEffectTypes;
 import org.spongepowered.api.entity.Entity;
 import org.spongepowered.api.entity.living.player.Player;
 import org.spongepowered.api.event.cause.entity.damage.source.DamageSource;
@@ -53,7 +52,7 @@ public final class DamageStepTypes {
 
     /**
      * Represents a {@link DamageStep} that "absorbs" damage based on
-     * the {@link PotionEffectTypes#ABSORPTION} level on the
+     * the {@code PotionEffectTypes#ABSORPTION} level on the
      * {@link Entity}.
      */
     public static final DefaultedRegistryReference<DamageStepType> ABSORPTION = DamageStepTypes.key(ResourceKey.sponge("absorption"));
@@ -93,7 +92,7 @@ public final class DamageStepTypes {
 
     /**
      * Represents a {@link DamageStep} that will reduce damage based on
-     * the {@link PotionEffectTypes#RESISTANCE} or any other
+     * the {@code PotionEffectTypes#RESISTANCE} or any other
      * {@link PotionEffectType} that can be deemed as reducing incoming damage.
      *
      * <p>Usually, within the {@link DamageStep#cause()} will reside
@@ -117,13 +116,13 @@ public final class DamageStepTypes {
 
     /**
      * Represents a {@link DamageStep} that will modify freezing damage.
-     * E.g. {@link org.spongepowered.api.entity.living.monster.Blaze} take more damage from freezing sources.
+     * E.g. {@code Blaze} take more damage from freezing sources.
      */
     public static final DefaultedRegistryReference<DamageStepType> FREEZING_BONUS = DamageStepTypes.key(ResourceKey.sponge("freezing_bonus"));
 
     /**
      * Represents the {@link DamageStep} that will modify damage from
-     * a {@link DamageSource#source()} that is a {@link org.spongepowered.api.entity.FallingBlock}.
+     * a {@link DamageSource#source()} that is a {@code FallingBlock}.
      *
      * <p>Usually, within the {@link DamageStep#cause()} will reside
      * an {@link ItemStackSnapshot} and an {@link Enchantment} signifying

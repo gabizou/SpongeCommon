@@ -29,14 +29,12 @@ import org.spongepowered.api.datapack.DataPackSerializable;
 import org.spongepowered.api.registry.DefaultedRegistryValue;
 import org.spongepowered.api.util.Builder;
 import org.spongepowered.api.util.CopyableBuilder;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 
 import java.util.List;
 
 /**
  * A list of {@link Processor processors}.
  */
-@CatalogedBy(ProcessorLists.class)
 public interface ProcessorList extends DefaultedRegistryValue<ProcessorList>, DataPackSerializable {
 
     /**

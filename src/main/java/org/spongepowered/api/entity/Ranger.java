@@ -24,6 +24,7 @@
  */
 package org.spongepowered.api.entity;
 
+
 public interface Ranger extends Entity {
 
 }

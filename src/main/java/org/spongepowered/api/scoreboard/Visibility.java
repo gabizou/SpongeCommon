@@ -26,14 +26,12 @@ package org.spongepowered.api.scoreboard;
 
 import net.kyori.adventure.text.ComponentLike;
 import org.spongepowered.api.registry.DefaultedRegistryValue;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 
 /**
  * Represents a group or groups players to display something to.
  *
  * <p>Usages include nametags and death messages.</p>
  */
-@CatalogedBy(Visibilities.class)
 public interface Visibility extends DefaultedRegistryValue<Visibility>, ComponentLike {
 
 }

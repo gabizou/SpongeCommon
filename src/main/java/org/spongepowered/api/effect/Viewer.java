@@ -34,7 +34,6 @@ import org.spongepowered.api.effect.sound.music.MusicDisc;
 import org.spongepowered.api.item.inventory.ItemStackLike;
 import org.spongepowered.api.world.World;
 import org.spongepowered.api.world.WorldType;
-import org.spongepowered.api.world.WorldTypes;
 import org.spongepowered.math.vector.Vector3d;
 import org.spongepowered.math.vector.Vector3i;
 
@@ -51,7 +50,7 @@ public interface Viewer extends Audience {
      * Sends the effect of being in a particular world environment, such as the Nether,
      * as an effect to the viewer.
      *
-     * <p>For example, specifying {@link WorldTypes#THE_NETHER} will create an empty skybox
+     * <p>For example, specifying {@code WorldTypes#THE_NETHER} will create an empty skybox
      * and hazy fog on the vanilla minecraft client</p>
      *
      * @param worldType The world type

@@ -24,10 +24,10 @@
  */
 package org.spongepowered.api.world.volume.block;
 
+import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.block.BlockState;
 import org.spongepowered.api.block.BlockType;
-import org.spongepowered.api.block.BlockTypes;
 import org.spongepowered.api.fluid.FluidState;
 import org.spongepowered.api.registry.RegistryReference;
 import org.spongepowered.api.registry.RegistryTypes;
@@ -178,7 +178,7 @@ public interface BlockVolume extends Volume {
     interface Mutable extends Modifiable<Mutable> {
 
         static Mutable empty(final Vector3i min, final Vector3i max) {
-            return Mutable.empty(PaletteTypes.BLOCK_STATE_PALETTE.get().create(Sponge.game(), RegistryTypes.BLOCK_TYPE), BlockTypes.AIR, min, max);
+            return Mutable.empty(PaletteTypes.BLOCK_STATE_PALETTE.get().create(Sponge.game(), RegistryTypes.BLOCK_TYPE), RegistryTypes.BLOCK_TYPE.defaultReferenced(ResourceKey.minecraft("air")), min, max);
         }
 
         static Mutable empty(

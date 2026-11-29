@@ -25,7 +25,6 @@
 package org.spongepowered.api.world.generation;
 
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.world.WorldTypes;
 import org.spongepowered.api.world.biome.provider.BiomeProvider;
 import org.spongepowered.api.world.generation.config.flat.FlatGeneratorConfig;
 import org.spongepowered.api.world.generation.config.noise.NoiseGeneratorConfig;
@@ -92,21 +91,21 @@ public interface ChunkGenerator {
         ConfigurableChunkGenerator<NoiseGeneratorConfig> noise(BiomeProvider provider, NoiseGeneratorConfig config);
 
         /**
-         * Creates a chunk generator like the vanilla {@link WorldTypes#OVERWORLD}.
+         * Creates a chunk generator like the vanilla {@code WorldTypes#OVERWORLD}.
          *
          * @return The new chunk generator
          */
         ConfigurableChunkGenerator<NoiseGeneratorConfig> overworld();
 
         /**
-         * Creates a chunk generator like the vanilla {@link WorldTypes#THE_NETHER}.
+         * Creates a chunk generator like the vanilla {@code WorldTypes#THE_NETHER}.
          *
          * @return The new chunk generator
          */
         ConfigurableChunkGenerator<NoiseGeneratorConfig> theNether();
 
         /**
-         * Creates a chunk generator like the vanilla {@link WorldTypes#THE_END}.
+         * Creates a chunk generator like the vanilla {@code WorldTypes#THE_END}.
          *
          * @return The new chunk generator
          */

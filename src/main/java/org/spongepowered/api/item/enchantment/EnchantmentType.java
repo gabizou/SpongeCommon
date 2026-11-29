@@ -25,17 +25,16 @@
 package org.spongepowered.api.item.enchantment;
 
 import net.kyori.adventure.text.ComponentLike;
-import org.spongepowered.api.block.entity.EnchantmentTable;
+import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.item.inventory.ItemStackLike;
 import org.spongepowered.api.registry.DefaultedRegistryValue;
-import org.spongepowered.api.tag.EnchantmentTypeTags;
+import org.spongepowered.api.registry.RegistryTypes;
+import org.spongepowered.api.tag.DefaultedTag;
 import org.spongepowered.api.tag.Taggable;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 
 /**
  * Represents a modifier on an item that has various effects.
  */
-@CatalogedBy(EnchantmentTypes.class)
 public interface EnchantmentType extends DefaultedRegistryValue<EnchantmentType>, ComponentLike, Taggable<EnchantmentType> {
 
     /**
@@ -91,7 +90,7 @@ public interface EnchantmentType extends DefaultedRegistryValue<EnchantmentType>
 
     /**
      * Test if this enchantment type can be applied to an {@link ItemStackLike} by
-     * the {@link EnchantmentTable}.
+     * the {@code EnchantmentTable}.
      *
      * @param stack Te item stack to check
      * @return Whether this enchantment type can be applied by the
@@ -117,7 +116,7 @@ public interface EnchantmentType extends DefaultedRegistryValue<EnchantmentType>
      * @return Whether this enchantment type is a treasure enchantment type
      */
     default boolean isTreasure() {
-        return this.is(EnchantmentTypeTags.TREASURE);
+        return this.is(DefaultedTag.of(RegistryTypes.ENCHANTMENT_TYPE, ResourceKey.minecraft("treasure")));
     }
 
     /**
@@ -127,7 +126,7 @@ public interface EnchantmentType extends DefaultedRegistryValue<EnchantmentType>
      * @return Whether this enchantment type is a curse enchantment type
      */
     default boolean isCurse() {
-        return this.is(EnchantmentTypeTags.CURSE);
+        return this.is(DefaultedTag.of(RegistryTypes.ENCHANTMENT_TYPE, ResourceKey.minecraft("curse")));
     }
 
 }

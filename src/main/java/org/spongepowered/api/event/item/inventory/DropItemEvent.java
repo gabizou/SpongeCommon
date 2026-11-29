@@ -26,7 +26,6 @@ package org.spongepowered.api.event.item.inventory;
 
 import org.spongepowered.api.block.BlockType;
 import org.spongepowered.api.entity.Entity;
-import org.spongepowered.api.entity.Item;
 import org.spongepowered.api.entity.living.player.Player;
 import org.spongepowered.api.event.Cancellable;
 import org.spongepowered.api.event.Event;
@@ -39,14 +38,14 @@ import org.spongepowered.api.item.inventory.ItemStackSnapshot;
 import java.util.List;
 
 /**
- * Handles when one or more {@link Item} or {@link ItemStack} are about to be
+ * Handles when one or more {@link org.spongepowered.api.entity.Item} or {@link ItemStack} are about to be
  * "dropped" onto the ground. This will happen before they are physically
  * dropped, let alone spawned.
  */
 public interface DropItemEvent extends Event, Cancellable {
 
     /**
-     * Handles {@link ItemStack}s and may be called before an {@link Item}
+     * Handles {@link ItemStack}s and may be called before an {@link org.spongepowered.api.entity.Item}
      * entity is actually constructed.
      *
      * <p>Note: This is not guaranteed to fire due to custom handling within
@@ -75,7 +74,7 @@ public interface DropItemEvent extends Event, Cancellable {
     }
 
     /**
-     * Called when one or more {@link Item} drops are triggered by an
+     * Called when one or more {@link org.spongepowered.api.entity.Item} drops are triggered by an
      * object such as an {@link Entity} or {@link BlockType} destruction.
      *
      * <p>Canceling this event only prevents the items from being dropped.
@@ -86,11 +85,11 @@ public interface DropItemEvent extends Event, Cancellable {
     interface Destruct extends DropItemEvent, SpawnEntityEvent {}
 
     /**
-     * Called whenever an {@link Item} is dispensed from a type of
+     * Called whenever an {@link org.spongepowered.api.entity.Item} is dispensed from a type of
      * {@link Inventory} such as a {@link Player} or {@link Container}.
      *
      * <p>This does not include cases where the holder is destroyed resulting in
-     * dropped {@link Item}s.</p>
+     * dropped {@link org.spongepowered.api.entity.Item}s.</p>
      *
      * <p>Canceling this event does not guarantee that the associated
      * inventory is rolled back when this event is cancelled. You might
@@ -99,7 +98,7 @@ public interface DropItemEvent extends Event, Cancellable {
     interface Dispense extends DropItemEvent, SpawnEntityEvent {}
 
     /**
-     * Called whenever an {@link Item} is dispensed by closing a {@link Container}.
+     * Called whenever an {@link org.spongepowered.api.entity.Item} is dispensed by closing a {@link Container}.
      *
      * <p>e.g. The item on the cursor while closing the container or the contents
      * of a crafting table with no free slots in the players inventory.</p>
@@ -110,7 +109,7 @@ public interface DropItemEvent extends Event, Cancellable {
     interface Close extends DropItemEvent, SpawnEntityEvent {}
 
     /**
-     * Called whenever an {@link Item} is dropped from another source.
+     * Called whenever an {@link org.spongepowered.api.entity.Item} is dropped from another source.
      *
      * <p>Canceling this event only prevents the items from being dropped.
      * Inventories or blocks affected are not rolled back.</p>

@@ -31,7 +31,6 @@ import org.spongepowered.api.item.ItemType;
 import org.spongepowered.api.registry.DefaultedRegistryValue;
 import org.spongepowered.api.state.StateContainer;
 import org.spongepowered.api.tag.Taggable;
-import org.spongepowered.api.util.annotation.CatalogedBy;
 
 import java.util.Optional;
 import java.util.function.Supplier;
@@ -43,7 +42,6 @@ import java.util.function.Supplier;
  * data, such as inventory contents, are considered data, which is provided
  * via {@link BlockEntity}.</p>
  */
-@CatalogedBy(BlockTypes.class)
 public interface BlockType extends DefaultedRegistryValue<BlockType>, ComponentLike, StateContainer<BlockState>, DataHolder.Immutable<BlockType>, Taggable<BlockType> {
 
     /**

@@ -147,7 +147,7 @@ public interface PlaySoundEvent extends Event, Cancellable {
 
         /**
          * The type of instrument that played the
-         * {@link org.spongepowered.api.block.BlockTypes#NOTE_BLOCK Note block}.
+         * {@code BlockTypes#NOTE_BLOCK}.
          *
          * @return The {@link InstrumentType}
          */
@@ -155,7 +155,7 @@ public interface PlaySoundEvent extends Event, Cancellable {
 
         /**
          * The pitch of the played
-         * {@link org.spongepowered.api.block.BlockTypes#NOTE_BLOCK Note block}.
+         * {@code BlockTypes#NOTE_BLOCK}.
          *
          * @return The {@link NotePitch}
          */

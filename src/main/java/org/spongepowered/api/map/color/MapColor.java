@@ -50,7 +50,7 @@ public interface MapColor extends DataSerializable {
 
     /**
      * Creates a {@link MapColor} that represents the provided
-     * {@link MapColorType} with the {@link MapShades#BASE the default shading}.
+     * {@link MapColorType} with the {@code MapShades#BASE}.
      *
      * @param mapColorType The {@link MapColorType}
      * @return The {@link MapColor} that represents the provided type
@@ -60,7 +60,7 @@ public interface MapColor extends DataSerializable {
     }
 
     /**
-     * A method to ease using {@link MapColorTypes} enumeration.
+     * A method to ease using {@code MapColorTypes} enumeration.
      * Unwraps the given supplier and calls {@link #of(MapColorType)}.
      *
      * @param mapColorTypeSupplier Supplier to unwrap.
@@ -83,7 +83,7 @@ public interface MapColor extends DataSerializable {
     }
 
     /**
-     * A method to ease using the {@link MapColorTypes} and {@link MapShade}.
+     * A method to ease using the {@code MapColorTypes} and {@link MapShade}.
      * Unwraps the given suppliers and calls {@link #of(MapColorType, MapShade)}.
      *
      * @param mapColorTypeSupplier Supplier to unwrap
@@ -123,7 +123,7 @@ public interface MapColor extends DataSerializable {
         /**
          * Sets the {@link MapShade} of the supplied {@link #color()}.
          *
-         * <p>If this method is not called, {@link MapShades#BASE} is used.</p>
+         * <p>If this method is not called, {@code MapShades#BASE} is used.</p>
          *
          * @param shade The {@link MapShade} to use
          * @return This builder, for chaining
@@ -131,28 +131,28 @@ public interface MapColor extends DataSerializable {
         Builder shade(MapShade shade);
 
         /**
-         * Sets the {@link MapShade} to {@link MapShades#BASE}.
+         * Sets the {@link MapShade} to {@code MapShades#BASE}.
          *
          * @return This builder, for chaining
          */
         Builder base();
 
         /**
-         * Sets the {@link MapShade} to {@link MapShades#DARK}.
+         * Sets the {@link MapShade} to {@code MapShades#DARK}.
          *
          * @return This builder, for chaining
          */
         Builder dark();
 
         /**
-         * Sets the {@link MapShade} to {@link MapShades#DARKER}.
+         * Sets the {@link MapShade} to {@code MapShades#DARKER}.
          *
          * @return This builder, for chaining
          */
         Builder darker();
 
         /**
-         * Sets the {@link MapShade} to {@link MapShades#DARKEST}.
+         * Sets the {@link MapShade} to {@code MapShades#DARKEST}.
          *
          * @return This builder, for chaining
          */
@@ -168,7 +168,7 @@ public interface MapColor extends DataSerializable {
         Builder baseColor(MapColorType mapColor);
 
         /**
-         * Method to ease using {@link MapColorTypes} enumerations. Unwraps
+         * Method to ease using {@code MapColorTypes} enumerations. Unwraps
          * then calls {@link #baseColor(MapColorType)}
          *
          * @param mapColorTypeSupplier Supplier to be unwrapped and applied

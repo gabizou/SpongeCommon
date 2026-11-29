@@ -24,7 +24,6 @@
  */
 package org.spongepowered.api.spawner;
 
-import org.spongepowered.api.block.entity.MobSpawner;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.SerializableDataHolder;
 import org.spongepowered.api.data.value.Value;
@@ -32,14 +31,13 @@ import org.spongepowered.api.data.value.WeightedCollectionValue;
 import org.spongepowered.api.entity.Entity;
 import org.spongepowered.api.entity.EntityArchetype;
 import org.spongepowered.api.entity.living.player.Player;
-import org.spongepowered.api.entity.vehicle.minecart.SpawnerMinecart;
 import org.spongepowered.api.util.Ticks;
 import org.spongepowered.api.util.weighted.WeightedSerializableObject;
 
 /**
  * Represents an object which can spawn Entities.
  *
- * <p>In vanilla this can be a {@link MobSpawner} or {@link SpawnerMinecart}.</p>
+ * <p>In vanilla this can be a {@code MobSpawner} or {@code SpawnerMinecart}.</p>
  */
 public interface Spawner extends SerializableDataHolder.Mutable {
 

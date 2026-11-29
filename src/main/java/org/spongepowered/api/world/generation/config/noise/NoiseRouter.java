@@ -26,7 +26,7 @@ package org.spongepowered.api.world.generation.config.noise;
 
 /**
  * Noise Router for world generation.
- * See {@link NoiseGeneratorConfigs} {@link NoiseGeneratorConfig#noiseRouter()} for the default routers used by vanilla.
+ * See {@code NoiseGeneratorConfigs} {@link NoiseGeneratorConfig#noiseRouter()} for the default routers used by vanilla.
  */
 public interface NoiseRouter {
 

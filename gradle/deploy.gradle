@@ -1,53 +1,50 @@
 // Shared deployment configuration for the Sponge projects
 
-apply plugin: 'maven'
+apply plugin: 'maven-publish'
 
-// Environment variables for the build set by the build server
-ext {
-    buildNumber = System.env.BUILD_NUMBER ?: '0'
-    ciSystem = System.env.CI_SYSTEM
-    commit = System.env.GIT_COMMIT
-    branch = System.env.GIT_BRANCH
-}
-
-uploadArchives {
+publishing {
     repositories {
-        mavenDeployer {
-            // This is set by the build server when deploying to the repo
-            if (project.hasProperty('spongeSnapshotRepo') && project.hasProperty('spongeReleaseRepo')) {
-                repository(url: project.version.endsWith("SNAPSHOT") ? project.spongeSnapshotRepo : project.spongeReleaseRepo) {
-                    if (project.hasProperty('spongeUsername') && project.hasProperty('spongePassword')) {
-                        authentication(userName: project.spongeUsername, password: project.spongePassword)
+        // This is set by the build server when deploying to the repo
+        if (project.hasProperty('spongeSnapshotRepo') && project.hasProperty('spongeReleaseRepo')) {
+            maven {
+                name = 'sponge'
+                url = project.version.toString().endsWith('SNAPSHOT') ? project.spongeSnapshotRepo : project.spongeReleaseRepo
+                if (project.hasProperty('spongeUsername') && project.hasProperty('spongePassword')) {
+                    credentials {
+                        username = project.spongeUsername
+                        password = project.spongePassword
                     }
                 }
             }
+        }
+    }
+
+    publications {
+        register('maven', MavenPublication) {
+            artifactId = base.archivesName.get()
+            from components.java
 
             pom {
-                artifactId = project.archivesBaseName
+                name = base.archivesName
+                description = project.description
+                url = project.property('url')
 
-                project {
-                    name = project.archivesBaseName
-                    description = project.description
-                    packaging = 'jar'
-                    url = project.url
+                scm {
+                    url = "https://github.com/$project.organization/$project.name"
+                    connection = "scm:git:https://github.com/$project.organization/${project.name}.git"
+                    developerConnection = "scm:git:git@github.com:$project.organization/${project.name}.git"
+                }
 
-                    scm {
-                        url = "https://github.com/$project.organization/$project.name"
-                        connection = "scm:git:https://github.com/$project.organization/${project.name}.git"
-                        developerConnection = "scm:git:git@github.com:$project.organization/${project.name}.git"
-                    }
+                issueManagement {
+                    system = 'GitHub Issues'
+                    url = "https://github.com/$project.organization/$project.name/issues"
+                }
 
-                    issueManagement {
-                        system = 'GitHub Issues'
-                        url = "https://github.com/$project.organization/$project.name/issues"
-                    }
-
-                    licenses {
-                        license {
-                            name = 'MIT License'
-                            url = 'http://opensource.org/licenses/MIT'
-                            distribution = 'repo'
-                        }
+                licenses {
+                    license {
+                        name = 'MIT License'
+                        url = 'http://opensource.org/licenses/MIT'
+                        distribution = 'repo'
                     }
                 }
             }

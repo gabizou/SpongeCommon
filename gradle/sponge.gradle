@@ -1,37 +1,36 @@
 // Shared Gradle configuration for the Sponge projects
+// Expects the applying project to declare 'net.minecraftforge.licenser' in its plugins block
 
-apply plugin: 'java'
+apply plugin: 'java-library'
 // Plugins for IDE project generation
 apply plugin: 'eclipse'
 apply plugin: 'idea'
 
-apply plugin: 'org.spongepowered.gradle'
-
 defaultTasks 'licenseFormat', 'build'
 
 group = 'org.spongepowered'
-archivesBaseName = project.name.toLowerCase()
+base.archivesName = project.name.toLowerCase()
 
 // Java version
-sourceCompatibility = '1.8'
-targetCompatibility = '1.8'
+java.toolchain.languageVersion = JavaLanguageVersion.of(8)
 
 repositories {
+    mavenCentral()
     maven {
         name = 'sponge'
-        url = 'https://repo.spongepowered.org/maven/'
+        url = 'https://repo.spongepowered.org/repository/maven-public/'
     }
 }
 
 // Testing dependencies
 dependencies {
-    testCompile 'junit:junit:4.12'
-    testCompile 'org.hamcrest:hamcrest-library:1.3'
-    testCompile 'org.mockito:mockito-core:2.8.47'
+    testImplementation 'junit:junit:4.12'
+    testImplementation 'org.hamcrest:hamcrest-library:1.3'
+    testImplementation 'org.mockito:mockito-core:2.8.47'
 }
 
 // Source compiler configuration
-tasks.withType(JavaCompile) {
+tasks.withType(JavaCompile).configureEach {
     options.compilerArgs += ['-Xlint:all', '-Xlint:-path', '-parameters']
     options.deprecation = true
     options.encoding = 'UTF-8'
@@ -51,6 +50,22 @@ idea {
     }
 }
 
+// Environment variables for the build set by the build server, falling back to git
+ext {
+    buildNumber = System.env.BUILD_NUMBER ?: '0'
+    ciSystem = System.env.CI_SYSTEM
+    commit = System.env.GIT_COMMIT ?: providers.exec {
+        commandLine 'git', 'rev-parse', 'HEAD'
+        workingDir projectDir
+        ignoreExitValue = true
+    }.standardOutput.asText.get().trim() ?: null
+    branch = System.env.GIT_BRANCH ?: providers.exec {
+        commandLine 'git', 'rev-parse', '--abbrev-ref', 'HEAD'
+        workingDir projectDir
+        ignoreExitValue = true
+    }.standardOutput.asText.get().trim() ?: null
+}
+
 // Set manifest entries
 jar {
     manifest {
@@ -61,20 +76,15 @@ jar {
 
                 'Created-By': "${System.properties['java.version']} (${System.properties['java.vendor']})"
         )
-    }
-}
-
-afterEvaluate {
-    jar.manifest {
         if (commit) attributes['Git-Commit'] = commit
         if (branch) attributes['Git-Branch'] = branch
     }
+}
 
-    // Fail if one file is included several times
-    tasks.withType(AbstractArchiveTask) {
-        if (duplicatesStrategy == DuplicatesStrategy.INCLUDE) {
-            duplicatesStrategy = DuplicatesStrategy.FAIL
-        }
+// Fail if one file is included several times
+tasks.withType(AbstractArchiveTask).configureEach {
+    if (duplicatesStrategy == DuplicatesStrategy.INCLUDE) {
+        duplicatesStrategy = DuplicatesStrategy.FAIL
     }
 }
 
@@ -96,24 +106,23 @@ javadoc {
     options.addStringOption('Xdoclint:none', '-quiet')
 }
 
-task javadocJar(type: Jar, dependsOn: javadoc) {
-    classifier = 'javadoc'
-    from javadoc.destinationDir
+tasks.register('javadocJar', Jar) {
+    archiveClassifier = 'javadoc'
+    from javadoc
 }
 
 // Apply code style plugins
-apply plugin: 'net.minecrell.licenser'
+apply plugin: 'net.minecraftforge.licenser'
 apply plugin: 'checkstyle'
 
 // License header formatting
 license {
-    ext {
+    header = api.file('HEADER.txt')
+    properties {
         name = project.name
         organization = project.organization
-        url = project.url
+        url = project.property('url')
     }
-
-    header = api.file('HEADER.txt')
     include '**/*.java'
     newLine = false
 }
@@ -132,21 +141,13 @@ checkstyle {
             'suppressions': project.file('checkstyle-suppressions.xml'),
             'severity': 'warning'
     ]
+    // Keep checkstyle out of 'check'; it only runs when 'checkstyle' is explicitly invoked
+    sourceSets = []
 }
 
-// Disable checkstyle by default (won't run unless 'checkstyle' is explicitly invoked)
-task checkstyle(dependsOn: tasks.withType(Checkstyle))
-
-gradle.taskGraph.whenReady { TaskExecutionGraph graph ->
-    if (!graph.allTasks.contains(tasks.checkstyle)) {
-        graph.allTasks.findAll { it.name.startsWith('checkstyle') }.each { it.enabled = false }
-    }
+tasks.register('checkstyle') {
+    dependsOn tasks.withType(Checkstyle)
 }
 
 // Apply deployment configuration
 apply from: api.file('gradle/deploy.gradle')
-
-// Gradle version used for generating the Gradle wrapper
-task wrapper(type: Wrapper) {
-    gradleVersion = api.gradleVersion
-}

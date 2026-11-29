@@ -32,25 +32,6 @@ import org.spongepowered.api.entity.Entity;
  * Accessible through {@link org.spongepowered.api.data.Keys#VANISH_STATE}
  */
 public interface VanishState {
-
-    /**
-     * Gets a vanished state via {@link Factory#vanish()} with the following
-     * defaults:
-     * <ul>
-     *     <li>{@link VanishState#invisible()} = {@code true}</li>
-     *     <li>{@link VanishState#affectsMonsterSpawning()} = {@code false}</li>
-     *     <li>{@link VanishState#untargetable()} = {@code true}</li>
-     *     <li>{@link VanishState#createsSounds()} = {@code false}</li>
-     *     <li>{@link VanishState#createsParticles()} = {@code false}</li>
-     *     <li>{@link VanishState#triggerVibrations()} = {@code false}</li>
-     * </ul>
-     *
-     * @return A vanished state with the provided defaults
-     */
-    static VanishState vanished() {
-        return Sponge.game().factoryProvider().provide(VanishState.Factory.class).vanished();
-    }
-
     /**
      * A {@link VanishState} that is invisible with the following defaults:
      * <ul>

@@ -159,8 +159,6 @@ import org.spongepowered.common.inventory.query.type.TypeQuery;
 import org.spongepowered.common.inventory.query.type.UnionQuery;
 import org.spongepowered.common.map.color.SpongeMapColorType;
 import org.spongepowered.common.map.color.SpongeMapShade;
-import org.spongepowered.common.map.decoration.SpongeMapDecorationBannerType;
-import org.spongepowered.common.map.decoration.SpongeMapDecorationType;
 import org.spongepowered.common.map.decoration.orientation.SpongeMapDecorationOrientation;
 import org.spongepowered.common.registry.RegistryLoader;
 import org.spongepowered.common.util.SpongeOrientation;
@@ -409,16 +407,16 @@ public final class SpongeRegistryLoader {
         return RegistryLoader.of(l -> {
             l.add(ParticleOptions.BLOCK_STATE, k -> new SpongeParticleOption<>(BlockState.class));
             l.add(ParticleOptions.COLOR, k -> new SpongeParticleOption<>(Color.class));
-            l.add(ParticleOptions.DELAY, k -> new SpongeParticleOption<>(Double.class));
+//            l.add(ParticleOptions.DELAY, k -> new SpongeParticleOption<>(Double.class));
             l.add(ParticleOptions.DIRECTION, k -> new SpongeParticleOption<>(Direction.class));
             l.add(ParticleOptions.ITEM_STACK_SNAPSHOT, k -> new SpongeParticleOption<>(ItemStackSnapshot.class));
             l.add(ParticleOptions.OFFSET, k -> new SpongeParticleOption<>(Vector3d.class));
             l.add(ParticleOptions.POTION_EFFECT_TYPE, k -> new SpongeParticleOption<>(PotionEffectType.class));
             l.add(ParticleOptions.QUANTITY, k -> new SpongeParticleOption<>(Integer.class, v -> v < 1 ? new IllegalArgumentException("Quantity must be at least one") : null));
-            l.add(ParticleOptions.ROLL, k -> new SpongeParticleOption<>(Double.class));
+//            l.add(ParticleOptions.ROLL, k -> new SpongeParticleOption<>(Double.class));
             l.add(ParticleOptions.SCALE, k -> new SpongeParticleOption<>(Double.class, v -> v < 0 ? new IllegalArgumentException("Scale must not be negative") : null));
-            l.add(ParticleOptions.TO_COLOR, k -> new SpongeParticleOption<>(Color.class));
-            l.add(ParticleOptions.TRAVEL_TIME, k -> new SpongeParticleOption<>(Ticks.class));
+//            l.add(ParticleOptions.TO_COLOR, k -> new SpongeParticleOption<>(Color.class));
+//            l.add(ParticleOptions.TRAVEL_TIME, k -> new SpongeParticleOption<>(Ticks.class));
             l.add(ParticleOptions.VELOCITY, k -> new SpongeParticleOption<>(Vector3d.class));
         });
     }

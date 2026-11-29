@@ -34,10 +34,11 @@ import org.spongepowered.api.map.decoration.MapDecorationType;
 import org.spongepowered.api.map.decoration.orientation.MapDecorationOrientation;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Mutable;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.bridge.world.storage.MapDecorationBridge;
-import org.spongepowered.common.map.decoration.SpongeMapDecorationType;
+//import org.spongepowered.common.map.decoration.SpongeMapDecorationType;
 import org.spongepowered.common.map.decoration.orientation.SpongeMapDecorationOrientation;
 import org.spongepowered.common.util.Constants;
 import org.spongepowered.common.util.MapUtil;
@@ -50,17 +51,18 @@ public abstract class MapDecorationMixin_API implements org.spongepowered.api.ma
 
     // @formatter:off
     @Shadow @Final private Holder<net.minecraft.world.level.saveddata.maps.MapDecorationType> type;
-    @Shadow @Final private byte x;
-    @Shadow @Final private byte y;
-    @Shadow @Final private byte rot;
+    @Shadow @Final @Mutable private byte x;
+    @Shadow @Final @Mutable private byte y;
+    @Shadow @Final @Mutable private byte rot;
     @Shadow @Final private Optional<Component> name;
     // @formatter:on
 
 
     @Override
     public MapDecorationType type() {
-        return SpongeMapDecorationType.toSpongeType(this.type)
-                .orElseThrow(() -> new IllegalStateException("Tried to get MapDecoration type but it didn't exist in Sponge's registries! Have MC Decoration types been missed?"));
+//        return SpongeMapDecorationType.toSpongeType(this.type)
+//            .orElseThrow(() -> new IllegalStateException("Tried to get MapDecoration type but it didn't exist in Sponge's registries! Have MC Decoration types been missed?"));
+        return null;
     }
 
     @Override
@@ -74,13 +76,13 @@ public abstract class MapDecorationMixin_API implements org.spongepowered.api.ma
         Preconditions.checkState(MapUtil.isInMapDecorationBounds(position.y()), "y position out of bounds");
         this.x = (byte) position.x();
         this.y = (byte) position.y();
-        ((MapDecorationBridge)this).bridge$markAllDirty();
+        ((MapDecorationBridge) this).bridge$markAllDirty();
     }
 
     @Override
     public void setRotation(MapDecorationOrientation dir) {
-        this.rot = (byte) ((SpongeMapDecorationOrientation)dir).getOrientationNumber();
-        ((MapDecorationBridge)this).bridge$markAllDirty();
+        this.rot = (byte) ((SpongeMapDecorationOrientation) dir).getOrientationNumber();
+        ((MapDecorationBridge) this).bridge$markAllDirty();
     }
 
     @Override
@@ -91,7 +93,7 @@ public abstract class MapDecorationMixin_API implements org.spongepowered.api.ma
 
     @Override
     public boolean isPersistent() {
-        return ((MapDecorationBridge)this).bridge$isPersistent();
+        return ((MapDecorationBridge) this).bridge$isPersistent();
     }
 
     @Override
@@ -102,11 +104,11 @@ public abstract class MapDecorationMixin_API implements org.spongepowered.api.ma
     @Override
     public DataContainer toContainer() {
         final DataContainer data = DataContainer.createNew()
-                .set(Constants.Map.DECORATION_TYPE, BuiltInRegistries.MAP_DECORATION_TYPE.getKey(this.type.value()))
-                .set(Constants.Map.DECORATION_ID, ((MapDecorationBridge) this).bridge$getKey())
-                .set(Constants.Map.DECORATION_X, this.x)
-                .set(Constants.Map.DECORATION_Y, this.y)
-                .set(Constants.Map.DECORATION_ROTATION, (byte) MapUtil.normalizeDecorationOrientation(this.rot));
+            .set(Constants.Map.DECORATION_TYPE, BuiltInRegistries.MAP_DECORATION_TYPE.getKey(this.type.value()))
+            .set(Constants.Map.DECORATION_ID, ((MapDecorationBridge) this).bridge$getKey())
+            .set(Constants.Map.DECORATION_X, this.x)
+            .set(Constants.Map.DECORATION_Y, this.y)
+            .set(Constants.Map.DECORATION_ROTATION, (byte) MapUtil.normalizeDecorationOrientation(this.rot));
         this.name.ifPresent(component -> data.set(Constants.Map.NAME, Component.Serializer.toJson(component, SpongeCommon.server().registryAccess())));
         return data;
     }

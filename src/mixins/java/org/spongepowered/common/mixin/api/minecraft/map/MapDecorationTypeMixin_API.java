@@ -59,7 +59,7 @@ public abstract class MapDecorationTypeMixin_API implements MapDecorationType {
                     Map.entry(MapDecorationTypes.BLACK_BANNER, DyeColors.BLACK)
             );
 
-    @Override
+//    @Override
     public Optional<DyeColor> bannerColor() {
         final var holder = BuiltInRegistries.MAP_DECORATION_TYPE.wrapAsHolder((net.minecraft.world.level.saveddata.maps.MapDecorationType) (Object) this);
         return Optional.ofNullable(BANNER_COLORS.get(holder)).map(DefaultedRegistryReference::get);

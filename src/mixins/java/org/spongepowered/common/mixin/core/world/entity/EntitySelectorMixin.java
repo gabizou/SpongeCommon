@@ -38,7 +38,7 @@ import java.util.function.Predicate;
 public abstract class EntitySelectorMixin {
 
     @Shadow @Final @Mutable public static Predicate<Entity> NO_SPECTATORS = entity -> {
-        if (entity instanceof VanishableBridge && ((VanishableBridge) entity).bridge$vanishState().invisible()) {
+        if (entity instanceof VanishableBridge br && br.bridge$vanishState().invisible()) {
             // Sponge: Count vanished entities as spectating
             return false;
         }

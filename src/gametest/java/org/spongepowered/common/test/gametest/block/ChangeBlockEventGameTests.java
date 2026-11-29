@@ -28,6 +28,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.block.transaction.BlockTransaction;
 import org.spongepowered.api.event.EventListener;
@@ -90,6 +91,31 @@ public final class ChangeBlockEventGameTests {
         helper.succeedWhen(() -> {
             helper.assertTrue(cancelled.get(), "ChangeBlockEvent.All was not thrown for " + target);
             helper.assertBlockState(ChangeBlockEventGameTests.POS, state -> state == original, () -> "Expected " + original);
+            Sponge.eventManager().unregisterListeners(listener);
+        });
+    }
+
+    /**
+     * A mod writing straight to {@link LevelChunk#setBlockState} (WorldEdit, Sable) must still see vanilla behaviour: the
+     * block changes, the previous state comes back, and Sponge tracks the change. See GH-4306 and GH-3811.
+     */
+    @GameTest
+    void directChunkAccess(final GameTestHelper helper) {
+        final BlockPos pos = helper.absolutePos(ChangeBlockEventGameTests.POS);
+        final Vector3i target = VecHelper.toVector3i(pos);
+        final AtomicReference<BlockTransaction> seen = new AtomicReference<>();
+        final EventListener<ChangeBlockEvent.All> listener = event -> ChangeBlockEventGameTests.find(event, target).ifPresent(seen::set);
+        SpongeGameTests.listen(ChangeBlockEvent.All.class, listener);
+
+        final LevelChunk chunk = helper.getLevel().getChunkAt(pos);
+        final BlockState original = chunk.getBlockState(pos);
+        final BlockState returned = chunk.setBlockState(pos, Blocks.STONE.defaultBlockState(), false);
+
+        helper.assertTrue(returned == original, "Expected the previous state " + original + " back from setBlockState but was " + returned);
+        helper.assertBlock(ChangeBlockEventGameTests.POS, block -> block == Blocks.STONE, () -> "Direct chunk setBlockState was not applied");
+
+        helper.succeedWhen(() -> {
+            helper.assertTrue(seen.get() != null, "ChangeBlockEvent.All was not thrown for a direct chunk change at " + target);
             Sponge.eventManager().unregisterListeners(listener);
         });
     }

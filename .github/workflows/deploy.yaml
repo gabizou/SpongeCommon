@@ -77,7 +77,6 @@ jobs:
         with:
           mode: restore
           platform: ${{ matrix.project }}
-          key: ${{ hashFiles('**/*.gradle.kts', 'gradle.properties', 'gradle/**') }}
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: setup / workspace
         if: "!(matrix.skipUpdateBranch && startsWith(github.ref, 'refs/heads/update/'))"

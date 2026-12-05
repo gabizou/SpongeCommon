@@ -1,9 +1,10 @@
 name: "Minecraft image"
 description: >-
   Restores the Minecraft files that the Gradle toolchains prepare (decompiled and patched sources, mappings, and so
-  on) from an image on ghcr.io, or saves them as one, so a build can skip preparing Minecraft. Images are kept per
-  platform and hash of the build files, so any branch whose build files match can restore it, while only api-N and
-  update/* branches save. A missing image only means that Gradle prepares Minecraft itself.
+  on) from an image on ghcr.io, or saves them as one, so a build can skip preparing Minecraft. An image is tagged by
+  what decides that preparation (the Minecraft and loader versions, the toolchain plugin versions and the access
+  wideners), so any branch that prepares the same Minecraft restores it, while only api-N and update/* branches save.
+  A missing image only means that Gradle prepares Minecraft itself.
 
 inputs:
   mode:
@@ -11,9 +12,6 @@ inputs:
     required: true
   platform:
     description: "vanilla, forge or neoforge. Vanilla prepares Minecraft too quickly for an image to pay off"
-    required: true
-  key:
-    description: "A hash of the build files that decide what Minecraft preparation produces"
     required: true
   restored:
     description: "For save: the restored output of the restore step, so that an image is saved only when there was none"
@@ -43,7 +41,6 @@ runs:
       env:
         MODE: "${{ inputs.mode }}"
         PLATFORM: "${{ inputs.platform }}"
-        KEY: "${{ inputs.key }}"
         RESTORED: "${{ inputs.restored }}"
         TOKEN: "${{ inputs.token }}"
         SAVE_BRANCHES: "${{ inputs.save-branches }}"
@@ -56,9 +53,36 @@ runs:
           *) echo "$PLATFORM has no image"; exit 0 ;;
         esac
         image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/sponge-ci-cache-$PLATFORM"
-        # The hash covers what Minecraft preparation produces, including the Minecraft version, so branches with the
-        # same build files, such as a feature branch and the api-N branch it came from, share an image
-        tag="$KEY"
+
+        # The tag covers only what decides what Minecraft preparation produces, so dependency bumps and build script
+        # changes keep their images. If a line can't be found, its whole file is hashed instead, so a change in where
+        # a version is declared can only make the tag stricter, never let a stale image through
+        cd "$GITHUB_WORKSPACE"
+        line() {
+          grep -h -E "$2" "$1" 2> /dev/null || { echo "no $2 in $1"; cat "$1" 2> /dev/null; }
+        }
+        minecraft=$(grep -h -E '^minecraftVersion=' gradle.properties | cut -d= -f2)
+        case "$PLATFORM" in
+          forge) loader=$(grep -h -E '^forgeVersion=' forge/gradle.properties | cut -d= -f2) ;;
+          neoforge) loader=$(grep -h -E '^neoForgeVersion=' neoforge/gradle.properties | cut -d= -f2) ;;
+          *) loader="" ;;
+        esac
+        inputs=$(
+          # Bump the format when the image's contents change, so older images aren't restored into a new layout
+          echo "format 1: $paths"
+          line gradle.properties '^minecraftVersion='
+          line settings.gradle.kts 'org\.spongepowered\.gradle\.vanilla"\) version'
+          case "$PLATFORM" in
+            forge) line forge/gradle.properties '^forgeVersion='; line gradle/libs.versions.toml '^forgeGradle *=' ;;
+            neoforge) line neoforge/gradle.properties '^neoForgeVersion='; line gradle/libs.versions.toml '^modDevGradle *=' ;;
+          esac
+          # The access wideners change the prepared Minecraft too; git's blob hashes stand for their contents
+          git ls-files -s -- '*.accesswidener'
+        )
+        tag="${minecraft:-unknown}${loader:+-$loader}-$(printf '%s' "$inputs" | sha256sum | cut -c1-12)"
+        tag=$(printf '%s' "$tag" | tr -c 'A-Za-z0-9_.-' '_')
+        echo "Tag inputs:"
+        printf '%s\n' "$inputs" | sed 's/^/  /'
         echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin > /dev/null 2>&1 || true
 
         if [ "$MODE" = restore ]; then

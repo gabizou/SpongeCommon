@@ -60,12 +60,13 @@ runs:
         # a version is declared can only make the tag stricter, never let a stale image through
         cd "$GITHUB_WORKSPACE"
         line() {
-          grep -h -E "$2" "$1" 2> /dev/null || { echo "no $2 in $1"; cat "$1" 2> /dev/null; }
+          grep -h -E "$2" "$1" 2> /dev/null || { echo "no $2 in $1"; cat "$1" 2> /dev/null || true; }
         }
-        minecraft=$(grep -h -E '^minecraftVersion=' gradle.properties | cut -d= -f2)
+        # GitHub runs this with -e and pipefail, so a grep that finds nothing must not end the step
+        minecraft=$(grep -h -E '^minecraftVersion=' gradle.properties | cut -d= -f2 || true)
         case "$PLATFORM" in
-          forge) loader=$(grep -h -E '^forgeVersion=' forge/gradle.properties | cut -d= -f2) ;;
-          neoforge) loader=$(grep -h -E '^neoForgeVersion=' neoforge/gradle.properties | cut -d= -f2) ;;
+          forge) loader=$(grep -h -E '^forgeVersion=' forge/gradle.properties | cut -d= -f2 || true) ;;
+          neoforge) loader=$(grep -h -E '^neoForgeVersion=' neoforge/gradle.properties | cut -d= -f2 || true) ;;
           *) loader="" ;;
         esac
         inputs=$(
@@ -88,7 +89,7 @@ runs:
 
         if [ "$MODE" = restore ]; then
           SECONDS=0
-          if docker pull -q "$image:$tag" > /dev/null 2>&1; then
+          if err=$(docker pull -q "$image:$tag" 2>&1); then
             id=$(docker create "$image:$tag" none)
             mkdir -p "$HOME/.gradle"
             docker cp "$id:/gradle-home/." "$HOME/.gradle/"
@@ -97,7 +98,8 @@ runs:
             echo "restored=true" >> "$GITHUB_OUTPUT"
             echo "Restored $image:$tag in ${SECONDS}s" | tee -a "$GITHUB_STEP_SUMMARY"
           else
-            echo "No image $image:$tag, so Gradle prepares Minecraft itself" | tee -a "$GITHUB_STEP_SUMMARY"
+            # The pull's own message tells a missing image ("manifest unknown") from one this token may not read
+            echo "No image $image:$tag (${err//$'\n'/ }), so Gradle prepares Minecraft itself" | tee -a "$GITHUB_STEP_SUMMARY"
           fi
           exit 0
         fi

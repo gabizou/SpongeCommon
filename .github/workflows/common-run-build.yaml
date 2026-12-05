@@ -58,6 +58,8 @@ jobs:
       # Preparing Minecraft takes minutes on a cold runner, so each platform starts from an image of the files it needs
       - name: setup / prepared Minecraft
         id: minecraft-image
+        # An image is an optimisation, so a failure to restore one must not fail the build
+        continue-on-error: true
         if: "!startsWith(github.ref, 'refs/heads/update/') || matrix.project == 'vanilla'"
         uses: ./.github/actions/minecraft-image
         with:

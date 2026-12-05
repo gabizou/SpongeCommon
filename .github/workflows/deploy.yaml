@@ -72,6 +72,8 @@ jobs:
             ${{ runner.os }}-minecraft-${{ env.CACHE_REV }}-
           # We don't need to run tests again, so we just publish
       - name: setup / prepared Minecraft
+        # An image is an optimisation, so a failure to restore one must not fail the publish
+        continue-on-error: true
         if: "!(matrix.skipUpdateBranch && startsWith(github.ref, 'refs/heads/update/'))"
         uses: ./.github/actions/minecraft-image
         with:

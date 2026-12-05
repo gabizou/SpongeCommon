@@ -78,7 +78,8 @@ jobs:
         uses: ./.github/actions/minecraft-image
         with:
           mode: restore
-          platform: ${{ matrix.project }}
+          # The common publish also configures the root project, which needs VanillaGradle's files
+          platform: ${{ matrix.project == 'common' && 'vanilla' || matrix.project }}
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: setup / workspace
         if: "!(matrix.skipUpdateBranch && startsWith(github.ref, 'refs/heads/update/'))"

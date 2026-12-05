@@ -52,7 +52,9 @@ jobs:
           path: |
             ${{ github.workspace}}/buildSrc/.gradle/
             ${{ github.workspace}}/.gradle/
-          key: "${{ runner.os }}-minecraft-${{ env.CACHE_REV }}-${{ hashFiles('**/*.gradle*') }}"
+            ${{ github.workspace}}/build-logic/.gradle/
+            ${{ github.workspace}}/build-logic/build/
+          key: "${{ runner.os }}-minecraft-${{ env.CACHE_REV }}-${{ hashFiles('**/*.gradle*', 'build-logic/src/**') }}"
           restore-keys: |
             ${{ runner.os }}-minecraft-${{ env.CACHE_REV }}-
       # Preparing Minecraft takes minutes on a cold runner, so each platform starts from an image of the files it needs

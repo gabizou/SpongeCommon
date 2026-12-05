@@ -19,10 +19,12 @@ jobs:
           - forge
           - neoforge
         include:
-          - project: vanilla
-            gradleProject: SpongeVanilla
           # What the prepared Minecraft image restores (.github/actions/minecraft-image) stays out of the Actions
           # cache, which is too small to hold it for every branch. Keep these in step with the image's paths
+          - project: vanilla
+            gradleProject: SpongeVanilla
+            gradleHomeCacheExcludes: |
+              caches/VanillaGradle
           - project: forge
             gradleProject: SpongeForge
             gradleHomeCacheExcludes: |
@@ -53,7 +55,7 @@ jobs:
           key: "${{ runner.os }}-minecraft-${{ env.CACHE_REV }}-${{ hashFiles('**/*.gradle*') }}"
           restore-keys: |
             ${{ runner.os }}-minecraft-${{ env.CACHE_REV }}-
-      # Forge and NeoForge spend minutes preparing Minecraft, so they start from an image of the last run's files
+      # Preparing Minecraft takes minutes on a cold runner, so each platform starts from an image of the files it needs
       - name: setup / prepared Minecraft
         id: minecraft-image
         if: "!startsWith(github.ref, 'refs/heads/update/') || matrix.project == 'vanilla'"

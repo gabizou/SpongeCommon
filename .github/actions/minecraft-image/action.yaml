@@ -11,7 +11,7 @@ inputs:
     description: "restore, or save to store the files this job prepared"
     required: true
   platform:
-    description: "vanilla, forge or neoforge. Vanilla prepares Minecraft too quickly for an image to pay off"
+    description: "vanilla, forge or neoforge"
     required: true
   restored:
     description: "For save: the restored output of the restore step, so that an image is saved only when there was none"
@@ -50,6 +50,7 @@ runs:
         case "$PLATFORM" in
           forge) paths="gradle:VanillaGradle gradle:forge_gradle gradle:minecraftforge workspace:forge/build/fg_cache" ;;
           neoforge) paths="gradle:VanillaGradle gradle:neoformruntime" ;;
+          vanilla) paths="gradle:VanillaGradle" ;;
           *) echo "$PLATFORM has no image"; exit 0 ;;
         esac
         image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/sponge-ci-cache-$PLATFORM"

@@ -32,7 +32,7 @@ jobs:
         if: "!startsWith(github.ref, 'refs/heads/update/') || matrix.project == 'vanilla'"
         with:
           runtime_version: 21
-          publishing_branch_regex: 'api-\d+'
+          publishing_branch_regex: '.+'
       - name: setup / cache minecraft dependencies
         uses: "actions/cache@d4323d4df104b026a6aa633fdb11d772146be0bf" # v4.2.2
         if: "!startsWith(github.ref, 'refs/heads/update/') || matrix.project == 'vanilla'"

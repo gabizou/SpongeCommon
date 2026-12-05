@@ -21,10 +21,19 @@ jobs:
         include:
           - project: vanilla
             gradleProject: SpongeVanilla
+          # What the prepared Minecraft image restores (.github/actions/minecraft-image) stays out of the Actions
+          # cache, which is too small to hold it for every branch. Keep these in step with the image's paths
           - project: forge
             gradleProject: SpongeForge
+            gradleHomeCacheExcludes: |
+              caches/VanillaGradle
+              caches/forge_gradle
+              caches/minecraftforge
           - project: neoforge
             gradleProject: SpongeNeo
+            gradleHomeCacheExcludes: |
+              caches/VanillaGradle
+              caches/neoformruntime
     steps:
       - name: setup
         id: setup
@@ -33,6 +42,7 @@ jobs:
         with:
           runtime_version: 21
           publishing_branch_regex: 'api-\d+'
+          gradle_home_cache_excludes: ${{ matrix.gradleHomeCacheExcludes }}
       - name: setup / cache minecraft dependencies
         uses: "actions/cache@d4323d4df104b026a6aa633fdb11d772146be0bf" # v4.2.2
         if: "!startsWith(github.ref, 'refs/heads/update/') || matrix.project == 'vanilla'"

@@ -53,6 +53,7 @@ runs:
         case "$PLATFORM" in
           forge) paths="gradle:VanillaGradle gradle:forge_gradle gradle:minecraftforge workspace:forge/build/fg_cache" ;;
           neoforge) paths="gradle:VanillaGradle gradle:neoformruntime" ;;
+          vanilla) paths="gradle:VanillaGradle" ;;
           *) echo "$PLATFORM has no image"; exit 0 ;;
         esac
         image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/sponge-ci-cache-$PLATFORM"

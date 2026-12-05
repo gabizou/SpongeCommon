@@ -43,6 +43,22 @@ jobs:
           key: "${{ runner.os }}-minecraft-${{ env.CACHE_REV }}-${{ hashFiles('**/*.gradle*') }}"
           restore-keys: |
             ${{ runner.os }}-minecraft-${{ env.CACHE_REV }}-
+      # Copies in the Minecraft artifacts that warm-cache.yaml prepared for these build files, if there is an image
+      # for them; without one, Gradle prepares Minecraft as before
+      - name: setup / restore prepared Minecraft
+        if: "!startsWith(github.ref, 'refs/heads/update/') || matrix.project == 'vanilla'"
+        continue-on-error: true
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/sponge-ci-cache"
+          tag="${GITHUB_REF_NAME//\//-}-${{ hashFiles('**/*.gradle.kts', 'gradle.properties', 'gradle/**') }}"
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          SECONDS=0
+          docker pull -q "$image:$tag"
+          id=$(docker create "$image:$tag" none)
+          mkdir -p "$HOME/.gradle"
+          docker cp "$id:/gradle-home/." "$HOME/.gradle/"
+          docker rm "$id" > /dev/null
+          echo "restored $image:$tag in ${SECONDS}s" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: setup / environment
         if: "!startsWith(github.ref, 'refs/heads/update/') || matrix.project == 'vanilla'"
         run: |

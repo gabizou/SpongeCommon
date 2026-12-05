@@ -1,0 +1,49 @@
+# Prepares Minecraft for every platform once and stores the results as an image on ghcr.io, tagged by branch and
+# build files, so build jobs can copy them in instead of preparing Minecraft themselves (see common-run-build.yaml)
+name: Warm Minecraft cache
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ 'ci/**' ]
+    paths: [ '**/*.gradle.kts', 'gradle.properties', 'gradle/**', '.github/ci-cache/**', '.github/workflows/warm-cache.yaml' ]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  warm:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: setup
+        uses: SpongePowered/.github/.github/actions/setup-java-env@master
+        with:
+          runtime_version: 25
+          publishing_branch_regex: ''
+      - name: prepare Minecraft for every platform
+        run: |
+          SECONDS=0
+          ./gradlew -Pprojects=vanilla,forge,neoforge,testplugins \
+            :SpongeVanilla:compileJava :SpongeForge:compileJava :SpongeNeo:compileJava --stacktrace
+          echo "prepared and compiled in ${SECONDS}s"
+      - name: collect the Minecraft directories
+        run: |
+          mkdir -p ctx/gradle-home/caches
+          for dir in VanillaGradle neoformruntime minecraftforge forge_gradle; do
+            mkdir -p "ctx/gradle-home/caches/$dir"
+            [ -d "$HOME/.gradle/caches/$dir" ] && cp -a "$HOME/.gradle/caches/$dir/." "ctx/gradle-home/caches/$dir/"
+          done
+          # Client assets are big and not needed to build or run gametests
+          rm -rf ctx/gradle-home/caches/*/assets ctx/gradle-home/caches/*/v2/assets
+          du -sh ctx/gradle-home/caches/* | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: build and push the image
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/sponge-ci-cache"
+          tag="${GITHUB_REF_NAME//\//-}-${{ hashFiles('**/*.gradle.kts', 'gradle.properties', 'gradle/**') }}"
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          SECONDS=0
+          docker build -f .github/ci-cache/Dockerfile -t "$image:$tag" ctx
+          docker push "$image:$tag"
+          echo "built and pushed $image:$tag in ${SECONDS}s" | tee -a "$GITHUB_STEP_SUMMARY"
+          docker image inspect "$image:$tag" --format '{{.Size}}' | awk '{printf "image size %.0f MB\n", $1/1e6}' | tee -a "$GITHUB_STEP_SUMMARY"

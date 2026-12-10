@@ -29,7 +29,7 @@ import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.block.BlockState;
-import org.spongepowered.api.block.BlockTypes;
+import org.spongepowered.api.content.block.BlockTypes;
 import org.spongepowered.api.block.transaction.BlockTransaction;
 import org.spongepowered.api.block.transaction.Operations;
 import org.spongepowered.api.event.SpongeEventFactory;

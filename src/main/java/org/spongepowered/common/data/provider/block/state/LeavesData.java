@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.BoundedUtil;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class LeavesData {
 
@@ -43,8 +44,8 @@ public final class LeavesData {
                         .get(h -> h.getValue(LeavesBlock.PERSISTENT))
                         .set((h, v) -> h.setValue(LeavesBlock.PERSISTENT, v))
                         .supports(h -> h.getBlock() instanceof LeavesBlock)
-                    .create(Keys.DECAY_DISTANCE)
-                        .constructValue((h, v) -> BoundedUtil.constructImmutableValueInteger(v, Keys.DECAY_DISTANCE, LeavesBlock.DISTANCE))
+                    .create(ContentKeys.DECAY_DISTANCE)
+                        .constructValue((h, v) -> BoundedUtil.constructImmutableValueInteger(v, ContentKeys.DECAY_DISTANCE, LeavesBlock.DISTANCE))
                         .get(h -> h.getValue(LeavesBlock.DISTANCE))
                         .set((h, v) -> BoundedUtil.setInteger(h, v,  LeavesBlock.DISTANCE))
                         .supports(h -> h.getBlock() instanceof LeavesBlock);

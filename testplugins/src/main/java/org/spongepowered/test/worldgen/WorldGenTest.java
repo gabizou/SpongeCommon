@@ -30,7 +30,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.block.BlockTypes;
+import org.spongepowered.api.content.block.BlockTypes;
 import org.spongepowered.api.command.Command;
 import org.spongepowered.api.command.CommandResult;
 import org.spongepowered.api.command.parameter.CommandContext;
@@ -44,26 +44,26 @@ import org.spongepowered.api.registry.Registry;
 import org.spongepowered.api.registry.RegistryEntry;
 import org.spongepowered.api.registry.RegistryReference;
 import org.spongepowered.api.registry.RegistryTypes;
-import org.spongepowered.api.tag.BlockTypeTags;
+import org.spongepowered.api.content.tag.BlockTypeTags;
 import org.spongepowered.api.util.RandomProvider;
 import org.spongepowered.api.util.Range;
 import org.spongepowered.api.world.DefaultWorldKeys;
 import org.spongepowered.api.world.SerializationBehavior;
 import org.spongepowered.api.world.WorldType;
-import org.spongepowered.api.world.WorldTypeEffects;
-import org.spongepowered.api.world.WorldTypes;
-import org.spongepowered.api.world.biome.AttributedBiome;
+import org.spongepowered.api.content.world.WorldTypeEffects;
+import org.spongepowered.api.content.world.WorldTypes;
+import org.spongepowered.api.content.world.biome.AttributedBiome;
 import org.spongepowered.api.world.biome.Biome;
-import org.spongepowered.api.world.biome.BiomeAttributes;
-import org.spongepowered.api.world.biome.Biomes;
-import org.spongepowered.api.world.biome.provider.BiomeProvider;
-import org.spongepowered.api.world.biome.provider.MultiNoiseBiomeConfig;
+import org.spongepowered.api.content.world.biome.BiomeAttributes;
+import org.spongepowered.api.content.world.biome.Biomes;
+import org.spongepowered.api.content.world.biome.provider.BiomeProvider;
+import org.spongepowered.api.content.world.biome.provider.MultiNoiseBiomeConfig;
 import org.spongepowered.api.world.generation.ChunkGenerator;
-import org.spongepowered.api.world.generation.config.SurfaceRule;
+import org.spongepowered.api.content.world.generation.config.SurfaceRule;
 import org.spongepowered.api.world.generation.config.WorldGenerationConfig;
-import org.spongepowered.api.world.generation.config.noise.NoiseConfig;
-import org.spongepowered.api.world.generation.config.noise.NoiseGeneratorConfig;
-import org.spongepowered.api.world.generation.config.noise.NoiseGeneratorConfigs;
+import org.spongepowered.api.content.world.generation.config.noise.NoiseConfig;
+import org.spongepowered.api.content.world.generation.config.noise.NoiseGeneratorConfig;
+import org.spongepowered.api.content.world.generation.config.noise.NoiseGeneratorConfigs;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.api.world.server.WorldArchetype;
@@ -77,6 +77,9 @@ import org.spongepowered.test.world.WorldTest;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.IntStream;
+import org.spongepowered.api.content.data.ContentKeys;
+import org.spongepowered.api.content.world.generation.ContentChunkGenerator;
+import org.spongepowered.api.content.world.server.storage.ContentServerWorldProperties;
 
 @Plugin("worldgentest")
 public final class WorldGenTest {
@@ -126,24 +129,24 @@ public final class WorldGenTest {
         this.structureTest.register(event);
         event.registry(RegistryTypes.WORLD_TYPE, r ->
             r.register(ResourceKey.of(this.plugin, "customworldtype"), WorldType.builder()
-                .add(Keys.WORLD_TYPE_EFFECT, WorldTypeEffects.OVERWORLD)
-                .add(Keys.SCORCHING, true)
-                .add(Keys.NATURAL_WORLD_TYPE, false)
-                .add(Keys.COORDINATE_MULTIPLIER, 128d)
-                .add(Keys.HAS_SKYLIGHT, false)
-                .add(Keys.HAS_CEILING, false)
-                .add(Keys.PIGLIN_SAFE, true)
-                .add(Keys.BEDS_USABLE, false)
-                .add(Keys.RESPAWN_ANCHOR_USABLE, false)
-                .add(Keys.INFINIBURN, BlockTypeTags.WOOL)
-                .add(Keys.WORLD_FLOOR, 0)
-                .add(Keys.HAS_RAIDS, false)
-                .add(Keys.WORLD_HEIGHT, 2000)
-                .add(Keys.WORLD_LOGICAL_HEIGHT, 2000)
-                .add(Keys.SPAWN_LIGHT_LIMIT, 5)
-                .add(Keys.SPAWN_LIGHT_RANGE, Range.intRange(5, 10))
-                .add(Keys.AMBIENT_LIGHTING, 0.5f)
-                .add(Keys.CREATE_DRAGON_FIGHT, true).build()));
+                .add(ContentKeys.WORLD_TYPE_EFFECT, WorldTypeEffects.OVERWORLD)
+                .add(ContentKeys.SCORCHING, true)
+                .add(ContentKeys.NATURAL_WORLD_TYPE, false)
+                .add(ContentKeys.COORDINATE_MULTIPLIER, 128d)
+                .add(ContentKeys.HAS_SKYLIGHT, false)
+                .add(ContentKeys.HAS_CEILING, false)
+                .add(ContentKeys.PIGLIN_SAFE, true)
+                .add(ContentKeys.BEDS_USABLE, false)
+                .add(ContentKeys.RESPAWN_ANCHOR_USABLE, false)
+                .add(ContentKeys.INFINIBURN, BlockTypeTags.WOOL)
+                .add(ContentKeys.WORLD_FLOOR, 0)
+                .add(ContentKeys.HAS_RAIDS, false)
+                .add(ContentKeys.WORLD_HEIGHT, 2000)
+                .add(ContentKeys.WORLD_LOGICAL_HEIGHT, 2000)
+                .add(ContentKeys.SPAWN_LIGHT_LIMIT, 5)
+                .add(ContentKeys.SPAWN_LIGHT_RANGE, Range.intRange(5, 10))
+                .add(ContentKeys.AMBIENT_LIGHTING, 0.5f)
+                .add(ContentKeys.CREATE_DRAGON_FIGHT, true).build()));
     }
 
     private CommandResult seededWorld(final CommandContext ctx, final Parameter.Value<String> stringParam) {
@@ -152,7 +155,7 @@ public final class WorldGenTest {
         Sponge.server().worldManager().loadWorld(ResourceKey.of(this.plugin, seed),
                 ServerWorldProperties.LoadOptions.create(
                     WorldArchetype.of(
-                        WorldArchetypeType.of(WorldTypes.OVERWORLD.get(), ChunkGenerator.overworld()),
+                        WorldArchetypeType.of(WorldTypes.OVERWORLD.get(), ContentChunkGenerator.overworld()),
                         WorldGenerationConfig.builder().seed(seed.hashCode()).build()),
                     (properties) -> properties.offer(Keys.SERIALIZATION_BEHAVIOR, SerializationBehavior.NONE)))
             .thenAccept(w -> w.ifPresent(world -> optPlayer.ifPresent(player -> WorldTest.transportToWorld(player, world))));
@@ -171,7 +174,7 @@ public final class WorldGenTest {
                     .addBiome(AttributedBiome.of(ref, BiomeAttributes.point(0.1f, -0.6f, 0.1f, -0.5f, 0f, -1f, 0.0f)))
                     .addBiome(AttributedBiome.of(ref2, BiomeAttributes.point(0.4f, -1f, 0.5f, -0.2f, 0f, -0.95f, 0.0f)))
                     .build();
-            final var chunkGen = ChunkGenerator.noise(BiomeProvider.multiNoise(cfg), ChunkGenerator.overworld().config());
+            final var chunkGen = ContentChunkGenerator.noise(BiomeProvider.multiNoise(cfg), ContentChunkGenerator.overworld().config());
             final Optional<ServerPlayer> optPlayer = commandContext.cause().first(ServerPlayer.class);
             wm.loadWorld(worldKey, ServerWorldProperties.LoadOptions.create(WorldArchetype.of(WorldArchetypeType.of(WorldTypes.OVERWORLD.get(), chunkGen))))
                 .thenAccept(w -> w.ifPresent(world -> optPlayer.ifPresent(player -> WorldTest.transportToWorld(player, world))));
@@ -253,8 +256,8 @@ public final class WorldGenTest {
                     if (attr.isPresent()) {
                         return AttributedBiome.of(biomeRef, attr.get());
                     }
-                    final BiomeAttributes randomAttr = BiomeAttributes.point((float) biome.temperature(),
-                            (float) biome.humidity(),
+                    final BiomeAttributes randomAttr = BiomeAttributes.point(biome.require(ContentKeys.BIOME_TEMPERATURE).floatValue(),
+                            biome.require(ContentKeys.HUMIDITY).floatValue(),
                             random.nextFloat() * 2 - 1,
                             random.nextFloat() * 2 - 1,
                             random.nextFloat() * 2 - 1,
@@ -270,14 +273,14 @@ public final class WorldGenTest {
 
         if (player.world().key().equals(worldKey)) {
             final ServerWorld world = wm.world(DefaultWorldKeys.DEFAULT).get();
-            player.setLocation(ServerLocation.of(world, world.properties().spawnPosition()));
+            player.setLocation(ServerLocation.of(world, ContentServerWorldProperties.of(world.properties()).spawnPosition()));
         }
         context.sendMessage(Identity.nil(), Component.text("Generating your world...").append(Component.newline())
                 .append(Component.text("with " + biomes.size() + " biomes")).append(Component.newline())
         );
         wm.deleteWorld(worldKey).thenCompose(b -> wm.loadWorld(worldKey, ServerWorldProperties.LoadOptions.create(
             WorldArchetype.of(
-                WorldArchetypeType.of(customworldtype.orElse(WorldTypes.OVERWORLD.get()), ChunkGenerator.noise(BiomeProvider.multiNoise(biomeCfg), noiseGenConfig)),
+                WorldArchetypeType.of(customworldtype.orElse(WorldTypes.OVERWORLD.get()), ContentChunkGenerator.noise(BiomeProvider.multiNoise(biomeCfg), noiseGenConfig)),
                 WorldGenerationConfig.builder().seed(random.nextLong()).build()),
             (properties) -> {
                 properties.offer(Keys.SERIALIZATION_BEHAVIOR, SerializationBehavior.NONE);

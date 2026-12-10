@@ -31,7 +31,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import org.spongepowered.api.event.cause.entity.damage.DamageTypes;
+import org.spongepowered.api.content.event.cause.entity.damage.DamageTypes;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.asm.mixin.Mixin;
@@ -51,8 +51,8 @@ public abstract class CampfireBlockMixin extends BlockMixin {
             return source;
         }
         final ServerLocation location = ServerLocation.of((ServerWorld) world, blockPos.getX(), blockPos.getY(), blockPos.getZ());
-        var blockSource = org.spongepowered.api.event.cause.entity.damage.source.DamageSource.builder()
-                .from((org.spongepowered.api.event.cause.entity.damage.source.DamageSource) source).block(location)
+        var blockSource = org.spongepowered.api.content.event.cause.entity.damage.source.DamageSource.builder()
+                .from((org.spongepowered.api.content.event.cause.entity.damage.source.DamageSource) source).block(location)
                 .type(DamageTypes.CAMPFIRE)
                 .block(location.createSnapshot()).build();
         return (DamageSource) blockSource;

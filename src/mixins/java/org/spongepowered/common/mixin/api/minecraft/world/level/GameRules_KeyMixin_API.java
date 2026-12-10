@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.level;
 
 import net.minecraft.world.level.gamerules.GameRuleType;
-import org.spongepowered.api.world.gamerule.GameRule;
+import org.spongepowered.api.content.world.gamerule.GameRule;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Implements;
 import org.spongepowered.asm.mixin.Interface;

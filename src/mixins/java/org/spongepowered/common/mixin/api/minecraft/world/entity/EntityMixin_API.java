@@ -82,10 +82,11 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.UnaryOperator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(net.minecraft.world.entity.Entity.class)
 @Implements(@Interface(iface = org.spongepowered.api.entity.Entity.class, prefix = "entity$", remap = Remap.NONE))
-public abstract class EntityMixin_API implements org.spongepowered.api.entity.Entity {
+public abstract class EntityMixin_API implements org.spongepowered.api.entity.Entity, org.spongepowered.api.content.entity.ContentEntity {
 
     // @formatter:off
     @Shadow private Vec3 position;
@@ -244,7 +245,7 @@ public abstract class EntityMixin_API implements org.spongepowered.api.entity.En
 
 
     @Override
-    public boolean damage(final double damage, final org.spongepowered.api.event.cause.entity.damage.source.DamageSource damageSource) {
+    public boolean damage(final double damage, final org.spongepowered.api.content.event.cause.entity.damage.source.DamageSource damageSource) {
         if (!(damageSource instanceof DamageSource)) {
             SpongeCommon.logger().error("An illegal DamageSource was provided in the cause! The damage source must extend AbstractDamageSource!");
             return false;
@@ -381,7 +382,7 @@ public abstract class EntityMixin_API implements org.spongepowered.api.entity.En
         values.add(this.requireValue(Keys.ON_GROUND).asImmutable());
         values.add(this.requireValue(Keys.PASSENGERS).asImmutable());
         values.add(this.requireValue(Keys.REMAINING_AIR).asImmutable());
-        values.add(this.requireValue(Keys.SCALE).asImmutable());
+        values.add(this.requireValue(ContentKeys.SCALE).asImmutable());
         values.add(this.requireValue(Keys.SCOREBOARD_TAGS).asImmutable());
         values.add(this.requireValue(Keys.TRANSIENT).asImmutable());
         values.add(this.requireValue(Keys.VANISH_STATE).asImmutable());

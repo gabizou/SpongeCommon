@@ -59,7 +59,7 @@ import org.spongepowered.api.scheduler.ScheduledUpdateList;
 import org.spongepowered.api.util.Ticks;
 import org.spongepowered.api.world.BlockChangeFlag;
 import org.spongepowered.api.world.SerializationBehavior;
-import org.spongepowered.api.world.border.WorldBorder;
+import org.spongepowered.api.content.world.border.WorldBorder;
 import org.spongepowered.api.world.chunk.OfflineChunk;
 import org.spongepowered.api.world.chunk.WorldChunk;
 import org.spongepowered.api.world.generation.ChunkGenerator;
@@ -67,7 +67,7 @@ import org.spongepowered.api.world.server.ChunkManager;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.api.world.server.storage.ServerWorldProperties;
 import org.spongepowered.api.world.storage.ChunkLayout;
-import org.spongepowered.api.world.weather.WeatherType;
+import org.spongepowered.api.content.world.weather.WeatherType;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -104,11 +104,12 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
+import org.spongepowered.api.content.world.server.storage.ContentServerWorldProperties;
 
 @SuppressWarnings({"unchecked", "rawtypes"})
 @Mixin(ServerLevel.class)
 public abstract class ServerLevelMixin_API extends LevelMixin_API<org.spongepowered.api.world.server.ServerWorld, ServerLocation> implements
-    org.spongepowered.api.world.server.ServerWorld, SpongeServerLocationBaseDataHolder {
+    org.spongepowered.api.world.server.ServerWorld, SpongeServerLocationBaseDataHolder, org.spongepowered.api.content.world.server.ContentServerWorld, org.spongepowered.api.content.world.volume.game.ContentRegion<org.spongepowered.api.world.server.ServerWorld> {
 
     // @formatter:off
     @Shadow @Final private LevelTicks<Block> blockTicks;
@@ -234,7 +235,7 @@ public abstract class ServerLevelMixin_API extends LevelMixin_API<org.spongepowe
     }
 
     @Override
-    public void triggerExplosion(final org.spongepowered.api.world.explosion.Explosion explosion) {
+    public void triggerExplosion(final org.spongepowered.api.content.world.explosion.Explosion explosion) {
         ((ServerLevelBridge) this).bridge$triggerExplosion(Objects.requireNonNull(explosion, "explosion"));
     }
 
@@ -252,13 +253,13 @@ public abstract class ServerLevelMixin_API extends LevelMixin_API<org.spongepowe
     }
 
     @Override
-    public Collection<org.spongepowered.api.raid.Raid> raids() {
-        return (Collection<org.spongepowered.api.raid.Raid>) (Collection) ((RaidsAccessor) this.shadow$getRaids()).accessor$raidMap().values();
+    public Collection<org.spongepowered.api.content.raid.Raid> raids() {
+        return (Collection<org.spongepowered.api.content.raid.Raid>) (Collection) ((RaidsAccessor) this.shadow$getRaids()).accessor$raidMap().values();
     }
 
     @Override
-    public Optional<org.spongepowered.api.raid.Raid> raidAt(final Vector3i blockPosition) {
-        return Optional.ofNullable((org.spongepowered.api.raid.Raid) this.shadow$getRaidAt(VecHelper.toBlockPos(Objects.requireNonNull(blockPosition, "blockPosition"))));
+    public Optional<org.spongepowered.api.content.raid.Raid> raidAt(final Vector3i blockPosition) {
+        return Optional.ofNullable((org.spongepowered.api.content.raid.Raid) this.shadow$getRaidAt(VecHelper.toBlockPos(Objects.requireNonNull(blockPosition, "blockPosition"))));
     }
 
     @Override
@@ -317,12 +318,12 @@ public abstract class ServerLevelMixin_API extends LevelMixin_API<org.spongepowe
 
     @Override
     public void setWeather(final WeatherType type) {
-        this.properties().setWeather(Objects.requireNonNull(type, "type"));
+        ContentServerWorldProperties.of(this.properties()).setWeather(Objects.requireNonNull(type, "type"));
     }
 
     @Override
     public void setWeather(final WeatherType type, final Ticks ticks) {
-        this.properties().setWeather(Objects.requireNonNull(type, "type"), Objects.requireNonNull(ticks, "ticks"));
+        ContentServerWorldProperties.of(this.properties()).setWeather(Objects.requireNonNull(type, "type"), Objects.requireNonNull(ticks, "ticks"));
     }
 
     @Override

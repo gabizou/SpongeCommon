@@ -31,7 +31,7 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.event.CauseStackManager;
 import org.spongepowered.api.event.EventContextKeys;
 import org.spongepowered.api.event.SpongeEventFactory;
-import org.spongepowered.api.event.cause.entity.MovementTypes;
+import org.spongepowered.api.content.event.cause.entity.MovementTypes;
 import org.spongepowered.api.event.entity.MoveEntityEvent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -45,6 +45,7 @@ import org.spongepowered.common.event.tracking.PhaseTracker;
 import org.spongepowered.math.vector.Vector3d;
 
 import java.util.function.Predicate;
+import org.spongepowered.api.content.event.ContentEventContextKeys;
 
 @Mixin(value = LivingEntity.class)
 public abstract class LivingEntityMixin_Vanilla extends EntityMixin_Vanilla {
@@ -82,8 +83,8 @@ public abstract class LivingEntityMixin_Vanilla extends EntityMixin_Vanilla {
             frame.pushCause(this);
 
             // ENTITY_TELEPORT is our fallback context
-            if (!frame.currentContext().containsKey(EventContextKeys.MOVEMENT_TYPE)) {
-                frame.addContext(EventContextKeys.MOVEMENT_TYPE, MovementTypes.ENTITY_TELEPORT);
+            if (!frame.currentContext().containsKey(ContentEventContextKeys.MOVEMENT_TYPE)) {
+                frame.addContext(ContentEventContextKeys.MOVEMENT_TYPE, MovementTypes.ENTITY_TELEPORT);
             }
 
             final MoveEntityEvent event = SpongeEventFactory.createMoveEntityEvent(frame.currentCause(),

@@ -31,10 +31,10 @@ import net.minecraft.world.level.block.Blocks;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.entity.EntityTypes;
+import org.spongepowered.api.content.entity.EntityTypes;
 import org.spongepowered.api.event.EventListener;
-import org.spongepowered.api.event.entity.explosive.DetonateExplosiveEvent;
-import org.spongepowered.api.world.explosion.ExplosionBlockInteractions;
+import org.spongepowered.api.content.event.entity.explosive.DetonateExplosiveEvent;
+import org.spongepowered.api.content.world.explosion.ExplosionBlockInteractions;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.common.test.gametest.GameTestAssertions;
 import org.spongepowered.common.test.gametest.SpongeGameTests;
@@ -62,7 +62,7 @@ final class CreeperExplosions {
         // Spawned through the API rather than GameTestHelper#spawn, as vanilla's entity type constants moved in 26.2
         final ServerWorld world = (ServerWorld) helper.getLevel();
         final BlockPos position = helper.absolutePos(CreeperExplosions.CREEPER);
-        final org.spongepowered.api.entity.living.monster.Creeper creeper = world.createEntity(EntityTypes.CREEPER,
+        final org.spongepowered.api.content.entity.living.monster.Creeper creeper = world.createEntity(EntityTypes.CREEPER,
             Vector3d.from(position.getX() + 0.5, position.getY(), position.getZ() + 0.5));
         // As GameTestHelper#spawn does: a creeper far from every player would despawn before it explodes
         creeper.offer(Keys.IS_PERSISTENT, true);

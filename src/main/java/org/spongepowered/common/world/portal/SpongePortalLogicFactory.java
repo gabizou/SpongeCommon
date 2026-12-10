@@ -27,8 +27,8 @@ package org.spongepowered.common.world.portal;
 import net.minecraft.world.level.block.Blocks;
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.util.AABB;
-import org.spongepowered.api.world.portal.Portal;
-import org.spongepowered.api.world.portal.PortalLogic;
+import org.spongepowered.api.content.world.portal.Portal;
+import org.spongepowered.api.content.world.portal.PortalLogic;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.math.vector.Vector3d;
 

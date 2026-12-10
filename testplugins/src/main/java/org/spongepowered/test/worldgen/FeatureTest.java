@@ -42,14 +42,15 @@ import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.api.util.Direction;
 import org.spongepowered.api.util.blockray.RayTrace;
 import org.spongepowered.api.world.LocatableBlock;
-import org.spongepowered.api.world.generation.feature.Feature;
-import org.spongepowered.api.world.generation.feature.Features;
-import org.spongepowered.api.world.generation.feature.PlacedFeature;
-import org.spongepowered.api.world.generation.feature.PlacedFeatures;
+import org.spongepowered.api.content.world.generation.feature.Feature;
+import org.spongepowered.api.content.world.generation.feature.Features;
+import org.spongepowered.api.content.world.generation.feature.PlacedFeature;
+import org.spongepowered.api.content.world.generation.feature.PlacedFeatures;
 import org.spongepowered.api.world.server.ServerLocation;
 
 import java.util.Optional;
 import java.util.function.BiFunction;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 
 public class FeatureTest {
 
@@ -60,7 +61,7 @@ public class FeatureTest {
             public static final RegistryRegistrationSet<Feature> FEATURES = CustomFeatures.BUILDER.build();
         }
 
-        private static final RegistryRegistrationSet.Builder<Feature> BUILDER = RegistryRegistrationSet.builder(RegistryTypes.FEATURE, Sponge::server);
+        private static final RegistryRegistrationSet.Builder<Feature> BUILDER = RegistryRegistrationSet.builder(ContentRegistryTypes.FEATURE, Sponge::server);
 
         public static final DefaultedRegistryReference<Feature> FEATURE = CustomFeatures.BUILDER.register(
             ResourceKey.of("featuretest", "test"),
@@ -74,7 +75,7 @@ public class FeatureTest {
             public static final RegistryRegistrationSet<PlacedFeature> PLACED_FEATURES = CustomPlacedFeatures.BUILDER.build();
         }
 
-        private static final RegistryRegistrationSet.Builder<PlacedFeature> BUILDER = RegistryRegistrationSet.builder(RegistryTypes.PLACED_FEATURE, Sponge::server);
+        private static final RegistryRegistrationSet.Builder<PlacedFeature> BUILDER = RegistryRegistrationSet.builder(ContentRegistryTypes.PLACED_FEATURE, Sponge::server);
 
         public static final DefaultedRegistryReference<PlacedFeature> PLACED_FEATURE = CustomPlacedFeatures.BUILDER.register(
             ResourceKey.of("featuretest", "test"),
@@ -132,8 +133,8 @@ public class FeatureTest {
     }
 
     Command.Parameterized featureCmd() {
-        final Parameter.Value<Feature> feature = Parameter.registryElement(TypeToken.get(Feature.class), RegistryTypes.FEATURE, "minecraft").key("feature").optional().build();
-        final Parameter.Value<PlacedFeature> placedFeature = Parameter.registryElement(TypeToken.get(PlacedFeature.class), RegistryTypes.PLACED_FEATURE, "minecraft").key("feature").optional().build();
+        final Parameter.Value<Feature> feature = Parameter.registryElement(TypeToken.get(Feature.class), ContentRegistryTypes.FEATURE, "minecraft").key("feature").optional().build();
+        final Parameter.Value<PlacedFeature> placedFeature = Parameter.registryElement(TypeToken.get(PlacedFeature.class), ContentRegistryTypes.PLACED_FEATURE, "minecraft").key("feature").optional().build();
         final Parameter.Value<String> filter = Parameter.string().key("filter").optional().build();
         return Command.builder()
                 .addChild(Command.builder().addParameter(filter).executor(ctx -> this.listFeatures(ctx, filter)).build(), "list")

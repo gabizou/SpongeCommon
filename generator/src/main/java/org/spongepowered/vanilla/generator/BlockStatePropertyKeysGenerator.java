@@ -221,15 +221,15 @@ public class BlockStatePropertyKeysGenerator implements Generator {
     }
 
     private static ClassName inDataTypePkg(final String name) {
-        return ClassName.get("org.spongepowered.api.data.type", name);
+        return Context.apiClass("data.type", name);
     }
 
     private static ClassName inDataPkg(final String name) {
-        return ClassName.get("org.spongepowered.api.data", name);
+        return Context.apiClass("data", name);
     }
 
     private static ClassName inDataValuePkg(final String name) {
-        return ClassName.get("org.spongepowered.api.data.value", name);
+        return Context.apiClass("data.value", name);
     }
 
     // Utility to get Vanilla Data:

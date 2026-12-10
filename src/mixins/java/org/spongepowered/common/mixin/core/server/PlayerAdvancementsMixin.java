@@ -38,12 +38,12 @@ import net.minecraft.server.players.PlayerList;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.advancement.AdvancementTree;
-import org.spongepowered.api.advancement.criteria.AdvancementCriterion;
+import org.spongepowered.api.content.advancement.AdvancementTree;
+import org.spongepowered.api.content.advancement.criteria.AdvancementCriterion;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.event.Cause;
 import org.spongepowered.api.event.SpongeEventFactory;
-import org.spongepowered.api.event.advancement.AdvancementEvent;
+import org.spongepowered.api.content.event.advancement.AdvancementEvent;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -66,6 +66,7 @@ import java.time.Instant;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import org.spongepowered.api.content.event.ContentEventFactory;
 
 @Mixin(PlayerAdvancements.class)
 public abstract class PlayerAdvancementsMixin implements PlayerAdvancementsBridge {
@@ -98,7 +99,7 @@ public abstract class PlayerAdvancementsMixin implements PlayerAdvancementsBridg
             return progress.isDone();
         }
 
-        final AdvancementCriterion criterion = ((org.spongepowered.api.advancement.criteria.CriterionProgress) progress).criterion();
+        final AdvancementCriterion criterion = ((org.spongepowered.api.content.advancement.criteria.CriterionProgress) progress).criterion();
         final CriterionBridge mixinCriterion = (CriterionBridge) criterion;
         // Only remove the trigger once the goal is reached
         if (mixinCriterion.bridge$getScoreCriterion() != null) {
@@ -121,11 +122,11 @@ public abstract class PlayerAdvancementsMixin implements PlayerAdvancementsBridg
             return advancementProgress.getCriterion(criterion);
         }
 
-        final org.spongepowered.api.advancement.Advancement advancement = ((org.spongepowered.api.advancement.AdvancementProgress) advancementProgress).advancement();
+        final org.spongepowered.api.content.advancement.Advancement advancement = ((org.spongepowered.api.content.advancement.AdvancementProgress) advancementProgress).advancement();
         final AdvancementCriterion advancementCriterion = (AdvancementCriterion) (Object) ((Advancement) (Object) advancement).criteria().get(criterion);
         final CriterionBridge criterionBridge = (CriterionBridge) advancementCriterion;
         // Only remove the trigger once the goal is reached
-        if (criterionBridge.bridge$getScoreCriterion() != null && !((org.spongepowered.api.advancement.AdvancementProgress) advancementProgress)
+        if (criterionBridge.bridge$getScoreCriterion() != null && !((org.spongepowered.api.content.advancement.AdvancementProgress) advancementProgress)
                 .get(criterionBridge.bridge$getScoreCriterion()).get().achieved()) {
             return null;
         }
@@ -136,7 +137,7 @@ public abstract class PlayerAdvancementsMixin implements PlayerAdvancementsBridg
     public Set<AdvancementTree> bridge$getAdvancementTrees() {
         final ImmutableSet.Builder<AdvancementTree> builder = ImmutableSet.builder();
         for (final Map.Entry<AdvancementHolder, AdvancementProgress> entry : this.progress.entrySet()) {
-            final org.spongepowered.api.advancement.Advancement advancement = (org.spongepowered.api.advancement.Advancement) (Object) entry.getKey().value();
+            final org.spongepowered.api.content.advancement.Advancement advancement = (org.spongepowered.api.content.advancement.Advancement) (Object) entry.getKey().value();
             if (!advancement.parent().isPresent()) {
                 final AdvancementNode node = this.tree.get(entry.getKey());
                 if (node != null) {
@@ -195,13 +196,13 @@ public abstract class PlayerAdvancementsMixin implements PlayerAdvancementsBridg
             channel = Audience.empty();
         }
 
-        final AdvancementEvent.Grant event = SpongeEventFactory.createAdvancementEventGrant(
+        final AdvancementEvent.Grant event = ContentEventFactory.createAdvancementEventGrant(
                 PhaseTracker.getInstance().currentCause(),
                 channel,
                 Optional.of(channel),
                 this.impl$message == null ? Component.empty() : this.impl$message,
                 this.impl$message == null ? Component.empty() : this.impl$message,
-                (org.spongepowered.api.advancement.Advancement) (Object) advancement.value(),
+                (org.spongepowered.api.content.advancement.Advancement) (Object) advancement.value(),
                 (ResourceKey) (Object) advancement.id(),
                 (ServerPlayer) this.player, instant, false
 
@@ -221,7 +222,7 @@ public abstract class PlayerAdvancementsMixin implements PlayerAdvancementsBridg
     private void impl$callRevokeEventIfSuccessful(final AdvancementHolder advancement, final String string, final CallbackInfoReturnable<Boolean> ci, boolean var0) {
         if (var0) {
             final Cause currentCause = PhaseTracker.getInstance().currentCause();
-            SpongeCommon.post(SpongeEventFactory.createAdvancementEventRevoke(currentCause, (org.spongepowered.api.advancement.Advancement) (Object) advancement.value(), (ResourceKey) (Object) advancement.id(), (ServerPlayer) this.player));
+            SpongeCommon.post(ContentEventFactory.createAdvancementEventRevoke(currentCause, (org.spongepowered.api.content.advancement.Advancement) (Object) advancement.value(), (ResourceKey) (Object) advancement.id(), (ServerPlayer) this.player));
         }
     }
 

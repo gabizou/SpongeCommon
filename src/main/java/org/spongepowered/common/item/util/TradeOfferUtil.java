@@ -25,7 +25,7 @@
 package org.spongepowered.common.item.util;
 
 import net.minecraft.world.item.trading.MerchantOffer;
-import org.spongepowered.api.item.merchant.TradeOffer;
+import org.spongepowered.api.content.item.merchant.TradeOffer;
 
 public class TradeOfferUtil {
 

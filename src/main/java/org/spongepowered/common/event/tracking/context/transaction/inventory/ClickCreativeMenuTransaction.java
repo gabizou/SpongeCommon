@@ -36,7 +36,7 @@ import org.spongepowered.api.event.EventContext;
 import org.spongepowered.api.event.EventContextKeys;
 import org.spongepowered.api.event.SpongeEventFactory;
 import org.spongepowered.api.event.cause.entity.SpawnTypes;
-import org.spongepowered.api.event.item.inventory.container.ClickContainerEvent;
+import org.spongepowered.api.content.event.item.inventory.container.ClickContainerEvent;
 import org.spongepowered.api.item.inventory.Container;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
 import org.spongepowered.api.item.inventory.Slot;
@@ -48,6 +48,7 @@ import org.spongepowered.common.item.util.ItemStackUtil;
 
 import java.util.List;
 import java.util.Optional;
+import org.spongepowered.api.content.event.ContentEventFactory;
 
 public class ClickCreativeMenuTransaction extends ContainerBasedTransaction {
 
@@ -81,7 +82,7 @@ public class ClickCreativeMenuTransaction extends ContainerBasedTransaction {
         // Creative doesn't inform server of cursor status so there is no way of knowing what the final stack is
         final Transaction<ItemStackSnapshot> cursorTransaction = new Transaction<>(this.originalCursor, ItemStackSnapshot.empty());
         if (entities.isEmpty()) {
-            return Optional.of(SpongeEventFactory.createClickContainerEventCreativeSet(cause, (Container) this.menu,
+            return Optional.of(ContentEventFactory.createClickContainerEventCreativeSet(cause, (Container) this.menu,
                         cursorTransaction, Optional.ofNullable(this.slot), slotTransactions));
         }
 
@@ -91,7 +92,7 @@ public class ClickCreativeMenuTransaction extends ContainerBasedTransaction {
                         SpawnTypes.DROPPED_ITEM.get()
                 ).build());
 
-        return Optional.of(SpongeEventFactory.createClickContainerEventCreativeDrop(causeWithSpawnType, (Container) this.menu,
+        return Optional.of(ContentEventFactory.createClickContainerEventCreativeDrop(causeWithSpawnType, (Container) this.menu,
                 cursorTransaction, this.creativeStack, entities, Optional.ofNullable(this.slot), slotTransactions));
     }
 

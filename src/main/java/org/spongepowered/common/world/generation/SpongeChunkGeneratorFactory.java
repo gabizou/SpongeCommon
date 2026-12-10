@@ -34,17 +34,18 @@ import net.minecraft.world.level.levelgen.FlatLevelSource;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.flat.FlatLevelGeneratorSettings;
-import org.spongepowered.api.world.biome.provider.BiomeProvider;
+import org.spongepowered.api.content.world.biome.provider.BiomeProvider;
 import org.spongepowered.api.world.generation.ChunkGenerator;
-import org.spongepowered.api.world.generation.ConfigurableChunkGenerator;
-import org.spongepowered.api.world.generation.config.flat.FlatGeneratorConfig;
-import org.spongepowered.api.world.generation.config.noise.NoiseGeneratorConfig;
+import org.spongepowered.api.content.world.generation.ConfigurableChunkGenerator;
+import org.spongepowered.api.content.world.generation.config.flat.FlatGeneratorConfig;
+import org.spongepowered.api.content.world.generation.config.noise.NoiseGeneratorConfig;
 import org.spongepowered.common.SpongeCommon;
 
 import java.util.Objects;
+import org.spongepowered.api.content.world.generation.ContentChunkGenerator;
 
 @SuppressWarnings("unchecked")
-public final class SpongeChunkGeneratorFactory implements ChunkGenerator.Factory {
+public final class SpongeChunkGeneratorFactory implements ContentChunkGenerator.Factory {
 
     @Override
     public ConfigurableChunkGenerator<FlatGeneratorConfig> flat(final FlatGeneratorConfig config) {

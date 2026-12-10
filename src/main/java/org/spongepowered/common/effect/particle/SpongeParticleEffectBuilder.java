@@ -31,9 +31,9 @@ import org.spongepowered.api.data.persistence.AbstractDataBuilder;
 import org.spongepowered.api.data.persistence.DataQuery;
 import org.spongepowered.api.data.persistence.DataView;
 import org.spongepowered.api.data.persistence.InvalidDataException;
-import org.spongepowered.api.effect.particle.ParticleEffect;
-import org.spongepowered.api.effect.particle.ParticleOption;
-import org.spongepowered.api.effect.particle.ParticleType;
+import org.spongepowered.api.content.effect.particle.ParticleEffect;
+import org.spongepowered.api.content.effect.particle.ParticleOption;
+import org.spongepowered.api.content.effect.particle.ParticleType;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.common.data.DataDeserializer;
 import org.spongepowered.common.util.Constants;
@@ -45,6 +45,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.BiFunction;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 
 @SuppressWarnings("unchecked")
 public final class SpongeParticleEffectBuilder extends AbstractDataBuilder<ParticleEffect> implements ParticleEffect.Builder {
@@ -63,10 +64,10 @@ public final class SpongeParticleEffectBuilder extends AbstractDataBuilder<Parti
             return Optional.empty();
         }
         ParticleType particleType =
-                container.getRegistryValue(Constants.Particles.PARTICLE_TYPE, RegistryTypes.PARTICLE_TYPE, Sponge.game()).get();
+                container.getRegistryValue(Constants.Particles.PARTICLE_TYPE, ContentRegistryTypes.PARTICLE_TYPE, Sponge.game()).get();
         Map<ParticleOption<?>, Object> options = new HashMap<>();
         container.getViewList(Constants.Particles.PARTICLE_OPTIONS).get().forEach(view -> {
-            ParticleOption<?> option = view.getRegistryValue(Constants.Particles.PARTICLE_OPTION_KEY, RegistryTypes.PARTICLE_OPTION, Sponge.game()).get();
+            ParticleOption<?> option = view.getRegistryValue(Constants.Particles.PARTICLE_OPTION_KEY, ContentRegistryTypes.PARTICLE_OPTION, Sponge.game()).get();
             final BiFunction<DataView, DataQuery, Optional<Object>> deserializer = DataDeserializer.deserializer(option.valueType());
             final Object value = deserializer.apply(view, Constants.Particles.PARTICLE_OPTION_VALUE).get();
             options.put(option, value);

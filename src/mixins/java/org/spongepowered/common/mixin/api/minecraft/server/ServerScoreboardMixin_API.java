@@ -28,11 +28,11 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import net.minecraft.server.ServerScoreboard;
 import org.checkerframework.checker.nullness.qual.Nullable;
-import org.spongepowered.api.scoreboard.Scoreboard;
-import org.spongepowered.api.scoreboard.Team;
-import org.spongepowered.api.scoreboard.criteria.Criterion;
-import org.spongepowered.api.scoreboard.displayslot.DisplaySlot;
-import org.spongepowered.api.scoreboard.objective.Objective;
+import org.spongepowered.api.content.scoreboard.Scoreboard;
+import org.spongepowered.api.content.scoreboard.Team;
+import org.spongepowered.api.content.scoreboard.criteria.Criterion;
+import org.spongepowered.api.content.scoreboard.displayslot.DisplaySlot;
+import org.spongepowered.api.content.scoreboard.objective.Objective;
 import org.spongepowered.asm.mixin.Intrinsic;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -109,8 +109,8 @@ public abstract class ServerScoreboardMixin_API implements Scoreboard {
     }
 
     @Override
-    public Set<org.spongepowered.api.scoreboard.Score> scores() {
-        final Set<org.spongepowered.api.scoreboard.Score> scores = new HashSet<>();
+    public Set<org.spongepowered.api.content.scoreboard.Score> scores() {
+        final Set<org.spongepowered.api.content.scoreboard.Score> scores = new HashSet<>();
         for (final net.minecraft.world.scores.Objective objective: ((ScoreboardAccessor) this).accessor$objectivesByName().values()) {
             scores.addAll(((ObjectiveBridge) objective).bridge$getSpongeObjective().scores().values());
         }
@@ -118,10 +118,10 @@ public abstract class ServerScoreboardMixin_API implements Scoreboard {
     }
 
     @Override
-    public Set<org.spongepowered.api.scoreboard.Score> scores(final String name) {
+    public Set<org.spongepowered.api.content.scoreboard.Score> scores(final String name) {
         Objects.requireNonNull(name);
 
-        final Set<org.spongepowered.api.scoreboard.Score> scores = new HashSet<>();
+        final Set<org.spongepowered.api.content.scoreboard.Score> scores = new HashSet<>();
         for (final net.minecraft.world.scores.Objective objective: ((ScoreboardAccessor) this).accessor$objectivesByName().values()) {
             ((ObjectiveBridge) objective).bridge$getSpongeObjective().findScore(name).ifPresent(scores::add);
         }

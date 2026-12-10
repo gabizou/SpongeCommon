@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.level.levelgen.structure.pools;
 
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
-import org.spongepowered.api.world.generation.structure.jigsaw.JigsawPoolElement;
+import org.spongepowered.api.content.world.generation.structure.jigsaw.JigsawPoolElement;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(StructureTemplatePool.Projection.class)

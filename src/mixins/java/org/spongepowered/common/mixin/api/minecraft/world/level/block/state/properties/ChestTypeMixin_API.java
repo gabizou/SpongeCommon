@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.level.block.state.properties;
 
 import net.minecraft.world.level.block.state.properties.ChestType;
-import org.spongepowered.api.data.type.ChestAttachmentType;
+import org.spongepowered.api.content.data.type.ChestAttachmentType;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(ChestType.class)

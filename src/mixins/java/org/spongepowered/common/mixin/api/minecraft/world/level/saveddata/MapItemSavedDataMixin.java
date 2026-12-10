@@ -33,7 +33,7 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.map.MapInfo;
+import org.spongepowered.api.content.map.MapInfo;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
@@ -51,6 +51,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
+import org.spongepowered.api.content.data.ContentKeys;
+import org.spongepowered.api.content.ContentServer;
 
 @Mixin(MapItemSavedData.class)
 public abstract class MapItemSavedDataMixin extends SavedData implements MapItemSavedDataBridge, DataCompoundHolder {
@@ -88,9 +90,9 @@ public abstract class MapItemSavedDataMixin extends SavedData implements MapItem
 
     @SuppressWarnings("SuspiciousMethodCalls")
     @Override
-    public void bridge$setDecorations(final Set<org.spongepowered.api.map.decoration.MapDecoration> newDecorations) {
+    public void bridge$setDecorations(final Set<org.spongepowered.api.content.map.decoration.MapDecoration> newDecorations) {
         this.decorations.clear();
-        for (final org.spongepowered.api.map.decoration.MapDecoration decoration : newDecorations) {
+        for (final org.spongepowered.api.content.map.decoration.MapDecoration decoration : newDecorations) {
             this.impl$addDecorationToDecorationsMapIfNotExists((MapDecoration) (Object) decoration);
         }
         for (final MapDecoration existingDecoration : this.decorations.values()) {
@@ -101,17 +103,17 @@ public abstract class MapItemSavedDataMixin extends SavedData implements MapItem
             }
         }
         if (newDecorations.isEmpty()) {
-            ((SpongeDataHolderBridge) this).bridge$remove(Keys.MAP_DECORATIONS);
+            ((SpongeDataHolderBridge) this).bridge$remove(ContentKeys.MAP_DECORATIONS);
         } else {
-            ((SpongeDataHolderBridge) this).bridge$offer(Keys.MAP_DECORATIONS, newDecorations);
+            ((SpongeDataHolderBridge) this).bridge$offer(ContentKeys.MAP_DECORATIONS, newDecorations);
         }
 
     }
 
     @Override
-    public Set<org.spongepowered.api.map.decoration.MapDecoration> bridge$getDecorations() {
+    public Set<org.spongepowered.api.content.map.decoration.MapDecoration> bridge$getDecorations() {
         return this.decorations.values().stream()
-                .map(mapDecoration -> (org.spongepowered.api.map.decoration.MapDecoration) (Object) mapDecoration)
+                .map(mapDecoration -> (org.spongepowered.api.content.map.decoration.MapDecoration) (Object) mapDecoration)
                 .collect(Collectors.toSet());
     }
 
@@ -135,7 +137,7 @@ public abstract class MapItemSavedDataMixin extends SavedData implements MapItem
     public void bridge$initMapId(final int id) {
         // TODO: Move this to Level#setMapData or MapItem#createAndStoreSavedData?
         this.impl$mapId = id;
-        final SpongeMapStorage mapStorage = (SpongeMapStorage) Sponge.server().mapStorage();
+        final SpongeMapStorage mapStorage = (SpongeMapStorage) ContentServer.of(Sponge.server()).mapStorage();
         mapStorage.addMapInfo((MapInfo) this);
         this.impl$uuid = mapStorage.requestUUID(this.impl$mapId);
     }

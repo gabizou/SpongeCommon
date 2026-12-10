@@ -27,11 +27,12 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.npc.villager;
 import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.trader.VillagerLike;
+import org.spongepowered.api.content.entity.living.trader.VillagerLike;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.AgeableMobMixin_API;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(AbstractVillager.class)
 public abstract class AbstractVillagerMixin_API extends AgeableMobMixin_API implements VillagerLike {
@@ -40,7 +41,7 @@ public abstract class AbstractVillagerMixin_API extends AgeableMobMixin_API impl
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        this.getValue(Keys.CUSTOMER).map(Value::asImmutable).ifPresent(values::add);
+        this.getValue(ContentKeys.CUSTOMER).map(Value::asImmutable).ifPresent(values::add);
 
         return values;
     }

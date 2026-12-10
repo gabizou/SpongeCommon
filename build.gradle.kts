@@ -133,6 +133,9 @@ dependencies {
     service(libs.mixinextras.common)
 
     api("org.spongepowered:spongeapi:${apiVersion}")
+    api("org.spongepowered:spongeapi-content-shared:${apiVersion}")
+    api("org.spongepowered:spongeapi-content:${minecraftVersion}-${apiVersion}")
+    api("org.spongepowered:spongeapi-incubating:${minecraftVersion}-${apiVersion}")
     val game = gameLibrariesConfig.name
     game(libs.javaxInject)
     game(platform(apiLibs.adventure.bom))

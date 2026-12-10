@@ -28,9 +28,10 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.animal.frog.Frog;
 import net.minecraft.world.entity.animal.frog.FrogVariant;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.FrogType;
+import org.spongepowered.api.content.data.type.FrogType;
 import org.spongepowered.common.accessor.entity.animal.frog.FrogAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class FrogData {
 
@@ -41,7 +42,7 @@ public final class FrogData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(Frog.class)
-                    .create(Keys.FROG_TYPE)
+                    .create(ContentKeys.FROG_TYPE)
                         .get(h -> (FrogType) (Object) h.getVariant().value())
                         .set((h, v) -> {
                             final var holder = h.level().registryAccess().lookup(Registries.FROG_VARIANT)

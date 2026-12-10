@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.BoundedUtil;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class WeightedPressurePlateData {
 
@@ -39,8 +40,8 @@ public final class WeightedPressurePlateData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.POWER)
-                        .constructValue((h, v) -> BoundedUtil.constructImmutableValueInteger(v, Keys.POWER, WeightedPressurePlateBlock.POWER))
+                    .create(ContentKeys.POWER)
+                        .constructValue((h, v) -> BoundedUtil.constructImmutableValueInteger(v, ContentKeys.POWER, WeightedPressurePlateBlock.POWER))
                         .get(h -> h.getValue(WeightedPressurePlateBlock.POWER))
                         .set((h, v) -> BoundedUtil.setInteger(h, v, WeightedPressurePlateBlock.POWER))
                         .supports(h -> h.getBlock() instanceof WeightedPressurePlateBlock);

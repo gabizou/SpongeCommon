@@ -45,14 +45,14 @@ import org.spongepowered.api.event.lifecycle.RegisterCommandEvent;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.api.util.Axis;
 import org.spongepowered.api.world.WorldType;
-import org.spongepowered.api.world.WorldTypes;
+import org.spongepowered.api.content.world.WorldTypes;
 import org.spongepowered.api.world.generation.ChunkGenerator;
-import org.spongepowered.api.world.portal.PortalLogic;
+import org.spongepowered.api.content.world.portal.PortalLogic;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.api.world.server.WorldArchetype;
 import org.spongepowered.api.world.server.WorldArchetypeType;
-import org.spongepowered.api.world.server.WorldArchetypeTypes;
+import org.spongepowered.api.content.world.server.WorldArchetypeTypes;
 import org.spongepowered.api.world.server.storage.ServerWorldProperties;
 import org.spongepowered.math.vector.Vector3d;
 import org.spongepowered.plugin.PluginContainer;
@@ -61,6 +61,9 @@ import org.spongepowered.plugin.builtin.jvm.Plugin;
 import java.io.IOException;
 import java.util.NoSuchElementException;
 import java.util.Optional;
+import org.spongepowered.api.content.world.generation.ContentChunkGenerator;
+import org.spongepowered.api.content.entity.living.player.server.ContentServerPlayer;
+import org.spongepowered.api.content.world.server.storage.ContentServerWorldProperties;
 
 @Plugin("worldtest")
 public final class WorldTest {
@@ -137,7 +140,7 @@ public final class WorldTest {
     private CommandResult changeEnvironement(final CommandContext context, final Parameter.Value<ServerPlayer> optPlayerParameter, final Parameter.Value<WorldType> worldTypeParameter) {
         final ServerPlayer player = context.one(optPlayerParameter).orElse(this.getSourcePlayer(context));
         final WorldType worldType = context.requireOne(worldTypeParameter);
-        player.sendWorldType(worldType);
+        ContentServerPlayer.of(player).sendWorldType(worldType);
         return CommandResult.success();
     }
     private CommandResult changeworldType(final CommandContext context, final Parameter.Value<WorldType> worldTypeParameter) {
@@ -150,7 +153,7 @@ public final class WorldTest {
     private CommandResult changelocation(final CommandContext context, final Parameter.Value<ServerPlayer> optPlayerParameter, final Parameter.Value<ServerWorld> optWorldParameter, final Parameter.Value<Vector3d> optPositionParameter) {
         final ServerPlayer player = context.one(optPlayerParameter).orElse(this.getSourcePlayer(context));
         final ServerWorld world = context.one(optWorldParameter).orElse(player.world());
-        final Vector3d position = context.one(optPositionParameter).orElse(world.properties().spawnPosition().toDouble());
+        final Vector3d position = context.one(optPositionParameter).orElse(ContentServerWorldProperties.of(world.properties()).spawnPosition().toDouble());
         return player.setLocation(ServerLocation.of(world, position)) ? CommandResult.success() : CommandResult.error(Component.text("Could not teleport!"));
     }
 
@@ -175,7 +178,7 @@ public final class WorldTest {
     private CommandResult createWorld(final CommandContext context,final Parameter.Value<ResourceKey> worldKeyParameter, final Parameter.Value<WorldType> worldTypeParameter) {
         final ResourceKey key = context.requireOne(worldKeyParameter);
         final WorldType worldType = context.requireOne(worldTypeParameter);
-        final WorldArchetypeType worldArchetypeType = WorldArchetypeType.of(worldType, ChunkGenerator.overworld());
+        final WorldArchetypeType worldArchetypeType = WorldArchetypeType.of(worldType, ContentChunkGenerator.overworld());
 
         this.game.server().worldManager().loadWorld(key, ServerWorldProperties.LoadOptions.create(WorldArchetype.of(worldArchetypeType))).whenComplete((r, t) -> {
             if (t != null) {
@@ -304,7 +307,7 @@ public final class WorldTest {
 
     public static void transportToWorld(final ServerPlayer player, final ServerWorld world) {
         player.sendMessage(Identity.nil(), Component.text("Teleporting..."));
-        final ServerLocation spawn = world.location(world.properties().spawnPosition());
+        final ServerLocation spawn = world.location(ContentServerWorldProperties.of(world.properties()).spawnPosition());
         final Optional<ServerLocation> safeLoc = Sponge.server().teleportHelper().findSafeLocation(spawn);
         player.setLocation(safeLoc.orElse(spawn));
         player.showTitle(Title.title(Component.text("Welcome to your world"), Component.text(player.name() + " spawn" + spawn.blockPosition())));

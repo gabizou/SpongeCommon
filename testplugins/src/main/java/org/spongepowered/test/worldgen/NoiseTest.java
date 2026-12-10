@@ -34,13 +34,14 @@ import org.spongepowered.api.command.parameter.CommandContext;
 import org.spongepowered.api.command.parameter.Parameter;
 import org.spongepowered.api.event.lifecycle.RegisterRegistryValueEvent;
 import org.spongepowered.api.registry.RegistryTypes;
-import org.spongepowered.api.world.generation.config.noise.DensityFunctions;
-import org.spongepowered.api.world.generation.config.noise.Noise;
-import org.spongepowered.api.world.generation.config.noise.NoiseGeneratorConfig;
-import org.spongepowered.api.world.generation.config.noise.NoiseGeneratorConfigs;
-import org.spongepowered.api.world.generation.config.noise.Noises;
+import org.spongepowered.api.content.world.generation.config.noise.DensityFunctions;
+import org.spongepowered.api.content.world.generation.config.noise.Noise;
+import org.spongepowered.api.content.world.generation.config.noise.NoiseGeneratorConfig;
+import org.spongepowered.api.content.world.generation.config.noise.NoiseGeneratorConfigs;
+import org.spongepowered.api.content.world.generation.config.noise.Noises;
 
 import java.util.Optional;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 
 public class NoiseTest {
 
@@ -65,13 +66,13 @@ public class NoiseTest {
     }
 
     public void register(final RegisterRegistryValueEvent event) {
-        event.registry(RegistryTypes.NOISE_GENERATOR_CONFIG, (h, s) ->
+        event.registry(ContentRegistryTypes.NOISE_GENERATOR_CONFIG, (h, s) ->
             s.register(ResourceKey.of("noisetest", "test"), NoiseGeneratorConfig.builder().from(NoiseGeneratorConfigs.CAVES.get(h)).build()));
 
-        event.registry(RegistryTypes.NOISE, (h, s) ->
+        event.registry(ContentRegistryTypes.NOISE, (h, s) ->
             s.register(ResourceKey.of("noisetest", "calcite_copy"), Noise.builder().from(Noises.CALCITE.get(h)).build()));
 
-//        event.registry(RegistryTypes.DENSITY_FUNCTION, (h, s) ->
+//        event.registry(ContentRegistryTypes.DENSITY_FUNCTION, (h, s) ->
 //            s.register(ResourceKey.of("noisetest", "overworld_base3d_copy"), DensityFunction.builder().build()));
     }
 

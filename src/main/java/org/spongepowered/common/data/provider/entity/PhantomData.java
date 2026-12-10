@@ -26,9 +26,10 @@ package org.spongepowered.common.data.provider.entity;
 
 import net.minecraft.world.entity.monster.Phantom;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.PhantomPhase;
+import org.spongepowered.api.content.data.type.PhantomPhase;
 import org.spongepowered.common.accessor.world.entity.monster.PhantomAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class PhantomData {
 
@@ -39,13 +40,13 @@ public final class PhantomData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(Phantom.class)
-                    .create(Keys.SCALE)
+                    .create(ContentKeys.SCALE)
                         .get(h -> (double) (h.getBbWidth() + (0.2F * (float) h.getPhantomSize())) / h.getBbWidth())
-                    .create(Keys.SIZE)
+                    .create(ContentKeys.SIZE)
                         .get(Phantom::getPhantomSize)
                         .set(Phantom::setPhantomSize)
                 .asMutable(PhantomAccessor.class)
-                    .create(Keys.PHANTOM_PHASE)
+                    .create(ContentKeys.PHANTOM_PHASE)
                         .get(h -> (PhantomPhase) (Object) h.accessor$attackPhase())
                         .set((h, v) -> h.accessor$attackPhase((Phantom.AttackPhase) (Object) v));
     }

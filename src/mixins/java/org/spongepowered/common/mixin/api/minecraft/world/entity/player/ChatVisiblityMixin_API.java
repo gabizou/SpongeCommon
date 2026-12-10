@@ -32,7 +32,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.common.adventure.SpongeAdventure;
 
 @Mixin(ChatVisiblity.class)
-public abstract class ChatVisiblityMixin_API implements org.spongepowered.api.entity.living.player.chat.ChatVisibility {
+public abstract class ChatVisiblityMixin_API implements org.spongepowered.api.content.entity.living.player.chat.ChatVisibility {
 
     // @formatter:off
     @Shadow @Final private net.minecraft.network.chat.Component caption;

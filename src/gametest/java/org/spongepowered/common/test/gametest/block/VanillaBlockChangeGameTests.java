@@ -69,6 +69,7 @@ import org.spongepowered.common.test.gametest.GameTestGroup;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.spongepowered.api.content.data.ContentKeys;
 
 /**
  * Tests that a block change on a server level makes the same side effect calls as vanilla 1.21.10's Level#setBlock,
@@ -844,7 +845,7 @@ public final class VanillaBlockChangeGameTests {
     private static void limitExplosionRadius(final GameTestHelper helper, final Entity explosive) {
         GameTestAssertions.assertTrue(
             helper,
-            ((DataHolder.Mutable) explosive).offer(Keys.EXPLOSION_RADIUS, 2.0F).isSuccessful(),
+            ((DataHolder.Mutable) explosive).offer(ContentKeys.EXPLOSION_RADIUS, 2.0F).isSuccessful(),
             "The explosion radius of " + explosive + " was not set"
         );
     }

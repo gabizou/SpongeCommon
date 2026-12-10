@@ -28,10 +28,11 @@ import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.StairsShape;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.StairShape;
+import org.spongepowered.api.content.data.type.StairShape;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.DirectionUtil;
 import org.spongepowered.common.util.PortionTypeUtil;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class StairsData {
 
@@ -46,11 +47,11 @@ public final class StairsData {
                         .get(h -> DirectionUtil.getFor(h.getValue(StairBlock.FACING)))
                         .set((h, v) -> DirectionUtil.set(h, v, StairBlock.FACING))
                         .supports(h -> h.getBlock() instanceof StairBlock)
-                    .create(Keys.PORTION_TYPE)
+                    .create(ContentKeys.PORTION_TYPE)
                         .get(h -> PortionTypeUtil.getFromHalfBlock(h, StairBlock.HALF))
                         .set((h, v) -> PortionTypeUtil.setForHalfBlock(h, v, StairBlock.HALF))
                         .supports(h -> h.getBlock() instanceof StairBlock)
-                    .create(Keys.STAIR_SHAPE)
+                    .create(ContentKeys.STAIR_SHAPE)
                         .get(h -> (StairShape) (Object) h.getValue(StairBlock.SHAPE))
                         .set((h, v) -> h.setValue(StairBlock.SHAPE, (StairsShape) (Object) v))
                         .supports(h -> h.getBlock() instanceof StairBlock);

@@ -30,8 +30,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.item.enchantment.Enchantment;
-import org.spongepowered.api.item.enchantment.EnchantmentType;
+import org.spongepowered.api.content.item.enchantment.Enchantment;
+import org.spongepowered.api.content.item.enchantment.EnchantmentType;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.Predicates;
@@ -40,6 +40,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.function.Function;
 import java.util.stream.Stream;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class BookPagesItemStackData {
 
@@ -50,11 +51,11 @@ public final class BookPagesItemStackData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(ItemStack.class)
-                    .create(Keys.APPLIED_ENCHANTMENTS)
+                    .create(ContentKeys.APPLIED_ENCHANTMENTS)
                         .get(h -> BookPagesItemStackData.get(h, DataComponents.ENCHANTMENTS))
                         .set((h, v) -> BookPagesItemStackData.set(h, v, iv -> iv.stream().filter(Predicates.distinctBy(Enchantment::type)), DataComponents.ENCHANTMENTS))
                         .delete(h -> BookPagesItemStackData.delete(h, DataComponents.ENCHANTMENTS))
-                    .create(Keys.STORED_ENCHANTMENTS)
+                    .create(ContentKeys.STORED_ENCHANTMENTS)
                         .get(h -> BookPagesItemStackData.get(h, DataComponents.STORED_ENCHANTMENTS))
                         .set((h, v) -> BookPagesItemStackData.set(h, v, Collection::stream, DataComponents.STORED_ENCHANTMENTS))
                         .delete(h -> BookPagesItemStackData.delete(h, DataComponents.STORED_ENCHANTMENTS));

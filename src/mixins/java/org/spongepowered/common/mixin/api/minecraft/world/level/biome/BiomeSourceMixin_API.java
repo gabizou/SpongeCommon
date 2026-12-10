@@ -34,7 +34,7 @@ import java.util.List;
 import java.util.Set;
 
 @Mixin(BiomeSource.class)
-public abstract class BiomeSourceMixin_API implements org.spongepowered.api.world.biome.provider.BiomeProvider, NoiseBiomeResolver {
+public abstract class BiomeSourceMixin_API implements org.spongepowered.api.content.world.biome.provider.BiomeProvider, NoiseBiomeResolver {
 
     // @formatter:off
     @Shadow public abstract Set<net.minecraft.world.level.biome.Biome> shadow$possibleBiomes();

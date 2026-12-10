@@ -30,6 +30,7 @@ import org.spongepowered.common.accessor.world.level.block.entity.SpawnerBlockEn
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.entity.EntityUtil;
 import org.spongepowered.common.util.SpongeTicks;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class MobSpawnerData {
 
@@ -40,10 +41,10 @@ public final class MobSpawnerData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(SpawnerBlockEntityAccessor.class)
-                    .create(Keys.MAX_NEARBY_ENTITIES)
+                    .create(ContentKeys.MAX_NEARBY_ENTITIES)
                         .get(h -> ((BaseSpawnerAccessor) h.accessor$spawner()).accessor$maxNearbyEntities())
                         .set((h, v) -> ((BaseSpawnerAccessor) h.accessor$spawner()).accessor$maxNearbyEntities(v))
-                    .create(Keys.MAX_SPAWN_DELAY)
+                    .create(ContentKeys.MAX_SPAWN_DELAY)
                         .get(h -> new SpongeTicks(((BaseSpawnerAccessor) h.accessor$spawner()).accessor$maxSpawnDelay()))
                         .setAnd((h, v) -> {
                             if (v.isInfinite()) {
@@ -52,7 +53,7 @@ public final class MobSpawnerData {
                             ((BaseSpawnerAccessor) h.accessor$spawner()).accessor$maxSpawnDelay(SpongeTicks.toSaturatedIntOrInfinite(v));
                             return true;
                         })
-                    .create(Keys.MIN_SPAWN_DELAY)
+                    .create(ContentKeys.MIN_SPAWN_DELAY)
                         .get(h -> new SpongeTicks(((BaseSpawnerAccessor) h.accessor$spawner()).accessor$minSpawnDelay()))
                         .setAnd((h, v) -> {
                             if (v.isInfinite()) {
@@ -61,10 +62,10 @@ public final class MobSpawnerData {
                             ((BaseSpawnerAccessor) h.accessor$spawner()).accessor$minSpawnDelay(SpongeTicks.toSaturatedIntOrInfinite(v));
                             return true;
                         })
-                    .create(Keys.NEXT_ENTITY_TO_SPAWN)
+                    .create(ContentKeys.NEXT_ENTITY_TO_SPAWN)
                         .get(h -> EntityUtil.toArchetype(((BaseSpawnerAccessor) h.accessor$spawner()).accessor$nextSpawnData()))
                         .set((h, v) -> ((BaseSpawnerAccessor)h.accessor$spawner()).accessor$nextSpawnData(EntityUtil.toSpawnData(v)))
-                    .create(Keys.REMAINING_SPAWN_DELAY)
+                    .create(ContentKeys.REMAINING_SPAWN_DELAY)
                         .get(h -> new SpongeTicks(((BaseSpawnerAccessor) h.accessor$spawner()).accessor$spawnDelay()))
                         .setAnd((h, v) -> {
                             if (v.isInfinite()) {
@@ -73,16 +74,16 @@ public final class MobSpawnerData {
                             ((BaseSpawnerAccessor) h.accessor$spawner()).accessor$spawnDelay(SpongeTicks.toSaturatedIntOrInfinite(v));
                             return true;
                         })
-                    .create(Keys.REQUIRED_PLAYER_RANGE)
+                    .create(ContentKeys.REQUIRED_PLAYER_RANGE)
                         .get(h -> (double) ((BaseSpawnerAccessor) h.accessor$spawner()).accessor$requiredPlayerRange())
                         .set((h, v) -> ((BaseSpawnerAccessor) h.accessor$spawner()).accessor$requiredPlayerRange(v.intValue()))
-                    .create(Keys.SPAWN_COUNT)
+                    .create(ContentKeys.SPAWN_COUNT)
                         .get(h -> ((BaseSpawnerAccessor) h.accessor$spawner()).accessor$spawnCount())
                         .set((h, v) -> ((BaseSpawnerAccessor) h.accessor$spawner()).accessor$spawnCount(v))
-                    .create(Keys.SPAWN_RANGE)
+                    .create(ContentKeys.SPAWN_RANGE)
                         .get(h -> (double) ((BaseSpawnerAccessor) h.accessor$spawner()).accessor$spawnRange())
                         .set((h, v) -> ((BaseSpawnerAccessor) h.accessor$spawner()).accessor$spawnRange(v.intValue()))
-                    .create(Keys.SPAWNABLE_ENTITIES)
+                    .create(ContentKeys.SPAWNABLE_ENTITIES)
                         .get(h -> EntityUtil.toWeightedArchetypes(((BaseSpawnerAccessor)h.accessor$spawner()).accessor$spawnPotentials()))
                         .set((h, v) -> {
                             final BaseSpawnerAccessor logic = (BaseSpawnerAccessor) h.accessor$spawner();

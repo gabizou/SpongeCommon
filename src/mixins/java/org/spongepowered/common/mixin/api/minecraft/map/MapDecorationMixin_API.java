@@ -35,8 +35,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.world.level.saveddata.maps.MapDecoration;
 import org.spongepowered.api.data.persistence.DataContainer;
-import org.spongepowered.api.map.decoration.MapDecorationType;
-import org.spongepowered.api.map.decoration.orientation.MapDecorationOrientation;
+import org.spongepowered.api.content.map.decoration.MapDecorationType;
+import org.spongepowered.api.content.map.decoration.orientation.MapDecorationOrientation;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
@@ -53,7 +53,7 @@ import org.spongepowered.math.vector.Vector2i;
 import java.util.Optional;
 
 @Mixin(MapDecoration.class)
-public abstract class MapDecorationMixin_API implements org.spongepowered.api.map.decoration.MapDecoration {
+public abstract class MapDecorationMixin_API implements org.spongepowered.api.content.map.decoration.MapDecoration {
 
     // @formatter:off
     @Shadow @Final private Holder<net.minecraft.world.level.saveddata.maps.MapDecorationType> type;

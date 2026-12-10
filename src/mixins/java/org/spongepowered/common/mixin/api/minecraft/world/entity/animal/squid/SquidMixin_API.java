@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.mixin.api.minecraft.world.entity.animal.squid;
 
-import org.spongepowered.api.entity.living.aquatic.Squid;
+import org.spongepowered.api.content.entity.living.aquatic.Squid;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.animal.AgeableWaterCreatureMixin_API;
 

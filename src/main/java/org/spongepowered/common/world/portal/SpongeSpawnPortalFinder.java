@@ -26,12 +26,13 @@ package org.spongepowered.common.world.portal;
 
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.world.portal.PortalLogic;
+import org.spongepowered.api.content.world.portal.PortalLogic;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.math.vector.Vector3i;
 
 import java.util.Optional;
+import org.spongepowered.api.content.world.server.storage.ContentServerWorldProperties;
 
 /**
  * This is a portal type teleporting to the world/player spawn
@@ -64,7 +65,7 @@ public final class SpongeSpawnPortalFinder implements PortalLogic.PortalExitCalc
         final var spawnPos = ((net.minecraft.world.entity.Entity) entity).adjustSpawnLocation(toLevel, sharedSpawnPos).getBottomCenter();
         return ServerLocation.of((ServerWorld) toLevel, VecHelper.toVector3d(spawnPos));
         */
-        return Sponge.server().worldManager().world(this.target).map(world -> world.location(world.properties().spawnPosition()));
+        return Sponge.server().worldManager().world(this.target).map(world -> world.location(ContentServerWorldProperties.of(world.properties()).spawnPosition()));
     }
 
 

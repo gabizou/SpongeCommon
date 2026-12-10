@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.state;
 
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import org.spongepowered.api.state.IntegerStateProperty;
+import org.spongepowered.api.content.state.IntegerStateProperty;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(value = IntegerProperty.class)

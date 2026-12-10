@@ -36,6 +36,7 @@ import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.profile.SpongeGameProfile;
 
 import java.util.UUID;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class SkullData {
 
@@ -62,7 +63,7 @@ public final class SkullData {
                             .set(DataComponents.PROFILE, ResolvableProfile.createUnresolved(new UUID(0, 0)))
                             .build()))
                 .asMutable(SkullBlockEntityAccessor.class)
-                    .create(Keys.NOTE_BLOCK_SOUND)
+                    .create(ContentKeys.NOTE_BLOCK_SOUND)
                         .get(h -> (ResourceKey) (Object) h.accessor$noteBlockSound())
                         .set((h, v) -> h.accessor$noteBlockSound((Identifier) (Object) v))
                         .delete(h -> h.accessor$noteBlockSound(null))

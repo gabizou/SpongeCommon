@@ -26,8 +26,8 @@ package org.spongepowered.common.world.generation.feature;
 
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
-import org.spongepowered.api.world.generation.feature.Feature;
-import org.spongepowered.api.world.generation.feature.PlacedFeature;
+import org.spongepowered.api.content.world.generation.feature.Feature;
+import org.spongepowered.api.content.world.generation.feature.PlacedFeature;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -63,7 +63,7 @@ public final class SpongePlacedFeatureBuilder implements PlacedFeature.Builder {
     }
 
     @Override
-    public PlacedFeature.Builder addModifier(final org.spongepowered.api.world.generation.feature.PlacementModifier modifier) {
+    public PlacedFeature.Builder addModifier(final org.spongepowered.api.content.world.generation.feature.PlacementModifier modifier) {
         this.modifiers.add((net.minecraft.world.level.levelgen.placement.PlacementModifier) modifier);
         return this;
     }

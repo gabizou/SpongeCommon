@@ -29,20 +29,20 @@ import net.kyori.adventure.text.Component;
 import org.apache.logging.log4j.Logger;
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.advancement.Advancement;
-import org.spongepowered.api.advancement.AdvancementProgress;
-import org.spongepowered.api.advancement.AdvancementTree;
-import org.spongepowered.api.advancement.AdvancementTypes;
-import org.spongepowered.api.advancement.DisplayInfo;
-import org.spongepowered.api.advancement.TreeLayoutElement;
-import org.spongepowered.api.advancement.criteria.AdvancementCriterion;
-import org.spongepowered.api.advancement.criteria.AndCriterion;
-import org.spongepowered.api.advancement.criteria.OrCriterion;
-import org.spongepowered.api.advancement.criteria.ScoreAdvancementCriterion;
-import org.spongepowered.api.advancement.criteria.trigger.FilteredTrigger;
-import org.spongepowered.api.advancement.criteria.trigger.FilteredTriggerConfiguration;
-import org.spongepowered.api.advancement.criteria.trigger.Trigger;
-import org.spongepowered.api.block.BlockTypes;
+import org.spongepowered.api.content.advancement.Advancement;
+import org.spongepowered.api.content.advancement.AdvancementProgress;
+import org.spongepowered.api.content.advancement.AdvancementTree;
+import org.spongepowered.api.content.advancement.AdvancementTypes;
+import org.spongepowered.api.content.advancement.DisplayInfo;
+import org.spongepowered.api.content.advancement.TreeLayoutElement;
+import org.spongepowered.api.content.advancement.criteria.AdvancementCriterion;
+import org.spongepowered.api.content.advancement.criteria.AndCriterion;
+import org.spongepowered.api.content.advancement.criteria.OrCriterion;
+import org.spongepowered.api.content.advancement.criteria.ScoreAdvancementCriterion;
+import org.spongepowered.api.content.advancement.criteria.trigger.FilteredTrigger;
+import org.spongepowered.api.content.advancement.criteria.trigger.FilteredTriggerConfiguration;
+import org.spongepowered.api.content.advancement.criteria.trigger.Trigger;
+import org.spongepowered.api.content.block.BlockTypes;
 import org.spongepowered.api.command.parameter.CommandContext;
 import org.spongepowered.api.data.persistence.AbstractDataBuilder;
 import org.spongepowered.api.data.persistence.DataContainer;
@@ -51,15 +51,15 @@ import org.spongepowered.api.data.persistence.DataView;
 import org.spongepowered.api.data.persistence.InvalidDataException;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.event.Listener;
-import org.spongepowered.api.event.advancement.AdvancementEvent;
-import org.spongepowered.api.event.advancement.AdvancementTreeEvent;
-import org.spongepowered.api.event.advancement.CriterionEvent;
+import org.spongepowered.api.content.event.advancement.AdvancementEvent;
+import org.spongepowered.api.content.event.advancement.AdvancementTreeEvent;
+import org.spongepowered.api.content.event.advancement.CriterionEvent;
 import org.spongepowered.api.event.filter.cause.First;
 import org.spongepowered.api.event.item.inventory.ChangeInventoryEvent;
 import org.spongepowered.api.event.item.inventory.container.InteractContainerEvent;
 import org.spongepowered.api.event.lifecycle.RegisterDataEvent;
 import org.spongepowered.api.event.lifecycle.RegisterRegistryValueEvent;
-import org.spongepowered.api.item.ItemTypes;
+import org.spongepowered.api.content.item.ItemTypes;
 import org.spongepowered.api.item.inventory.BlockCarrier;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.api.item.inventory.query.QueryTypes;
@@ -72,6 +72,8 @@ import org.spongepowered.plugin.builtin.jvm.Plugin;
 import org.spongepowered.test.LoadableModule;
 
 import java.util.Optional;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
+import org.spongepowered.api.content.entity.living.player.server.ContentServerPlayer;
 
 @Plugin("advancementtest")
 public final class AdvancementTest implements LoadableModule {
@@ -85,7 +87,7 @@ public final class AdvancementTest implements LoadableModule {
             private static final RegistryRegistrationSet<Trigger<?>> TRIGGERS = Triggers.TRIGGER_BUILDER.build();
         }
 
-        private static final RegistryRegistrationSet.Builder<Trigger<?>> TRIGGER_BUILDER = RegistryRegistrationSet.builder(RegistryTypes.TRIGGER, Sponge::game);
+        private static final RegistryRegistrationSet.Builder<Trigger<?>> TRIGGER_BUILDER = RegistryRegistrationSet.builder(ContentRegistryTypes.TRIGGER, Sponge::game);
 
         public static final DefaultedRegistryReference<Trigger<InventoryChangeTriggerConfig>> INVENTORY_CHANGE_TRIGGER = Triggers.TRIGGER_BUILDER.register(
             ResourceKey.of(AdvancementTest.NAMESPACE, "my_inventory_trigger"),
@@ -146,7 +148,7 @@ public final class AdvancementTest implements LoadableModule {
             private static final RegistryRegistrationSet<Advancement> ADVANCEMENTS = Advancements.ADVANCEMENT_BUILDER.build();
         }
 
-        private static final RegistryRegistrationSet.Builder<Advancement> ADVANCEMENT_BUILDER = RegistryRegistrationSet.builder(RegistryTypes.ADVANCEMENT, Sponge::server);
+        private static final RegistryRegistrationSet.Builder<Advancement> ADVANCEMENT_BUILDER = RegistryRegistrationSet.builder(ContentRegistryTypes.ADVANCEMENT, Sponge::server);
 
         public static final DefaultedRegistryReference<Advancement> ROOT_ADVANCEMENT = Advancements.ADVANCEMENT_BUILDER.register(
             ResourceKey.of(AdvancementTest.NAMESPACE, "root"),
@@ -245,7 +247,7 @@ public final class AdvancementTest implements LoadableModule {
         this.enabled = true;
         Sponge.eventManager().registerListeners(this.plugin, this.listeners);
         Sponge.server().dataPackManager().reload().join();
-        ctx.cause().first(ServerPlayer.class).map(player -> player.progress(Advancements.ROOT_ADVANCEMENT.get()).grant());
+        ctx.cause().first(ServerPlayer.class).map(player -> ContentServerPlayer.of(player).progress(Advancements.ROOT_ADVANCEMENT.get()).grant());
     }
 
     @Override
@@ -278,7 +280,7 @@ public final class AdvancementTest implements LoadableModule {
 
     @Listener
     private void onTrigger(final CriterionEvent.Trigger<?> event) {
-        this.logger.info("{} for {} was triggered", event.type().key(RegistryTypes.TRIGGER), event.advancementKey());
+        this.logger.info("{} for {} was triggered", event.type().key(ContentRegistryTypes.TRIGGER), event.advancementKey());
     }
 
     @Listener
@@ -308,9 +310,9 @@ public final class AdvancementTest implements LoadableModule {
         @Listener
         private void onConainterEvent(final InteractContainerEvent.Open event, @First final ServerPlayer player) {
 
-            final AdvancementProgress progress1 = player.progress(Advancements.COUNTER_1.get());
+            final AdvancementProgress progress1 = ContentServerPlayer.of(player).progress(Advancements.COUNTER_1.get());
             if (progress1.achieved()) {
-                final AdvancementProgress progress2 = player.progress(Advancements.COUNTER_2.get());
+                final AdvancementProgress progress2 = ContentServerPlayer.of(player).progress(Advancements.COUNTER_2.get());
                 progress2.require(AdvancementCriteria.COUNTER_2).add(1);
 
             } else {

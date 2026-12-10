@@ -34,8 +34,8 @@ import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.RangedAttackGoal;
 import net.minecraft.world.entity.ai.goal.RunAroundLikeCrazyGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import org.spongepowered.api.entity.ai.goal.GoalType;
-import org.spongepowered.api.entity.ai.goal.GoalTypes;
+import org.spongepowered.api.content.entity.ai.goal.GoalType;
+import org.spongepowered.api.content.entity.ai.goal.GoalTypes;
 
 import java.util.IdentityHashMap;
 import java.util.Map;

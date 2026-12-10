@@ -27,6 +27,7 @@ package org.spongepowered.common.data.provider.entity;
 import net.minecraft.world.entity.projectile.hurtingprojectile.AbstractHurtingProjectile;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class DamagingProjectileData {
 
@@ -37,7 +38,7 @@ public final class DamagingProjectileData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(AbstractHurtingProjectile.class)
-                    .create(Keys.ACCELERATION)
+                    .create(ContentKeys.ACCELERATION)
                         .get(h -> h.accelerationPower)
                         .set((h, v) -> h.accelerationPower = v);
     }

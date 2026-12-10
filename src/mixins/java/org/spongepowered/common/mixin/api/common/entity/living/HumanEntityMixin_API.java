@@ -27,7 +27,7 @@ package org.spongepowered.common.mixin.api.common.entity.living;
 import net.minecraft.world.item.component.ResolvableProfile;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.Human;
+import org.spongepowered.api.content.entity.living.Human;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.common.entity.living.human.HumanEntity;

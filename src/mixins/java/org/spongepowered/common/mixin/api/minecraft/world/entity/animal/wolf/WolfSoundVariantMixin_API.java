@@ -28,6 +28,6 @@ import net.minecraft.world.entity.animal.wolf.WolfSoundVariant;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(WolfSoundVariant.class)
-public class WolfSoundVariantMixin_API implements org.spongepowered.api.data.type.WolfSoundVariant {
+public class WolfSoundVariantMixin_API implements org.spongepowered.api.content.data.type.WolfSoundVariant {
 
 }

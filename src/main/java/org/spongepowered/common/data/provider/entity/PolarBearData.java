@@ -27,6 +27,7 @@ package org.spongepowered.common.data.provider.entity;
 import net.minecraft.world.entity.animal.polarbear.PolarBear;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class PolarBearData {
 
@@ -37,7 +38,7 @@ public final class PolarBearData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(PolarBear.class)
-                    .create(Keys.IS_STANDING)
+                    .create(ContentKeys.IS_STANDING)
                         .get(PolarBear::isStanding)
                         .set(PolarBear::setStanding);
     }

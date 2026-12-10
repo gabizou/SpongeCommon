@@ -26,7 +26,7 @@ package org.spongepowered.common.world.generation.config.noise;
 
 import net.minecraft.world.level.levelgen.NoiseSettings;
 import org.checkerframework.checker.nullness.qual.NonNull;
-import org.spongepowered.api.world.generation.config.noise.NoiseConfig;
+import org.spongepowered.api.content.world.generation.config.noise.NoiseConfig;
 
 import java.util.Objects;
 

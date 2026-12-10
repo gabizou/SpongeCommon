@@ -41,6 +41,7 @@ import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.Constants;
 
 import java.util.List;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class SignItemStackData {
 
@@ -51,7 +52,7 @@ public final class SignItemStackData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(ItemStack.class)
-                    .create(Keys.SIGN_LINES)
+                    .create(ContentKeys.SIGN_LINES)
                         .get(h -> {
                             final @Nullable TypedEntityData<?> data = h.get(DataComponents.BLOCK_ENTITY_DATA);
                             if (data == null) {

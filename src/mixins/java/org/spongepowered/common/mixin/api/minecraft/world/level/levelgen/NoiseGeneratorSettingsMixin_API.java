@@ -35,10 +35,10 @@ import net.minecraft.world.level.levelgen.material.rule.MaterialRule;
 import org.spongepowered.api.block.BlockState;
 import org.spongepowered.api.data.persistence.DataContainer;
 import org.spongepowered.api.registry.RegistryHolder;
-import org.spongepowered.api.world.biome.BiomeAttributes;
-import org.spongepowered.api.world.generation.config.SurfaceRule;
-import org.spongepowered.api.world.generation.config.noise.NoiseConfig;
-import org.spongepowered.api.world.generation.config.noise.NoiseGeneratorConfig;
+import org.spongepowered.api.content.world.biome.BiomeAttributes;
+import org.spongepowered.api.content.world.generation.config.SurfaceRule;
+import org.spongepowered.api.content.world.generation.config.noise.NoiseConfig;
+import org.spongepowered.api.content.world.generation.config.noise.NoiseGeneratorConfig;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Implements;
 import org.spongepowered.asm.mixin.Interface;
@@ -73,8 +73,8 @@ public abstract class NoiseGeneratorSettingsMixin_API implements NoiseGeneratorC
     }
 
     @Intrinsic
-    public org.spongepowered.api.world.generation.config.noise.NoiseRouter noiseGeneratorConfig$noiseRouter() {
-        return (org.spongepowered.api.world.generation.config.noise.NoiseRouter) (Object) this.noiseRouter;
+    public org.spongepowered.api.content.world.generation.config.noise.NoiseRouter noiseGeneratorConfig$noiseRouter() {
+        return (org.spongepowered.api.content.world.generation.config.noise.NoiseRouter) (Object) this.noiseRouter;
     }
 
     @Override

@@ -25,7 +25,7 @@
 package org.spongepowered.common.world.portal;
 
 import net.minecraft.world.level.block.Portal;
-import org.spongepowered.api.world.portal.PortalLogic;
+import org.spongepowered.api.content.world.portal.PortalLogic;
 
 import java.util.ArrayList;
 import java.util.List;

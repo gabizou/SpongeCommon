@@ -33,27 +33,28 @@ import net.minecraft.world.level.block.entity.PotDecorations;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.item.ItemType;
-import org.spongepowered.api.item.ItemTypes;
+import org.spongepowered.api.content.item.ItemTypes;
 import org.spongepowered.common.accessor.world.level.block.entity.DecoratedPotBlockEntityAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 
 import java.util.Optional;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class DecoratedPotData {
 
     public static void register(final DataProviderRegistrator registrator) {
         // @formatter:off
         registrator.asMutable(DecoratedPotBlockEntity.class)
-            .create(Keys.POT_FRONT_DECORATION)
+            .create(ContentKeys.POT_FRONT_DECORATION)
                 .get((h) -> DecoratedPotData.itemType(h.getDecorations().front()))
                 .setAnd((h, v) -> DecoratedPotData.setPotDirection(h, PotDirection.FRONT, v))
-            .create(Keys.POT_BACK_DECORATION)
+            .create(ContentKeys.POT_BACK_DECORATION)
                 .get((h) -> DecoratedPotData.itemType(h.getDecorations().back()))
                 .setAnd((h, v) -> DecoratedPotData.setPotDirection(h, PotDirection.BACK, v))
-            .create(Keys.POT_LEFT_DECORATION)
+            .create(ContentKeys.POT_LEFT_DECORATION)
                 .get((h) -> DecoratedPotData.itemType(h.getDecorations().left()))
                 .setAnd((h, v) -> DecoratedPotData.setPotDirection(h, PotDirection.LEFT, v))
-            .create(Keys.POT_RIGHT_DECORATION)
+            .create(ContentKeys.POT_RIGHT_DECORATION)
                 .get((h) -> DecoratedPotData.itemType(h.getDecorations().right()))
                 .setAnd((h, v) -> DecoratedPotData.setPotDirection(h, PotDirection.RIGHT, v))
             ;

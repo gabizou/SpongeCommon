@@ -26,11 +26,12 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.animal.polarbe
 
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.animal.PolarBear;
+import org.spongepowered.api.content.entity.living.animal.PolarBear;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.animal.AnimalMixin_API;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(net.minecraft.world.entity.animal.polarbear.PolarBear.class)
 public abstract class PolarBearMixin_API extends AnimalMixin_API implements PolarBear {
@@ -39,7 +40,7 @@ public abstract class PolarBearMixin_API extends AnimalMixin_API implements Pola
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.IS_STANDING).asImmutable());
+        values.add(this.requireValue(ContentKeys.IS_STANDING).asImmutable());
 
         return values;
     }

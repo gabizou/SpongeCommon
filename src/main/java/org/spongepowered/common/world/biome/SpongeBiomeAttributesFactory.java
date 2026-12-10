@@ -33,7 +33,7 @@ import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.registry.RegistryReference;
 import org.spongepowered.api.util.Range;
 import org.spongepowered.api.world.biome.Biome;
-import org.spongepowered.api.world.biome.BiomeAttributes;
+import org.spongepowered.api.content.world.biome.BiomeAttributes;
 import org.spongepowered.common.accessor.world.level.biome.OverworldBiomeBuilderAccessor;
 
 import java.util.HashMap;

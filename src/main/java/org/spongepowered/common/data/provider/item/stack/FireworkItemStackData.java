@@ -31,6 +31,7 @@ import org.spongepowered.common.util.FireworkUtil;
 import org.spongepowered.common.util.SpongeTicks;
 
 import java.util.OptionalInt;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class FireworkItemStackData {
 
@@ -41,11 +42,11 @@ public final class FireworkItemStackData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(ItemStack.class)
-                    .create(Keys.FIREWORK_EFFECTS)
+                    .create(ContentKeys.FIREWORK_EFFECTS)
                         .get(h -> FireworkUtil.getFireworkEffects(h).orElse(null))
                         .setAnd(FireworkUtil::setFireworkEffects)
                         .deleteAnd(FireworkUtil::removeFireworkEffects)
-                    .create(Keys.FIREWORK_FLIGHT_MODIFIER)
+                    .create(ContentKeys.FIREWORK_FLIGHT_MODIFIER)
                         .get(h -> {
                             final OptionalInt modifier = FireworkUtil.getFlightModifier(h);
                             if (modifier.isEmpty()) {

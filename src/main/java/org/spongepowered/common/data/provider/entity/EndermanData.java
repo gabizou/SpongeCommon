@@ -29,6 +29,7 @@ import org.spongepowered.api.block.BlockState;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.accessor.world.entity.monster.EndermanAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class EndermanData {
 
@@ -39,7 +40,7 @@ public final class EndermanData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(Enderman.class)
-                    .create(Keys.IS_SCREAMING)
+                    .create(ContentKeys.IS_SCREAMING)
                         .get(Enderman::isCreepy)
                         .set((h, v) -> h.getEntityData().set(EndermanAccessor.accessor$DATA_CREEPY(), v))
                     .create(Keys.BLOCK_STATE)

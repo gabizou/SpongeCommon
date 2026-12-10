@@ -42,6 +42,7 @@ import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class BlockTypeItemStackData {
 
@@ -52,10 +53,10 @@ public final class BlockTypeItemStackData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(ItemStack.class)
-                    .create(Keys.BREAKABLE_BLOCK_TYPES)
+                    .create(ContentKeys.BREAKABLE_BLOCK_TYPES)
                         .get(h -> BlockTypeItemStackData.get(h, DataComponents.CAN_BREAK))
                         .setAnd((h, v) -> BlockTypeItemStackData.set(h, DataComponents.CAN_BREAK, v))
-                    .create(Keys.PLACEABLE_BLOCK_TYPES)
+                    .create(ContentKeys.PLACEABLE_BLOCK_TYPES)
                         .get(h -> BlockTypeItemStackData.get(h, DataComponents.CAN_PLACE_ON))
                         .setAnd((h, v) -> BlockTypeItemStackData.set(h, DataComponents.CAN_PLACE_ON, v));
     }

@@ -25,7 +25,7 @@
 package org.spongepowered.common.world.border;
 
 import org.spongepowered.api.util.Ticks;
-import org.spongepowered.api.world.border.WorldBorder;
+import org.spongepowered.api.content.world.border.WorldBorder;
 import org.spongepowered.common.accessor.world.level.border.WorldBorder_SettingsAccessor;
 import org.spongepowered.common.bridge.world.level.border.WorldBorderBridge;
 import org.spongepowered.common.util.SpongeTicks;

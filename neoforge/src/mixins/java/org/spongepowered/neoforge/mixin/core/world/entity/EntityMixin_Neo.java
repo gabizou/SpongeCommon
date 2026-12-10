@@ -43,8 +43,8 @@ public class EntityMixin_Neo {
                                                                     final ServerLevel level, final LightningBolt lightningBolt
     ) {
         final var originalLightning = sources.lightningBolt();
-        final var entitySource = org.spongepowered.api.event.cause.entity.damage.source.DamageSource.builder()
-            .from((org.spongepowered.api.event.cause.entity.damage.source.DamageSource) originalLightning)
+        final var entitySource = org.spongepowered.api.content.event.cause.entity.damage.source.DamageSource.builder()
+            .from((org.spongepowered.api.content.event.cause.entity.damage.source.DamageSource) originalLightning)
             .entity((org.spongepowered.api.entity.Entity) lightningBolt)
             .build();
         return (DamageSource) (Object) entitySource;

@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.BoundedUtil;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class RepeaterData {
 
@@ -39,8 +40,8 @@ public final class RepeaterData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.REDSTONE_DELAY)
-                        .constructValue((h, v) -> BoundedUtil.constructImmutableValueInteger(v, Keys.REDSTONE_DELAY, RepeaterBlock.DELAY))
+                    .create(ContentKeys.REDSTONE_DELAY)
+                        .constructValue((h, v) -> BoundedUtil.constructImmutableValueInteger(v, ContentKeys.REDSTONE_DELAY, RepeaterBlock.DELAY))
                         .get(h -> h.getValue(RepeaterBlock.DELAY))
                         .set((h, v) -> BoundedUtil.setInteger(h, v, RepeaterBlock.DELAY))
                         .supports(h -> h.getBlock() instanceof RepeaterBlock);

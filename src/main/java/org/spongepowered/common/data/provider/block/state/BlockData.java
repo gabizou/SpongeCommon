@@ -36,8 +36,8 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.ChestType;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.InstrumentType;
-import org.spongepowered.api.data.type.MatterTypes;
+import org.spongepowered.api.content.data.type.InstrumentType;
+import org.spongepowered.api.content.data.type.MatterTypes;
 import org.spongepowered.api.item.ItemType;
 import org.spongepowered.common.accessor.world.level.block.BaseFireBlockAccessor;
 import org.spongepowered.common.accessor.world.level.block.state.BlockBehaviourAccessor;
@@ -48,6 +48,7 @@ import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.Constants;
 
 import java.util.Collections;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class BlockData {
 
@@ -59,14 +60,14 @@ public final class BlockData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(Block.class)
-                    .create(Keys.BLAST_RESISTANCE)
+                    .create(ContentKeys.BLAST_RESISTANCE)
                         .get(h -> (double) ((BlockBehaviour_PropertiesAccessor) ((BlockBehaviourAccessor) h).accessor$properties()).accessor$explosionResistance())
-                    .create(Keys.DYE_COLOR)
+                    .create(ContentKeys.DYE_COLOR)
                         .get(h -> ((DyeColorBlockBridge) h).bridge$getDyeColor().orElse(null))
                         .supports(h -> h instanceof DyeColorBlockBridge)
-                    .create(Keys.DESTROY_SPEED)
+                    .create(ContentKeys.DESTROY_SPEED)
                         .get(block -> (double) ((BlockBehaviour_PropertiesAccessor) ((BlockBehaviourAccessor) block).accessor$properties()).accessor$destroyTime())
-                    .create(Keys.HELD_ITEM)
+                    .create(ContentKeys.HELD_ITEM)
                         .get(h -> {
                             final Item item = h.asItem();
                             if (item instanceof BlockItem) {
@@ -77,12 +78,12 @@ public final class BlockData {
                         .supports(h -> h.asItem() instanceof BlockItem)
                     .create(Keys.IS_GRAVITY_AFFECTED)
                         .get(h -> h instanceof FallingBlock)
-                    .create(Keys.IS_UNBREAKABLE)
+                    .create(ContentKeys.IS_UNBREAKABLE)
                         .get(h -> (double) ((BlockBehaviour_PropertiesAccessor) ((BlockBehaviourAccessor) h).accessor$properties()).accessor$destroyTime() < 0)
-                    .create(Keys.IS_SURROGATE_BLOCK)
+                    .create(ContentKeys.IS_SURROGATE_BLOCK)
                         .get(h -> ((BlockBridge) h).bridge$isDummy())
                 .asImmutable(BlockState.class)
-                    .create(Keys.CONNECTED_DIRECTIONS)
+                    .create(ContentKeys.CONNECTED_DIRECTIONS)
                         .get(h -> {
                             if (h.getValue(ChestBlock.TYPE) == ChestType.SINGLE) {
                                 return null;
@@ -90,17 +91,17 @@ public final class BlockData {
                             return Collections.singleton(Constants.DirectionFunctions.getFor(ChestBlock.getConnectedDirection(h)));
                         })
                         .supports(h -> h.hasProperty(ChestBlock.TYPE))
-                    .create(Keys.IS_PASSABLE)
+                    .create(ContentKeys.IS_PASSABLE)
                         .get(h -> !h.is(BlockTags.BLOCKS_MOTION))
-                    .create(Keys.IS_FLAMMABLE)
+                    .create(ContentKeys.IS_FLAMMABLE)
                         .get(((BaseFireBlockAccessor) Blocks.FIRE)::invoker$canBurn)
-                    .create(Keys.IS_SOLID)
+                    .create(ContentKeys.IS_SOLID)
                         .get(BlockBehaviour.BlockStateBase::isSolid)
-                    .create(Keys.IS_REPLACEABLE)
+                    .create(ContentKeys.IS_REPLACEABLE)
                         .get(BlockBehaviour.BlockStateBase::canBeReplaced)
                     .create(Keys.LIGHT_EMISSION)
                         .get(BlockState::getLightEmission)
-                    .create(Keys.MATTER_TYPE)
+                    .create(ContentKeys.MATTER_TYPE)
                         .get(h -> {
                             if (h.getBlock() instanceof LiquidBlock) {
                                 return MatterTypes.LIQUID.get();
@@ -110,10 +111,10 @@ public final class BlockData {
                                 return MatterTypes.SOLID.get();
                             }
                         })
-                    .create(Keys.BURNABLE)
+                    .create(ContentKeys.BURNABLE)
                         .get(BlockBehaviour.BlockStateBase::ignitedByLava)
                     // TODO state above
-                    .create(Keys.REPRESENTED_INSTRUMENT)
+                    .create(ContentKeys.REPRESENTED_INSTRUMENT)
                         .get(h -> (InstrumentType) (Object) h.instrument());
     }
     // @formatter:on

@@ -49,6 +49,7 @@ import java.util.Optional;
 import java.util.StringJoiner;
 import java.util.function.BiConsumer;
 import java.util.function.Supplier;
+import org.spongepowered.api.content.event.ContentEventContextKeys;
 
 public final class EntityPerformingDropsTransaction extends WorldBasedTransaction<HarvestEntityEvent> {
 
@@ -99,7 +100,7 @@ public final class EntityPerformingDropsTransaction extends WorldBasedTransactio
         return Optional.of((context, stackFrame) -> {
             stackFrame.pushCause(this.destroyingEntity);
             this.lastAttacker.get()
-                .ifPresent(attacker -> stackFrame.addContext(EventContextKeys.LAST_DAMAGE_SOURCE, (org.spongepowered.api.event.cause.entity.damage.source.DamageSource) attacker));
+                .ifPresent(attacker -> stackFrame.addContext(ContentEventContextKeys.LAST_DAMAGE_SOURCE, (org.spongepowered.api.content.event.cause.entity.damage.source.DamageSource) attacker));
         });
     }
 

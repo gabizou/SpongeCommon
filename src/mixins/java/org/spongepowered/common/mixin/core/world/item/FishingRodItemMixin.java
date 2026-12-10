@@ -36,7 +36,7 @@ import net.minecraft.world.item.FishingRodItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
-import org.spongepowered.api.entity.projectile.FishingBobber;
+import org.spongepowered.api.content.entity.projectile.FishingBobber;
 import org.spongepowered.api.event.CauseStackManager;
 import org.spongepowered.api.event.SpongeEventFactory;
 import org.spongepowered.asm.mixin.Mixin;
@@ -47,6 +47,7 @@ import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.event.tracking.PhaseTracker;
+import org.spongepowered.api.content.event.ContentEventFactory;
 
 @Mixin(FishingRodItem.class)
 public abstract class FishingRodItemMixin {
@@ -84,7 +85,7 @@ public abstract class FishingRodItemMixin {
 
             try (final CauseStackManager.StackFrame frame = PhaseTracker.getInstance().pushCauseFrame()) {
                 frame.pushCause(player);
-                if (SpongeCommon.post(SpongeEventFactory.createFishingEventStart(PhaseTracker.getInstance().currentCause(), (FishingBobber) fishHook))) {
+                if (SpongeCommon.post(ContentEventFactory.createFishingEventStart(PhaseTracker.getInstance().currentCause(), (FishingBobber) fishHook))) {
                     fishHook.remove(Entity.RemovalReason.DISCARDED); // Bye
                     cir.setReturnValue(InteractionResult.SUCCESS);
                 } else {

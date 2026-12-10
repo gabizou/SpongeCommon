@@ -30,12 +30,13 @@ import net.minecraft.world.item.alchemy.PotionContents;
 import org.apache.commons.lang3.stream.Streams;
 import org.jetbrains.annotations.NotNull;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.effect.potion.PotionEffect;
+import org.spongepowered.api.content.effect.potion.PotionEffect;
 import org.spongepowered.common.accessor.world.entity.projectile.arrow.ArrowAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 
 import java.util.List;
 import java.util.stream.Collectors;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class ArrowData {
 
@@ -46,7 +47,7 @@ public final class ArrowData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(Arrow.class)
-                    .create(Keys.POTION_EFFECTS)
+                    .create(ContentKeys.POTION_EFFECTS)
                         .get(h -> {
                             final Iterable<MobEffectInstance> effects = ((ArrowAccessor) h).invoker$getPotionContents().getAllEffects();
                             return Streams.of(effects)

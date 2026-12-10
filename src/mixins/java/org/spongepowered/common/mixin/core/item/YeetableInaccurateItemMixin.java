@@ -33,12 +33,13 @@ import org.spongepowered.api.data.Keys;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin({BowItem.class, TridentItem.class})
 public abstract class YeetableInaccurateItemMixin {
 
     @ModifyConstant(method = "releaseUsing", constant = @Constant(floatValue = 1.0F, ordinal = 0))
     public float impl$configureInaccuracy(final float inaccuracy, final ItemStack used, final Level level, final LivingEntity entity, final int usedDuration) {
-        return ((org.spongepowered.api.item.inventory.ItemStack) (Object) used).getOrElse(Keys.INACCURACY, (double) inaccuracy).floatValue();
+        return ((org.spongepowered.api.item.inventory.ItemStack) (Object) used).getOrElse(ContentKeys.INACCURACY, (double) inaccuracy).floatValue();
     }
 }

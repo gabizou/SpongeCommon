@@ -43,7 +43,7 @@ import org.spongepowered.common.util.DataPackUtil;
 import java.util.Optional;
 
 @Mixin(ChatType.class)
-public abstract class ChatTypeMixin_API implements org.spongepowered.api.adventure.ChatType {
+public abstract class ChatTypeMixin_API implements org.spongepowered.api.content.adventure.ChatType {
 
     // @formatter:off
 

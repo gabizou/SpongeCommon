@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.map.decoration.orientation;
 
-import org.spongepowered.api.map.decoration.orientation.MapDecorationOrientation;
+import org.spongepowered.api.content.map.decoration.orientation.MapDecorationOrientation;
 
 public class SpongeMapDecorationOrientation implements MapDecorationOrientation {
 

@@ -26,10 +26,11 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.animal.fish;
 
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.aquatic.fish.Pufferfish;
+import org.spongepowered.api.content.entity.living.aquatic.fish.Pufferfish;
 import org.spongepowered.asm.mixin.Mixin;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(net.minecraft.world.entity.animal.fish.Pufferfish.class)
 public abstract class PufferfishMixin_API extends AbstractFishMixin_API implements Pufferfish {
@@ -38,7 +39,7 @@ public abstract class PufferfishMixin_API extends AbstractFishMixin_API implemen
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.SCALE).asImmutable());
+        values.add(this.requireValue(ContentKeys.SCALE).asImmutable());
 
         return values;
     }

@@ -28,6 +28,7 @@ import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.accessor.world.level.block.entity.HopperBlockEntityAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.SpongeTicks;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class HopperData {
 
@@ -38,7 +39,7 @@ public final class HopperData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(HopperBlockEntityAccessor.class)
-                    .create(Keys.COOLDOWN)
+                    .create(ContentKeys.COOLDOWN)
                         .get(h -> new SpongeTicks(Math.max(h.accessor$cooldownTime(), 0)))
                         .setAnd((h, v) -> {
                             final int ticks = SpongeTicks.toSaturatedIntOrInfinite(v);

@@ -30,8 +30,8 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.Half;
 import org.checkerframework.checker.nullness.qual.Nullable;
-import org.spongepowered.api.data.type.PortionType;
-import org.spongepowered.api.data.type.PortionTypes;
+import org.spongepowered.api.content.data.type.PortionType;
+import org.spongepowered.api.content.data.type.PortionTypes;
 
 public final class PortionTypeUtil {
 

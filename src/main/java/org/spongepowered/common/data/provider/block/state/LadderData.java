@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.DirectionUtil;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class LadderData {
 
@@ -43,7 +44,7 @@ public final class LadderData {
                         .get(h -> DirectionUtil.getFor(h.getValue(LadderBlock.FACING)))
                         .set((h, v) -> DirectionUtil.set(h, v, LadderBlock.FACING))
                         .supports(h -> h.getBlock() instanceof LadderBlock)
-                    .create(Keys.IS_ATTACHED)
+                    .create(ContentKeys.IS_ATTACHED)
                         .get(h -> true)
                         .set((h, v) -> null)
                         .supports(h -> h.getBlock() instanceof LadderBlock);

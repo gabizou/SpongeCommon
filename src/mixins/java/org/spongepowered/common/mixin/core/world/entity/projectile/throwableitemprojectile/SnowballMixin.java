@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.core.world.entity.projectile.throwableitemprojectile;
 
 import net.minecraft.world.phys.EntityHitResult;
-import org.spongepowered.api.entity.projectile.Snowball;
+import org.spongepowered.api.content.entity.projectile.Snowball;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;

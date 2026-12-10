@@ -42,11 +42,11 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.level.GameType;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.entity.Entity;
-import org.spongepowered.api.entity.living.player.chat.ChatVisibilities;
-import org.spongepowered.api.entity.living.player.chat.ChatVisibility;
-import org.spongepowered.api.entity.living.player.gamemode.GameMode;
+import org.spongepowered.api.content.entity.living.player.chat.ChatVisibilities;
+import org.spongepowered.api.content.entity.living.player.chat.ChatVisibility;
+import org.spongepowered.api.content.entity.living.player.gamemode.GameMode;
 import org.spongepowered.api.profile.property.ProfileProperty;
-import org.spongepowered.api.statistic.Statistic;
+import org.spongepowered.api.content.statistic.Statistic;
 import org.spongepowered.common.accessor.server.level.ServerPlayerAccessor;
 import org.spongepowered.common.accessor.stats.StatsCounterAccessor;
 import org.spongepowered.common.bridge.server.level.ServerPlayerBridge;
@@ -61,6 +61,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class ServerPlayerData {
 
@@ -71,10 +72,10 @@ public final class ServerPlayerData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(ServerPlayer.class)
-                    .create(Keys.GAME_MODE)
+                    .create(ContentKeys.GAME_MODE)
                         .get(h -> (GameMode) (Object) h.gameMode.getGameModeForPlayer())
                         .set((h, v) -> ((ServerPlayerBridge) h).bridge$setGameModeNoEvent((GameType) (Object) v))
-                    .create(Keys.PREVIOUS_GAME_MODE)
+                    .create(ContentKeys.PREVIOUS_GAME_MODE)
                         .get(h -> (GameMode) (Object) h.gameMode.getPreviousGameModeForPlayer())
                     .create(Keys.SKIN_PROFILE_PROPERTY)
                         .get(h -> {
@@ -96,11 +97,11 @@ public final class ServerPlayerData {
                         .get(h -> (Entity) h.getCamera())
                         .set((h, v) -> h.setCamera((net.minecraft.world.entity.Entity) v))
                         .delete(h -> h.setCamera(null))
-                    .create(Keys.STATISTICS)
+                    .create(ContentKeys.STATISTICS)
                         .get(h -> ((StatsCounterAccessor) h.getStats()).accessor$stats().object2IntEntrySet().stream()
                                 .collect(Collectors.toMap(e -> (Statistic)e.getKey(), e -> (long) e.getIntValue())))
                         .set((h, v) -> v.forEach((ik, iv) -> h.getStats().setValue(h, (Stat<?>) ik, iv.intValue())))
-                    .create(Keys.CHAT_VISIBILITY)
+                    .create(ContentKeys.CHAT_VISIBILITY)
                         .get(h -> {
                             final ChatVisibility visibility = (ChatVisibility) (Object) h.getChatVisibility();
                             if (visibility == null) {

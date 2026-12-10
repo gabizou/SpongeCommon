@@ -30,6 +30,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.DirectionUtil;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class MovingPistonData {
 
@@ -47,7 +48,7 @@ public final class MovingPistonData {
                 .asImmutable(PistonMovingBlockEntity.class)
                     .create(Keys.BLOCK_STATE)
                     .get(h -> (org.spongepowered.api.block.BlockState) h.getMovedState())
-                    .create(Keys.IS_EXTENDED)
+                    .create(ContentKeys.IS_EXTENDED)
                     .get(PistonMovingBlockEntity::isExtending)
         ;
     }

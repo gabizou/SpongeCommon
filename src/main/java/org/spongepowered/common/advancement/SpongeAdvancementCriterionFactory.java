@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.advancement;
 
-import org.spongepowered.api.advancement.criteria.AdvancementCriterion;
+import org.spongepowered.api.content.advancement.criteria.AdvancementCriterion;
 import org.spongepowered.common.advancement.criterion.SpongeCriterionBuilder;
 import org.spongepowered.common.advancement.criterion.SpongeEmptyCriterion;
 

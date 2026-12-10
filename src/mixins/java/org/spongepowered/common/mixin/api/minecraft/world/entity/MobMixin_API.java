@@ -28,9 +28,9 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.GoalSelector;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.ai.goal.GoalExecutor;
-import org.spongepowered.api.entity.ai.goal.GoalExecutorType;
-import org.spongepowered.api.entity.ai.goal.GoalExecutorTypes;
+import org.spongepowered.api.content.entity.ai.goal.GoalExecutor;
+import org.spongepowered.api.content.entity.ai.goal.GoalExecutorType;
+import org.spongepowered.api.content.entity.ai.goal.GoalExecutorTypes;
 import org.spongepowered.api.entity.living.Agent;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -41,7 +41,7 @@ import java.util.Set;
 
 @SuppressWarnings("unchecked")
 @Mixin(Mob.class)
-public abstract class MobMixin_API extends LivingEntityMixin_API implements Agent {
+public abstract class MobMixin_API extends LivingEntityMixin_API implements Agent, org.spongepowered.api.content.entity.living.ContentAgent {
 
     // @formatter:off
     @Shadow @Final protected GoalSelector goalSelector;

@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.mixin.api.minecraft.world.entity.monster.breeze;
 
-import org.spongepowered.api.entity.living.monster.breeze.Breeze;
+import org.spongepowered.api.content.entity.living.monster.breeze.Breeze;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.monster.MonsterMixin_API;
 

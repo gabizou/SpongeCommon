@@ -32,13 +32,14 @@ import net.minecraft.server.network.ServerPlayerConnection;
 import net.minecraft.world.entity.decoration.painting.Painting;
 import net.minecraft.world.entity.decoration.painting.PaintingVariant;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.ArtType;
+import org.spongepowered.api.content.data.type.ArtType;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.accessor.server.level.ChunkMapAccessor;
 import org.spongepowered.common.accessor.server.level.ChunkMap_TrackedEntityAccessor;
 import org.spongepowered.common.accessor.world.entity.decoration.HangingEntityAccessor;
 import org.spongepowered.common.accessor.world.entity.decoration.painting.PaintingAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class PaintingData {
 
@@ -49,7 +50,7 @@ public final class PaintingData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(Painting.class)
-                    .create(Keys.ART_TYPE)
+                    .create(ContentKeys.ART_TYPE)
                         .get(h -> (ArtType) (Object) h.getVariant().value())
                         .setAnd((h, v) -> {
                             if (!h.level().isClientSide()) {

@@ -26,10 +26,11 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.monster.illage
 
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.monster.raider.illager.Vindicator;
+import org.spongepowered.api.content.entity.living.monster.raider.illager.Vindicator;
 import org.spongepowered.asm.mixin.Mixin;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(net.minecraft.world.entity.monster.illager.Vindicator.class)
 public abstract class VindicatorMixin_API extends AbstractIllagerMixin_API implements Vindicator {
@@ -38,7 +39,7 @@ public abstract class VindicatorMixin_API extends AbstractIllagerMixin_API imple
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.IS_JOHNNY).asImmutable());
+        values.add(this.requireValue(ContentKeys.IS_JOHNNY).asImmutable());
 
         return values;
     }

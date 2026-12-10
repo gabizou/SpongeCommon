@@ -26,9 +26,10 @@ package org.spongepowered.common.data.provider.entity;
 
 import net.minecraft.world.entity.animal.equine.Llama;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.LlamaType;
+import org.spongepowered.api.content.data.type.LlamaType;
 import org.spongepowered.common.accessor.world.entity.animal.equine.LlamaAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class LlamaData {
 
@@ -39,11 +40,11 @@ public final class LlamaData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(Llama.class)
-                    .create(Keys.STRENGTH)
+                    .create(ContentKeys.STRENGTH)
                         .get(Llama::getStrength)
                         .set((h, v) -> ((LlamaAccessor) h).invoker$setStrength(v))
                 .asMutable(Llama.class)
-                    .create(Keys.LLAMA_TYPE)
+                    .create(ContentKeys.LLAMA_TYPE)
                         .get(h -> (LlamaType) (Object) h.getVariant())
                         .set((h, v) -> ((LlamaAccessor) h).invoker$setVariant((Llama.Variant) (Object) v));
     }

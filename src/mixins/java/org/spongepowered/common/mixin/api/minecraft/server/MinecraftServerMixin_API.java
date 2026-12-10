@@ -48,17 +48,17 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 import org.spongepowered.api.Game;
 import org.spongepowered.api.Server;
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.entity.living.player.gamemode.GameMode;
+import org.spongepowered.api.content.entity.living.player.gamemode.GameMode;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.event.CauseStackManager;
-import org.spongepowered.api.item.recipe.RecipeManager;
-import org.spongepowered.api.map.MapStorage;
+import org.spongepowered.api.content.item.recipe.RecipeManager;
+import org.spongepowered.api.content.map.MapStorage;
 import org.spongepowered.api.profile.GameProfileManager;
 import org.spongepowered.api.resource.ResourceManager;
-import org.spongepowered.api.scoreboard.Scoreboard;
+import org.spongepowered.api.content.scoreboard.Scoreboard;
 import org.spongepowered.api.service.ServiceProvider;
 import org.spongepowered.api.util.Ticks;
-import org.spongepowered.api.world.difficulty.Difficulty;
+import org.spongepowered.api.content.world.difficulty.Difficulty;
 import org.spongepowered.api.world.generation.config.WorldGenerationConfig;
 import org.spongepowered.api.world.server.DataPackManager;
 import org.spongepowered.api.world.storage.ChunkLayout;
@@ -109,7 +109,7 @@ import java.util.stream.Stream;
 @SuppressWarnings("rawtypes")
 @Mixin(MinecraftServer.class)
 @Implements(value = @Interface(iface = Server.class, prefix = "server$", remap = Interface.Remap.NONE))
-public abstract class MinecraftServerMixin_API implements SpongeServer, SpongeRegistryHolder {
+public abstract class MinecraftServerMixin_API implements SpongeServer, SpongeRegistryHolder, org.spongepowered.api.content.ContentServer {
 
     // @formatter:off
     @Shadow @Final private long[] tickTimesNanos;

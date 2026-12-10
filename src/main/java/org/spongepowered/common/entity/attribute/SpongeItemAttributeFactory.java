@@ -28,9 +28,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
-import org.spongepowered.api.entity.attribute.AttributeModifier;
-import org.spongepowered.api.entity.attribute.ItemAttribute;
-import org.spongepowered.api.entity.attribute.type.AttributeType;
+import org.spongepowered.api.content.entity.attribute.AttributeModifier;
+import org.spongepowered.api.content.entity.attribute.ItemAttribute;
+import org.spongepowered.api.content.entity.attribute.type.AttributeType;
 import org.spongepowered.api.item.inventory.equipment.EquipmentCondition;
 import org.spongepowered.common.SpongeCommon;
 

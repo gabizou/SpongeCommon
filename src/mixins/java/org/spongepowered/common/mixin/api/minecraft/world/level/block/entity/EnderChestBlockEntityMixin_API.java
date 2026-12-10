@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.level.block.entity;
 
 import net.minecraft.world.level.block.entity.EnderChestBlockEntity;
-import org.spongepowered.api.block.entity.EnderChest;
+import org.spongepowered.api.content.block.entity.EnderChest;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(EnderChestBlockEntity.class)

@@ -35,27 +35,27 @@ import org.spongepowered.api.command.parameter.CommandContext;
 import org.spongepowered.api.data.KeyValueMatcher;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.Transaction;
-import org.spongepowered.api.data.type.HorseColors;
-import org.spongepowered.api.entity.EntityTypes;
-import org.spongepowered.api.entity.living.animal.horse.Horse;
+import org.spongepowered.api.content.data.type.HorseColors;
+import org.spongepowered.api.content.entity.EntityTypes;
+import org.spongepowered.api.content.entity.living.animal.horse.Horse;
 import org.spongepowered.api.entity.living.player.Player;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.event.Cause;
 import org.spongepowered.api.event.Listener;
-import org.spongepowered.api.event.block.entity.CookingEvent;
+import org.spongepowered.api.content.event.block.entity.CookingEvent;
 import org.spongepowered.api.event.entity.ChangeEntityEquipmentEvent;
 import org.spongepowered.api.event.filter.Getter;
 import org.spongepowered.api.event.item.inventory.ChangeInventoryEvent;
-import org.spongepowered.api.event.item.inventory.CraftItemEvent;
+import org.spongepowered.api.content.event.item.inventory.CraftItemEvent;
 import org.spongepowered.api.event.item.inventory.DropItemEvent;
-import org.spongepowered.api.event.item.inventory.EnchantItemEvent;
+import org.spongepowered.api.content.event.item.inventory.EnchantItemEvent;
 import org.spongepowered.api.event.item.inventory.TransferInventoryEvent;
-import org.spongepowered.api.event.item.inventory.container.ClickContainerEvent;
+import org.spongepowered.api.content.event.item.inventory.container.ClickContainerEvent;
 import org.spongepowered.api.event.item.inventory.container.InteractContainerEvent;
 import org.spongepowered.api.event.lifecycle.RegisterCommandEvent;
-import org.spongepowered.api.item.ItemTypes;
+import org.spongepowered.api.content.item.ItemTypes;
 import org.spongepowered.api.item.inventory.Container;
-import org.spongepowered.api.item.inventory.ContainerTypes;
+import org.spongepowered.api.content.item.inventory.ContainerTypes;
 import org.spongepowered.api.item.inventory.Inventory;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
@@ -70,7 +70,7 @@ import org.spongepowered.api.item.inventory.query.QueryTypes;
 import org.spongepowered.api.item.inventory.transaction.SlotTransaction;
 import org.spongepowered.api.item.inventory.type.GridInventory;
 import org.spongepowered.api.item.inventory.type.ViewableInventory;
-import org.spongepowered.api.item.merchant.TradeOffer;
+import org.spongepowered.api.content.item.merchant.TradeOffer;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.api.scheduler.Task;
 import org.spongepowered.math.vector.Vector2i;
@@ -82,6 +82,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Plugin("inventorytest")
 public final class InventoryTest implements LoadableModule {
@@ -108,7 +109,7 @@ public final class InventoryTest implements LoadableModule {
             return CommandResult.error(Component.text("Must be run ingame by a player"));
         }
         final ViewableInventory.Custom merchant = ViewableInventory.builder().type(ContainerTypes.MERCHANT).completeStructure().plugin(this.plugin).build();
-        merchant.offer(Keys.TRADE_OFFERS, List.of(TradeOffer.builder()
+        merchant.offer(ContentKeys.TRADE_OFFERS, List.of(TradeOffer.builder()
                 .firstBuyingItem(ItemStack.of(ItemTypes.DIAMOND, 1))
                 .sellingItem(ItemStack.of(ItemTypes.EMERALD)).build()));
         player.openInventory(merchant);
@@ -121,8 +122,8 @@ public final class InventoryTest implements LoadableModule {
             return CommandResult.error(Component.text("Must be run ingame by a player"));
         }
         final Horse horse = player.world().createEntity(EntityTypes.HORSE.get(), player.position());
-        horse.offer(Keys.HORSE_COLOR, HorseColors.BLACK.get());
-        horse.offer(Keys.IS_TAMED, true);
+        horse.offer(ContentKeys.HORSE_COLOR, HorseColors.BLACK.get());
+        horse.offer(ContentKeys.IS_TAMED, true);
         player.world().spawnEntity(horse); // TODO can this work without spawning the horse?
         player.openInventory(horse.inventory());
         return CommandResult.success();
@@ -267,7 +268,7 @@ public final class InventoryTest implements LoadableModule {
             final Slot slot = event.slot();
             this.plugin.logger().info("Equipment: {}: {} {}->{}",
                     event.entity().type().key(RegistryTypes.ENTITY_TYPE),
-                    slot.get(Keys.EQUIPMENT_TYPE).get().key(RegistryTypes.EQUIPMENT_TYPE),
+                    slot.get(ContentKeys.EQUIPMENT_TYPE).get().key(RegistryTypes.EQUIPMENT_TYPE),
                     transaction.original().type().key(RegistryTypes.ITEM_TYPE),
                     transaction.finalReplacement().type().key(RegistryTypes.ITEM_TYPE));
         }
@@ -298,7 +299,7 @@ public final class InventoryTest implements LoadableModule {
 
     private static String slotName(Slot clicked) {
         final Optional<Integer> idx = clicked.get(Keys.SLOT_INDEX);
-        final Optional<EquipmentType> equipmentType = clicked.get(Keys.EQUIPMENT_TYPE);
+        final Optional<EquipmentType> equipmentType = clicked.get(ContentKeys.EQUIPMENT_TYPE);
         return idx.map(String::valueOf).orElse(equipmentType.map(t -> t.key(RegistryTypes.EQUIPMENT_TYPE).asString()).orElse("?"));
     }
 
@@ -340,9 +341,9 @@ public final class InventoryTest implements LoadableModule {
             .itemType(ItemTypes.BUNDLE)
             .add(Keys.ITEM_NAME, Component.text("Scrollable counter"))
             .add(Keys.LORE, List.of(Component.text(0)))
-            .add(Keys.HIDE_BUNDLE_CONTENTS, true)
-            .add(Keys.INVENTORY, bundleInventory)
-            .add(Keys.MODEL, ItemTypes.PAPER.location())
+            .add(ContentKeys.HIDE_BUNDLE_CONTENTS, true)
+            .add(ContentKeys.INVENTORY, bundleInventory)
+            .add(ContentKeys.MODEL, ItemTypes.PAPER.location())
             .build());
         menu.registerSlotClick(new MySlotClickHandler(plugin, menu, doubleMyInventory));
 

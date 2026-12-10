@@ -33,6 +33,7 @@ import net.minecraft.world.level.block.WallTorchBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class TorchData {
 
@@ -43,7 +44,7 @@ public final class TorchData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.IS_ATTACHED)
+                    .create(ContentKeys.IS_ATTACHED)
                         .get(h -> h.getBlock() instanceof WallTorchBlock || h.getBlock() instanceof RedstoneWallTorchBlock)
                         .set((h, v) -> {
                             final Block block = h.getBlock();

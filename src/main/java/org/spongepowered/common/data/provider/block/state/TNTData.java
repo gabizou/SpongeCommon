@@ -28,6 +28,7 @@ import net.minecraft.world.level.block.TntBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class TNTData {
 
@@ -38,7 +39,7 @@ public final class TNTData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.UNSTABLE)
+                    .create(ContentKeys.UNSTABLE)
                         .get(h -> h.getValue(TntBlock.UNSTABLE))
                         .set((h, v) -> h.setValue(TntBlock.UNSTABLE, v))
                         .supports(h -> h.getBlock() instanceof TntBlock);

@@ -30,6 +30,7 @@ import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.entity.living.Living;
 import org.spongepowered.common.accessor.world.entity.monster.GuardianAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class GuardianData {
 
@@ -40,7 +41,7 @@ public final class GuardianData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(Guardian.class)
-                    .create(Keys.BEAM_TARGET_ENTITY)
+                    .create(ContentKeys.BEAM_TARGET_ENTITY)
                         .get(h -> (Living) h.getActiveAttackTarget())
                         .set((h, v) -> ((GuardianAccessor) h).invoker$setActiveAttackTarget(((LivingEntity) v).getId()));
     }

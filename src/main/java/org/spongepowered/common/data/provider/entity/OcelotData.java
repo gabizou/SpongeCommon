@@ -27,6 +27,7 @@ package org.spongepowered.common.data.provider.entity;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.accessor.world.entity.animal.feline.OcelotAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class OcelotData {
 
@@ -37,7 +38,7 @@ public final class OcelotData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(OcelotAccessor.class)
-                    .create(Keys.IS_TRUSTING)
+                    .create(ContentKeys.IS_TRUSTING)
                         .get(OcelotAccessor::invoker$isTrusting)
                         .set(OcelotAccessor::invoker$setTrusting);
     }

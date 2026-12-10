@@ -28,7 +28,7 @@ import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.item.ItemType;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.api.item.inventory.ItemStackLike;
-import org.spongepowered.api.item.recipe.crafting.Ingredient;
+import org.spongepowered.api.content.item.recipe.crafting.Ingredient;
 
 import java.util.Arrays;
 import java.util.function.Predicate;

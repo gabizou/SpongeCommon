@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.BoundedUtil;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class CakeData {
 
@@ -39,8 +40,8 @@ public final class CakeData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.LAYER)
-                        .constructValue((h, v) -> BoundedUtil.constructImmutableValueInteger(v, Keys.LAYER, CakeBlock.BITES))
+                    .create(ContentKeys.LAYER)
+                        .constructValue((h, v) -> BoundedUtil.constructImmutableValueInteger(v, ContentKeys.LAYER, CakeBlock.BITES))
                         .get(h -> h.getValue(CakeBlock.BITES))
                         .set((h, v) -> BoundedUtil.setInteger(h, v, CakeBlock.BITES))
                         .supports(h -> h.getBlock() instanceof CakeBlock);

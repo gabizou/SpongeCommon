@@ -30,6 +30,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class StriderData {
 
@@ -40,7 +41,7 @@ public final class StriderData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(Strider.class)
-                    .create(Keys.IS_SADDLED)
+                    .create(ContentKeys.IS_SADDLED)
                         .get(Strider::isSaddled)
                         .set((h, v) -> {
                             if (v) {

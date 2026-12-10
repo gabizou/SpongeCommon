@@ -25,8 +25,8 @@
 package org.spongepowered.common.mixin.api.minecraft.world.item.crafting;
 
 import net.minecraft.world.item.crafting.SmithingTransformRecipe;
-import org.spongepowered.api.item.recipe.crafting.Ingredient;
-import org.spongepowered.api.item.recipe.smithing.SmithingRecipe;
+import org.spongepowered.api.content.item.recipe.crafting.Ingredient;
+import org.spongepowered.api.content.item.recipe.smithing.SmithingRecipe;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;

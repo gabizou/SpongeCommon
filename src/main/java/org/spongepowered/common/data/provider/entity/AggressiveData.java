@@ -27,6 +27,7 @@ package org.spongepowered.common.data.provider.entity;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.bridge.world.entity.AggressiveEntityBridge;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class AggressiveData {
 
@@ -37,7 +38,7 @@ public final class AggressiveData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(AggressiveEntityBridge.class)
-                    .create(Keys.IS_ANGRY)
+                    .create(ContentKeys.IS_ANGRY)
                         .get(AggressiveEntityBridge::bridge$isAngry)
                         .set(AggressiveEntityBridge::bridge$setAngry);
     }

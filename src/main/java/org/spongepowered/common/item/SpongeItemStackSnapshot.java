@@ -42,8 +42,8 @@ import org.spongepowered.api.data.persistence.DataView;
 import org.spongepowered.api.data.persistence.InvalidDataException;
 import org.spongepowered.api.data.value.MergeFunction;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.attribute.AttributeModifier;
-import org.spongepowered.api.entity.attribute.type.AttributeType;
+import org.spongepowered.api.content.entity.attribute.AttributeModifier;
+import org.spongepowered.api.content.entity.attribute.type.AttributeType;
 import org.spongepowered.api.item.ItemType;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
@@ -119,10 +119,6 @@ public class SpongeItemStackSnapshot implements ItemStackSnapshot {
         return this.privateStack.isEmpty();
     }
 
-    @Override
-    public Collection<AttributeModifier> attributeModifiers(AttributeType attributeType, EquipmentType equipmentType) {
-        return this.privateStack.attributeModifiers(attributeType, equipmentType);
-    }
 
     public boolean isNone() {
         throw new UnsupportedOperationException("Implement is empty");

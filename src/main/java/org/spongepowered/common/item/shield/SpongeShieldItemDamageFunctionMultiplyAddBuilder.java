@@ -25,7 +25,7 @@
 package org.spongepowered.common.item.shield;
 
 import net.minecraft.world.item.component.BlocksAttacks;
-import org.spongepowered.api.data.type.ShieldItemDamageFunction;
+import org.spongepowered.api.content.data.type.ShieldItemDamageFunction;
 import org.spongepowered.common.util.Preconditions;
 
 public final class SpongeShieldItemDamageFunctionMultiplyAddBuilder implements ShieldItemDamageFunction.MultiplyAdd.Builder {

@@ -26,7 +26,7 @@ package org.spongepowered.common.inventory.lens.impl.minecraft.container;
 
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.item.inventory.Inventory;
-import org.spongepowered.api.item.inventory.equipment.EquipmentTypes;
+import org.spongepowered.api.content.item.inventory.equipment.EquipmentTypes;
 import org.spongepowered.common.inventory.lens.Lens;
 import org.spongepowered.common.inventory.lens.impl.comp.CraftingInventoryLens;
 import org.spongepowered.common.inventory.lens.impl.minecraft.PlayerInventoryLens;
@@ -35,6 +35,7 @@ import org.spongepowered.common.inventory.property.KeyValuePair;
 
 import java.util.Arrays;
 import java.util.List;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public class ContainerPlayerInventoryLens extends ContainerLens {
 
@@ -58,11 +59,11 @@ public class ContainerPlayerInventoryLens extends ContainerLens {
     protected void init(SlotLensProvider slots) {
         super.init(slots);
 
-        this.addChild(slots.getSlotLens(this.base + 0), KeyValuePair.of(Keys.EQUIPMENT_TYPE, EquipmentTypes.HEAD.get()));
-        this.addChild(slots.getSlotLens(this.base + 1), KeyValuePair.of(Keys.EQUIPMENT_TYPE, EquipmentTypes.CHEST.get()));
-        this.addChild(slots.getSlotLens(this.base + 2), KeyValuePair.of(Keys.EQUIPMENT_TYPE, EquipmentTypes.LEGS.get()));
-        this.addChild(slots.getSlotLens(this.base + 3), KeyValuePair.of(Keys.EQUIPMENT_TYPE, EquipmentTypes.FEET.get()));
-        this.addChild(slots.getSlotLens(this.base + 4 + 4 * 9), KeyValuePair.of(Keys.EQUIPMENT_TYPE, EquipmentTypes.OFFHAND.get()));
+        this.addChild(slots.getSlotLens(this.base + 0), KeyValuePair.of(ContentKeys.EQUIPMENT_TYPE, EquipmentTypes.HEAD.get()));
+        this.addChild(slots.getSlotLens(this.base + 1), KeyValuePair.of(ContentKeys.EQUIPMENT_TYPE, EquipmentTypes.CHEST.get()));
+        this.addChild(slots.getSlotLens(this.base + 2), KeyValuePair.of(ContentKeys.EQUIPMENT_TYPE, EquipmentTypes.LEGS.get()));
+        this.addChild(slots.getSlotLens(this.base + 3), KeyValuePair.of(ContentKeys.EQUIPMENT_TYPE, EquipmentTypes.FEET.get()));
+        this.addChild(slots.getSlotLens(this.base + 4 + 4 * 9), KeyValuePair.of(ContentKeys.EQUIPMENT_TYPE, EquipmentTypes.OFFHAND.get()));
     }
 
 }

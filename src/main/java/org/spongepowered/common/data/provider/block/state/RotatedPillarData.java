@@ -31,6 +31,7 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.AxisUtil;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class RotatedPillarData {
 
@@ -41,7 +42,7 @@ public final class RotatedPillarData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.AXIS)
+                    .create(ContentKeys.AXIS)
                         .get(h -> AxisUtil.getFor(h.getValue(RotatedPillarBlock.AXIS)))
                         .set((h, v) -> {
                             final Direction.Axis axis = AxisUtil.getFor(v);

@@ -32,7 +32,7 @@ import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
-import org.spongepowered.api.item.recipe.crafting.RecipeInput;
+import org.spongepowered.api.content.item.recipe.crafting.RecipeInput;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.common.inventory.util.InventoryUtil;
 import org.spongepowered.common.item.util.ItemStackUtil;

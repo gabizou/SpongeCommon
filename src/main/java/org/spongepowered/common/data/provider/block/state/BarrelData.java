@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.DirectionUtil;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class BarrelData {
 
@@ -43,7 +44,7 @@ public final class BarrelData {
                         .get(h -> DirectionUtil.getFor(h.getValue(BarrelBlock.FACING)))
                         .set((h, v) -> DirectionUtil.set(h, v, BarrelBlock.FACING))
                         .supports(h -> h.getBlock() instanceof BarrelBlock)
-                    .create(Keys.IS_OPEN)
+                    .create(ContentKeys.IS_OPEN)
                         .get(h -> h.getValue(BarrelBlock.OPEN))
                         .set((h, v) -> h.setValue(BarrelBlock.OPEN, v))
                         .supports(h -> h.getBlock() instanceof BarrelBlock);

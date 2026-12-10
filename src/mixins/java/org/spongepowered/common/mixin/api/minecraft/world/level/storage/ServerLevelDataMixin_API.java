@@ -32,14 +32,13 @@ import net.minecraft.world.level.storage.ServerLevelData;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.entity.living.trader.WanderingTrader;
 import org.spongepowered.api.util.MinecraftDayTime;
 import org.spongepowered.api.util.Ticks;
-import org.spongepowered.api.world.gamerule.GameRule;
+import org.spongepowered.api.content.world.gamerule.GameRule;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.api.world.server.storage.ServerWorldProperties;
-import org.spongepowered.api.world.weather.Weather;
-import org.spongepowered.api.world.weather.WeatherType;
+import org.spongepowered.api.content.world.weather.Weather;
+import org.spongepowered.api.content.world.weather.WeatherType;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.accessor.server.level.ServerLevelAccessor;
@@ -55,10 +54,11 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @SuppressWarnings("ConstantConditions")
 @Mixin(ServerLevelData.class)
-public interface ServerLevelDataMixin_API extends ServerWorldProperties {
+public interface ServerLevelDataMixin_API extends ServerWorldProperties, org.spongepowered.api.content.world.server.storage.ContentServerWorldProperties {
 
     // @formatter:off
     // @formatter:on
@@ -161,18 +161,7 @@ public interface ServerLevelDataMixin_API extends ServerWorldProperties {
         }
     }
 
-    @SuppressWarnings("removal")
-    @Override
-    default void setWanderingTrader(@Nullable final WanderingTrader trader) {
-        // Wandering trader is no longer tracked in WanderingTraderData as of 26.1-snapshot-6
-    }
 
-    @SuppressWarnings("removal")
-    @Override
-    default Optional<UUID> wanderTraderUniqueId() {
-        // Wandering trader is no longer tracked in WanderingTraderData as of 26.1-snapshot-6
-        return Optional.empty();
-    }
 
     private @Nullable WanderingTraderData api$wanderingTraderData() {
         final var level = ((ServerLevelDataBridge) this).bridge$level();
@@ -189,12 +178,12 @@ public interface ServerLevelDataMixin_API extends ServerWorldProperties {
 
     @Override
     default void setWeather(final WeatherType type) {
-        this.offer(Keys.WEATHER, Weather.of(Objects.requireNonNull(type, "type"), 6000 / Constants.TickConversions.TICK_DURATION_MS));
+        this.offer(ContentKeys.WEATHER, Weather.of(Objects.requireNonNull(type, "type"), 6000 / Constants.TickConversions.TICK_DURATION_MS));
     }
 
     @Override
     default void setWeather(final WeatherType type, final Ticks ticks) {
-        this.offer(Keys.WEATHER, Weather.of(Objects.requireNonNull(type, "type"), Objects.requireNonNull(ticks, "ticks")));
+        this.offer(ContentKeys.WEATHER, Weather.of(Objects.requireNonNull(type, "type"), Objects.requireNonNull(ticks, "ticks")));
     }
 
     @Override

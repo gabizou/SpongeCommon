@@ -33,6 +33,7 @@ import org.spongepowered.common.bridge.data.SpongeDataHolderBridge;
 import org.spongepowered.common.bridge.world.entity.vehicle.AbstractBoatBridge;
 import org.spongepowered.common.mixin.core.world.entity.EntityMixin;
 import org.spongepowered.common.util.Constants;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(AbstractBoat.class)
 public abstract class AbstractBoatMixin extends EntityMixin implements AbstractBoatBridge {
@@ -66,9 +67,9 @@ public abstract class AbstractBoatMixin extends EntityMixin implements AbstractB
     public void bridge$setMoveOnLand(boolean impl$moveOnLand) {
         this.impl$moveOnLand = impl$moveOnLand;
         if (impl$moveOnLand) {
-            ((SpongeDataHolderBridge) this).bridge$offer(Keys.CAN_MOVE_ON_LAND, true);
+            ((SpongeDataHolderBridge) this).bridge$offer(ContentKeys.CAN_MOVE_ON_LAND, true);
         } else {
-            ((SpongeDataHolderBridge) this).bridge$remove(Keys.CAN_MOVE_ON_LAND);
+            ((SpongeDataHolderBridge) this).bridge$remove(ContentKeys.CAN_MOVE_ON_LAND);
         }
     }
 
@@ -81,9 +82,9 @@ public abstract class AbstractBoatMixin extends EntityMixin implements AbstractB
     public void bridge$setOccupiedDecelerationSpeed(double impl$occupiedDecelerationSpeed) {
         this.impl$occupiedDecelerationSpeed = impl$occupiedDecelerationSpeed;
         if (impl$occupiedDecelerationSpeed == Constants.Entity.Boat.OCCUPIED_DECELERATION_SPEED) {
-            ((SpongeDataHolderBridge) this).bridge$remove(Keys.OCCUPIED_DECELERATION);
+            ((SpongeDataHolderBridge) this).bridge$remove(ContentKeys.OCCUPIED_DECELERATION);
         } else {
-            ((SpongeDataHolderBridge) this).bridge$offer(Keys.OCCUPIED_DECELERATION, impl$occupiedDecelerationSpeed);
+            ((SpongeDataHolderBridge) this).bridge$offer(ContentKeys.OCCUPIED_DECELERATION, impl$occupiedDecelerationSpeed);
         }
     }
 
@@ -96,9 +97,9 @@ public abstract class AbstractBoatMixin extends EntityMixin implements AbstractB
     public void bridge$setUnoccupiedDecelerationSpeed(double impl$unoccupiedDecelerationSpeed) {
         this.impl$unoccupiedDecelerationSpeed = impl$unoccupiedDecelerationSpeed;
         if (impl$unoccupiedDecelerationSpeed == Constants.Entity.Boat.UNOCCUPIED_DECELERATION_SPEED) {
-            ((SpongeDataHolderBridge) this).bridge$remove(Keys.UNOCCUPIED_DECELERATION);
+            ((SpongeDataHolderBridge) this).bridge$remove(ContentKeys.UNOCCUPIED_DECELERATION);
         } else {
-            ((SpongeDataHolderBridge) this).bridge$offer(Keys.UNOCCUPIED_DECELERATION, impl$unoccupiedDecelerationSpeed);
+            ((SpongeDataHolderBridge) this).bridge$offer(ContentKeys.UNOCCUPIED_DECELERATION, impl$unoccupiedDecelerationSpeed);
         }
     }
 }

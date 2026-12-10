@@ -40,9 +40,9 @@ import org.spongepowered.api.Sponge;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.event.EventListener;
 import org.spongepowered.api.event.item.inventory.ChangeInventoryEvent;
-import org.spongepowered.api.item.ItemTypes;
+import org.spongepowered.api.content.item.ItemTypes;
 import org.spongepowered.api.item.inventory.Container;
-import org.spongepowered.api.item.inventory.ContainerTypes;
+import org.spongepowered.api.content.item.inventory.ContainerTypes;
 import org.spongepowered.api.item.inventory.Inventory;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
@@ -58,10 +58,11 @@ import org.spongepowered.plugin.PluginContainer;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
+import org.spongepowered.api.content.data.ContentKeys;
 
 /**
  * Selecting an item in a bundle, as a client does by scrolling over it, throws {@link ChangeInventoryEvent.ValueChange}
- * for {@link Keys#SLOT_INDEX}, and the bundle's contents are exposed through {@link Keys#INVENTORY},
+ * for {@link Keys#SLOT_INDEX}, and the bundle's contents are exposed through {@link ContentKeys#INVENTORY},
  * {@link Keys#SLOT_INDEX} and {@link Keys#SLOT_ITEM_STACK_SNAPSHOT}.
  *
  * <p>The selection goes through {@code AbstractContainerMenu#setSelectedBundleItemIndex}, which is what the server
@@ -160,7 +161,7 @@ public final class BundleGameTests {
     void inventoryKeyReadsContents(final GameTestHelper helper) {
         final net.minecraft.world.item.ItemStack nativeBundle = BundleGameTests.bundle(2);
 
-        final Inventory inventory = ItemStackUtil.fromNative(nativeBundle).get(Keys.INVENTORY).orElse(null);
+        final Inventory inventory = ItemStackUtil.fromNative(nativeBundle).get(ContentKeys.INVENTORY).orElse(null);
         GameTestAssertions.assertTrue(helper, inventory != null, "a bundle has no INVENTORY");
         GameTestAssertions.assertValueEqual(helper, inventory.capacity(), 2, "capacity of the bundle's INVENTORY");
         GameTestAssertions.assertValueEqual(helper, inventory.peekAt(0).map(ItemStack::type).orElse(null), ItemTypes.DIRT.get(), "type in slot 0");
@@ -176,7 +177,7 @@ public final class BundleGameTests {
     // An inventory cannot have no slots, so an empty bundle reads as one empty slot
     @GameTest
     void inventoryKeyReadsEmptyBundle(final GameTestHelper helper) {
-        final Inventory inventory = ItemStack.of(ItemTypes.BUNDLE).get(Keys.INVENTORY).orElse(null);
+        final Inventory inventory = ItemStack.of(ItemTypes.BUNDLE).get(ContentKeys.INVENTORY).orElse(null);
         GameTestAssertions.assertTrue(helper, inventory != null, "an empty bundle has no INVENTORY");
         GameTestAssertions.assertValueEqual(helper, inventory.capacity(), 1, "capacity of an empty bundle's INVENTORY");
         GameTestAssertions.assertTrue(helper, inventory.peekAt(0).map(ItemStack::isEmpty).orElse(true), "slot 0 of an empty bundle is not empty");
@@ -187,15 +188,15 @@ public final class BundleGameTests {
     void inventoryKeyRemoves(final GameTestHelper helper) {
         final net.minecraft.world.item.ItemStack nativeBundle = BundleGameTests.bundle(2);
 
-        GameTestAssertions.assertTrue(helper, ItemStackUtil.fromNative(nativeBundle).remove(Keys.INVENTORY).isSuccessful(), "removing INVENTORY failed");
+        GameTestAssertions.assertTrue(helper, ItemStackUtil.fromNative(nativeBundle).remove(ContentKeys.INVENTORY).isSuccessful(), "removing INVENTORY failed");
         GameTestAssertions.assertFalse(helper, nativeBundle.has(DataComponents.BUNDLE_CONTENTS), "the bundle still has contents");
-        GameTestAssertions.assertFalse(helper, ItemStackUtil.fromNative(nativeBundle).supports(Keys.INVENTORY), "INVENTORY is supported without contents");
+        GameTestAssertions.assertFalse(helper, ItemStackUtil.fromNative(nativeBundle).supports(ContentKeys.INVENTORY), "INVENTORY is supported without contents");
         helper.succeed();
     }
 
     @GameTest
     void inventoryKeyNotOnOtherItems(final GameTestHelper helper) {
-        GameTestAssertions.assertFalse(helper, ItemStack.of(ItemTypes.DIRT).supports(Keys.INVENTORY), "dirt supports INVENTORY");
+        GameTestAssertions.assertFalse(helper, ItemStack.of(ItemTypes.DIRT).supports(ContentKeys.INVENTORY), "dirt supports INVENTORY");
         helper.succeed();
     }
 
@@ -214,7 +215,7 @@ public final class BundleGameTests {
             contents.set(i, ItemStackUtil.fromNative(BundleGameTests.stackingTo(primes[i])));
         }
 
-        GameTestAssertions.assertFalse(helper, bundle.offer(Keys.INVENTORY, contents).isSuccessful(), "offering contents of uncountable weight succeeded");
+        GameTestAssertions.assertFalse(helper, bundle.offer(ContentKeys.INVENTORY, contents).isSuccessful(), "offering contents of uncountable weight succeeded");
         GameTestAssertions.assertTrue(helper, ItemStackUtil.toNative(bundle).get(DataComponents.BUNDLE_CONTENTS).isEmpty(), "the bundle changed");
         helper.succeed();
     }
@@ -245,7 +246,7 @@ public final class BundleGameTests {
         contents.set(0, ItemStack.of(ItemTypes.EMERALD, 3));
         contents.set(1, ItemStack.of(ItemTypes.GOLD_INGOT, 4));
 
-        GameTestAssertions.assertTrue(helper, bundle.offer(Keys.INVENTORY, contents).isSuccessful(), "offering INVENTORY to a bundle failed");
+        GameTestAssertions.assertTrue(helper, bundle.offer(ContentKeys.INVENTORY, contents).isSuccessful(), "offering INVENTORY to a bundle failed");
 
         final BundleContents written = ItemStackUtil.toNative(bundle).get(DataComponents.BUNDLE_CONTENTS);
         GameTestAssertions.assertValueEqual(helper, written.size(), 2, "number of stacks in the bundle");

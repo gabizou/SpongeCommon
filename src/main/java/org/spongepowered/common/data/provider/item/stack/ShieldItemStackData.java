@@ -34,12 +34,12 @@ import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.meta.BannerPatternLayer;
-import org.spongepowered.api.data.type.DyeColor;
-import org.spongepowered.api.data.type.ShieldDamageReduction;
-import org.spongepowered.api.data.type.ShieldItemDamageFunction;
-import org.spongepowered.api.effect.sound.SoundType;
-import org.spongepowered.api.event.cause.entity.damage.DamageType;
+import org.spongepowered.api.content.data.meta.BannerPatternLayer;
+import org.spongepowered.api.content.data.type.DyeColor;
+import org.spongepowered.api.content.data.type.ShieldDamageReduction;
+import org.spongepowered.api.content.data.type.ShieldItemDamageFunction;
+import org.spongepowered.api.content.effect.sound.SoundType;
+import org.spongepowered.api.content.event.cause.entity.damage.DamageType;
 import org.spongepowered.api.tag.Tag;
 import org.spongepowered.api.util.Ticks;
 import org.spongepowered.common.SpongeCommon;
@@ -49,6 +49,7 @@ import org.spongepowered.common.util.Constants;
 
 import java.util.List;
 import java.util.Optional;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class ShieldItemStackData {
 
@@ -59,17 +60,17 @@ public final class ShieldItemStackData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(ItemStack.class)
-                    .create(Keys.DYE_COLOR)
+                    .create(ContentKeys.DYE_COLOR)
                         .get(h -> (DyeColor) (Object) h.getOrDefault(DataComponents.BASE_COLOR, net.minecraft.world.item.DyeColor.WHITE))
                         .set((h, v) -> h.set(DataComponents.BASE_COLOR, (net.minecraft.world.item.DyeColor) (Object) v))
-                    .create(Keys.BANNER_PATTERN_LAYERS)
+                    .create(ContentKeys.BANNER_PATTERN_LAYERS)
                         .get(h -> h.getOrDefault(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY).layers()
                                 .stream().map(BannerPatternLayer.class::cast).toList())
                         .set((h, v) -> {
                             h.set(DataComponents.BANNER_PATTERNS, new BannerPatternLayers(v.stream().map(BannerPatternLayers.Layer.class::cast).toList()));
                             // TODO check setting banner base? Constants.TileEntity.Banner.BANNER_BASE / BannerPatternShapes.BASE
                         })
-                    .create(Keys.SHIELD_DEPLOY_TICKS)
+                    .create(ContentKeys.SHIELD_DEPLOY_TICKS)
                         .get(h -> {
                             final @Nullable BlocksAttacks blocksAttacks = h.get(DataComponents.BLOCKS_ATTACKS);
                             if (blocksAttacks == null) {
@@ -89,7 +90,7 @@ public final class ShieldItemStackData {
                                 blocksAttacks.disableSound()
                             ));
                         })
-                    .create(Keys.DISABLE_SHIELD_TICKS_SCALE)
+                    .create(ContentKeys.DISABLE_SHIELD_TICKS_SCALE)
                         .get(h -> {
                             final @Nullable BlocksAttacks blocksAttacks = h.get(DataComponents.BLOCKS_ATTACKS);
                             if (blocksAttacks == null) {
@@ -109,7 +110,7 @@ public final class ShieldItemStackData {
                                 blocksAttacks.disableSound()
                             ));
                         })
-                    .create(Keys.SHIELD_DAMAGE_REDUCTIONS)
+                    .create(ContentKeys.SHIELD_DAMAGE_REDUCTIONS)
                         .get(h -> {
                             final @Nullable BlocksAttacks blocksAttacks = h.get(DataComponents.BLOCKS_ATTACKS);
                             if (blocksAttacks == null) {
@@ -129,7 +130,7 @@ public final class ShieldItemStackData {
                                 blocksAttacks.disableSound()
                             ));
                         })
-                    .create(Keys.SHIELD_ITEM_DAMAGE_FUNCTION)
+                    .create(ContentKeys.SHIELD_ITEM_DAMAGE_FUNCTION)
                         .get(h -> {
                             final @Nullable BlocksAttacks blocksAttacks = h.get(DataComponents.BLOCKS_ATTACKS);
                             if (blocksAttacks == null) {
@@ -149,7 +150,7 @@ public final class ShieldItemStackData {
                                 blocksAttacks.disableSound()
                             ));
                         })
-                    .create(Keys.BYPASS_DAMAGE_TAG)
+                    .create(ContentKeys.BYPASS_DAMAGE_TAG)
                         .get(h -> {
                             final @Nullable BlocksAttacks blocksAttacks = h.get(DataComponents.BLOCKS_ATTACKS);
                             if (blocksAttacks == null || blocksAttacks.bypassedBy().isEmpty()) {
@@ -187,7 +188,7 @@ public final class ShieldItemStackData {
                                 blocksAttacks.disableSound()
                             ));
                         })
-                    .create(Keys.SHIELD_BLOCK_SOUND)
+                    .create(ContentKeys.SHIELD_BLOCK_SOUND)
                         .get(h -> {
                             final @Nullable BlocksAttacks blocksAttacks = h.get(DataComponents.BLOCKS_ATTACKS);
                             if (blocksAttacks == null || blocksAttacks.blockSound().isEmpty()) {
@@ -219,7 +220,7 @@ public final class ShieldItemStackData {
                                 blocksAttacks.disableSound()
                             ));
                         })
-                    .create(Keys.SHIELD_DISABLE_SOUND)
+                    .create(ContentKeys.SHIELD_DISABLE_SOUND)
                         .get(h -> {
                             final @Nullable BlocksAttacks blocksAttacks = h.get(DataComponents.BLOCKS_ATTACKS);
                             if (blocksAttacks == null || blocksAttacks.disableSound().isEmpty()) {

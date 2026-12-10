@@ -33,16 +33,16 @@ import net.minecraft.advancements.CriterionTriggerInstance;
 import net.minecraft.advancements.triggers.SimpleCriterionTrigger;
 import net.minecraft.server.PlayerAdvancements;
 import org.spongepowered.api.ResourceKey;
-import org.spongepowered.api.advancement.criteria.AdvancementCriterion;
-import org.spongepowered.api.advancement.criteria.ScoreAdvancementCriterion;
-import org.spongepowered.api.advancement.criteria.ScoreCriterionProgress;
-import org.spongepowered.api.advancement.criteria.trigger.FilteredTrigger;
-import org.spongepowered.api.advancement.criteria.trigger.FilteredTriggerConfiguration;
-import org.spongepowered.api.advancement.criteria.trigger.Trigger;
+import org.spongepowered.api.content.advancement.criteria.AdvancementCriterion;
+import org.spongepowered.api.content.advancement.criteria.ScoreAdvancementCriterion;
+import org.spongepowered.api.content.advancement.criteria.ScoreCriterionProgress;
+import org.spongepowered.api.content.advancement.criteria.trigger.FilteredTrigger;
+import org.spongepowered.api.content.advancement.criteria.trigger.FilteredTriggerConfiguration;
+import org.spongepowered.api.content.advancement.criteria.trigger.Trigger;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.event.Cause;
 import org.spongepowered.api.event.SpongeEventFactory;
-import org.spongepowered.api.event.advancement.CriterionEvent;
+import org.spongepowered.api.content.event.advancement.CriterionEvent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.common.SpongeCommon;
@@ -53,6 +53,7 @@ import org.spongepowered.common.bridge.advancements.CriterionBridge;
 import org.spongepowered.common.bridge.server.PlayerAdvancementsBridge;
 import org.spongepowered.common.event.tracking.PhaseTracker;
 import org.spongepowered.common.hooks.PlatformHooks;
+import org.spongepowered.api.content.event.ContentEventFactory;
 
 @Mixin(SimpleCriterionTrigger.class)
 public abstract class SimpleCriterionTriggerMixin {
@@ -63,7 +64,7 @@ public abstract class SimpleCriterionTriggerMixin {
             target = "Lnet/minecraft/server/PlayerAdvancements;award(Lnet/minecraft/advancements/AdvancementHolder;Ljava/lang/String;)Z"))
     private boolean impl$dispatchCriterionEventThenAward(final PlayerAdvancements playerAdvancements,
         final AdvancementHolder holder, final String criterionName, final Operation<Boolean> original) {
-        final org.spongepowered.api.advancement.Advancement advancement = (org.spongepowered.api.advancement.Advancement) (Object) holder.value();
+        final org.spongepowered.api.content.advancement.Advancement advancement = (org.spongepowered.api.content.advancement.Advancement) (Object) holder.value();
         AdvancementCriterion advancementCriterion = (AdvancementCriterion) (Object) holder.value().criteria().get(criterionName);
         final CriterionBridge criterionBridge = (CriterionBridge) advancementCriterion;
         if (criterionBridge.bridge$getScoreCriterion() != null) {
@@ -85,7 +86,7 @@ public abstract class SimpleCriterionTriggerMixin {
             if (triggerType instanceof SpongeCriterionTrigger) {
                 final Cause cause = PhaseTracker.getInstance().currentCause();
                 final TypeToken<FilteredTriggerConfiguration> typeToken = (TypeToken) TypeToken.get(triggerType.configurationType());
-                final CriterionEvent.Trigger event = SpongeEventFactory.createCriterionEventTrigger(cause,
+                final CriterionEvent.Trigger event = ContentEventFactory.createCriterionEventTrigger(cause,
                     advancement, (ResourceKey) (Object) holder.id(), advancementCriterion, typeToken, player, filteredTrigger,
                     (Trigger<FilteredTriggerConfiguration>) advancementCriterion.type().get(), true);
                 SpongeCommon.post(event);

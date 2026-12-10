@@ -24,14 +24,15 @@
  */
 package org.spongepowered.common.test.gametest;
 
-import org.spongepowered.api.world.gamerule.GameRule;
-import org.spongepowered.api.world.gamerule.GameRuleHolder;
+import org.spongepowered.api.content.world.gamerule.GameRule;
+import org.spongepowered.api.content.world.gamerule.GameRuleHolder;
 import org.spongepowered.api.world.server.ServerWorld;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.Supplier;
+import org.spongepowered.api.content.world.server.storage.ContentServerWorldProperties;
 
 /**
  * Game rules set for the tests, declared in the constructor with {@link #rule}:
@@ -66,12 +67,12 @@ public abstract class GameRulesEnvironment implements GameTestEnvironment {
 
     @Override
     public final void setup(final ServerWorld world) {
-        this.rules().forEach((rule, value) -> GameRulesEnvironment.set(world.properties(), rule, value));
+        this.rules().forEach((rule, value) -> GameRulesEnvironment.set(ContentServerWorldProperties.of(world.properties()), rule, value));
     }
 
     @Override
     public final void teardown(final ServerWorld world) {
-        this.rules().keySet().forEach(rule -> GameRulesEnvironment.set(world.properties(), rule, rule.defaultValue()));
+        this.rules().keySet().forEach(rule -> GameRulesEnvironment.set(ContentServerWorldProperties.of(world.properties()), rule, rule.defaultValue()));
     }
 
     @SuppressWarnings("unchecked")

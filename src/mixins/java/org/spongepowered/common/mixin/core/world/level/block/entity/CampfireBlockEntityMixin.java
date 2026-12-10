@@ -37,13 +37,13 @@ import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.entity.CampfireBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.ResourceKey;
-import org.spongepowered.api.block.entity.carrier.Campfire;
+import org.spongepowered.api.content.block.entity.carrier.Campfire;
 import org.spongepowered.api.event.Cause;
 import org.spongepowered.api.event.SpongeEventFactory;
-import org.spongepowered.api.event.block.entity.CookingEvent;
+import org.spongepowered.api.content.event.block.entity.CookingEvent;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
 import org.spongepowered.api.item.inventory.transaction.SlotTransaction;
-import org.spongepowered.api.item.recipe.cooking.CookingRecipe;
+import org.spongepowered.api.content.item.recipe.cooking.CookingRecipe;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -61,6 +61,7 @@ import org.spongepowered.common.util.Constants;
 
 import java.util.Collections;
 import java.util.Optional;
+import org.spongepowered.api.content.event.ContentEventFactory;
 
 @Mixin(CampfireBlockEntity.class)
 public abstract class CampfireBlockEntityMixin {
@@ -88,7 +89,7 @@ public abstract class CampfireBlockEntityMixin {
             final Cause cause = PhaseTracker.getInstance().currentCause();
             final ItemStackSnapshot stack = ItemStackUtil.snapshotOf(mixinSelf.items.get(i));
             final RecipeHolder<?> recipe = mixinSelf.impl$cookingRecipe[i];
-            final CookingEvent.Tick event = SpongeEventFactory.createCookingEventTick(cause, (Campfire) self, stack, Optional.empty(),
+            final CookingEvent.Tick event = ContentEventFactory.createCookingEventTick(cause, (Campfire) self, stack, Optional.empty(),
                     Optional.ofNullable(recipe).map(r -> (CookingRecipe) r.value()), Optional.ofNullable(recipe).map(r -> (ResourceKey) (Object) r.id().identifier()));
             SpongeCommon.post(event);
             if (event.isCancelled()) {
@@ -108,7 +109,7 @@ public abstract class CampfireBlockEntityMixin {
         final CampfireBlockEntityMixin mixinSelf = (CampfireBlockEntityMixin) (Object) self;
         final SlotTransaction transaction = new SlotTransaction(((Campfire) self).inventory().slot(i).get(), ItemStackUtil.snapshotOf(itemStack1), ItemStackSnapshot.empty());
         final RecipeHolder<?> recipe = mixinSelf.impl$cookingRecipe[i];
-        final CookingEvent.Finish event = SpongeEventFactory.createCookingEventFinish(cause, (Campfire) self,
+        final CookingEvent.Finish event = ContentEventFactory.createCookingEventFinish(cause, (Campfire) self,
             Optional.empty(), Optional.ofNullable(recipe).map(r -> (CookingRecipe) r.value()), Optional.ofNullable(recipe).map(r -> (ResourceKey) (Object) r.id().identifier()),
             Collections.singletonList(transaction));
         SpongeCommon.post(event);

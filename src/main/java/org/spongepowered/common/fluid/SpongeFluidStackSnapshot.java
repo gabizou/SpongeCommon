@@ -35,7 +35,7 @@ import org.spongepowered.api.data.persistence.Queries;
 import org.spongepowered.api.fluid.FluidStack;
 import org.spongepowered.api.fluid.FluidStackSnapshot;
 import org.spongepowered.api.fluid.FluidType;
-import org.spongepowered.api.fluid.FluidTypes;
+import org.spongepowered.api.content.fluid.FluidTypes;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.common.data.holder.SpongeImmutableDataHolder;
 import org.spongepowered.common.util.Constants;

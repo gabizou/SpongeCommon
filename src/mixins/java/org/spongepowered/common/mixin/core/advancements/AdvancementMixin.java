@@ -35,9 +35,9 @@ import net.minecraft.advancements.DisplayInfo;
 import net.minecraft.advancements.triggers.Criterion;
 import net.minecraft.resources.Identifier;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
-import org.spongepowered.api.advancement.criteria.AdvancementCriterion;
-import org.spongepowered.api.advancement.criteria.AndCriterion;
-import org.spongepowered.api.advancement.criteria.OrCriterion;
+import org.spongepowered.api.content.advancement.criteria.AdvancementCriterion;
+import org.spongepowered.api.content.advancement.criteria.AndCriterion;
+import org.spongepowered.api.content.advancement.criteria.OrCriterion;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -76,7 +76,7 @@ public abstract class AdvancementMixin implements AdvancementBridge {
     @Inject(method = "<init>(Ljava/util/Optional;Ljava/util/Optional;Lnet/minecraft/advancements/AdvancementRewards;Ljava/util/Map;Lnet/minecraft/advancements/AdvancementRequirements;Z)V", at = @At("RETURN"))
     private void impl$setUpSpongeFields(final Optional<Identifier> parent, final Optional<DisplayInfo> displayInfo, final AdvancementRewards $$2,
             final  Map<String, Criterion<?>> criteria, final AdvancementRequirements requirements, final boolean sendsTelemetryEvent, final CallbackInfo ci) {
-        displayInfo.ifPresent(info -> ((DisplayInfoBridge) (Object) info).bridge$setAdvancement((org.spongepowered.api.advancement.Advancement) this));
+        displayInfo.ifPresent(info -> ((DisplayInfoBridge) (Object) info).bridge$setAdvancement((org.spongepowered.api.content.advancement.Advancement) this));
     }
 
     private ImmutableList<Component> impl$generateToastText() {

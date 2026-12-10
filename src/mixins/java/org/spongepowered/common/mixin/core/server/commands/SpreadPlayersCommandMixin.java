@@ -32,12 +32,13 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Relative;
 import org.spongepowered.api.event.CauseStackManager;
 import org.spongepowered.api.event.EventContextKeys;
-import org.spongepowered.api.event.cause.entity.MovementTypes;
+import org.spongepowered.api.content.event.cause.entity.MovementTypes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.common.event.tracking.PhaseTracker;
 
 import java.util.Set;
+import org.spongepowered.api.content.event.ContentEventContextKeys;
 
 @Mixin(SpreadPlayersCommand.class)
 public abstract class SpreadPlayersCommandMixin {
@@ -47,7 +48,7 @@ public abstract class SpreadPlayersCommandMixin {
         final Entity instance, final ServerLevel level, final double x, final double y, final double z,
         final Set<Relative> relativeMovements, final float yRot, final float xRot, final boolean setCamera, final Operation<Boolean> original) {
         try (final CauseStackManager.StackFrame frame = PhaseTracker.getWorldInstance(instance.level()).pushCauseFrame()) {
-            frame.addContext(EventContextKeys.MOVEMENT_TYPE, MovementTypes.COMMAND);
+            frame.addContext(ContentEventContextKeys.MOVEMENT_TYPE, MovementTypes.COMMAND);
             return original.call(instance, level, x, y, z, relativeMovements, yRot, xRot, setCamera);
         }
     }

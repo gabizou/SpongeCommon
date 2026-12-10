@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.DirectionUtil;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class TripWireHookData {
 
@@ -43,11 +44,11 @@ public final class TripWireHookData {
                         .get(h -> DirectionUtil.getFor(h.getValue(TripWireHookBlock.FACING)))
                         .set((h, v) -> DirectionUtil.set(h, v, TripWireHookBlock.FACING))
                         .supports(h -> h.getBlock() instanceof TripWireHookBlock)
-                    .create(Keys.IS_ATTACHED)
+                    .create(ContentKeys.IS_ATTACHED)
                         .get(h -> h.getValue(TripWireHookBlock.ATTACHED))
                         .set((h, v) -> h.setValue(TripWireHookBlock.ATTACHED, v))
                         .supports(h -> h.getBlock() instanceof TripWireHookBlock)
-                    .create(Keys.IS_POWERED)
+                    .create(ContentKeys.IS_POWERED)
                         .get(h -> h.getValue(TripWireHookBlock.POWERED))
                         .set((h, v) -> h.setValue(TripWireHookBlock.POWERED, v))
                         .supports(h -> h.getBlock() instanceof TripWireHookBlock);

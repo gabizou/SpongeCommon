@@ -26,9 +26,10 @@ package org.spongepowered.common.data.provider.block.state;
 
 import net.minecraft.world.level.block.Block;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.DyeColor;
+import org.spongepowered.api.content.data.type.DyeColor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.DyeColorUtil;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class WoolData {
 
@@ -39,7 +40,7 @@ public final class WoolData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(Block.class)
-                    .create(Keys.DYE_COLOR)
+                    .create(ContentKeys.DYE_COLOR)
                         .get(h -> (DyeColor) (Object) DyeColorUtil.COLOR_BY_WOOL.get(h))
                         .supports(DyeColorUtil.COLOR_BY_WOOL::containsKey);
     }

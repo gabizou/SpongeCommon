@@ -28,10 +28,11 @@ import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoorHingeSide;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.DoorHinges;
+import org.spongepowered.api.content.data.type.DoorHinges;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.DirectionUtil;
 import org.spongepowered.common.util.PortionTypeUtil;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class DoorData {
 
@@ -42,7 +43,7 @@ public final class DoorData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.DOOR_HINGE)
+                    .create(ContentKeys.DOOR_HINGE)
                         .get(h -> h.getValue(DoorBlock.HINGE) == DoorHingeSide.LEFT ? DoorHinges.LEFT.get() : DoorHinges.RIGHT.get())
                         .set((h, v) -> {
                             final DoorHingeSide side = v == DoorHinges.LEFT.get() ? DoorHingeSide.LEFT : DoorHingeSide.RIGHT;
@@ -53,15 +54,15 @@ public final class DoorData {
                         .get(h -> DirectionUtil.getFor(h.getValue(DoorBlock.FACING)))
                         .set((h, v) -> DirectionUtil.set(h, v, DoorBlock.FACING))
                         .supports(h -> h.getBlock() instanceof DoorBlock)
-                    .create(Keys.IS_OPEN)
+                    .create(ContentKeys.IS_OPEN)
                         .get(h -> h.getValue(DoorBlock.OPEN))
                         .set((h, v) -> h.setValue(DoorBlock.OPEN, v))
                         .supports(h -> h.getBlock() instanceof DoorBlock)
-                    .create(Keys.IS_POWERED)
+                    .create(ContentKeys.IS_POWERED)
                         .get(h -> h.getValue(DoorBlock.POWERED))
                         .set((h, v) -> h.setValue(DoorBlock.POWERED, v))
                         .supports(h -> h.getBlock() instanceof DoorBlock)
-                    .create(Keys.PORTION_TYPE)
+                    .create(ContentKeys.PORTION_TYPE)
                         .get(h -> PortionTypeUtil.getFromDoubleBlock(h, DoorBlock.HALF))
                         .set((h, v) -> PortionTypeUtil.setForDoubleBlock(h, v, DoorBlock.HALF))
                         .supports(h -> h.getBlock() instanceof DoorBlock);

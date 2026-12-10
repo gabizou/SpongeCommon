@@ -26,9 +26,10 @@ package org.spongepowered.common.data.provider.entity;
 
 import net.minecraft.world.entity.monster.illager.SpellcasterIllager;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.SpellType;
+import org.spongepowered.api.content.data.type.SpellType;
 import org.spongepowered.common.accessor.world.entity.monster.illager.SpellcasterIllagerAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class SpellcastingIllagerData {
 
@@ -39,7 +40,7 @@ public final class SpellcastingIllagerData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(SpellcasterIllagerAccessor.class)
-                    .create(Keys.CASTING_TIME)
+                    .create(ContentKeys.CASTING_TIME)
                         .get(SpellcasterIllagerAccessor::accessor$spellCastingTickCount)
                         .setAnd((h, v) -> {
                             if (v < 0) {
@@ -49,7 +50,7 @@ public final class SpellcastingIllagerData {
                             return true;
                         })
                 .asMutable(SpellcasterIllager.class)
-                    .create(Keys.CURRENT_SPELL)
+                    .create(ContentKeys.CURRENT_SPELL)
                         .get(h -> (SpellType) (Object) ((SpellcasterIllagerAccessor) h).invoker$getCurrentSpell())
                         .set((h, v) -> h.setIsCastingSpell((SpellcasterIllager.IllagerSpell) (Object) v));
     }

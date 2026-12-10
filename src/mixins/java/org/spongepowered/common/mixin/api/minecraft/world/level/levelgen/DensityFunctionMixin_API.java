@@ -39,7 +39,7 @@ import org.spongepowered.math.vector.Vector3i;
 import java.util.Optional;
 
 @Mixin(DensityFunction.class)
-public interface DensityFunctionMixin_API extends org.spongepowered.api.world.generation.config.noise.DensityFunction {
+public interface DensityFunctionMixin_API extends org.spongepowered.api.content.world.generation.config.noise.DensityFunction {
 
     // @formatter:off
     @Shadow Interval shadow$range();

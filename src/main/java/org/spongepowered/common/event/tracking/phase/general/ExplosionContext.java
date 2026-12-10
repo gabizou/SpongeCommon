@@ -66,8 +66,8 @@ public final class ExplosionContext extends GeneralPhaseContext<ExplosionContext
         return this.explosion;
     }
 
-    public org.spongepowered.api.world.explosion.Explosion getSpongeExplosion() {
-        return (org.spongepowered.api.world.explosion.Explosion) this.explosion;
+    public org.spongepowered.api.content.world.explosion.Explosion getSpongeExplosion() {
+        return (org.spongepowered.api.content.world.explosion.Explosion) this.explosion;
     }
 
     @Override

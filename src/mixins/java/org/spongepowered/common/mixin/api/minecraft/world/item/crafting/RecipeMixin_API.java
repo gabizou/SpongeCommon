@@ -31,8 +31,8 @@ import net.minecraft.world.item.crafting.display.SlotDisplay;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.spongepowered.api.data.persistence.DataContainer;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
-import org.spongepowered.api.item.recipe.Recipe;
-import org.spongepowered.api.item.recipe.RecipeType;
+import org.spongepowered.api.content.item.recipe.Recipe;
+import org.spongepowered.api.content.item.recipe.RecipeType;
 import org.spongepowered.api.registry.RegistryHolder;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.asm.mixin.Mixin;
@@ -47,7 +47,7 @@ import java.util.Optional;
 import java.util.function.Predicate;
 
 @Mixin(net.minecraft.world.item.crafting.Recipe.class)
-public interface RecipeMixin_API<I extends RecipeInput, I2 extends org.spongepowered.api.item.recipe.crafting.RecipeInput> extends Recipe<I2> {
+public interface RecipeMixin_API<I extends RecipeInput, I2 extends org.spongepowered.api.content.item.recipe.crafting.RecipeInput> extends Recipe<I2> {
 
     // @formatter:off
     @Shadow ItemStack shadow$assemble(I inv);

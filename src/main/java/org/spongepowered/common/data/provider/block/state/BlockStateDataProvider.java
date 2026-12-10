@@ -31,13 +31,14 @@ import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.Property;
-import org.spongepowered.api.data.BlockStateKeys;
+import org.spongepowered.api.content.data.BlockStateKeys;
 import org.spongepowered.api.data.Key;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.PushReaction;
+import org.spongepowered.api.content.data.type.PushReaction;
 import org.spongepowered.api.data.value.Value;
 import org.spongepowered.api.state.StateProperty;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class BlockStateDataProvider {
 
@@ -170,7 +171,7 @@ public final class BlockStateDataProvider {
         BlockStateDataProvider.registerProperty(registrator, BlockStateKeys.WEST, BlockStateProperties.WEST);
         BlockStateDataProvider.registerProperty(registrator, BlockStateKeys.WEST_REDSTONE, BlockStateProperties.WEST_REDSTONE);
         BlockStateDataProvider.registerProperty(registrator, BlockStateKeys.WEST_WALL, BlockStateProperties.WEST_WALL);
-        registrator.asImmutable(BlockState.class).create(Keys.PUSH_REACTION).get(h -> (PushReaction) (Object) h.getPistonPushReaction());
+        registrator.asImmutable(BlockState.class).create(ContentKeys.PUSH_REACTION).get(h -> (PushReaction) (Object) h.getPistonPushReaction());
     }
 
     // @formatter:off

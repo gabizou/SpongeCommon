@@ -26,10 +26,11 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.monster;
 
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.monster.guardian.Guardian;
+import org.spongepowered.api.content.entity.living.monster.guardian.Guardian;
 import org.spongepowered.asm.mixin.Mixin;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(net.minecraft.world.entity.monster.Guardian.class)
 public abstract class GuardianMixin_API extends MonsterMixin_API implements Guardian {
@@ -38,7 +39,7 @@ public abstract class GuardianMixin_API extends MonsterMixin_API implements Guar
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        this.getValue(Keys.BEAM_TARGET_ENTITY).map(Value::asImmutable).ifPresent(values::add);
+        this.getValue(ContentKeys.BEAM_TARGET_ENTITY).map(Value::asImmutable).ifPresent(values::add);
 
         return values;
     }

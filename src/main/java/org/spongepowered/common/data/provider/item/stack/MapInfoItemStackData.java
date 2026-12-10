@@ -31,10 +31,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.maps.MapId;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.map.MapInfo;
+import org.spongepowered.api.content.map.MapInfo;
 import org.spongepowered.api.world.DefaultWorldKeys;
 import org.spongepowered.common.bridge.world.storage.MapItemSavedDataBridge;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 
 public final class MapInfoItemStackData {
@@ -44,11 +45,11 @@ public final class MapInfoItemStackData {
 
     // @formatter:off
 	public static void register(final DataProviderRegistrator registrator) {
-		// TODO DataComponents.MAP_DECORATIONS - Keys.MAP_DECORATIONS? How does this work?
+		// TODO DataComponents.MAP_DECORATIONS - ContentKeys.MAP_DECORATIONS? How does this work?
 		// TODO DataComponents.MAP_COLOR?
 		registrator
 				.asMutable(ItemStack.class)
-					.create(Keys.MAP_INFO)
+					.create(ContentKeys.MAP_INFO)
 						.supports(item -> item.getItem() instanceof MapItem)
 						.get(itemStack -> {
 							final MapId mapId = itemStack.get(DataComponents.MAP_ID);

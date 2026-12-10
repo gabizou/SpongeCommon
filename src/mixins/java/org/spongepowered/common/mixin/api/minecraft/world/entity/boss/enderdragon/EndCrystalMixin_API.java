@@ -26,12 +26,13 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.boss.enderdrag
 
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.explosive.EndCrystal;
+import org.spongepowered.api.content.entity.explosive.EndCrystal;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.bridge.world.entity.boss.enderdragon.EndCrystalBridge;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.EntityMixin_API;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(net.minecraft.world.entity.boss.enderdragon.EndCrystal.class)
 public abstract class EndCrystalMixin_API extends EntityMixin_API implements EndCrystal {
@@ -47,10 +48,10 @@ public abstract class EndCrystalMixin_API extends EntityMixin_API implements End
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
         values.add(this.requireValue(Keys.HEALTH).asImmutable());
-        values.add(this.requireValue(Keys.SHOW_BOTTOM).asImmutable());
+        values.add(this.requireValue(ContentKeys.SHOW_BOTTOM).asImmutable());
 
-        this.getValue(Keys.EXPLOSION_RADIUS).map(Value::asImmutable).ifPresent(values::add);
-        this.getValue(Keys.TARGET_POSITION).map(Value::asImmutable).ifPresent(values::add);
+        this.getValue(ContentKeys.EXPLOSION_RADIUS).map(Value::asImmutable).ifPresent(values::add);
+        this.getValue(ContentKeys.TARGET_POSITION).map(Value::asImmutable).ifPresent(values::add);
 
         return values;
     }

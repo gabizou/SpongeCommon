@@ -28,6 +28,7 @@ import net.minecraft.world.item.ItemStack;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.bridge.data.SpongeDataHolderBridge;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class InaccuracyItemStackData {
 
@@ -37,11 +38,11 @@ public final class InaccuracyItemStackData {
     // @formatter:off
     public static void register(final DataProviderRegistrator registrator) {
         registrator.asMutable(ItemStack.class)
-                .create(Keys.INACCURACY)
-                .get(h -> ((SpongeDataHolderBridge) (Object) h).bridge$get(Keys.INACCURACY).orElse(1.0))
-                .set((h, v) -> ((SpongeDataHolderBridge) (Object) h).bridge$offer(Keys.INACCURACY, v));
+                .create(ContentKeys.INACCURACY)
+                .get(h -> ((SpongeDataHolderBridge) (Object) h).bridge$get(ContentKeys.INACCURACY).orElse(1.0))
+                .set((h, v) -> ((SpongeDataHolderBridge) (Object) h).bridge$offer(ContentKeys.INACCURACY, v));
 
-        registrator.spongeDataStore(Keys.INACCURACY.key(), ItemStack.class, Keys.INACCURACY);
+        registrator.spongeDataStore(ContentKeys.INACCURACY.key(), ItemStack.class, ContentKeys.INACCURACY);
     }
     // @formatter:on
 }

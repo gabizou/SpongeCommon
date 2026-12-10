@@ -42,7 +42,7 @@ import org.spongepowered.api.data.DataManager;
 import org.spongepowered.api.data.DataManipulator.Mutable;
 import org.spongepowered.api.data.DataProvider;
 import org.spongepowered.api.data.Key;
-import org.spongepowered.api.data.meta.BannerPatternLayer;
+import org.spongepowered.api.content.data.meta.BannerPatternLayer;
 import org.spongepowered.api.data.persistence.AbstractDataBuilder;
 import org.spongepowered.api.data.persistence.DataBuilder;
 import org.spongepowered.api.data.persistence.DataContainer;
@@ -53,25 +53,25 @@ import org.spongepowered.api.data.persistence.DataStore;
 import org.spongepowered.api.data.persistence.DataTranslator;
 import org.spongepowered.api.data.persistence.DataView;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.effect.particle.ParticleEffect;
-import org.spongepowered.api.effect.particle.ParticleOption;
-import org.spongepowered.api.effect.particle.ParticleType;
-import org.spongepowered.api.effect.potion.PotionEffect;
-import org.spongepowered.api.effect.potion.PotionEffectType;
+import org.spongepowered.api.content.effect.particle.ParticleEffect;
+import org.spongepowered.api.content.effect.particle.ParticleOption;
+import org.spongepowered.api.content.effect.particle.ParticleType;
+import org.spongepowered.api.content.effect.potion.PotionEffect;
+import org.spongepowered.api.content.effect.potion.PotionEffectType;
 import org.spongepowered.api.entity.EntityArchetype;
 import org.spongepowered.api.entity.EntitySnapshot;
 import org.spongepowered.api.event.EventListenerRegistration;
 import org.spongepowered.api.event.data.ChangeDataHolderEvent;
 import org.spongepowered.api.fluid.FluidStack;
 import org.spongepowered.api.fluid.FluidStackSnapshot;
-import org.spongepowered.api.item.FireworkEffect;
+import org.spongepowered.api.content.item.FireworkEffect;
 import org.spongepowered.api.item.ItemType;
-import org.spongepowered.api.item.enchantment.Enchantment;
+import org.spongepowered.api.content.item.enchantment.Enchantment;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
-import org.spongepowered.api.item.merchant.TradeOffer;
-import org.spongepowered.api.map.MapCanvas;
-import org.spongepowered.api.map.decoration.MapDecoration;
+import org.spongepowered.api.content.item.merchant.TradeOffer;
+import org.spongepowered.api.content.map.MapCanvas;
+import org.spongepowered.api.content.map.decoration.MapDecoration;
 import org.spongepowered.api.profile.GameProfile;
 import org.spongepowered.api.profile.property.ProfileProperty;
 import org.spongepowered.api.registry.RegistryType;
@@ -135,6 +135,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 
 @Singleton
 public final class SpongeDataManager implements DataManager {
@@ -432,9 +433,9 @@ public final class SpongeDataManager implements DataManager {
         if (this.registryTypeMap == null) {
             this.registryTypeMap = new HashMap<>();
             this.registryTypeMap.put(ItemType.class, RegistryTypes.ITEM_TYPE);
-            this.registryTypeMap.put(ParticleType.class, RegistryTypes.PARTICLE_TYPE);
-            this.registryTypeMap.put(ParticleOption.class, RegistryTypes.PARTICLE_OPTION);
-            this.registryTypeMap.put(PotionEffectType.class, RegistryTypes.POTION_EFFECT_TYPE);
+            this.registryTypeMap.put(ParticleType.class, ContentRegistryTypes.PARTICLE_TYPE);
+            this.registryTypeMap.put(ParticleOption.class, ContentRegistryTypes.PARTICLE_OPTION);
+            this.registryTypeMap.put(PotionEffectType.class, ContentRegistryTypes.POTION_EFFECT_TYPE);
             this.registryTypeMap.put(BlockEntityType.class, RegistryTypes.BLOCK_ENTITY_TYPE);
             // TODO add all RegistryTypes that we have global registries for
             // there needs to be a better way to do this

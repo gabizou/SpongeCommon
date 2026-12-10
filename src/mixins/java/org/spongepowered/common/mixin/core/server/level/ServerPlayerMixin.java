@@ -91,22 +91,22 @@ import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.type.SkinPart;
 import org.spongepowered.api.data.value.Value;
 import org.spongepowered.api.entity.living.Living;
-import org.spongepowered.api.entity.living.player.chat.ChatVisibility;
-import org.spongepowered.api.entity.living.player.gamemode.GameMode;
+import org.spongepowered.api.content.entity.living.player.chat.ChatVisibility;
+import org.spongepowered.api.content.entity.living.player.gamemode.GameMode;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.event.Cause;
 import org.spongepowered.api.event.CauseStackManager;
 import org.spongepowered.api.event.EventContextKeys;
 import org.spongepowered.api.event.SpongeEventFactory;
-import org.spongepowered.api.event.cause.entity.MovementTypes;
+import org.spongepowered.api.content.event.cause.entity.MovementTypes;
 import org.spongepowered.api.event.data.ChangeDataHolderEvent;
 import org.spongepowered.api.event.entity.DestructEntityEvent;
 import org.spongepowered.api.event.entity.InteractEntityEvent;
 import org.spongepowered.api.event.entity.living.player.KickPlayerEvent;
-import org.spongepowered.api.event.entity.living.player.PlayerChangeClientSettingsEvent;
+import org.spongepowered.api.content.event.entity.living.player.PlayerChangeClientSettingsEvent;
 import org.spongepowered.api.event.entity.living.player.RespawnPlayerEvent;
 import org.spongepowered.api.registry.RegistryTypes;
-import org.spongepowered.api.scoreboard.Scoreboard;
+import org.spongepowered.api.content.scoreboard.Scoreboard;
 import org.spongepowered.api.service.permission.PermissionService;
 import org.spongepowered.api.util.RespawnLocation;
 import org.spongepowered.api.util.Tristate;
@@ -158,6 +158,12 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
+import org.spongepowered.api.content.event.ContentEventContextKeys;
+import org.spongepowered.api.content.event.ContentEventFactory;
+import org.spongepowered.api.content.world.server.storage.ContentServerWorldProperties;
+import org.spongepowered.api.content.ContentServer;
+import org.spongepowered.api.content.entity.living.player.server.ContentServerPlayer;
 
 // See also: SubjectMixin_API and SubjectMixin
 @SuppressWarnings("ConstantConditions")
@@ -180,7 +186,7 @@ public abstract class ServerPlayerMixin extends PlayerMixin implements SubjectBr
 
     private net.minecraft.network.chat.@Nullable Component impl$connectionMessage;
     private Locale impl$language = Locales.DEFAULT;
-    private Scoreboard impl$scoreboard = Sponge.game().server().serverScoreboard().get();
+    private Scoreboard impl$scoreboard = ContentServer.of(Sponge.game().server()).serverScoreboard().get();
     // Note that this field cannot be reset until the player has been respawned because
     // after death, the server player will remain in the death state, and only when the player
     // is actually respawned, will their inventory be transferred to the new player instance.
@@ -290,13 +296,13 @@ public abstract class ServerPlayerMixin extends PlayerMixin implements SubjectBr
 
     @Override
     public void bridge$removeScoreboardOnRespawn() {
-        ((ServerScoreboardBridge) ((ServerPlayer) this).scoreboard()).bridge$removePlayer((net.minecraft.server.level.ServerPlayer) (Object) this, false);
+        ((ServerScoreboardBridge) ((ContentServerPlayer) this).scoreboard()).bridge$removePlayer((net.minecraft.server.level.ServerPlayer) (Object) this, false);
     }
 
     @Override
     public void bridge$setScoreboardOnRespawn(final Scoreboard scoreboard) {
         this.impl$scoreboard = scoreboard;
-        ((ServerScoreboardBridge) ((ServerPlayer) this).scoreboard()).bridge$addPlayer((net.minecraft.server.level.ServerPlayer) (Object) this, false);
+        ((ServerScoreboardBridge) ((ContentServerPlayer) this).scoreboard()).bridge$addPlayer((net.minecraft.server.level.ServerPlayer) (Object) this, false);
     }
 
     @Override
@@ -307,7 +313,7 @@ public abstract class ServerPlayerMixin extends PlayerMixin implements SubjectBr
     @Override
     public void bridge$replaceScoreboard(@org.checkerframework.checker.nullness.qual.Nullable Scoreboard scoreboard) {
         if (scoreboard == null) {
-            scoreboard = Sponge.game().server().serverScoreboard()
+            scoreboard = ContentServer.of(Sponge.game().server()).serverScoreboard()
                 .orElseThrow(() -> new IllegalStateException("Server does not have a valid scoreboard"));
         }
         this.impl$scoreboard = scoreboard;
@@ -401,7 +407,7 @@ public abstract class ServerPlayerMixin extends PlayerMixin implements SubjectBr
         final Set<Relative> relatives, final float xRot, final float yRot, final boolean setCamera, final Operation<Boolean> original
     ) {
         try (final CauseStackManager.StackFrame frame = PhaseTracker.getWorldInstance(level).pushCauseFrame()) {
-            frame.addContext(EventContextKeys.MOVEMENT_TYPE, MovementTypes.SPECTATOR);
+            frame.addContext(ContentEventContextKeys.MOVEMENT_TYPE, MovementTypes.SPECTATOR);
             return original.call(instance, level, x, y, z, relatives, xRot, yRot, setCamera);
         }
     }
@@ -580,7 +586,7 @@ public abstract class ServerPlayerMixin extends PlayerMixin implements SubjectBr
         SpongeAdventure.forEachBossBar(bar -> ((BossEventBridge) bar).bridge$replacePlayer(oldPlayer, (net.minecraft.server.level.ServerPlayer) (Object) this));
 
         ((ServerPlayerBridge) oldPlayer).bridge$removeScoreboardOnRespawn();
-        ((ServerPlayerBridge) this).bridge$setScoreboardOnRespawn(((ServerPlayer) oldPlayer).scoreboard());
+        ((ServerPlayerBridge) this).bridge$setScoreboardOnRespawn(((ContentServerPlayer) oldPlayer).scoreboard());
     }
 
     @SuppressWarnings({"ConstantConditions", "UnstableApiUsage"})
@@ -601,7 +607,7 @@ public abstract class ServerPlayerMixin extends PlayerMixin implements SubjectBr
         // Post before the player values are updated
         try (final CauseStackManager.StackFrame frame = PhaseTracker.getInstance().pushCauseFrame()) {
             final ChatVisibility visibility = (ChatVisibility) (Object) info.chatVisibility();
-            final PlayerChangeClientSettingsEvent event = SpongeEventFactory.createPlayerChangeClientSettingsEvent(
+            final PlayerChangeClientSettingsEvent event = ContentEventFactory.createPlayerChangeClientSettingsEvent(
                 frame.currentCause(),
                 visibility,
                 skinParts,
@@ -721,8 +727,8 @@ public abstract class ServerPlayerMixin extends PlayerMixin implements SubjectBr
         }
 
         final DataTransactionResult transaction = DataTransactionResult.builder()
-            .replace(Value.immutableOf(Keys.GAME_MODE, (GameMode) (Object) this.gameMode.getGameModeForPlayer()))
-            .success(Value.immutableOf(Keys.GAME_MODE, (GameMode) (Object) value))
+            .replace(Value.immutableOf(ContentKeys.GAME_MODE, (GameMode) (Object) this.gameMode.getGameModeForPlayer()))
+            .success(Value.immutableOf(ContentKeys.GAME_MODE, (GameMode) (Object) value))
             .result(DataTransactionResult.Type.SUCCESS)
             .build();
 
@@ -736,7 +742,7 @@ public abstract class ServerPlayerMixin extends PlayerMixin implements SubjectBr
             return this.gameMode.getGameModeForPlayer();
         }
 
-        return (GameType) (Object) event.endResult().successfulValue(Keys.GAME_MODE)
+        return (GameType) (Object) event.endResult().successfulValue(ContentKeys.GAME_MODE)
             .map(Value::get)
             .orElse((GameMode) (Object) value);
     }
@@ -773,7 +779,7 @@ public abstract class ServerPlayerMixin extends PlayerMixin implements SubjectBr
      */
     @Overwrite
     private boolean isPvpAllowed() {
-        return ((ServerWorld) this.shadow$level()).properties().pvp();
+        return ContentServerWorldProperties.of(((ServerWorld) this.shadow$level()).properties()).pvp();
     }
 
     @WrapOperation(method = "findRespawnPositionAndUseSpawnBlock",

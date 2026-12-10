@@ -27,6 +27,7 @@ package org.spongepowered.common.data.provider.entity;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.bridge.LocationTargetingBridge;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class LocationTargetingData {
 
@@ -37,7 +38,7 @@ public final class LocationTargetingData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(LocationTargetingBridge.class)
-                    .create(Keys.TARGET_LOCATION)
+                    .create(ContentKeys.TARGET_LOCATION)
                         .get(LocationTargetingBridge::bridge$getTargetedPosition)
                         .set(LocationTargetingBridge::bridge$setTargetedPosition);
     }

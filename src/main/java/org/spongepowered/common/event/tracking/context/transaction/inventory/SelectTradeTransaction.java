@@ -33,11 +33,11 @@ import org.spongepowered.api.data.Transaction;
 import org.spongepowered.api.entity.Entity;
 import org.spongepowered.api.event.Cause;
 import org.spongepowered.api.event.SpongeEventFactory;
-import org.spongepowered.api.event.item.inventory.container.ClickContainerEvent;
+import org.spongepowered.api.content.event.item.inventory.container.ClickContainerEvent;
 import org.spongepowered.api.item.inventory.Container;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
 import org.spongepowered.api.item.inventory.transaction.SlotTransaction;
-import org.spongepowered.api.item.merchant.TradeOffer;
+import org.spongepowered.api.content.item.merchant.TradeOffer;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.event.tracking.PhaseContext;
 import org.spongepowered.common.event.tracking.phase.packet.inventory.InventoryPacketContext;
@@ -45,6 +45,7 @@ import org.spongepowered.common.item.util.ItemStackUtil;
 
 import java.util.List;
 import java.util.Optional;
+import org.spongepowered.api.content.event.ContentEventFactory;
 
 public class SelectTradeTransaction extends ContainerBasedTransaction {
 
@@ -68,7 +69,7 @@ public class SelectTradeTransaction extends ContainerBasedTransaction {
         final Transaction<ItemStackSnapshot> cursorTransaction = new Transaction<>(cursorItem, cursorItem);
         if (this.menu instanceof MerchantMenu) {
             final MerchantOffer offer = ((MerchantMenu) this.menu).getOffers().get(this.tradeItem);
-            final ClickContainerEvent.SelectTrade event = SpongeEventFactory.createClickContainerEventSelectTrade(cause, (Container) this.menu,
+            final ClickContainerEvent.SelectTrade event = ContentEventFactory.createClickContainerEventSelectTrade(cause, (Container) this.menu,
                     cursorTransaction, Optional.empty(), (TradeOffer) offer, slotTransactions, this.tradeItem);
             return Optional.of(event);
         }

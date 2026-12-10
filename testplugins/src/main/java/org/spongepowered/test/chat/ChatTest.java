@@ -41,7 +41,7 @@ import org.apache.logging.log4j.Logger;
 import org.spongepowered.api.Game;
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.adventure.ChatType;
+import org.spongepowered.api.content.adventure.ChatType;
 import org.spongepowered.api.adventure.ResolveOperations;
 import org.spongepowered.api.adventure.SpongeComponents;
 import org.spongepowered.api.command.Command;
@@ -56,9 +56,9 @@ import org.spongepowered.api.event.filter.cause.Root;
 import org.spongepowered.api.event.lifecycle.ConstructPluginEvent;
 import org.spongepowered.api.event.lifecycle.RegisterCommandEvent;
 import org.spongepowered.api.event.lifecycle.RegisterRegistryValueEvent;
-import org.spongepowered.api.event.message.PlayerChatEvent;
+import org.spongepowered.api.content.event.message.PlayerChatEvent;
 import org.spongepowered.api.event.network.ServerSideConnectionEvent;
-import org.spongepowered.api.item.ItemTypes;
+import org.spongepowered.api.content.item.ItemTypes;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.api.registry.DefaultedRegistryReference;
 import org.spongepowered.api.registry.RegistryRegistrationSet;
@@ -73,6 +73,7 @@ import java.util.Collections;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.ResourceBundle;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 
 @Plugin("chattest")
 public class ChatTest implements LoadableModule {
@@ -84,7 +85,7 @@ public class ChatTest implements LoadableModule {
             public static final RegistryRegistrationSet<ChatType> CHAT_TYPES = ChatTypes.BUILDER.build();
         }
 
-        private static final RegistryRegistrationSet.Builder<ChatType> BUILDER = RegistryRegistrationSet.builder(RegistryTypes.CHAT_TYPE, Sponge::server);
+        private static final RegistryRegistrationSet.Builder<ChatType> BUILDER = RegistryRegistrationSet.builder(ContentRegistryTypes.CHAT_TYPE, Sponge::server);
 
         public static final DefaultedRegistryReference<ChatType> INVERTED_CHAT_ORDER = ChatTypes.BUILDER.register(
             ResourceKey.of("chattest", "inverted"),

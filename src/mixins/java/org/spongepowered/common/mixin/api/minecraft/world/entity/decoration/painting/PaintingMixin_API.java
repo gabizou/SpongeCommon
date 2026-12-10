@@ -26,11 +26,12 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.decoration.pai
 
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.hanging.Painting;
+import org.spongepowered.api.content.entity.hanging.Painting;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.decoration.HangingEntityMixin_API;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(net.minecraft.world.entity.decoration.painting.Painting.class)
 public abstract class PaintingMixin_API extends HangingEntityMixin_API implements Painting {
@@ -39,7 +40,7 @@ public abstract class PaintingMixin_API extends HangingEntityMixin_API implement
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.ART_TYPE).asImmutable());
+        values.add(this.requireValue(ContentKeys.ART_TYPE).asImmutable());
 
         return values;
     }

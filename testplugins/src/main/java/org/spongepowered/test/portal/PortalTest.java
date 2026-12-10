@@ -35,12 +35,12 @@ import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.event.Event;
 import org.spongepowered.api.event.EventContextKeys;
 import org.spongepowered.api.event.Listener;
-import org.spongepowered.api.event.cause.entity.MovementTypes;
+import org.spongepowered.api.content.event.cause.entity.MovementTypes;
 import org.spongepowered.api.event.entity.ChangeEntityWorldEvent;
-import org.spongepowered.api.event.entity.InvokePortalEvent;
+import org.spongepowered.api.content.event.entity.InvokePortalEvent;
 import org.spongepowered.api.util.Axis;
-import org.spongepowered.api.world.portal.Portal;
-import org.spongepowered.api.world.portal.PortalLogic;
+import org.spongepowered.api.content.world.portal.Portal;
+import org.spongepowered.api.content.world.portal.PortalLogic;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.math.vector.Vector3i;
@@ -50,6 +50,8 @@ import org.spongepowered.test.LoadableModule;
 
 import java.lang.invoke.MethodHandles;
 import java.util.Optional;
+import org.spongepowered.api.content.data.ContentKeys;
+import org.spongepowered.api.content.event.ContentEventContextKeys;
 
 @Plugin("portaltest")
 public final class PortalTest implements LoadableModule {
@@ -81,7 +83,7 @@ public final class PortalTest implements LoadableModule {
         Sponge.eventManager().registerListeners(this.pluginContainer, PortalTest.Holder.INSTANCE, PortalTest.Holder.PORTAL_TEST_LOOKUP);
         ctx.cause().first(ServerPlayer.class).ifPresent(player -> {
             final var portalONE = PortalLogic.builder().addSimplePortal((from, fromPos, entity) -> Optional.of(entity.serverLocation().add(Vector3i.ONE))).build();
-            player.offer(Keys.PORTAL_LOGIC, portalONE);
+            player.offer(ContentKeys.PORTAL_LOGIC, portalONE);
         });
     }
 
@@ -152,7 +154,7 @@ public final class PortalTest implements LoadableModule {
         }
 
         private static boolean filter(final Event event) {
-            return event.cause().context().get(EventContextKeys.MOVEMENT_TYPE).filter(x -> x == MovementTypes.PORTAL.get()).isPresent();
+            return event.cause().context().get(ContentEventContextKeys.MOVEMENT_TYPE).filter(x -> x == MovementTypes.PORTAL.get()).isPresent();
         }
 
     }

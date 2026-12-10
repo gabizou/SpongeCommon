@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.level.block.state.properties;
 
 import net.minecraft.world.level.block.state.properties.SpeleothemThickness;
-import org.spongepowered.api.data.type.DripstoneSegment;
+import org.spongepowered.api.content.data.type.DripstoneSegment;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(SpeleothemThickness.class)

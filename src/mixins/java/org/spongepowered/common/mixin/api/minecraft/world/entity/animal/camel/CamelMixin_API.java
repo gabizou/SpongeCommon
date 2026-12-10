@@ -29,6 +29,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.animal.equine.AbstractHorseMixin_API;
 
 @Mixin(Camel.class)
-public abstract class CamelMixin_API extends AbstractHorseMixin_API implements org.spongepowered.api.entity.living.animal.camel.Camel {
+public abstract class CamelMixin_API extends AbstractHorseMixin_API implements org.spongepowered.api.content.entity.living.animal.camel.Camel {
 
 }

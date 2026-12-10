@@ -26,8 +26,8 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.ai.goal;
 
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.Goal.Flag;
-import org.spongepowered.api.entity.ai.goal.GoalExecutor;
-import org.spongepowered.api.entity.ai.goal.GoalType;
+import org.spongepowered.api.content.entity.ai.goal.GoalExecutor;
+import org.spongepowered.api.content.entity.ai.goal.GoalType;
 import org.spongepowered.api.entity.living.Agent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -38,7 +38,7 @@ import java.util.Optional;
 
 @SuppressWarnings("unchecked")
 @Mixin(Goal.class)
-public abstract class GoalMixin_API<O extends Agent> implements org.spongepowered.api.entity.ai.goal.Goal<O> {
+public abstract class GoalMixin_API<O extends Agent> implements org.spongepowered.api.content.entity.ai.goal.Goal<O> {
 
     // @formatter:off
     @Shadow public abstract EnumSet<Flag> shadow$getFlags();
@@ -55,7 +55,7 @@ public abstract class GoalMixin_API<O extends Agent> implements org.spongepowere
     }
 
     @Override
-    public boolean canRunConcurrentWith(org.spongepowered.api.entity.ai.goal.Goal<O> other) {
+    public boolean canRunConcurrentWith(org.spongepowered.api.content.entity.ai.goal.Goal<O> other) {
         final EnumSet<Flag> flagSet1 = this.shadow$getFlags();
         final EnumSet<Flag> flagSet2 = ((Goal) other).getFlags();
         return flagSet1.stream().noneMatch(flagSet2::contains);

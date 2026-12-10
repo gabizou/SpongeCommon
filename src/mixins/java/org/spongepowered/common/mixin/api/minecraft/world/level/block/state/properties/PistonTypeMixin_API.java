@@ -28,5 +28,5 @@ import net.minecraft.world.level.block.state.properties.PistonType;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(PistonType.class)
-public abstract class PistonTypeMixin_API implements org.spongepowered.api.data.type.PistonType {
+public abstract class PistonTypeMixin_API implements org.spongepowered.api.content.data.type.PistonType {
 }

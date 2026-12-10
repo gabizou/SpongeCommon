@@ -29,7 +29,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.JukeboxBlock;
 import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import org.spongepowered.api.block.entity.Jukebox;
+import org.spongepowered.api.content.block.entity.Jukebox;
 import org.spongepowered.api.data.value.Value;
 import org.spongepowered.api.item.inventory.ItemStackLike;
 import org.spongepowered.asm.mixin.Mixin;

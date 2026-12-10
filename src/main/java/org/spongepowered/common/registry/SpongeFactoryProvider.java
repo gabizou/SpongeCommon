@@ -27,9 +27,9 @@ package org.spongepowered.common.registry;
 import com.google.inject.Singleton;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import org.spongepowered.api.ResourceKey;
-import org.spongepowered.api.advancement.criteria.AdvancementCriterion;
-import org.spongepowered.api.advancement.criteria.AndCriterion;
-import org.spongepowered.api.advancement.criteria.OrCriterion;
+import org.spongepowered.api.content.advancement.criteria.AdvancementCriterion;
+import org.spongepowered.api.content.advancement.criteria.AndCriterion;
+import org.spongepowered.api.content.advancement.criteria.OrCriterion;
 import org.spongepowered.api.adventure.Audiences;
 import org.spongepowered.api.adventure.SpongeComponents;
 import org.spongepowered.api.block.BlockSnapshot;
@@ -41,22 +41,22 @@ import org.spongepowered.api.command.parameter.managed.standard.VariableValuePar
 import org.spongepowered.api.command.registrar.tree.CommandTreeNode;
 import org.spongepowered.api.command.selector.Selector;
 import org.spongepowered.api.data.DataManipulator;
-import org.spongepowered.api.data.type.ItemAction;
-import org.spongepowered.api.data.type.ShieldDamageReduction;
-import org.spongepowered.api.data.type.ShieldItemDamageFunction;
-import org.spongepowered.api.data.type.ToolRule;
+import org.spongepowered.api.content.data.type.ItemAction;
+import org.spongepowered.api.content.data.type.ShieldDamageReduction;
+import org.spongepowered.api.content.data.type.ShieldItemDamageFunction;
+import org.spongepowered.api.content.data.type.ToolRule;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.effect.ForwardingViewer;
+import org.spongepowered.api.content.effect.ForwardingViewer;
 import org.spongepowered.api.effect.VanishState;
-import org.spongepowered.api.entity.attribute.ItemAttribute;
+import org.spongepowered.api.content.entity.attribute.ItemAttribute;
 import org.spongepowered.api.event.EventListenerRegistration;
 import org.spongepowered.api.event.cause.entity.damage.DamageStepType;
-import org.spongepowered.api.event.cause.entity.damage.source.DamageSource;
+import org.spongepowered.api.content.event.cause.entity.damage.source.DamageSource;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.api.item.inventory.ItemStackComparators;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
-import org.spongepowered.api.item.recipe.crafting.RecipeInput;
-import org.spongepowered.api.item.recipe.smithing.ArmorTrim;
+import org.spongepowered.api.content.item.recipe.crafting.RecipeInput;
+import org.spongepowered.api.content.item.recipe.smithing.ArmorTrim;
 import org.spongepowered.api.network.channel.ChannelExceptionHandler;
 import org.spongepowered.api.network.status.Favicon;
 import org.spongepowered.api.profile.GameProfile;
@@ -71,12 +71,12 @@ import org.spongepowered.api.registry.TypeNotFoundException;
 import org.spongepowered.api.resource.ResourcePath;
 import org.spongepowered.api.resource.pack.PackStatus;
 import org.spongepowered.api.resource.pack.PackType;
-import org.spongepowered.api.scoreboard.ScoreFormat;
-import org.spongepowered.api.scoreboard.displayslot.DisplaySlot;
+import org.spongepowered.api.content.scoreboard.ScoreFormat;
+import org.spongepowered.api.content.scoreboard.displayslot.DisplaySlot;
 import org.spongepowered.api.service.permission.NodeTree;
-import org.spongepowered.api.state.BooleanStateProperty;
-import org.spongepowered.api.state.EnumStateProperty;
-import org.spongepowered.api.state.IntegerStateProperty;
+import org.spongepowered.api.content.state.BooleanStateProperty;
+import org.spongepowered.api.content.state.EnumStateProperty;
+import org.spongepowered.api.content.state.IntegerStateProperty;
 import org.spongepowered.api.state.StateMatcher;
 import org.spongepowered.api.tag.Tag;
 import org.spongepowered.api.util.AABB;
@@ -88,27 +88,27 @@ import org.spongepowered.api.util.blockray.RayTrace;
 import org.spongepowered.api.world.BlockChangeFlag;
 import org.spongepowered.api.world.DefaultWorldKeys;
 import org.spongepowered.api.world.PositionSource;
-import org.spongepowered.api.world.WorldTypeEffect;
-import org.spongepowered.api.world.biome.AttributedBiome;
-import org.spongepowered.api.world.biome.BiomeAttributes;
-import org.spongepowered.api.world.biome.ambient.ParticleConfig;
-import org.spongepowered.api.world.biome.ambient.SoundConfig;
-import org.spongepowered.api.world.biome.provider.BiomeProvider;
-import org.spongepowered.api.world.biome.provider.MultiNoiseBiomeConfig;
-import org.spongepowered.api.world.biome.spawner.NaturalSpawnCost;
-import org.spongepowered.api.world.biome.spawner.NaturalSpawner;
+import org.spongepowered.api.content.world.WorldTypeEffect;
+import org.spongepowered.api.content.world.biome.AttributedBiome;
+import org.spongepowered.api.content.world.biome.BiomeAttributes;
+import org.spongepowered.api.content.world.biome.ambient.ParticleConfig;
+import org.spongepowered.api.content.world.biome.ambient.SoundConfig;
+import org.spongepowered.api.content.world.biome.provider.BiomeProvider;
+import org.spongepowered.api.content.world.biome.provider.MultiNoiseBiomeConfig;
+import org.spongepowered.api.content.world.biome.spawner.NaturalSpawnCost;
+import org.spongepowered.api.content.world.biome.spawner.NaturalSpawner;
 import org.spongepowered.api.world.generation.ChunkGenerator;
-import org.spongepowered.api.world.generation.config.SurfaceRule;
-import org.spongepowered.api.world.generation.config.flat.LayerConfig;
-import org.spongepowered.api.world.generation.structure.jigsaw.JigsawPoolElement;
-import org.spongepowered.api.world.generation.structure.jigsaw.Processor;
-import org.spongepowered.api.world.portal.PortalLogic;
+import org.spongepowered.api.content.world.generation.config.SurfaceRule;
+import org.spongepowered.api.content.world.generation.config.flat.LayerConfig;
+import org.spongepowered.api.content.world.generation.structure.jigsaw.JigsawPoolElement;
+import org.spongepowered.api.content.world.generation.structure.jigsaw.Processor;
+import org.spongepowered.api.content.world.portal.PortalLogic;
 import org.spongepowered.api.world.schematic.PaletteReference;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.api.world.server.ServerLocationCreator;
 import org.spongepowered.api.world.volume.archetype.entity.EntityArchetypeEntry;
 import org.spongepowered.api.world.volume.block.BlockVolumeFactory;
-import org.spongepowered.api.world.weather.Weather;
+import org.spongepowered.api.content.world.weather.Weather;
 import org.spongepowered.common.advancement.SpongeAdvancementCriterionFactory;
 import org.spongepowered.common.advancement.criterion.SpongeAndCriterion;
 import org.spongepowered.common.advancement.criterion.SpongeOrCriterion;
@@ -186,6 +186,7 @@ import org.spongepowered.common.world.weather.SpongeWeather;
 
 import java.util.Map;
 import java.util.Objects;
+import org.spongepowered.api.content.world.generation.ContentChunkGenerator;
 
 @Singleton
 @SuppressWarnings("unchecked")
@@ -267,7 +268,7 @@ public final class SpongeFactoryProvider implements FactoryProvider {
                 .registerFactory(WorldTypeEffect.Factory.class, new SpongeWorldTypeEffect.FactoryImpl())
                 .registerFactory(LayerConfig.Factory.class, new SpongeLayerConfigFactory())
                 .registerFactory(SurfaceRule.Factory.class, new SpongeSurfaceRulesFactory())
-                .registerFactory(ChunkGenerator.Factory.class, new SpongeChunkGeneratorFactory())
+                .registerFactory(ContentChunkGenerator.Factory.class, new SpongeChunkGeneratorFactory())
                 .registerFactory(ItemStackComparators.Factory.class, new SpongeItemStackComparatorFactory())
                 .registerFactory(Favicon.Factory.class, new SpongeFavicon.FactoryImpl())
                 .registerFactory(CommandCompletion.Factory.class, new SpongeCommandCompletionFactory())

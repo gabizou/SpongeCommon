@@ -32,6 +32,6 @@ import org.spongepowered.asm.mixin.Mixin;
 //  still exists.
 @SuppressWarnings("removal")
 @Mixin({ItemSteerable.class, AbstractHorse.class})
-public interface SaddleableMixin_API extends org.spongepowered.api.entity.Saddleable {
+public interface SaddleableMixin_API extends org.spongepowered.api.content.entity.Saddleable {
 
 }

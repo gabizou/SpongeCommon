@@ -35,6 +35,7 @@ import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.entity.EntityArchetype;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.entity.SpongeEntityArchetypeBuilder;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class SpawnEggItemStackData {
 
@@ -42,7 +43,7 @@ public final class SpawnEggItemStackData {
     @SuppressWarnings({"rawTypes", "rawtypes", "deprecation"})
     public static void register(final DataProviderRegistrator registrator) {
         registrator.asMutable(ItemStack.class)
-                .create(Keys.ENTITY_TO_SPAWN)
+                .create(ContentKeys.ENTITY_TO_SPAWN)
                     .supports(stack -> !stack.isEmpty() && stack.getItem() instanceof SpawnEggItem)
                     .get(stack -> {
                         final @Nullable EntityType<?> type = TypedEntityData.getType(stack);
@@ -57,7 +58,7 @@ public final class SpawnEggItemStackData {
                         return builder.build();
                     })
             .asImmutable(ItemStack.class)
-                .create(Keys.ENTITY_TYPE)
+                .create(ContentKeys.ENTITY_TYPE)
                     .supports(stack -> !stack.isEmpty() && stack.getItem() instanceof net.minecraft.world.item.SpawnEggItem)
                     .get(stack -> (org.spongepowered.api.entity.EntityType) TypedEntityData.getType(stack))
         ;

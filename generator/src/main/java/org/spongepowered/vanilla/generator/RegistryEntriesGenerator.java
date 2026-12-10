@@ -134,9 +134,11 @@ public class RegistryEntriesGenerator<V> implements Generator {
         }
 
         clazz.addAnnotation(scopeType.registryScopeAnnotation());
+        ctx.catalogFor(this.relativePackageName, this.targetClassSimpleName, this.registryValueType).ifPresent(clazz::addAnnotation);
         final var fieldType = ParameterizedTypeName.get(scopeType.registryReferenceType(), this.valueType);
-        final var registryMethod = scopeType.registryGetter(this.registryTypeName, this.registryValueType);
-        final var factoryMethod = scopeType.registryReferenceFactory(this.registryTypeName, this.valueType);
+        final var registryTypes = ctx.registryTypes(this.registryTypeName);
+        final var registryMethod = scopeType.registryGetter(registryTypes, this.registryTypeName, this.registryValueType);
+        final var factoryMethod = scopeType.registryReferenceFactory(registryTypes, this.registryTypeName, this.valueType);
 
         final Registry<V> finalRegistry = registry;
         registry.stream()

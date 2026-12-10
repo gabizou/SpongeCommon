@@ -36,6 +36,7 @@ import org.spongepowered.common.util.PotionEffectUtil;
 import org.spongepowered.common.util.SpongeTicks;
 
 import java.util.Optional;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class AreaEffectCloudData {
 
@@ -52,7 +53,7 @@ public final class AreaEffectCloudData {
                             var contents = ((AreaEffectCloudAccessor) h).accessor$potionContents();
                             h.setPotionContents(new PotionContents(contents.potion(), Optional.of(v.rgb()), contents.customEffects(), contents.customName()));
                         })
-                    .create(Keys.DURATION)
+                    .create(ContentKeys.DURATION)
                         .get(x -> new SpongeTicks(x.getDuration()))
                         .setAnd((h, v) -> {
                             final int ticks = SpongeTicks.toSaturatedIntOrInfinite(v);
@@ -62,19 +63,19 @@ public final class AreaEffectCloudData {
                             h.setDuration(ticks);
                             return true;
                         })
-                    .create(Keys.PARTICLE_EFFECT)
+                    .create(ContentKeys.PARTICLE_EFFECT)
                         .get(h -> SpongeParticleHelper.spongeParticleOptions(h.getParticle()))
                         .set((h, v) -> h.setCustomParticle(SpongeParticleHelper.vanillaParticleOptions(v)))
-                    .create(Keys.RADIUS)
+                    .create(ContentKeys.RADIUS)
                         .get(h -> (double) h.getRadius())
                         .set((h, v) -> h.setRadius(v.floatValue()))
-                    .create(Keys.RADIUS_ON_USE)
+                    .create(ContentKeys.RADIUS_ON_USE)
                         .get(h -> (double) ((AreaEffectCloudAccessor) h).accessor$radiusOnUse())
                         .set((h, v) -> h.setRadiusOnUse(v.floatValue()))
-                    .create(Keys.RADIUS_PER_TICK)
+                    .create(ContentKeys.RADIUS_PER_TICK)
                         .get(h -> (double) ((AreaEffectCloudAccessor) h).accessor$radiusPerTick())
                         .set((h, v) -> h.setRadiusPerTick(v.floatValue()))
-                    .create(Keys.WAIT_TIME)
+                    .create(ContentKeys.WAIT_TIME)
                         .get(h -> new SpongeTicks(((AreaEffectCloudAccessor) h).accessor$waitTime()))
                         .setAnd((h, v) -> {
                             if (v.isInfinite()) {
@@ -84,7 +85,7 @@ public final class AreaEffectCloudData {
                             return true;
                         })
                 .asMutable(AreaEffectCloudAccessor.class)
-                    .create(Keys.DURATION_ON_USE)
+                    .create(ContentKeys.DURATION_ON_USE)
                         .get(h -> new SpongeTicks(h.accessor$durationOnUse()))
                         .setAnd((h, v) -> {
                             if (v.isInfinite()) {
@@ -93,13 +94,13 @@ public final class AreaEffectCloudData {
                             h.accessor$durationOnUse(SpongeTicks.toSaturatedIntOrInfinite(v));
                             return true;
                         })
-                    .create(Keys.POTION_EFFECTS)
+                    .create(ContentKeys.POTION_EFFECTS)
                         .get(h -> PotionEffectUtil.copyAsPotionEffects(Streams.stream(h.accessor$potionContents().getAllEffects()).toList()))
                         .set((h, v) -> {
                             final PotionContents contents = h.accessor$potionContents();
                             ((AreaEffectCloud) h).setPotionContents(new PotionContents(contents.potion(), contents.customColor(), PotionEffectUtil.copyAsEffectInstances(v), contents.customName()));
                         })
-                    .create(Keys.REAPPLICATION_DELAY)
+                    .create(ContentKeys.REAPPLICATION_DELAY)
                         .get(h -> new SpongeTicks(h.accessor$reapplicationDelay()))
                         .setAnd((h, v) -> {
                             if (v.isInfinite()) {

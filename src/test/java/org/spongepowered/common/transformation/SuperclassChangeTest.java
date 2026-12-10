@@ -27,7 +27,7 @@ package org.spongepowered.common.transformation;
 import net.minecraft.world.entity.ai.goal.Goal;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.spongepowered.api.entity.ai.goal.AbstractGoal;
+import org.spongepowered.api.content.entity.ai.goal.AbstractGoal;
 
 public class SuperclassChangeTest {
 

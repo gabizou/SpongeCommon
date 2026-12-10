@@ -28,5 +28,5 @@ import net.minecraft.world.level.block.state.properties.TestBlockMode;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(TestBlockMode.class)
-public abstract class TestBlockModeMixin_API implements org.spongepowered.api.data.type.TestBlockMode {
+public abstract class TestBlockModeMixin_API implements org.spongepowered.api.content.data.type.TestBlockMode {
 }

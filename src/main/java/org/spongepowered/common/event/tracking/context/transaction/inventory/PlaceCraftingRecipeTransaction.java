@@ -34,18 +34,19 @@ import org.spongepowered.api.data.Transaction;
 import org.spongepowered.api.entity.Entity;
 import org.spongepowered.api.event.Cause;
 import org.spongepowered.api.event.SpongeEventFactory;
-import org.spongepowered.api.event.item.inventory.container.ClickContainerEvent;
+import org.spongepowered.api.content.event.item.inventory.container.ClickContainerEvent;
 import org.spongepowered.api.item.inventory.Container;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
 import org.spongepowered.api.item.inventory.crafting.CraftingInventory;
 import org.spongepowered.api.item.inventory.transaction.SlotTransaction;
-import org.spongepowered.api.item.recipe.crafting.CraftingRecipe;
+import org.spongepowered.api.content.item.recipe.crafting.CraftingRecipe;
 import org.spongepowered.common.event.tracking.PhaseContext;
 import org.spongepowered.common.event.tracking.phase.packet.inventory.InventoryPacketContext;
 import org.spongepowered.common.item.util.ItemStackUtil;
 
 import java.util.List;
 import java.util.Optional;
+import org.spongepowered.api.content.event.ContentEventFactory;
 
 public class PlaceCraftingRecipeTransaction extends ContainerBasedTransaction {
 
@@ -74,13 +75,13 @@ public class PlaceCraftingRecipeTransaction extends ContainerBasedTransaction {
         final Transaction<ItemStackSnapshot> cursorTransaction = new Transaction<>(this.originalCursor, ItemStackUtil.snapshotOf(this.player.containerMenu.getCarried()));
         ClickContainerEvent.Recipe event;
         if (this.shift) {
-            event = SpongeEventFactory.createClickContainerEventRecipeAll(cause, (Container) this.menu,
+            event = ContentEventFactory.createClickContainerEventRecipeAll(cause, (Container) this.menu,
                     this.craftingInventory, cursorTransaction, preview,
                     Optional.of(this.recipe).map(RecipeHolder::value).map(CraftingRecipe.class::cast),
                     Optional.of(this.recipe).map(r -> (ResourceKey) (Object) r.id().identifier()),
                     Optional.empty(), slotTransactions);
         } else {
-            event = SpongeEventFactory.createClickContainerEventRecipeSingle(cause, (Container) this.menu,
+            event = ContentEventFactory.createClickContainerEventRecipeSingle(cause, (Container) this.menu,
                     this.craftingInventory, cursorTransaction, preview,
                     Optional.of(this.recipe).map(RecipeHolder::value).map(CraftingRecipe.class::cast),
                     Optional.of(this.recipe).map(r -> (ResourceKey) (Object) r.id().identifier()),

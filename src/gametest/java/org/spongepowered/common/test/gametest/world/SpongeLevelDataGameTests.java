@@ -56,15 +56,15 @@ import org.spongepowered.api.data.DataRegistration;
 import org.spongepowered.api.data.Key;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.player.gamemode.GameMode;
-import org.spongepowered.api.entity.living.player.gamemode.GameModes;
+import org.spongepowered.api.content.entity.living.player.gamemode.GameMode;
+import org.spongepowered.api.content.entity.living.player.gamemode.GameModes;
 import org.spongepowered.api.event.world.LoadWorldEvent;
-import org.spongepowered.api.world.WorldTypes;
-import org.spongepowered.api.world.difficulty.Difficulties;
-import org.spongepowered.api.world.difficulty.Difficulty;
+import org.spongepowered.api.content.world.WorldTypes;
+import org.spongepowered.api.content.world.difficulty.Difficulties;
+import org.spongepowered.api.content.world.difficulty.Difficulty;
 import org.spongepowered.api.world.generation.ChunkGenerator;
 import org.spongepowered.api.world.generation.config.WorldGenerationConfig;
-import org.spongepowered.api.world.generation.config.flat.FlatGeneratorConfigs;
+import org.spongepowered.api.content.world.generation.config.flat.FlatGeneratorConfigs;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.api.world.server.WorldArchetype;
@@ -97,6 +97,8 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.stream.Collectors;
+import org.spongepowered.api.content.world.generation.ContentChunkGenerator;
+import org.spongepowered.api.content.world.server.storage.ContentServerWorldProperties;
 
 /**
  * Tests for what each world keeps in its own saved data. A world other than the default one keeps its level data and
@@ -124,7 +126,7 @@ public final class SpongeLevelDataGameTests {
     void reloadedWorldKeepsItsId(final GameTestHelper helper) {
         final ResourceKey key = ResourceKey.sponge("gametest_reloaded_id");
         final WorldManager manager = Sponge.server().worldManager();
-        // Reuse the already-loaded overworld's archetype type. A freshly built ChunkGenerator.flat(...)
+        // Reuse the already-loaded overworld's archetype type. A freshly built ContentChunkGenerator.flat(...)
         // uses entries from the global registry and fails to encode against the gametest server's
         // registry set on Forge. Spawn logic is disabled so the test does not generate a full spawn
         // area while it only needs the world to be created, saved, unloaded and loaded again.
@@ -133,7 +135,7 @@ public final class SpongeLevelDataGameTests {
         final ServerWorldProperties.LoadOptions create = ServerWorldProperties.LoadOptions.builder()
             .load()
             .create(WorldArchetype.of(overworld.properties().worldArchetypeType()))
-            .createCallback(properties -> properties.setPerformsSpawnLogic(false))
+            .createCallback(properties -> ContentServerWorldProperties.of(properties).setPerformsSpawnLogic(false))
             .build();
 
         final CompletableFuture<UUID[]> ids = manager.loadWorld(key, create)
@@ -197,10 +199,10 @@ public final class SpongeLevelDataGameTests {
                 server.saveAllChunks(true, true, true);
                 defaultWorld[0] = SpongeLevelDataGameTests.defaultWorld(levelDat);
                 SpongeLevelDataGameTests.change(properties);
-                gameModes[0] = properties.gameMode().equals(GameModes.ADVENTURE.get())
+                gameModes[0] = ContentServerWorldProperties.of(properties).gameMode().equals(GameModes.ADVENTURE.get())
                     ? GameModes.SURVIVAL.get()
                     : GameModes.ADVENTURE.get();
-                properties.setGameMode(gameModes[0]);
+                ContentServerWorldProperties.of(properties).setGameMode(gameModes[0]);
                 return manager.saveProperties(properties).thenApply(ok -> {
                     if (!ok) {
                         throw new IllegalStateException("The properties of " + key + " were not saved");
@@ -210,7 +212,7 @@ public final class SpongeLevelDataGameTests {
                 });
             }, server)
             .thenCompose(properties -> SpongeLevelDataGameTests.loadProperties(key).thenApply(again -> {
-                gameModes[1] = again.gameMode();
+                gameModes[1] = ContentServerWorldProperties.of(again).gameMode();
                 return properties;
             }))
             .thenCompose(properties -> SpongeLevelDataGameTests.load(key).thenApply($ -> properties))
@@ -562,7 +564,7 @@ public final class SpongeLevelDataGameTests {
     private static CompletableFuture<ServerWorld> create(final ResourceKey key) {
         final WorldArchetypeType type = WorldArchetypeType.of(
             WorldTypes.OVERWORLD.get(),
-            ChunkGenerator.flat(FlatGeneratorConfigs.CLASSIC_FLAT.get())
+            ContentChunkGenerator.flat(FlatGeneratorConfigs.CLASSIC_FLAT.get())
         );
         final WorldArchetype archetype = WorldArchetype.of(
             type,
@@ -572,7 +574,7 @@ public final class SpongeLevelDataGameTests {
         return manager.deleteWorld(key)
             .thenCompose($ -> manager.loadWorld(
                 key,
-                ServerWorldProperties.LoadOptions.create(archetype, p -> p.setPerformsSpawnLogic(false))
+                ServerWorldProperties.LoadOptions.create(archetype, p -> ContentServerWorldProperties.of(p).setPerformsSpawnLogic(false))
             ))
             .thenApply(world -> world.orElseThrow(() -> new IllegalStateException(key + " was not created")));
     }
@@ -612,13 +614,13 @@ public final class SpongeLevelDataGameTests {
 
     // Changes each property to something the created world doesn't have, since it copies them from the default world
     private static void change(final ServerWorldProperties properties) {
-        properties.setSpawnPosition(SpongeLevelDataGameTests.SPAWN);
+        ContentServerWorldProperties.of(properties).setSpawnPosition(SpongeLevelDataGameTests.SPAWN);
         ((ServerLevelData) properties).setGameTime(SpongeLevelDataGameTests.GAME_TIME);
-        properties.setDifficulty(
-            properties.difficulty().equals(Difficulties.HARD.get()) ? Difficulties.EASY.get() : Difficulties.HARD.get()
+        ContentServerWorldProperties.of(properties).setDifficulty(
+            ContentServerWorldProperties.of(properties).difficulty().equals(Difficulties.HARD.get()) ? Difficulties.EASY.get() : Difficulties.HARD.get()
         );
-        properties.setCommands(!properties.commands());
-        properties.setPvp(!properties.pvp());
+        ContentServerWorldProperties.of(properties).setCommands(!ContentServerWorldProperties.of(properties).commands());
+        ContentServerWorldProperties.of(properties).setPvp(!ContentServerWorldProperties.of(properties).pvp());
         properties.setDisplayName(Component.text("gametest"));
         properties.offer(CustomData.KEY, "gametest");
     }
@@ -724,11 +726,11 @@ public final class SpongeLevelDataGameTests {
             return new Properties(
                 properties.uniqueId(),
                 properties.worldGenerationConfig().seed(),
-                properties.spawnPosition(),
+                ContentServerWorldProperties.of(properties).spawnPosition(),
                 ((LevelData) properties).getGameTime(),
-                properties.difficulty(),
-                properties.commands(),
-                properties.pvp(),
+                ContentServerWorldProperties.of(properties).difficulty(),
+                ContentServerWorldProperties.of(properties).commands(),
+                ContentServerWorldProperties.of(properties).pvp(),
                 properties.displayName(),
                 properties.get(CustomData.KEY)
             );

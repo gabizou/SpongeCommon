@@ -28,7 +28,7 @@ package org.spongepowered.common.mixin.core.advancements;
 import net.minecraft.advancements.AdvancementNode;
 import net.minecraft.advancements.DisplayInfo;
 import org.checkerframework.checker.nullness.qual.Nullable;
-import org.spongepowered.api.advancement.Advancement;
+import org.spongepowered.api.content.advancement.Advancement;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.bridge.advancements.DisplayInfoBridge;
 import org.spongepowered.common.util.Preconditions;

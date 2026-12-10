@@ -30,6 +30,7 @@ import net.minecraft.world.entity.animal.wolf.Wolf;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.accessor.world.entity.animal.wolf.WolfAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class WolfData {
 
@@ -40,7 +41,7 @@ public final class WolfData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(Wolf.class)
-                    .create(Keys.IS_BEGGING_FOR_FOOD)
+                    .create(ContentKeys.IS_BEGGING_FOR_FOOD)
                         .get(Wolf::isInterested)
                         .set(Wolf::setIsInterested)
                     .create(Keys.IS_WET)
@@ -56,9 +57,9 @@ public final class WolfData {
         // @formatter:on
         final var wolf = registrator.asMutable(Wolf.class);
         final var providers = EntityDataProviders.of(
-            EntityDataProviders.holderOf(Keys.WOLF_VARIANT, DataComponents.WOLF_VARIANT, Registries.WOLF_VARIANT),
-            EntityDataProviders.holderOf(Keys.WOLF_SOUND_VARIANT, DataComponents.WOLF_SOUND_VARIANT, Registries.WOLF_SOUND_VARIANT),
-            EntityDataProviders.enumOf(Keys.DYE_COLOR, DataComponents.WOLF_COLLAR)
+            EntityDataProviders.holderOf(ContentKeys.WOLF_VARIANT, DataComponents.WOLF_VARIANT, Registries.WOLF_VARIANT),
+            EntityDataProviders.holderOf(ContentKeys.WOLF_SOUND_VARIANT, DataComponents.WOLF_SOUND_VARIANT, Registries.WOLF_SOUND_VARIANT),
+            EntityDataProviders.enumOf(ContentKeys.DYE_COLOR, DataComponents.WOLF_COLLAR)
         );
         for (var provider : providers) {
             provider.applyToRegistrator(wolf);

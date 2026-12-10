@@ -27,6 +27,7 @@ package org.spongepowered.common.data.provider.entity;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.bridge.explosives.ExplosiveBridge;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class ExplosiveData {
 
@@ -37,7 +38,7 @@ public final class ExplosiveData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(ExplosiveBridge.class)
-                    .create(Keys.EXPLOSION_RADIUS)
+                    .create(ContentKeys.EXPLOSION_RADIUS)
                         .get(h -> h.bridge$getExplosionRadius().orElse(null))
                         .setAnd((h, v) -> {
                             if (v < 0) {

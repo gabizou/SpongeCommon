@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.state;
 
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import org.spongepowered.api.state.BooleanStateProperty;
+import org.spongepowered.api.content.state.BooleanStateProperty;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(value = BooleanProperty.class)

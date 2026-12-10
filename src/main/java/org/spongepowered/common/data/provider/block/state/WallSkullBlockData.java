@@ -40,6 +40,7 @@ import org.spongepowered.common.util.StateUtil;
 
 import java.util.HashMap;
 import java.util.Map;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class WallSkullBlockData {
 
@@ -54,7 +55,7 @@ public final class WallSkullBlockData {
                         .get(h -> Constants.DirectionFunctions.getFor(h.getValue(WallSkullBlock.FACING)))
                         .set((h, v) -> h.setValue(WallSkullBlock.FACING, Constants.DirectionFunctions.getFor(v)))
                         .supports(h -> h.getBlock() instanceof WallSkullBlock)
-                    .create(Keys.IS_ATTACHED)
+                    .create(ContentKeys.IS_ATTACHED)
                         .get(h -> h.getBlock() instanceof WallSkullBlock)
                         .set((h, v) -> {
                             final Map<SkullBlock.Type, Pair> wallAndGroundPairs = new HashMap<>();

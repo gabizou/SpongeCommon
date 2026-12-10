@@ -33,6 +33,7 @@ import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.profile.SpongeGameProfile;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class SkullItemStackData {
 
@@ -54,7 +55,7 @@ public final class SkullItemStackData {
                         })
                         .delete(h -> h.remove(DataComponents.PROFILE))
                         .supports(h -> h.getItem() instanceof PlayerHeadItem)
-                .create(Keys.NOTE_BLOCK_SOUND)
+                .create(ContentKeys.NOTE_BLOCK_SOUND)
                     .get(h -> (ResourceKey) (Object) h.get(DataComponents.NOTE_BLOCK_SOUND))
                     .set((h, v) -> h.set(DataComponents.NOTE_BLOCK_SOUND, (Identifier) (Object) v))
                     .delete(h -> h.remove(DataComponents.NOTE_BLOCK_SOUND))

@@ -29,7 +29,7 @@ import net.kyori.adventure.text.Component;
 import net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket;
 import net.minecraft.world.entity.player.ProfilePublicKey;
 import org.checkerframework.checker.nullness.qual.Nullable;
-import org.spongepowered.api.entity.living.player.gamemode.GameMode;
+import org.spongepowered.api.content.entity.living.player.gamemode.GameMode;
 import org.spongepowered.api.entity.living.player.tab.TabList;
 import org.spongepowered.api.entity.living.player.tab.TabListEntry;
 import org.spongepowered.api.profile.GameProfile;
@@ -44,7 +44,7 @@ import java.util.StringJoiner;
 /*
  * This is intentionally not a mixin of SPacketPlayerListItem.AddPlayerData.
  */
-public final class SpongeTabListEntry implements TabListEntry {
+public final class SpongeTabListEntry implements TabListEntry, org.spongepowered.api.content.entity.living.player.tab.ContentTabListEntry {
 
     private final SpongeTabList list;
     private final GameProfile profile;

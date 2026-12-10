@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.event.cause.entity;
 
-import org.spongepowered.api.event.cause.entity.DismountType;
+import org.spongepowered.api.content.event.cause.entity.DismountType;
 
 public final class SpongeDismountType implements DismountType {
 }

@@ -27,7 +27,7 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.world.entity.Display;
 import org.joml.Vector3f;
-import org.spongepowered.api.entity.display.DisplayEntity;
+import org.spongepowered.api.content.entity.display.DisplayEntity;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;

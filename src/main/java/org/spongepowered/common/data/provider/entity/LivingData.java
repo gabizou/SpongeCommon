@@ -32,8 +32,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.BodyParts;
-import org.spongepowered.api.effect.potion.PotionEffect;
+import org.spongepowered.api.content.data.type.BodyParts;
+import org.spongepowered.api.content.effect.potion.PotionEffect;
 import org.spongepowered.api.entity.Entity;
 import org.spongepowered.api.util.Ticks;
 import org.spongepowered.common.accessor.world.entity.EntityAccessor;
@@ -48,6 +48,7 @@ import org.spongepowered.math.vector.Vector3d;
 
 import java.util.Collection;
 import java.util.Objects;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class LivingData {
 
@@ -78,7 +79,7 @@ public final class LivingData {
                             return false;
                         })
                         .delete(LivingEntity::releaseUsingItem)
-                    .create(Keys.AUTO_SPIN_ATTACK_TICKS)
+                    .create(ContentKeys.AUTO_SPIN_ATTACK_TICKS)
                         .get(h -> Ticks.of(((LivingEntityAccessor)h).accessor$autoSpinAttackTicks()))
                         .resetOnDelete(Ticks.zero())
                         .setAnd((h, v) -> {
@@ -95,7 +96,7 @@ public final class LivingData {
                             ((LivingEntityAccessor) h).invoker$setLivingEntityFlag(4, true);
                             return true;
                         })
-                    .create(Keys.AUTO_SPIN_ATTACK_DAMAGE)
+                    .create(ContentKeys.AUTO_SPIN_ATTACK_DAMAGE)
                         .get(h -> (double) ((LivingEntityAccessor)h).accessor$autoSpinAttackDmg())
                         .setAnd((h, v) -> {
                             if (h instanceof final Player p) {
@@ -106,7 +107,7 @@ public final class LivingData {
                             }
                             return false;
                         })
-                    .create(Keys.AUTO_SPIN_ATTACK_WEAPON)
+                    .create(ContentKeys.AUTO_SPIN_ATTACK_WEAPON)
                         .get(h -> ItemStackUtil.snapshotOf(((LivingEntityAccessor)h).accessor$autoSpinAttackItemStack()))
                         .setAnd((h, v) -> {
                             if (h instanceof final Player p) {
@@ -175,7 +176,7 @@ public final class LivingData {
                             h.setHealth(v.floatValue());
                             return true;
                         })
-                    .create(Keys.IS_AUTO_SPIN_ATTACK)
+                    .create(ContentKeys.IS_AUTO_SPIN_ATTACK)
                         .get(LivingEntity::isAutoSpinAttack)
                     .create(Keys.IS_ELYTRA_FLYING)
                         .get(LivingEntity::isFallFlying)
@@ -193,7 +194,7 @@ public final class LivingData {
                     .create(Keys.MAX_HEALTH)
                         .get(h -> (double) h.getMaxHealth())
                         .set((h, v) -> h.getAttribute(Attributes.MAX_HEALTH).setBaseValue(v))
-                    .createCollection(Keys.POTION_EFFECTS)
+                    .createCollection(ContentKeys.POTION_EFFECTS)
                         .get(h -> {
                             final Collection<MobEffectInstance> effects = h.getActiveEffects();
                             return PotionEffectUtil.copyAsPotionEffects(effects);
@@ -216,7 +217,7 @@ public final class LivingData {
                             }
                             return false;
                         })
-                    .create(Keys.SCALE)
+                    .create(ContentKeys.SCALE)
                         .get(h -> (double) h.getScale())
                     .create(Keys.STUCK_ARROWS)
                         .get(LivingEntity::getArrowCount)

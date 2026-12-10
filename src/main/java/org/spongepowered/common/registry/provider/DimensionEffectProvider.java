@@ -29,7 +29,7 @@ import net.minecraft.world.level.dimension.BuiltinDimensionTypes;
 import net.minecraft.world.level.dimension.DimensionType;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.ResourceKey;
-import org.spongepowered.api.world.WorldTypeEffect;
+import org.spongepowered.api.content.world.WorldTypeEffect;
 import org.spongepowered.common.world.SpongeWorldTypeEffect;
 
 import java.util.Map;

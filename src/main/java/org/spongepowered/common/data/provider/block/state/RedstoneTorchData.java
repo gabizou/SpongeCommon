@@ -28,6 +28,7 @@ import net.minecraft.world.level.block.RedstoneTorchBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class RedstoneTorchData {
 
@@ -38,7 +39,7 @@ public final class RedstoneTorchData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.IS_LIT)
+                    .create(ContentKeys.IS_LIT)
                         .get(h -> h.getValue(RedstoneTorchBlock.LIT))
                         .set((h, v) -> h.setValue(RedstoneTorchBlock.LIT, v))
                         .supports(h -> h.getBlock() instanceof RedstoneTorchBlock);

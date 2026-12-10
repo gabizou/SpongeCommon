@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.bridge.server;
 
-import org.spongepowered.api.advancement.AdvancementTree;
+import org.spongepowered.api.content.advancement.AdvancementTree;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 
 import java.util.Set;

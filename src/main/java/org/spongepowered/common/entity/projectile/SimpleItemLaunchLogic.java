@@ -26,7 +26,7 @@ package org.spongepowered.common.entity.projectile;
 
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.entity.DispenserBlockEntity;
-import org.spongepowered.api.block.entity.carrier.Dispenser;
+import org.spongepowered.api.content.block.entity.carrier.Dispenser;
 import org.spongepowered.api.entity.EntityType;
 import org.spongepowered.api.entity.projectile.Projectile;
 import org.spongepowered.api.projectile.source.ProjectileSource;

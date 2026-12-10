@@ -32,19 +32,20 @@ import org.spongepowered.api.command.CommandResult;
 import org.spongepowered.api.command.parameter.CommandContext;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.attribute.AttributeModifier;
-import org.spongepowered.api.entity.attribute.AttributeOperations;
-import org.spongepowered.api.entity.attribute.ItemAttribute;
-import org.spongepowered.api.entity.attribute.type.AttributeTypes;
+import org.spongepowered.api.content.entity.attribute.AttributeModifier;
+import org.spongepowered.api.content.entity.attribute.AttributeOperations;
+import org.spongepowered.api.content.entity.attribute.ItemAttribute;
+import org.spongepowered.api.content.entity.attribute.type.AttributeTypes;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.event.Listener;
 import org.spongepowered.api.event.lifecycle.RegisterCommandEvent;
-import org.spongepowered.api.item.ItemTypes;
+import org.spongepowered.api.content.item.ItemTypes;
 import org.spongepowered.api.item.inventory.ItemStack;
-import org.spongepowered.api.item.inventory.equipment.EquipmentConditions;
+import org.spongepowered.api.content.item.inventory.equipment.EquipmentConditions;
 import org.spongepowered.plugin.PluginContainer;
 import org.spongepowered.plugin.builtin.jvm.Plugin;
 import org.spongepowered.test.LoadableModule;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Plugin("attributedata")
 public class AttributeDataTest implements LoadableModule {
@@ -75,12 +76,12 @@ public class AttributeDataTest implements LoadableModule {
 
         final ItemStack stack1 = ItemStack.of(ItemTypes.DIAMOND_BOOTS);
         stack1.offer(Keys.CUSTOM_NAME, Component.text("Speed when on feet, jump boost when in hand"));
-        stack1.offerSingle(Keys.ITEM_ATTRIBUTES, ItemAttribute.of(
+        stack1.offerSingle(ContentKeys.ITEM_ATTRIBUTES, ItemAttribute.of(
             AttributeTypes.MOVEMENT_SPEED,
             AttributeModifier.of(ResourceKey.of(this.plugin, "boots_speed"), AttributeOperations.ADDITION, 1),
             EquipmentConditions.FEET
             ));
-        stack1.offerSingle(Keys.ITEM_ATTRIBUTES, ItemAttribute.of(
+        stack1.offerSingle(ContentKeys.ITEM_ATTRIBUTES, ItemAttribute.of(
             AttributeTypes.JUMP_STRENGTH,
             AttributeModifier.of(ResourceKey.of(this.plugin, "boots_jump"), AttributeOperations.ADDITION, 1),
             EquipmentConditions.HAND
@@ -88,7 +89,7 @@ public class AttributeDataTest implements LoadableModule {
 
         final ItemStack stack2 = ItemStack.of(ItemTypes.NETHERITE_SWORD);
         stack2.offer(Keys.CUSTOM_NAME, Component.text("Sword without damage"));
-        stack2.getValue(Keys.ITEM_ATTRIBUTES)
+        stack2.getValue(ContentKeys.ITEM_ATTRIBUTES)
             .map(Value::asMutable)
             .map(v -> v.transform(list -> list.stream()
                 .filter(attribute -> attribute.type() != AttributeTypes.ATTACK_DAMAGE.get())
@@ -102,17 +103,17 @@ public class AttributeDataTest implements LoadableModule {
         final ItemStack stack3 = ItemStack.of(ItemTypes.SUGAR);
         final ResourceKey sameKey = ResourceKey.of(this.plugin, "same_key");
         stack3.offer(Keys.CUSTOM_NAME, Component.text("Scale and one (out of 2) health boost"));
-        stack3.offerSingle(Keys.ITEM_ATTRIBUTES, ItemAttribute.of(
+        stack3.offerSingle(ContentKeys.ITEM_ATTRIBUTES, ItemAttribute.of(
             AttributeTypes.MAX_HEALTH,
             AttributeModifier.of(sameKey, AttributeOperations.ADDITION, 10),
             EquipmentConditions.MAINHAND
             ));
-        stack3.offerSingle(Keys.ITEM_ATTRIBUTES, ItemAttribute.of(
+        stack3.offerSingle(ContentKeys.ITEM_ATTRIBUTES, ItemAttribute.of(
             AttributeTypes.MAX_HEALTH,
             AttributeModifier.of(sameKey, AttributeOperations.ADDITION, 20),
             EquipmentConditions.MAINHAND
             )).ifNotSuccessful(RuntimeException::new);
-        stack3.offerSingle(Keys.ITEM_ATTRIBUTES, ItemAttribute.of(
+        stack3.offerSingle(ContentKeys.ITEM_ATTRIBUTES, ItemAttribute.of(
             AttributeTypes.SCALE,
             AttributeModifier.of(sameKey, AttributeOperations.MULTIPLY_TOTAL, 1),
             EquipmentConditions.MAINHAND

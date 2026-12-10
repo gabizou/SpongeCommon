@@ -28,6 +28,7 @@ import net.minecraft.world.level.block.PoweredRailBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class PoweredRailData {
 
@@ -38,7 +39,7 @@ public final class PoweredRailData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.IS_POWERED)
+                    .create(ContentKeys.IS_POWERED)
                         .get(h -> h.getValue(PoweredRailBlock.POWERED))
                         .set((h, v) -> h.setValue(PoweredRailBlock.POWERED, v))
                         .supports(h -> h.getBlock() instanceof PoweredRailBlock);

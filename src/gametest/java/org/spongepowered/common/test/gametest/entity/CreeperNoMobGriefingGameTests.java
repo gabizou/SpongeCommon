@@ -26,12 +26,13 @@ package org.spongepowered.common.test.gametest.entity;
 
 import net.minecraft.gametest.framework.GameTestHelper;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.entity.living.monster.Creeper;
-import org.spongepowered.api.world.gamerule.GameRules;
+import org.spongepowered.api.content.entity.living.monster.Creeper;
+import org.spongepowered.api.content.world.gamerule.GameRules;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.common.test.gametest.GameTest;
 import org.spongepowered.common.test.gametest.GameTestAssertions;
 import org.spongepowered.common.test.gametest.GameTestGroup;
+import org.spongepowered.api.content.world.server.storage.ContentServerWorldProperties;
 
 /**
  * Whether a creeper's explosion keeps blocks once the {@code mobGriefing} rule is turned off, as it does without
@@ -45,7 +46,7 @@ public final class CreeperNoMobGriefingGameTests {
 
     @GameTest(structure = CreeperExplosions.STONE_RING, maxTicks = CreeperExplosions.MAX_TICKS)
     void keepsBlocks(final GameTestHelper helper) {
-        GameTestAssertions.assertFalse(helper, ((ServerWorld) helper.getLevel()).properties().gameRule(GameRules.MOB_GRIEFING.get()), "mobGriefing is still on");
+        GameTestAssertions.assertFalse(helper, ContentServerWorldProperties.of(((ServerWorld) helper.getLevel()).properties()).gameRule(GameRules.MOB_GRIEFING.get()), "mobGriefing is still on");
 
         CreeperExplosions.detonate(CreeperExplosions.spawn(helper)).succeedWhenExploded(helper, false, false);
     }

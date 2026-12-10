@@ -25,7 +25,7 @@
 package org.spongepowered.common.world.biome.spawner;
 
 import net.minecraft.world.level.biome.MobSpawnSettings;
-import org.spongepowered.api.world.biome.spawner.NaturalSpawnCost;
+import org.spongepowered.api.content.world.biome.spawner.NaturalSpawnCost;
 
 public class SpongeNaturalSpawnerCostFactory implements NaturalSpawnCost.Factory {
 

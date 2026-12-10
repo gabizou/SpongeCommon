@@ -29,6 +29,7 @@ import org.spongepowered.common.accessor.world.entity.monster.zombie.ZombifiedPi
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 
 import java.util.SplittableRandom;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class ZombifiedPiglinData {
 
@@ -39,7 +40,7 @@ public final class ZombifiedPiglinData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(ZombifiedPiglinAccessor.class)
-                    .create(Keys.ANGER_LEVEL)
+                    .create(ContentKeys.ANGER_LEVEL)
                         .get(ZombifiedPiglinAccessor::accessor$remainingPersistentAngerTime)
                         .set(ZombifiedPiglinAccessor::accessor$remainingPersistentAngerTime)
                         .resetOnDelete(() -> (long)(400 + new SplittableRandom().nextInt(400)));

@@ -24,8 +24,8 @@
  */
 package org.spongepowered.common.effect;
 
-import org.spongepowered.api.effect.ForwardingViewer;
-import org.spongepowered.api.effect.Viewer;
+import org.spongepowered.api.content.effect.ForwardingViewer;
+import org.spongepowered.api.content.effect.Viewer;
 import org.spongepowered.api.entity.Entity;
 import org.spongepowered.api.entity.living.player.Player;
 import org.spongepowered.api.world.World;
@@ -96,10 +96,11 @@ public final class SpongeCustomForwardingViewer implements SpongeForwardingViewe
             );
         }
 
-        private static List<? extends Player> listAllAround(final World<?, ?> world, final Vector3i position, final int radius) {
+        private static List<? extends Viewer> listAllAround(final World<?, ?> world, final Vector3i position, final int radius) {
             final int radiusSquared = radius * radius;
             return world.players().stream()
                     .filter(player -> player.blockPosition().distanceSquared(position) <= radiusSquared)
+                    .map(player -> (Viewer) player)
                     .toList();
         }
     }

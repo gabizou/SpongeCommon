@@ -32,9 +32,9 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import org.spongepowered.api.data.persistence.DataContainer;
 import org.spongepowered.api.registry.RegistryHolder;
-import org.spongepowered.api.world.generation.feature.Feature;
-import org.spongepowered.api.world.generation.feature.FeatureType;
-import org.spongepowered.api.world.generation.feature.PlacementModifier;
+import org.spongepowered.api.content.world.generation.feature.Feature;
+import org.spongepowered.api.content.world.generation.feature.FeatureType;
+import org.spongepowered.api.content.world.generation.feature.PlacementModifier;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.asm.mixin.Final;
@@ -48,7 +48,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Mixin(PlacedFeature.class)
-public abstract class PlacedFeatureMixin_API implements org.spongepowered.api.world.generation.feature.PlacedFeature {
+public abstract class PlacedFeatureMixin_API implements org.spongepowered.api.content.world.generation.feature.PlacedFeature {
 
     // @formatter:off
     @Shadow @Final private Holder<net.minecraft.world.level.levelgen.feature.Feature> feature;

@@ -52,7 +52,7 @@ public abstract class ColorCollectionMixin {
         final ColorCollection<Block> collection = cir.getReturnValue();
         for (final DyeColor color : DyeColor.values()) {
             ((DyeColorBlockBridge) collection.pick(color))
-                .bridge$setDyeColor((org.spongepowered.api.data.type.DyeColor) (Object) color);
+                .bridge$setDyeColor((org.spongepowered.api.content.data.type.DyeColor) (Object) color);
         }
     }
 }

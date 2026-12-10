@@ -35,11 +35,12 @@ import org.spongepowered.api.block.BlockType;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.tag.Tag;
 import org.spongepowered.api.util.Range;
-import org.spongepowered.api.world.WorldTypeEffect;
+import org.spongepowered.api.content.world.WorldTypeEffect;
 import org.spongepowered.common.accessor.world.level.dimension.DimensionTypeAccessor;
 import org.spongepowered.common.bridge.world.level.dimension.DimensionTypeBridge;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.registry.provider.DimensionEffectProvider;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class WorldTypeData {
 
@@ -50,45 +51,45 @@ public final class WorldTypeData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(DimensionType.class)
-                    .create(Keys.WORLD_TYPE_EFFECT)
+                    .create(ContentKeys.WORLD_TYPE_EFFECT)
                         .get(WorldTypeData::worldTypeEffect)
-                    .create(Keys.SCORCHING)
+                    .create(ContentKeys.SCORCHING)
                         .get(d -> d.attributes().applyModifier(EnvironmentAttributes.WATER_EVAPORATES, false))
-                    .create(Keys.NATURAL_WORLD_TYPE)
+                    .create(ContentKeys.NATURAL_WORLD_TYPE)
                         .get(d -> d.attributes().contains(EnvironmentAttributes.BED_RULE))
-                    .create(Keys.COORDINATE_MULTIPLIER)
+                    .create(ContentKeys.COORDINATE_MULTIPLIER)
                         .get(DimensionType::coordinateScale)
-                    .create(Keys.HAS_SKYLIGHT)
+                    .create(ContentKeys.HAS_SKYLIGHT)
                         .get(DimensionType::hasSkyLight)
-                    .create(Keys.HAS_CEILING)
+                    .create(ContentKeys.HAS_CEILING)
                         .get(DimensionType::hasCeiling)
-                    .create(Keys.PIGLIN_SAFE)
+                    .create(ContentKeys.PIGLIN_SAFE)
                         .get(d -> d.attributes().applyModifier(EnvironmentAttributes.NETHER_PORTAL_SPAWNS_PIGLINS, false))
-                    .create(Keys.BEDS_USABLE)
+                    .create(ContentKeys.BEDS_USABLE)
                         .get(d -> d.attributes().applyModifier(EnvironmentAttributes.BED_RULE, BedRule.CAN_SLEEP_WHEN_DARK).destroyOnUse())
-                    .create(Keys.RESPAWN_ANCHOR_USABLE)
+                    .create(ContentKeys.RESPAWN_ANCHOR_USABLE)
                         .get(d -> d.attributes().applyModifier(EnvironmentAttributes.RESPAWN_ANCHOR_WORKS, false))
-                    .create(Keys.INFINIBURN)
+                    .create(ContentKeys.INFINIBURN)
                         .get(dimensionType -> dimensionType.infiniburn() instanceof HolderSet.Named<Block> named
                             ? (Tag<BlockType>) (Object) named.key()
                             : null)
-                    .create(Keys.WORLD_FLOOR)
+                    .create(ContentKeys.WORLD_FLOOR)
                         .get(DimensionType::minY)
-                    .create(Keys.HAS_RAIDS)
+                    .create(ContentKeys.HAS_RAIDS)
                         .get(d -> d.attributes().applyModifier(EnvironmentAttributes.CAN_START_RAID, true))
-                    .create(Keys.WORLD_HEIGHT)
+                    .create(ContentKeys.WORLD_HEIGHT)
                         .get(DimensionType::height)
-                    .create(Keys.WORLD_LOGICAL_HEIGHT)
+                    .create(ContentKeys.WORLD_LOGICAL_HEIGHT)
                         .get(DimensionType::logicalHeight)
-                    .create(Keys.SPAWN_LIGHT_LIMIT)
+                    .create(ContentKeys.SPAWN_LIGHT_LIMIT)
                         .get(DimensionType::monsterSpawnBlockLightLimit)
-                    .create(Keys.SPAWN_LIGHT_RANGE)
+                    .create(ContentKeys.SPAWN_LIGHT_RANGE)
                         .get(t -> WorldTypeData.lightRange(t.monsterSettings().monsterSpawnLightTest()))
                 .asImmutable(DimensionTypeAccessor.class)
-                    .create(Keys.AMBIENT_LIGHTING)
+                    .create(ContentKeys.AMBIENT_LIGHTING)
                         .get(DimensionTypeAccessor::accessor$ambientLight)
                 .asImmutable(DimensionTypeBridge.class)
-                    .create(Keys.CREATE_DRAGON_FIGHT)
+                    .create(ContentKeys.CREATE_DRAGON_FIGHT)
                         .get(DimensionTypeBridge::bridge$createDragonFight)
         ;
 

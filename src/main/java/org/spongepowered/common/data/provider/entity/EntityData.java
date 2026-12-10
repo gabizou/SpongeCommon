@@ -38,11 +38,11 @@ import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.data.DataTransactionResult;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.persistence.DataContainer;
-import org.spongepowered.api.data.type.PushReaction;
+import org.spongepowered.api.content.data.type.PushReaction;
 import org.spongepowered.api.data.value.Value;
 import org.spongepowered.api.util.Ticks;
-import org.spongepowered.api.world.portal.Portal;
-import org.spongepowered.api.world.portal.PortalLogic;
+import org.spongepowered.api.content.world.portal.Portal;
+import org.spongepowered.api.content.world.portal.PortalLogic;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.accessor.world.entity.EntityAccessor;
 import org.spongepowered.common.accessor.world.entity.PortalProcessorAccessor;
@@ -61,6 +61,7 @@ import org.spongepowered.math.vector.Vector3d;
 
 import java.util.Optional;
 import java.util.stream.Collectors;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class EntityData {
 
@@ -209,7 +210,7 @@ public final class EntityData {
                             h.ejectPassengers();
                             v.forEach(v1 -> ((Entity) v1).startRiding(h, true, true));
                         })
-                    .create(Keys.PUSH_REACTION)
+                    .create(ContentKeys.PUSH_REACTION)
                         .get(h -> (PushReaction) (Object) h.getPistonPushReaction())
                     .create(Keys.REMAINING_AIR)
                         .get(h -> Math.max(0, h.getAirSupply()))
@@ -223,7 +224,7 @@ public final class EntityData {
                             h.setAirSupply(v);
                             return true;
                         })
-                    .create(Keys.SCALE)
+                    .create(ContentKeys.SCALE)
                         .get(h -> 1d)
                     .create(Keys.SCOREBOARD_TAGS)
                         .get(Entity::entityTags)
@@ -250,9 +251,9 @@ public final class EntityData {
                             m.syncVelocity = true;
                         })
                         .supports(m -> m.getDeltaMovement().lengthSqr() > 0)
-                    .create(Keys.PORTAL)
+                    .create(ContentKeys.PORTAL)
                         .get(h -> (Portal) h.portalProcess)
-                    .create(Keys.PORTAL_LOGIC)
+                    .create(ContentKeys.PORTAL_LOGIC)
                         .get(h -> h.portalProcess == null ? null : (PortalLogic) ((PortalProcessorAccessor) h.portalProcess).accessor$portal())
                         .set((h, v) -> {
                             h.portalProcess = new PortalProcessor((net.minecraft.world.level.block.Portal) v, h.blockPosition());

@@ -28,6 +28,7 @@ import net.minecraft.world.level.block.SnowyBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class SnowyDirtData {
 
@@ -38,7 +39,7 @@ public final class SnowyDirtData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.IS_SNOWY)
+                    .create(ContentKeys.IS_SNOWY)
                         .get(h -> h.getValue(SnowyBlock.SNOWY))
                         .set((h, v) -> h.setValue(SnowyBlock.SNOWY, v))
                         .supports(h -> h.getBlock() instanceof SnowyBlock);

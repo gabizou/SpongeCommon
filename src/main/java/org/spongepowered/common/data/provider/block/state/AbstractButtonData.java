@@ -28,6 +28,7 @@ import net.minecraft.world.level.block.ButtonBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class AbstractButtonData {
 
@@ -38,7 +39,7 @@ public final class AbstractButtonData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.IS_POWERED)
+                    .create(ContentKeys.IS_POWERED)
                         .get(h -> h.getValue(ButtonBlock.POWERED))
                         .set((h, v) -> h.setValue(ButtonBlock.POWERED, v))
                         .supports(h -> h.getBlock() instanceof ButtonBlock);

@@ -29,6 +29,7 @@ import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.Constants;
 import org.spongepowered.common.util.SpongeTicks;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class AgeableData {
 
@@ -39,7 +40,7 @@ public final class AgeableData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(AgeableMob.class)
-                    .create(Keys.BABY_TICKS)
+                    .create(ContentKeys.BABY_TICKS)
                         .get(h -> h.getAge() <= 0 ? new SpongeTicks(-h.getAge()) : null)
                         .setAnd((h, v) -> {
                             final int ticks = SpongeTicks.toSaturatedIntOrInfinite(v);
@@ -49,7 +50,7 @@ public final class AgeableData {
                             h.setAge(-ticks);
                             return true;
                         })
-                    .create(Keys.BREEDING_COOLDOWN)
+                    .create(ContentKeys.BREEDING_COOLDOWN)
                         .get(h -> h.getAge() >= 0 ? new SpongeTicks(h.getAge()) : null)
                         .setAnd((h, v) -> {
                             final int ticks = SpongeTicks.toSaturatedIntOrInfinite(v);
@@ -59,7 +60,7 @@ public final class AgeableData {
                             h.setAge(ticks);
                             return true;
                         })
-                    .create(Keys.CAN_BREED)
+                    .create(ContentKeys.CAN_BREED)
                         .get(h -> h.getAge() == 0)
                         .setAnd((h, v) -> {
                             if (h.getAge() < 0) {

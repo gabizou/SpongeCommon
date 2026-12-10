@@ -28,6 +28,6 @@ import net.minecraft.world.entity.decoration.Cushion;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(Cushion.class)
-public abstract class CushionMixin_API extends BlockAttachedEntityMixin_API implements org.spongepowered.api.entity.hanging.Cushion {
+public abstract class CushionMixin_API extends BlockAttachedEntityMixin_API implements org.spongepowered.api.content.entity.hanging.Cushion {
 
 }

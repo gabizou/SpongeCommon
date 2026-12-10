@@ -55,11 +55,11 @@ import org.spongepowered.api.command.parameter.managed.ValueParameterModifier;
 import org.spongepowered.api.command.parameter.managed.operator.Operator;
 import org.spongepowered.api.command.parameter.managed.standard.VariableValueParameters;
 import org.spongepowered.api.command.selector.Selector;
-import org.spongepowered.api.command.selector.SelectorTypes;
+import org.spongepowered.api.content.command.selector.SelectorTypes;
 import org.spongepowered.api.entity.Entity;
-import org.spongepowered.api.entity.EntityTypes;
+import org.spongepowered.api.content.entity.EntityTypes;
 import org.spongepowered.api.entity.living.player.User;
-import org.spongepowered.api.entity.living.player.gamemode.GameModes;
+import org.spongepowered.api.content.entity.living.player.gamemode.GameModes;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.event.Listener;
 import org.spongepowered.api.event.command.ExecuteCommandEvent;
@@ -82,6 +82,7 @@ import java.util.Locale;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
+import org.spongepowered.api.content.command.selector.ContentSelectorBuilder;
 
 @Plugin("commandtest")
 public final class CommandTest implements LoadableModule {
@@ -210,9 +211,9 @@ public final class CommandTest implements LoadableModule {
                 this.plugin,
                 Command.builder()
                         .executor(x -> {
-                            final Collection<Entity> collection = Selector.builder()
+                            final Collection<Entity> collection = ContentSelectorBuilder.of(Selector.builder()
                                     .applySelectorType(SelectorTypes.ALL_ENTITIES.get())
-                                    .addEntityType(EntityTypes.PLAYER.get(), false)
+                                    .addEntityType(EntityTypes.PLAYER.get(), false))
                                     .addGameMode(GameModes.CREATIVE.get())
                                     .limit(1)
                                     .includeSelf()

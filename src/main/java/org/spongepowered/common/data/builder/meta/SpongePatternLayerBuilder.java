@@ -29,19 +29,20 @@ import net.minecraft.core.Holder;
 import net.minecraft.world.level.block.entity.BannerPattern;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.data.meta.BannerPatternLayer;
+import org.spongepowered.api.content.data.meta.BannerPatternLayer;
 import org.spongepowered.api.data.persistence.AbstractDataBuilder;
 import org.spongepowered.api.data.persistence.DataBuilder;
 import org.spongepowered.api.data.persistence.DataView;
 import org.spongepowered.api.data.persistence.InvalidDataException;
-import org.spongepowered.api.data.type.BannerPatternShape;
-import org.spongepowered.api.data.type.DyeColor;
+import org.spongepowered.api.content.data.type.BannerPatternShape;
+import org.spongepowered.api.content.data.type.DyeColor;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.common.util.Constants;
 import org.spongepowered.common.util.Preconditions;
 
 import java.util.Objects;
 import java.util.Optional;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 
 /**
  * The de-facto builder for a {@link BannerPatternLayer}.
@@ -62,12 +63,12 @@ public final class SpongePatternLayerBuilder extends AbstractDataBuilder<BannerP
         if (!container.contains(Constants.TileEntity.Banner.SHAPE) || !container.contains(Constants.TileEntity.Banner.COLOR)) {
             return Optional.empty();
         }
-        final BannerPatternShape shape = container.getRegistryValue(Constants.TileEntity.Banner.SHAPE, RegistryTypes.BANNER_PATTERN_SHAPE,
+        final BannerPatternShape shape = container.getRegistryValue(Constants.TileEntity.Banner.SHAPE, ContentRegistryTypes.BANNER_PATTERN_SHAPE,
                 Sponge.game()).orElseThrow(() -> new InvalidDataException("The provided container has an invalid banner pattern shape entry!"));
 
 
         // Now we need to validate the dye color of course...
-        final DyeColor color = container.getRegistryValue(Constants.TileEntity.Banner.COLOR, RegistryTypes.DYE_COLOR, Sponge.game())
+        final DyeColor color = container.getRegistryValue(Constants.TileEntity.Banner.COLOR, ContentRegistryTypes.DYE_COLOR, Sponge.game())
                 .orElseThrow(() -> new InvalidDataException("The provided container has an invalid dye color entry!"));
 
 

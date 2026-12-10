@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class SimpleWaterloggedBlockData {
 
@@ -39,7 +40,7 @@ public final class SimpleWaterloggedBlockData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
             .asImmutable(BlockState.class)
-            .create(Keys.IS_WATERLOGGED)
+            .create(ContentKeys.IS_WATERLOGGED)
             .get(h -> h.getValue(BlockStateProperties.WATERLOGGED))
             .set((h, v) -> h.setValue(BlockStateProperties.WATERLOGGED, v))
             .supports(h -> h.getBlock() instanceof SimpleWaterloggedBlock);

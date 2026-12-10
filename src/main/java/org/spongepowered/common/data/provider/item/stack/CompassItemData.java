@@ -40,6 +40,7 @@ import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.VecHelper;
 
 import java.util.Optional;
+import org.spongepowered.api.content.data.ContentKeys;
 
 final class CompassItemData {
 
@@ -50,7 +51,7 @@ final class CompassItemData {
         // TODO support target without dimension
         registrator
             .asMutable(ItemStack.class)
-                .create(Keys.LODESTONE)
+                .create(ContentKeys.LODESTONE)
                     .get(stack -> {
                         final @Nullable LodestoneTracker component = stack.get(DataComponents.LODESTONE_TRACKER);
                         if (component == null || component.target().isEmpty()) {
@@ -64,7 +65,7 @@ final class CompassItemData {
                         final ResourceKey<Level> dim = ((ServerLevel) location.world()).dimension();
                         stack.set(DataComponents.LODESTONE_TRACKER, new LodestoneTracker(Optional.of(new GlobalPos(dim, VecHelper.toBlockPos(location))), true));
                     })
-                .create(Keys.LODESTONE_TRACKED)
+                .create(ContentKeys.LODESTONE_TRACKED)
                     .delete(stack -> stack.remove(DataComponents.LODESTONE_TRACKER))
                     .get(stack -> {
                         final LodestoneTracker tracker = stack.get(DataComponents.LODESTONE_TRACKER);

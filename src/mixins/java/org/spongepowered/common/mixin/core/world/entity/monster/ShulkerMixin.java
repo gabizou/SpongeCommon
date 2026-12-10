@@ -27,7 +27,7 @@ package org.spongepowered.common.mixin.core.world.entity.monster;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.world.entity.monster.Shulker;
 import org.checkerframework.checker.nullness.qual.Nullable;
-import org.spongepowered.api.data.type.DyeColor;
+import org.spongepowered.api.content.data.type.DyeColor;
 import org.spongepowered.api.util.Direction;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;

@@ -28,7 +28,7 @@ import com.google.inject.Inject;
 import net.kyori.adventure.text.Component;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.event.Listener;
-import org.spongepowered.api.event.block.entity.ChangeSignEvent;
+import org.spongepowered.api.content.event.block.entity.ChangeSignEvent;
 import org.spongepowered.plugin.PluginContainer;
 import org.spongepowered.plugin.builtin.jvm.Plugin;
 

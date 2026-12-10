@@ -53,11 +53,11 @@ import org.spongepowered.api.event.CauseStackManager;
 import org.spongepowered.api.event.SpongeEventFactory;
 import org.spongepowered.api.event.entity.ChangeEntityEquipmentEvent;
 import org.spongepowered.api.event.item.inventory.ChangeInventoryEvent;
-import org.spongepowered.api.event.item.inventory.EnchantItemEvent;
+import org.spongepowered.api.content.event.item.inventory.EnchantItemEvent;
 import org.spongepowered.api.event.item.inventory.TransferInventoryEvent;
 import org.spongepowered.api.event.item.inventory.UpdateAnvilEvent;
 import org.spongepowered.api.event.item.inventory.container.InteractContainerEvent;
-import org.spongepowered.api.item.enchantment.Enchantment;
+import org.spongepowered.api.content.item.enchantment.Enchantment;
 import org.spongepowered.api.item.inventory.Inventory;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
 import org.spongepowered.api.item.inventory.Slot;
@@ -86,6 +86,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.function.Supplier;
+import org.spongepowered.api.content.event.ContentEventFactory;
 
 public class InventoryEventFactory {
 
@@ -453,7 +454,7 @@ public class InventoryEventFactory {
         Transaction<ItemStackSnapshot> cursorTrans = new Transaction<>(cursor, cursor);
 
         EnchantItemEvent.CalculateLevelRequirement event =
-                SpongeEventFactory.createEnchantItemEventCalculateLevelRequirement(PhaseTracker.getInstance().currentCause(),
+                ContentEventFactory.createEnchantItemEventCalculateLevelRequirement(PhaseTracker.getInstance().currentCause(),
                         levelRequirement, levelRequirement, enchantContainer, cursorTrans, ItemStackUtil.snapshotOf(itemStack), option, power, seed);
 
         SpongeCommon.post(event);
@@ -473,7 +474,7 @@ public class InventoryEventFactory {
         Transaction<ItemStackSnapshot> cursorTrans = new Transaction<>(cursor, cursor);
 
         EnchantItemEvent.CalculateEnchantment event =
-                SpongeEventFactory.createEnchantItemEventCalculateEnchantment(PhaseTracker.getInstance().currentCause(),
+                ContentEventFactory.createEnchantItemEventCalculateEnchantment(PhaseTracker.getInstance().currentCause(),
                         enchList, enchList, enchantContainer, cursorTrans, ItemStackUtil.snapshotOf(itemStack), level, option, seed);
 
         SpongeCommon.post(event);
@@ -497,7 +498,7 @@ public class InventoryEventFactory {
         slotTrans.add(enchantedItem);
 
         EnchantItemEvent.Post event =
-                SpongeEventFactory.createEnchantItemEventPost(PhaseTracker.getInstance().currentCause(), enchantContainer,
+                ContentEventFactory.createEnchantItemEventPost(PhaseTracker.getInstance().currentCause(), enchantContainer,
                         cursorTrans, enchantedItem.slot(), Optional.empty(),slotTrans, option, seed);
 
         SpongeCommon.post(event);

@@ -27,7 +27,7 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.decoration;
 import net.minecraft.world.entity.decoration.BlockAttachedEntity;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.hanging.Hanging;
+import org.spongepowered.api.content.entity.hanging.Hanging;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.EntityMixin_API;
 

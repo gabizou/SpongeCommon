@@ -35,7 +35,7 @@ import net.minecraft.world.level.levelgen.structure.placement.ConcentricRingsStr
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType;
 import org.spongepowered.api.tag.Tag;
-import org.spongepowered.api.world.generation.structure.StructurePlacement;
+import org.spongepowered.api.content.world.generation.structure.StructurePlacement;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.util.VecHelper;
 import org.spongepowered.math.vector.Vector3i;

@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.DirectionalUtil;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class PaneData {
 
@@ -39,23 +40,23 @@ public final class PaneData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.CONNECTED_DIRECTIONS)
+                    .create(ContentKeys.CONNECTED_DIRECTIONS)
                         .get(h -> DirectionalUtil.getHorizontalFrom(h, IronBarsBlock.EAST, IronBarsBlock.WEST, IronBarsBlock.NORTH, IronBarsBlock.SOUTH))
                         .set((h, v) -> DirectionalUtil.setHorizontal(h, v, IronBarsBlock.EAST, IronBarsBlock.WEST, IronBarsBlock.NORTH, IronBarsBlock.SOUTH))
                         .supports(h -> h.getBlock() instanceof IronBarsBlock)
-                    .create(Keys.IS_CONNECTED_EAST)
+                    .create(ContentKeys.IS_CONNECTED_EAST)
                         .get(h -> h.getValue(IronBarsBlock.EAST))
                         .set((h, v) -> h.setValue(IronBarsBlock.EAST, v))
                         .supports(h -> h.getBlock() instanceof IronBarsBlock)
-                    .create(Keys.IS_CONNECTED_NORTH)
+                    .create(ContentKeys.IS_CONNECTED_NORTH)
                         .get(h -> h.getValue(IronBarsBlock.NORTH))
                         .set((h, v) -> h.setValue(IronBarsBlock.NORTH, v))
                         .supports(h -> h.getBlock() instanceof IronBarsBlock)
-                    .create(Keys.IS_CONNECTED_SOUTH)
+                    .create(ContentKeys.IS_CONNECTED_SOUTH)
                         .get(h -> h.getValue(IronBarsBlock.SOUTH))
                         .set((h, v) -> h.setValue(IronBarsBlock.SOUTH, v))
                         .supports(h -> h.getBlock() instanceof IronBarsBlock)
-                    .create(Keys.IS_CONNECTED_WEST)
+                    .create(ContentKeys.IS_CONNECTED_WEST)
                         .get(h -> h.getValue(IronBarsBlock.WEST))
                         .set((h, v) -> h.setValue(IronBarsBlock.WEST, v))
                         .supports(h -> h.getBlock() instanceof IronBarsBlock);

@@ -31,13 +31,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import io.leangen.geantyref.TypeToken;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
-import org.spongepowered.api.advancement.Advancement;
+import org.spongepowered.api.content.advancement.Advancement;
 import org.spongepowered.api.block.BlockType;
 import org.spongepowered.api.data.Key;
 import org.spongepowered.api.data.value.Value;
 import org.spongepowered.api.entity.living.Living;
-import org.spongepowered.api.entity.living.monster.boss.dragon.EnderDragon;
-import org.spongepowered.api.entity.living.slime.Slime;
+import org.spongepowered.api.content.entity.living.monster.boss.dragon.EnderDragon;
+import org.spongepowered.api.content.entity.living.slime.Slime;
 import org.spongepowered.common.data.value.SpongeValue;
 
 public final class TypeTokenUtilTest {

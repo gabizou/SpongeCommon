@@ -40,7 +40,7 @@ import org.spongepowered.api.entity.Entity;
 import org.spongepowered.api.util.PositionOutOfBoundsException;
 import org.spongepowered.api.world.BlockChangeFlag;
 import org.spongepowered.api.world.WorldLike;
-import org.spongepowered.api.world.difficulty.Difficulty;
+import org.spongepowered.api.content.world.difficulty.Difficulty;
 import org.spongepowered.api.world.schematic.Palette;
 import org.spongepowered.api.world.schematic.PaletteTypes;
 import org.spongepowered.asm.mixin.Implements;
@@ -145,7 +145,6 @@ public interface LevelAccessorMixin_API<P extends WorldLike<P>> extends WorldLik
 
     // WorldLike
 
-    @Override
     default Difficulty difficulty() {
         return (Difficulty) (Object) this.shadow$getLevelData().getDifficulty();
     }

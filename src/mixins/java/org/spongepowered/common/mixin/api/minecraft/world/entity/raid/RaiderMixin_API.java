@@ -26,11 +26,12 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.raid;
 
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.monster.raider.Raider;
+import org.spongepowered.api.content.entity.living.monster.raider.Raider;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.monster.PatrollingMonsterMixin_API;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(net.minecraft.world.entity.raid.Raider.class)
 public abstract class RaiderMixin_API extends PatrollingMonsterMixin_API implements Raider {
@@ -39,11 +40,11 @@ public abstract class RaiderMixin_API extends PatrollingMonsterMixin_API impleme
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.CAN_JOIN_RAID).asImmutable());
-        values.add(this.requireValue(Keys.IS_CELEBRATING).asImmutable());
-        values.add(this.requireValue(Keys.IS_LEADER).asImmutable());
+        values.add(this.requireValue(ContentKeys.CAN_JOIN_RAID).asImmutable());
+        values.add(this.requireValue(ContentKeys.IS_CELEBRATING).asImmutable());
+        values.add(this.requireValue(ContentKeys.IS_LEADER).asImmutable());
 
-        this.getValue(Keys.RAID_WAVE).map(Value::asImmutable).ifPresent(values::add);
+        this.getValue(ContentKeys.RAID_WAVE).map(Value::asImmutable).ifPresent(values::add);
 
         return values;
     }

@@ -30,7 +30,7 @@ import net.minecraft.world.item.crafting.SmithingRecipeInput;
 import org.spongepowered.api.item.inventory.ItemStackLike;
 import org.spongepowered.api.item.inventory.Slot;
 import org.spongepowered.api.item.inventory.type.GridInventory;
-import org.spongepowered.api.item.recipe.crafting.RecipeInput;
+import org.spongepowered.api.content.item.recipe.crafting.RecipeInput;
 import org.spongepowered.common.item.util.ItemStackUtil;
 
 public final class SpongeRecipeInputFactory implements RecipeInput.Factory {

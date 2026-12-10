@@ -26,9 +26,9 @@ package org.spongepowered.common.raid;
 
 
 import net.minecraft.server.level.ServerLevel;
-import org.spongepowered.api.entity.living.monster.raider.Raider;
-import org.spongepowered.api.raid.Raid;
-import org.spongepowered.api.raid.RaidWave;
+import org.spongepowered.api.content.entity.living.monster.raider.Raider;
+import org.spongepowered.api.content.raid.Raid;
+import org.spongepowered.api.content.raid.RaidWave;
 import org.spongepowered.common.accessor.world.entity.raid.RaidAccessor;
 
 import java.util.Objects;

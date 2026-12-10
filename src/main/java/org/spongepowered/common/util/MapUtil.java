@@ -31,10 +31,10 @@ import net.minecraft.nbt.CompoundTag;
 import org.spongepowered.api.data.persistence.DataQuery;
 import org.spongepowered.api.data.persistence.DataView;
 import org.spongepowered.api.data.persistence.InvalidDataException;
-import org.spongepowered.api.map.color.MapColor;
-import org.spongepowered.api.map.color.MapColorType;
-import org.spongepowered.api.map.color.MapShade;
-import org.spongepowered.api.map.decoration.orientation.MapDecorationOrientation;
+import org.spongepowered.api.content.map.color.MapColor;
+import org.spongepowered.api.content.map.color.MapColorType;
+import org.spongepowered.api.content.map.color.MapShade;
+import org.spongepowered.api.content.map.decoration.orientation.MapDecorationOrientation;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.common.map.color.SpongeMapColor;
 
@@ -44,6 +44,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 
 public final class MapUtil {
 
@@ -101,11 +102,11 @@ public final class MapUtil {
     }
 
     public static Optional<MapColorType> getMapColorTypeByColorIndex(final int colorIndex) {
-        return Optional.ofNullable(((MappedRegistry<MapColorType>) (Object) RegistryTypes.MAP_COLOR_TYPE.get()).byId(colorIndex));
+        return Optional.ofNullable(((MappedRegistry<MapColorType>) (Object) ContentRegistryTypes.MAP_COLOR_TYPE.get()).byId(colorIndex));
     }
 
     public static MapShade getMapShadeById(final int id) {
-        return ((MappedRegistry<MapShade>) (Object) RegistryTypes.MAP_SHADE.get()).byId(id);
+        return ((MappedRegistry<MapShade>) (Object) ContentRegistryTypes.MAP_SHADE.get()).byId(id);
     }
 
     public static void saveMapUUIDIndex(final CompoundTag tag, final Map<Integer, UUID> index) {
@@ -115,7 +116,7 @@ public final class MapUtil {
     }
 
     public static MapDecorationOrientation getMapRotById(int intRot) {
-        final MapDecorationOrientation orientation = ((MappedRegistry<MapDecorationOrientation>) (Object) RegistryTypes.MAP_DECORATION_ORIENTATION.get()).byId(intRot);
+        final MapDecorationOrientation orientation = ((MappedRegistry<MapDecorationOrientation>) (Object) ContentRegistryTypes.MAP_DECORATION_ORIENTATION.get()).byId(intRot);
         if (orientation == null) {
             throw new InvalidDataException(intRot + " is not a valid number for a MapDecorationOrientation");
         }

@@ -28,9 +28,9 @@ import net.minecraft.advancements.CriterionTriggerInstance;
 import net.minecraft.advancements.triggers.Criterion;
 import net.minecraft.advancements.triggers.CriterionTrigger;
 import org.checkerframework.checker.nullness.qual.Nullable;
-import org.spongepowered.api.advancement.criteria.ScoreAdvancementCriterion;
-import org.spongepowered.api.advancement.criteria.trigger.FilteredTrigger;
-import org.spongepowered.api.advancement.criteria.trigger.Trigger;
+import org.spongepowered.api.content.advancement.criteria.ScoreAdvancementCriterion;
+import org.spongepowered.api.content.advancement.criteria.trigger.FilteredTrigger;
+import org.spongepowered.api.content.advancement.criteria.trigger.Trigger;
 import org.spongepowered.common.bridge.advancements.CriterionBridge;
 
 import java.util.ArrayList;

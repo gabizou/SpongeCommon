@@ -30,28 +30,29 @@ import org.spongepowered.api.command.Command;
 import org.spongepowered.api.command.CommandResult;
 import org.spongepowered.api.command.parameter.Parameter;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.HandTypes;
-import org.spongepowered.api.entity.EntityTypes;
-import org.spongepowered.api.entity.ai.goal.GoalExecutor;
-import org.spongepowered.api.entity.ai.goal.GoalExecutorTypes;
-import org.spongepowered.api.entity.ai.goal.builtin.LookAtGoal;
-import org.spongepowered.api.entity.ai.goal.builtin.LookRandomlyGoal;
-import org.spongepowered.api.entity.ai.goal.builtin.SwimGoal;
-import org.spongepowered.api.entity.ai.goal.builtin.creature.AttackLivingGoal;
-import org.spongepowered.api.entity.ai.goal.builtin.creature.RandomWalkingGoal;
-import org.spongepowered.api.entity.ai.goal.builtin.creature.target.FindNearestAttackableTargetGoal;
+import org.spongepowered.api.content.data.type.HandTypes;
+import org.spongepowered.api.content.entity.EntityTypes;
+import org.spongepowered.api.content.entity.ai.goal.GoalExecutor;
+import org.spongepowered.api.content.entity.ai.goal.GoalExecutorTypes;
+import org.spongepowered.api.content.entity.ai.goal.builtin.LookAtGoal;
+import org.spongepowered.api.content.entity.ai.goal.builtin.LookRandomlyGoal;
+import org.spongepowered.api.content.entity.ai.goal.builtin.SwimGoal;
+import org.spongepowered.api.content.entity.ai.goal.builtin.creature.AttackLivingGoal;
+import org.spongepowered.api.content.entity.ai.goal.builtin.creature.RandomWalkingGoal;
+import org.spongepowered.api.content.entity.ai.goal.builtin.creature.target.FindNearestAttackableTargetGoal;
 import org.spongepowered.api.entity.living.Agent;
-import org.spongepowered.api.entity.living.Human;
+import org.spongepowered.api.content.entity.living.Human;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.event.Listener;
 import org.spongepowered.api.event.lifecycle.RegisterCommandEvent;
-import org.spongepowered.api.item.ItemTypes;
+import org.spongepowered.api.content.item.ItemTypes;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.plugin.PluginContainer;
 import org.spongepowered.plugin.builtin.jvm.Plugin;
 
 import java.util.Optional;
+import org.spongepowered.api.content.entity.living.ContentAgent;
 
 @Plugin("humantest")
 public final class HumanTest {
@@ -98,12 +99,12 @@ public final class HumanTest {
     }
 
     public void initHumanGoals(Human human) {
-        final GoalExecutor<Agent> targetGoal = human.goal(GoalExecutorTypes.TARGET.get()).orElse(null);
+        final GoalExecutor<Agent> targetGoal = ContentAgent.of(human).goal(GoalExecutorTypes.TARGET.get()).orElse(null);
 //        targetGoal.addGoal(0, FindNearestAttackableTargetGoal.builder().chance(1).target(ServerPlayer.class).build(human));
 //        targetGoal.addGoal(0, FindNearestAttackableTargetGoal.builder().chance(1).target(Monster.class).build(human));
         targetGoal.addGoal(1, FindNearestAttackableTargetGoal.builder().chance(1).target(Human.class).build(human));
 
-        final GoalExecutor<Agent> normalGoal = human.goal(GoalExecutorTypes.NORMAL.get()).orElse(null);
+        final GoalExecutor<Agent> normalGoal = ContentAgent.of(human).goal(GoalExecutorTypes.NORMAL.get()).orElse(null);
         normalGoal.addGoal(0, SwimGoal.builder().swimChance(0.8f).build(human));
 //        normalGoal.addGoal(0, AvoidLivingGoal.builder().targetSelector(l -> l instanceof Creeper).searchDistance(5).closeRangeSpeed(7).farRangeSpeed(2).build(human));
         normalGoal.addGoal(1, AttackLivingGoal.builder().longMemory().speed(4).build(human));

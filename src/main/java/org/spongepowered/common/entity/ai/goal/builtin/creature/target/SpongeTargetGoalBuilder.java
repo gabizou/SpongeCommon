@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.entity.ai.goal.builtin.creature.target;
 
-import org.spongepowered.api.entity.ai.goal.builtin.creature.target.TargetGoal;
+import org.spongepowered.api.content.entity.ai.goal.builtin.creature.target.TargetGoal;
 
 @SuppressWarnings("unchecked")
 public abstract class SpongeTargetGoalBuilder<A extends TargetGoal<A>, B extends TargetGoal.Builder<A, B>> implements TargetGoal.Builder<A, B> {

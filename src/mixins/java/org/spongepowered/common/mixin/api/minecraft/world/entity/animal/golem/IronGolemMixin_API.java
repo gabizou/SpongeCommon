@@ -26,10 +26,11 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.animal.golem;
 
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.golem.IronGolem;
+import org.spongepowered.api.content.entity.living.golem.IronGolem;
 import org.spongepowered.asm.mixin.Mixin;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(net.minecraft.world.entity.animal.golem.IronGolem.class)
 public abstract class IronGolemMixin_API extends AbstractGolemMixin_API implements IronGolem {
@@ -38,7 +39,7 @@ public abstract class IronGolemMixin_API extends AbstractGolemMixin_API implemen
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.IS_PLAYER_CREATED).asImmutable());
+        values.add(this.requireValue(ContentKeys.IS_PLAYER_CREATED).asImmutable());
 
         return values;
     }

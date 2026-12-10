@@ -33,9 +33,10 @@ import org.spongepowered.api.command.CommandResult;
 import org.spongepowered.api.command.parameter.CommandContext;
 import org.spongepowered.api.event.lifecycle.RegisterRegistryValueEvent;
 import org.spongepowered.api.registry.RegistryTypes;
-import org.spongepowered.api.world.generation.carver.Carver;
-import org.spongepowered.api.world.generation.carver.CarverTypes;
-import org.spongepowered.api.world.generation.carver.Carvers;
+import org.spongepowered.api.content.world.generation.carver.Carver;
+import org.spongepowered.api.content.world.generation.carver.CarverTypes;
+import org.spongepowered.api.content.world.generation.carver.Carvers;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 
 
 public class CarverTest {
@@ -54,7 +55,7 @@ public class CarverTest {
     }
 
     public void register(final RegisterRegistryValueEvent event) {
-        event.registry(RegistryTypes.CARVER, (h, s) ->
+        event.registry(ContentRegistryTypes.CARVER, (h, s) ->
             s.register(ResourceKey.of("carvertest", "custom_carver"), Carver.builder().from(Carvers.CAVE.get(h)).build()));
     }
 

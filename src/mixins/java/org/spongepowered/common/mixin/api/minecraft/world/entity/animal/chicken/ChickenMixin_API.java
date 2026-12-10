@@ -26,11 +26,12 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.animal.chicken
 
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.animal.Chicken;
+import org.spongepowered.api.content.entity.living.animal.Chicken;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.animal.AnimalMixin_API;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(net.minecraft.world.entity.animal.chicken.Chicken.class)
 public abstract class ChickenMixin_API extends AnimalMixin_API implements Chicken {
@@ -39,7 +40,7 @@ public abstract class ChickenMixin_API extends AnimalMixin_API implements Chicke
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.EGG_TIME).asImmutable());
+        values.add(this.requireValue(ContentKeys.EGG_TIME).asImmutable());
 
         return values;
     }

@@ -26,11 +26,12 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.animal.turtle;
 
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.animal.Turtle;
+import org.spongepowered.api.content.entity.living.animal.Turtle;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.animal.AnimalMixin_API;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(net.minecraft.world.entity.animal.turtle.Turtle.class)
 public abstract class TurtleMixin_API extends AnimalMixin_API implements Turtle {
@@ -39,12 +40,12 @@ public abstract class TurtleMixin_API extends AnimalMixin_API implements Turtle 
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.HAS_EGG).asImmutable());
-        values.add(this.requireValue(Keys.HOME_POSITION).asImmutable());
-        values.add(this.requireValue(Keys.IS_GOING_HOME).asImmutable());
-        values.add(this.requireValue(Keys.IS_LAYING_EGG).asImmutable());
-        values.add(this.requireValue(Keys.IS_TRAVELING).asImmutable());
-        values.add(this.requireValue(Keys.TARGET_POSITION).asImmutable());
+        values.add(this.requireValue(ContentKeys.HAS_EGG).asImmutable());
+        values.add(this.requireValue(ContentKeys.HOME_POSITION).asImmutable());
+        values.add(this.requireValue(ContentKeys.IS_GOING_HOME).asImmutable());
+        values.add(this.requireValue(ContentKeys.IS_LAYING_EGG).asImmutable());
+        values.add(this.requireValue(ContentKeys.IS_TRAVELING).asImmutable());
+        values.add(this.requireValue(ContentKeys.TARGET_POSITION).asImmutable());
 
         return values;
     }

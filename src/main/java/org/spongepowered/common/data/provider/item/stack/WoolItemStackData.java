@@ -27,9 +27,10 @@ package org.spongepowered.common.data.provider.item.stack;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.DyeColor;
+import org.spongepowered.api.content.data.type.DyeColor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.DyeColorUtil;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class WoolItemStackData {
 
@@ -40,7 +41,7 @@ public final class WoolItemStackData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(ItemStack.class)
-                    .create(Keys.DYE_COLOR)
+                    .create(ContentKeys.DYE_COLOR)
                         .get(h -> (DyeColor) (Object) DyeColorUtil.COLOR_BY_WOOL.get(((BlockItem) h.getItem()).getBlock()))
                         .supports(h -> h.getItem() instanceof BlockItem && DyeColorUtil.COLOR_BY_WOOL.containsKey(((BlockItem) h.getItem()).getBlock()));
     }

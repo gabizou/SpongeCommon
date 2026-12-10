@@ -26,8 +26,8 @@ package org.spongepowered.common.entity.attribute;
 
 import net.minecraft.resources.Identifier;
 import org.spongepowered.api.ResourceKey;
-import org.spongepowered.api.entity.attribute.AttributeModifier;
-import org.spongepowered.api.entity.attribute.AttributeOperation;
+import org.spongepowered.api.content.entity.attribute.AttributeModifier;
+import org.spongepowered.api.content.entity.attribute.AttributeOperation;
 
 import java.util.Objects;
 

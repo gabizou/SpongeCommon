@@ -26,11 +26,11 @@ package org.spongepowered.common.advancement.criterion;
 
 
 import org.checkerframework.checker.nullness.qual.Nullable;
-import org.spongepowered.api.advancement.criteria.AdvancementCriterion;
-import org.spongepowered.api.advancement.criteria.ScoreAdvancementCriterion;
-import org.spongepowered.api.advancement.criteria.trigger.FilteredTrigger;
-import org.spongepowered.api.advancement.criteria.trigger.FilteredTriggerConfiguration;
-import org.spongepowered.api.advancement.criteria.trigger.Trigger;
+import org.spongepowered.api.content.advancement.criteria.AdvancementCriterion;
+import org.spongepowered.api.content.advancement.criteria.ScoreAdvancementCriterion;
+import org.spongepowered.api.content.advancement.criteria.trigger.FilteredTrigger;
+import org.spongepowered.api.content.advancement.criteria.trigger.FilteredTriggerConfiguration;
+import org.spongepowered.api.content.advancement.criteria.trigger.Trigger;
 import org.spongepowered.common.util.Preconditions;
 
 import java.util.Objects;

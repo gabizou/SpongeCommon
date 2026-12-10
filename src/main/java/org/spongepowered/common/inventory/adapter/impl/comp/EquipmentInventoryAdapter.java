@@ -40,6 +40,7 @@ import org.spongepowered.common.inventory.lens.impl.comp.ArmorInventoryLens;
 import org.spongepowered.common.inventory.lens.impl.comp.EquipmentInventoryLens;
 
 import java.util.Optional;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public class EquipmentInventoryAdapter extends BasicInventoryAdapter implements EquipmentInventory {
 
@@ -98,6 +99,6 @@ public class EquipmentInventoryAdapter extends BasicInventoryAdapter implements 
     }
 
     private Inventory queryForType(EquipmentType equipmentType) {
-        return this.query(KeyValueMatcher.of(Keys.EQUIPMENT_TYPE, equipmentType));
+        return this.query(KeyValueMatcher.of(ContentKeys.EQUIPMENT_TYPE, equipmentType));
     }
 }

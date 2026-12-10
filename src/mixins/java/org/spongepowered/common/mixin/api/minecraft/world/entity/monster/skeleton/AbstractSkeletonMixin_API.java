@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.monster.skeleton;
 
 import net.minecraft.world.entity.monster.skeleton.AbstractSkeleton;
-import org.spongepowered.api.entity.living.monster.skeleton.SkeletonLike;
+import org.spongepowered.api.content.entity.living.monster.skeleton.SkeletonLike;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.monster.MonsterMixin_API;
 

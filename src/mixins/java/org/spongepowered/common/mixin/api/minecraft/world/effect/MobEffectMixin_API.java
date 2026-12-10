@@ -26,7 +26,7 @@ package org.spongepowered.common.mixin.api.minecraft.world.effect;
 
 import net.kyori.adventure.text.Component;
 import net.minecraft.world.effect.MobEffect;
-import org.spongepowered.api.effect.potion.PotionEffectType;
+import org.spongepowered.api.content.effect.potion.PotionEffectType;
 import org.spongepowered.asm.mixin.Implements;
 import org.spongepowered.asm.mixin.Interface;
 import org.spongepowered.asm.mixin.Interface.Remap;

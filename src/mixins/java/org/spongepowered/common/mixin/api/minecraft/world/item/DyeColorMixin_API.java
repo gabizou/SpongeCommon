@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.item;
 
 import net.minecraft.util.CommonColors;
-import org.spongepowered.api.data.type.DyeColor;
+import org.spongepowered.api.content.data.type.DyeColor;
 import org.spongepowered.api.util.Color;
 import org.spongepowered.asm.mixin.Mixin;
 

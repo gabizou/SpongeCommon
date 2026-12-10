@@ -28,7 +28,7 @@ import net.minecraft.world.entity.animal.sniffer.Sniffer;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(Sniffer.class)
-public abstract class SnifferMixin_API implements org.spongepowered.api.entity.living.animal.Sniffer {
+public abstract class SnifferMixin_API implements org.spongepowered.api.content.entity.living.animal.Sniffer {
 
 
 }

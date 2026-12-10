@@ -25,7 +25,7 @@
 package org.spongepowered.common.util;
 
 import net.minecraft.world.effect.MobEffectInstance;
-import org.spongepowered.api.effect.potion.PotionEffect;
+import org.spongepowered.api.content.effect.potion.PotionEffect;
 
 import java.util.Collection;
 import java.util.List;

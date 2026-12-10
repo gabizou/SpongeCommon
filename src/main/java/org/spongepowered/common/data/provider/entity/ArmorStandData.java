@@ -31,9 +31,9 @@ import net.minecraft.world.entity.decoration.ArmorStand;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.type.BodyPart;
-import org.spongepowered.api.data.type.BodyParts;
+import org.spongepowered.api.content.data.type.BodyParts;
 import org.spongepowered.api.item.inventory.equipment.EquipmentType;
-import org.spongepowered.api.item.inventory.equipment.EquipmentTypes;
+import org.spongepowered.api.content.item.inventory.equipment.EquipmentTypes;
 import org.spongepowered.api.registry.RegistryEntry;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.common.accessor.world.entity.decoration.ArmorStandAccessor;
@@ -45,6 +45,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class ArmorStandData {
 
@@ -77,13 +78,13 @@ public final class ArmorStandData {
                     .create(Keys.CHEST_ROTATION)
                         .get(h -> VecHelper.toVector3d(h.getBodyPose()))
                         .set((h, v) -> h.setBodyPose(VecHelper.toRotation(v)))
-                    .create(Keys.HAS_ARMS)
+                    .create(ContentKeys.HAS_ARMS)
                         .get(ArmorStand::showArms)
                         .set(ArmorStand::setShowArms)
-                    .create(Keys.HAS_BASE_PLATE)
+                    .create(ContentKeys.HAS_BASE_PLATE)
                         .get(ArmorStand::showBasePlate)
                         .set((h, v) -> h.setNoBasePlate(!v))
-                    .create(Keys.HAS_MARKER)
+                    .create(ContentKeys.HAS_MARKER)
                         .get(ArmorStand::isMarker)
                         .set((h, v) -> {
                             ((ArmorStandAccessor) h).invoker$setMarker(v);
@@ -98,7 +99,7 @@ public final class ArmorStandData {
                             h.setNoGravity(!v);
                             h.noPhysics = !((ArmorStandAccessor) h).invoker$hasPhysics();
                         })
-                    .create(Keys.IS_PLACING_DISABLED)
+                    .create(ContentKeys.IS_PLACING_DISABLED)
                         .get(h -> Sponge.game().registry(RegistryTypes.EQUIPMENT_TYPE)
                                 .streamEntries()
                                 .map(RegistryEntry::value)
@@ -125,10 +126,10 @@ public final class ArmorStandData {
                             disabledSlots |= (chunk << 16);
                             ((ArmorStandAccessor) h).accessor$disabledSlots(disabledSlots);
                         })
-                    .create(Keys.IS_SMALL)
+                    .create(ContentKeys.IS_SMALL)
                         .get(ArmorStand::isSmall)
                         .set((h, v) -> ((ArmorStandAccessor) h).invoker$setSmall(v))
-                    .create(Keys.IS_TAKING_DISABLED)
+                    .create(ContentKeys.IS_TAKING_DISABLED)
                         .get(h -> {
                             // include all chunk
                             final int disabled = ((ArmorStandAccessor) h).accessor$disabledSlots();
@@ -166,16 +167,16 @@ public final class ArmorStandData {
                             disabledSlots |= (chunk << 8);
                             ((ArmorStandAccessor) h).accessor$disabledSlots(disabledSlots);
                         })
-                    .create(Keys.LEFT_ARM_ROTATION)
+                    .create(ContentKeys.LEFT_ARM_ROTATION)
                         .get(h -> VecHelper.toVector3d(h.getLeftArmPose()))
                         .set((h, v) -> h.setLeftArmPose(VecHelper.toRotation(v)))
-                    .create(Keys.LEFT_LEG_ROTATION)
+                    .create(ContentKeys.LEFT_LEG_ROTATION)
                         .get(h -> VecHelper.toVector3d(h.getLeftLegPose()))
                         .set((h, v) -> h.setLeftLegPose(VecHelper.toRotation(v)))
-                    .create(Keys.RIGHT_ARM_ROTATION)
+                    .create(ContentKeys.RIGHT_ARM_ROTATION)
                         .get(h -> VecHelper.toVector3d(h.getRightArmPose()))
                         .set((h, v) -> h.setRightArmPose(VecHelper.toRotation(v)))
-                    .create(Keys.RIGHT_LEG_ROTATION)
+                    .create(ContentKeys.RIGHT_LEG_ROTATION)
                         .get(h -> VecHelper.toVector3d(h.getRightLegPose()))
                         .set((h, v) -> h.setRightLegPose(VecHelper.toRotation(v)));
     }

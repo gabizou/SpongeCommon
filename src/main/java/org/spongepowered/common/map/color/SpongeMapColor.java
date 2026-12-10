@@ -25,9 +25,9 @@
 package org.spongepowered.common.map.color;
 
 import org.spongepowered.api.data.persistence.DataContainer;
-import org.spongepowered.api.map.color.MapColor;
-import org.spongepowered.api.map.color.MapColorType;
-import org.spongepowered.api.map.color.MapShade;
+import org.spongepowered.api.content.map.color.MapColor;
+import org.spongepowered.api.content.map.color.MapColorType;
+import org.spongepowered.api.content.map.color.MapShade;
 import org.spongepowered.api.util.Color;
 import org.spongepowered.common.util.Constants;
 

@@ -29,8 +29,8 @@ import net.kyori.adventure.bossbar.BossBar;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.world.entity.raid.Raid;
 import net.minecraft.world.entity.raid.Raider;
-import org.spongepowered.api.data.type.RaidStatus;
-import org.spongepowered.api.raid.RaidWave;
+import org.spongepowered.api.content.data.type.RaidStatus;
+import org.spongepowered.api.content.raid.RaidWave;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -44,7 +44,7 @@ import java.util.Optional;
 import java.util.Set;
 
 @Mixin(Raid.class)
-public abstract class RaidMixin_API implements org.spongepowered.api.raid.Raid {
+public abstract class RaidMixin_API implements org.spongepowered.api.content.raid.Raid {
 
     //@formatter:off
     @Shadow @Final private Map<Integer, Set<Raider>> groupRaiderMap;

@@ -36,15 +36,16 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.ProfessionTypes;
-import org.spongepowered.api.item.merchant.TradeOffer;
-import org.spongepowered.api.item.merchant.TradeOfferGenerator;
+import org.spongepowered.api.content.data.type.ProfessionTypes;
+import org.spongepowered.api.content.item.merchant.TradeOffer;
+import org.spongepowered.api.content.item.merchant.TradeOfferGenerator;
 import org.spongepowered.api.util.RandomProvider;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.common.util.VecHelper;
 
 import java.util.Optional;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(VillagerTrade.class)
 public abstract class VillagerTradeMixin_API implements TradeOfferGenerator {
@@ -58,8 +59,8 @@ public abstract class VillagerTradeMixin_API implements TradeOfferGenerator {
         if (!(merchant.world() instanceof ServerLevel sl)) {
             throw new IllegalStateException("The merchant is not in a server world!");
         }
-        final var profession = merchant.get(Keys.PROFESSION_TYPE).orElseGet(ProfessionTypes.NITWIT);
-        final var level = merchant.get(Keys.PROFESSION_LEVEL).orElse(1);
+        final var profession = merchant.get(ContentKeys.PROFESSION_TYPE).orElseGet(ProfessionTypes.NITWIT);
+        final var level = merchant.get(ContentKeys.PROFESSION_LEVEL).orElse(1);
         final var trades = ((VillagerProfession) (Object) profession).getTrades(level);
 
         Optional<TradeSet> tradeSetOpt = sl.registryAccess().lookupOrThrow(Registries.TRADE_SET).getOptional(trades);

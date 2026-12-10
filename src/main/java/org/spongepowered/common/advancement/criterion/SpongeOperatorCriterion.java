@@ -26,10 +26,10 @@ package org.spongepowered.common.advancement.criterion;
 
 import com.google.common.collect.ImmutableSet;
 import org.checkerframework.checker.nullness.qual.Nullable;
-import org.spongepowered.api.advancement.criteria.AdvancementCriterion;
-import org.spongepowered.api.advancement.criteria.OperatorCriterion;
-import org.spongepowered.api.advancement.criteria.trigger.FilteredTrigger;
-import org.spongepowered.api.advancement.criteria.trigger.Trigger;
+import org.spongepowered.api.content.advancement.criteria.AdvancementCriterion;
+import org.spongepowered.api.content.advancement.criteria.OperatorCriterion;
+import org.spongepowered.api.content.advancement.criteria.trigger.FilteredTrigger;
+import org.spongepowered.api.content.advancement.criteria.trigger.Trigger;
 
 import java.util.Arrays;
 import java.util.Collection;

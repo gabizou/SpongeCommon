@@ -43,25 +43,26 @@ import org.spongepowered.api.util.Direction;
 import org.spongepowered.api.util.blockray.RayTrace;
 import org.spongepowered.api.world.LocatableBlock;
 import org.spongepowered.api.world.biome.Biome;
-import org.spongepowered.api.world.generation.feature.DecorationSteps;
-import org.spongepowered.api.world.generation.structure.Structure;
-import org.spongepowered.api.world.generation.structure.StructurePlacement;
-import org.spongepowered.api.world.generation.structure.StructureSet;
-import org.spongepowered.api.world.generation.structure.StructureSets;
-import org.spongepowered.api.world.generation.structure.StructureTypes;
-import org.spongepowered.api.world.generation.structure.Structures;
-import org.spongepowered.api.world.generation.structure.jigsaw.JigsawPool;
-import org.spongepowered.api.world.generation.structure.jigsaw.JigsawPoolElement;
-import org.spongepowered.api.world.generation.structure.jigsaw.JigsawPools;
-import org.spongepowered.api.world.generation.structure.jigsaw.ProcessorList;
-import org.spongepowered.api.world.generation.structure.jigsaw.ProcessorLists;
-import org.spongepowered.api.world.generation.structure.jigsaw.Processors;
+import org.spongepowered.api.content.world.generation.feature.DecorationSteps;
+import org.spongepowered.api.content.world.generation.structure.Structure;
+import org.spongepowered.api.content.world.generation.structure.StructurePlacement;
+import org.spongepowered.api.content.world.generation.structure.StructureSet;
+import org.spongepowered.api.content.world.generation.structure.StructureSets;
+import org.spongepowered.api.content.world.generation.structure.StructureTypes;
+import org.spongepowered.api.content.world.generation.structure.Structures;
+import org.spongepowered.api.content.world.generation.structure.jigsaw.JigsawPool;
+import org.spongepowered.api.content.world.generation.structure.jigsaw.JigsawPoolElement;
+import org.spongepowered.api.content.world.generation.structure.jigsaw.JigsawPools;
+import org.spongepowered.api.content.world.generation.structure.jigsaw.ProcessorList;
+import org.spongepowered.api.content.world.generation.structure.jigsaw.ProcessorLists;
+import org.spongepowered.api.content.world.generation.structure.jigsaw.Processors;
 import org.spongepowered.api.world.server.ServerLocation;
 
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
 import java.util.Random;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 
 public class StructureTest {
 
@@ -70,10 +71,10 @@ public class StructureTest {
     }
 
     public void register(final RegisterRegistryValueEvent event) {
-//        event.registry(RegistryTypes.STRUCTURE, (h, s) ->
+//        event.registry(ContentRegistryTypes.STRUCTURE, (h, s) ->
 //            s.register(ResourceKey.of("featuretest", "test"), Structure.builder().build()));
 
-        event.registry(RegistryTypes.STRUCTURE_SET, (h, s) -> {
+        event.registry(ContentRegistryTypes.STRUCTURE_SET, (h, s) -> {
             s.register(ResourceKey.of("structuresettest", "igloo_2"), StructureSet.builder().from(StructureSets.IGLOOS.get(h)).build());
 
             s.register(ResourceKey.of("structuresettest", "igloo_or_hut"), StructureSet.builder()
@@ -81,12 +82,12 @@ public class StructureTest {
                 .add(Structures.SWAMP_HUT.get(h), 1)
                 .placement(StructurePlacement.builder().randomSpread(1).spacing(16).separation(8).build())
                 .build());
-        }, RegistryTypes.STRUCTURE);
+        }, ContentRegistryTypes.STRUCTURE);
 
-        event.registry(RegistryTypes.PROCESSOR_LIST, (h, s) ->
+        event.registry(ContentRegistryTypes.PROCESSOR_LIST, (h, s) ->
             s.register(ResourceKey.of("processortest", "test"), ProcessorList.builder().from(ProcessorLists.MOSSIFY_70_PERCENT.get(h)).build()));
 
-        event.registry(RegistryTypes.JIGSAW_POOL, (h, s) -> {
+        event.registry(ContentRegistryTypes.JIGSAW_POOL, (h, s) -> {
             s.register(ResourceKey.of("jigsawtest", "test"), JigsawPool.builder().from(JigsawPools.VILLAGE_DESERT_DECOR.get(h)).build());
 
             final JigsawPoolElement.Projection projection = JigsawPoolElement.factory().rigid();
@@ -259,7 +260,7 @@ public class StructureTest {
     }
 
     Command.Parameterized structureCmd() {
-        final Parameter.Value<Structure> structure = Parameter.registryElement(TypeToken.get(Structure.class), RegistryTypes.STRUCTURE, "minecraft").key("structure").optional().build();
+        final Parameter.Value<Structure> structure = Parameter.registryElement(TypeToken.get(Structure.class), ContentRegistryTypes.STRUCTURE, "minecraft").key("structure").optional().build();
         final Parameter.Value<String> filter = Parameter.string().key("filter").optional().build();
         return Command.builder()
                 .addChild(Command.builder().addParameter(structure).executor(ctx -> this.placeStructure(ctx, structure)).build(), "placeStructure")
@@ -276,7 +277,7 @@ public class StructureTest {
     }
 
     Command.Parameterized schematicCmd() {
-        final Parameter.Value<ProcessorList> processorList = Parameter.registryElement(TypeToken.get(ProcessorList.class), RegistryTypes.PROCESSOR_LIST, "minecraft").key("processor_list").optional().build();
+        final Parameter.Value<ProcessorList> processorList = Parameter.registryElement(TypeToken.get(ProcessorList.class), ContentRegistryTypes.PROCESSOR_LIST, "minecraft").key("processor_list").optional().build();
         final Parameter.Value<ResourceKey> schematic = Parameter.resourceKey().key("schematic").optional().build();
         final Parameter.Value<ResourceKey> structure = Parameter.resourceKey().key("structure").completer((ctx, input) -> {
             return List.of();
@@ -294,7 +295,7 @@ public class StructureTest {
     }
 
     Command.Parameterized jigsawCmd() {
-        final Parameter.Value<JigsawPool> jigsawPool = Parameter.registryElement(TypeToken.get(JigsawPool.class), RegistryTypes.JIGSAW_POOL, "minecraft").key("jigsaw_pool").optional().build();
+        final Parameter.Value<JigsawPool> jigsawPool = Parameter.registryElement(TypeToken.get(JigsawPool.class), ContentRegistryTypes.JIGSAW_POOL, "minecraft").key("jigsaw_pool").optional().build();
         final Parameter.Value<String> filter = Parameter.string().key("filter").optional().build();
         return Command.builder()
                 .addChild(Command.builder().addParameter(jigsawPool).executor(ctx -> this.placeJigsaw(ctx, jigsawPool)).build(), "place")

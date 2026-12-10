@@ -27,7 +27,7 @@ package org.spongepowered.common.advancement.criterion;
 
 import net.minecraft.advancements.CriterionTriggerInstance;
 import net.minecraft.advancements.triggers.CriterionTrigger;
-import org.spongepowered.api.advancement.criteria.ScoreAdvancementCriterion;
+import org.spongepowered.api.content.advancement.criteria.ScoreAdvancementCriterion;
 import org.spongepowered.common.util.Preconditions;
 
 public class SpongeScoreCriterionBuilder extends AbstractCriterionBuilder<ScoreAdvancementCriterion, ScoreAdvancementCriterion.Builder>

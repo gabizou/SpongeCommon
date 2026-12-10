@@ -30,6 +30,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.util.Direction;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class LanternData {
 
@@ -40,15 +41,15 @@ public final class LanternData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
             .asImmutable(BlockState.class)
-                .create(Keys.IS_HANGING)
+                .create(ContentKeys.IS_HANGING)
                     .get(h -> h.getValue(LanternBlock.HANGING))
                     .set((h, v) -> h.setValue(LanternBlock.HANGING, v))
                     .supports(h -> h.getBlock() instanceof LanternBlock)
-                .create(Keys.IS_ATTACHED)
+                .create(ContentKeys.IS_ATTACHED)
                     .get(h -> h.getValue(LanternBlock.HANGING))
                     .set((h, v) -> h.setValue(LanternBlock.HANGING, v))
                     .supports(h -> h.getBlock() instanceof LanternBlock)
-                .create(Keys.CONNECTED_DIRECTIONS)
+                .create(ContentKeys.CONNECTED_DIRECTIONS)
                     .get(h -> h.getValue(LanternBlock.HANGING) ? ImmutableSet.of(Direction.UP) : ImmutableSet.of(Direction.DOWN))
                     .set((h, v) -> {
                         if (v.size() == 1) {
@@ -61,7 +62,7 @@ public final class LanternData {
                         return null;
                     })
                     .supports(h -> h.getBlock() instanceof LanternBlock)
-                .create(Keys.IS_CONNECTED_UP)
+                .create(ContentKeys.IS_CONNECTED_UP)
                     .get(h -> h.getValue(LanternBlock.HANGING))
                     .set((h, v) -> h.setValue(LanternBlock.HANGING, v))
                     .supports(h -> h.getBlock() instanceof LanternBlock);

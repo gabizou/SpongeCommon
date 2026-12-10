@@ -26,7 +26,7 @@ package org.spongepowered.common.mixin.api.minecraft.world.item;
 
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
-import org.spongepowered.api.data.type.ArmorMaterial;
+import org.spongepowered.api.content.data.type.ArmorMaterial;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Implements;
 import org.spongepowered.asm.mixin.Interface;

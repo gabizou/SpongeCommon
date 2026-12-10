@@ -26,7 +26,7 @@ package org.spongepowered.common.bridge.advancements;
 
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.PlayerAdvancements;
-import org.spongepowered.api.advancement.Advancement;
+import org.spongepowered.api.content.advancement.Advancement;
 import org.spongepowered.common.advancement.criterion.ImplementationBackedCriterionProgress;
 
 import java.util.Map;

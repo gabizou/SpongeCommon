@@ -26,10 +26,11 @@ package org.spongepowered.common.data.provider.entity;
 
 import net.minecraft.world.entity.animal.fish.TropicalFish;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.DyeColor;
-import org.spongepowered.api.data.type.TropicalFishShape;
+import org.spongepowered.api.content.data.type.DyeColor;
+import org.spongepowered.api.content.data.type.TropicalFishShape;
 import org.spongepowered.common.accessor.world.entity.animal.fish.TropicalFishAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class TropicalFishData {
 
@@ -41,13 +42,13 @@ public final class TropicalFishData {
         registrator
                 .asMutable(TropicalFish.class)
                     // Fish variant is: size | pattern << 8 | bodyColor << 16 | patternColor << 24
-                    .create(Keys.TROPICAL_FISH_SHAPE)
+                    .create(ContentKeys.TROPICAL_FISH_SHAPE)
                         .get(h -> (TropicalFishShape) (Object) h.getPattern())
                         .set((h, v) -> ((TropicalFishAccessor) h).invoker$setPattern((TropicalFish.Pattern) (Object) v))
-                    .create(Keys.DYE_COLOR)
+                    .create(ContentKeys.DYE_COLOR)
                         .get(h -> (DyeColor) (Object) h.getBaseColor())
                         .set((h, v) -> ((TropicalFishAccessor) h).invoker$setBaseColor((net.minecraft.world.item.DyeColor) (Object) v))
-                    .create(Keys.PATTERN_COLOR)
+                    .create(ContentKeys.PATTERN_COLOR)
                         .get(h -> (DyeColor) (Object) h.getPatternColor())
                         .set((h, v) -> ((TropicalFishAccessor) h).invoker$setPatternColor((net.minecraft.world.item.DyeColor) (Object) v));
     }

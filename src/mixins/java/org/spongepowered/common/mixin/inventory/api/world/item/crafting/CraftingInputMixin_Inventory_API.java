@@ -27,7 +27,7 @@ package org.spongepowered.common.mixin.inventory.api.world.item.crafting;
 
 import net.minecraft.world.item.crafting.CraftingInput;
 import org.spongepowered.api.item.inventory.type.GridInventory;
-import org.spongepowered.api.item.recipe.crafting.RecipeInput;
+import org.spongepowered.api.content.item.recipe.crafting.RecipeInput;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;

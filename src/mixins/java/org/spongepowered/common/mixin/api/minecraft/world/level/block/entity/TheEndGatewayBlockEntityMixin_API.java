@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.level.block.entity;
 
 import net.minecraft.world.level.block.entity.TheEndGatewayBlockEntity;
-import org.spongepowered.api.block.entity.EndGateway;
+import org.spongepowered.api.content.block.entity.EndGateway;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(TheEndGatewayBlockEntity.class)

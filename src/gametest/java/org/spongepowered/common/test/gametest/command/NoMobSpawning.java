@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.test.gametest.command;
 
-import org.spongepowered.api.world.gamerule.GameRules;
+import org.spongepowered.api.content.world.gamerule.GameRules;
 import org.spongepowered.common.test.gametest.GameRulesEnvironment;
 
 /**

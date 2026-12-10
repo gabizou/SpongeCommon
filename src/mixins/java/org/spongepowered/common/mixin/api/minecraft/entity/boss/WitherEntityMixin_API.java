@@ -27,12 +27,13 @@ package org.spongepowered.common.mixin.api.minecraft.entity.boss;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.monster.boss.Wither;
+import org.spongepowered.api.content.entity.living.monster.boss.Wither;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.bridge.explosives.FusedExplosiveBridge;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.monster.MonsterMixin_API;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(value = WitherBoss.class)
 public abstract class WitherEntityMixin_API extends MonsterMixin_API implements Wither {
@@ -48,8 +49,8 @@ public abstract class WitherEntityMixin_API extends MonsterMixin_API implements 
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.BOSS_BAR).asImmutable());
-        values.add(this.requireValue(Keys.WITHER_TARGETS).asImmutable());
+        values.add(this.requireValue(ContentKeys.BOSS_BAR).asImmutable());
+        values.add(this.requireValue(ContentKeys.WITHER_TARGETS).asImmutable());
 
         return values;
     }

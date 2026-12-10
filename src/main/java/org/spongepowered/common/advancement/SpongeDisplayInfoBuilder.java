@@ -26,9 +26,9 @@ package org.spongepowered.common.advancement;
 
 
 import net.kyori.adventure.text.Component;
-import org.spongepowered.api.advancement.AdvancementType;
-import org.spongepowered.api.advancement.AdvancementTypes;
-import org.spongepowered.api.advancement.DisplayInfo;
+import org.spongepowered.api.content.advancement.AdvancementType;
+import org.spongepowered.api.content.advancement.AdvancementTypes;
+import org.spongepowered.api.content.advancement.DisplayInfo;
 import org.spongepowered.api.item.inventory.ItemStackLike;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
 import org.spongepowered.common.adventure.SpongeAdventure;

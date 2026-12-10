@@ -31,8 +31,8 @@ public interface WorldBorderBridge {
 
     void bridge$setAssociatedWorld(ResourceKey resourceKey);
 
-    org.spongepowered.api.world.border.@Nullable WorldBorder bridge$applyFrom(final org.spongepowered.api.world.border.WorldBorder worldBorder);
+    org.spongepowered.api.content.world.border.@Nullable WorldBorder bridge$applyFrom(final org.spongepowered.api.content.world.border.WorldBorder worldBorder);
 
-    org.spongepowered.api.world.border.WorldBorder bridge$asImmutable();
+    org.spongepowered.api.content.world.border.WorldBorder bridge$asImmutable();
 
 }

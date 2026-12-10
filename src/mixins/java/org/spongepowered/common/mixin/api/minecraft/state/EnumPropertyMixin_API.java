@@ -26,7 +26,7 @@ package org.spongepowered.common.mixin.api.minecraft.state;
 
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import org.spongepowered.api.data.type.StringRepresentable;
-import org.spongepowered.api.state.EnumStateProperty;
+import org.spongepowered.api.content.state.EnumStateProperty;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(value = EnumProperty.class)

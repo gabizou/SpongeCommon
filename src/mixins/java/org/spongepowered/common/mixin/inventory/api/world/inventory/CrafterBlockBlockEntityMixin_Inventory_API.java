@@ -34,7 +34,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.CrafterBlock;
 import net.minecraft.world.level.block.entity.CrafterBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import org.spongepowered.api.block.entity.carrier.Crafter;
+import org.spongepowered.api.content.block.entity.carrier.Crafter;
 import org.spongepowered.api.item.inventory.crafting.CraftingGridInventory;
 import org.spongepowered.api.item.inventory.type.GridInventory;
 import org.spongepowered.asm.mixin.Mixin;

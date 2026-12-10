@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.advancement;
 
-import org.spongepowered.api.advancement.criteria.trigger.FilteredTriggerConfiguration;
+import org.spongepowered.api.content.advancement.criteria.trigger.FilteredTriggerConfiguration;
 
 public final class UnknownFilteredTriggerConfiguration implements FilteredTriggerConfiguration {
 

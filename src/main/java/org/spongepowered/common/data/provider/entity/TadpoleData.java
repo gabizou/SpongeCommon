@@ -29,6 +29,7 @@ import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.accessor.world.entity.animal.frog.TadpoleAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.SpongeTicks;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public class TadpoleData {
 
@@ -36,7 +37,7 @@ public class TadpoleData {
         // @formatter:off
         registrator
             .asMutable(TadpoleAccessor.class)
-            .create(Keys.BABY_TICKS)
+            .create(ContentKeys.BABY_TICKS)
             .get(h -> h.accessor$getAge() < 0 ? new SpongeTicks(Tadpole.ticksToBeFrog-h.accessor$getAge()) : null)
             .setAnd((h, v) -> {
                 final int ticks = SpongeTicks.toSaturatedIntOrInfinite(v);

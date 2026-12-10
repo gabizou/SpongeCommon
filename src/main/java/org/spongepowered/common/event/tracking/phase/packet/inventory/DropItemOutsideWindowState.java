@@ -33,7 +33,7 @@ import org.spongepowered.api.event.CauseStackManager;
 import org.spongepowered.api.event.EventContextKeys;
 import org.spongepowered.api.event.SpongeEventFactory;
 import org.spongepowered.api.event.cause.entity.SpawnTypes;
-import org.spongepowered.api.event.item.inventory.container.ClickContainerEvent;
+import org.spongepowered.api.content.event.item.inventory.container.ClickContainerEvent;
 import org.spongepowered.api.item.inventory.Container;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
 import org.spongepowered.api.item.inventory.Slot;
@@ -44,6 +44,7 @@ import org.spongepowered.common.util.Constants;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.BiConsumer;
+import org.spongepowered.api.content.event.ContentEventFactory;
 
 public final class DropItemOutsideWindowState extends BasicInventoryPacketState {
 
@@ -70,10 +71,10 @@ public final class DropItemOutsideWindowState extends BasicInventoryPacketState 
         TrackingUtil.setCreatorReference(capturedEntities, serverPlayer);
 
         if (usedButton == Constants.Networking.PACKET_BUTTON_PRIMARY_ID) {
-            return SpongeEventFactory.createClickContainerEventDropOutsidePrimary(cause,
+            return ContentEventFactory.createClickContainerEventDropOutsidePrimary(cause,
                     openContainer, transaction, capturedEntities, Optional.ofNullable(slot), slotTransactions);
         }
-        return SpongeEventFactory.createClickContainerEventDropOutsideSecondary(cause,
+        return ContentEventFactory.createClickContainerEventDropOutsideSecondary(cause,
                 openContainer, transaction, capturedEntities, Optional.ofNullable(slot), slotTransactions);
     }
 

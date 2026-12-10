@@ -25,7 +25,7 @@
 package org.spongepowered.common.bridge.world.entity.ai.goal;
 
 import net.minecraft.world.entity.Mob;
-import org.spongepowered.api.entity.ai.goal.GoalExecutorType;
+import org.spongepowered.api.content.entity.ai.goal.GoalExecutorType;
 
 public interface GoalSelectorBridge {
 

@@ -43,7 +43,7 @@ import org.spongepowered.api.data.value.Value;
 import org.spongepowered.api.entity.living.player.Player;
 import org.spongepowered.api.event.CauseStackManager;
 import org.spongepowered.api.event.EventContextKeys;
-import org.spongepowered.api.map.MapInfo;
+import org.spongepowered.api.content.map.MapInfo;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -58,6 +58,7 @@ import org.spongepowered.math.vector.Vector2i;
 
 import java.util.Optional;
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(EmptyMapItem.class)
 public abstract class EmptyMapItemMixin {
@@ -72,8 +73,8 @@ public abstract class EmptyMapItemMixin {
             frame.addContext(EventContextKeys.USED_ITEM, ItemStackUtil.snapshotOf(usedItem));
 
             final Set<Value<?>> mapValues = Sets.newHashSet(
-                Value.immutableOf(Keys.MAP_LOCATION, Vector2i.from(player.getBlockX(), player.getBlockZ())),
-                Value.immutableOf(Keys.MAP_WORLD, ((ServerWorld) level).key())
+                Value.immutableOf(ContentKeys.MAP_LOCATION, Vector2i.from(player.getBlockX(), player.getBlockZ())),
+                Value.immutableOf(ContentKeys.MAP_WORLD, ((ServerWorld) level).key())
             );
 
             final Optional<MapInfo> mapInfo = SpongeCommonEventFactory.fireCreateMapEvent(frame.currentCause(), mapValues);

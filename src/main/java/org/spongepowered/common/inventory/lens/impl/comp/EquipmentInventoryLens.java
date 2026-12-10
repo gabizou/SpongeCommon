@@ -39,6 +39,7 @@ import org.spongepowered.common.inventory.property.KeyValuePair;
 
 import java.util.Map;
 import java.util.Optional;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public class EquipmentInventoryLens extends RealLens {
 
@@ -56,7 +57,7 @@ public class EquipmentInventoryLens extends RealLens {
             final SlotLens lensAtSlot = lenses.get(slot);
             if (lensAtSlot != null) {
                 final EquipmentSlotLens equipmentSlotLens = new EquipmentSlotLens(this, lensAtSlot, type);
-                this.addSpanningChild(equipmentSlotLens, KeyValuePair.of(Keys.EQUIPMENT_TYPE, type));
+                this.addSpanningChild(equipmentSlotLens, KeyValuePair.of(ContentKeys.EQUIPMENT_TYPE, type));
                 this.lenses.put(type, equipmentSlotLens);
             }
         }

@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.entity.ai;
 
-import org.spongepowered.api.entity.ai.goal.GoalExecutorType;
+import org.spongepowered.api.content.entity.ai.goal.GoalExecutorType;
 
 public final class SpongeGoalExecutorType implements GoalExecutorType {
 }

@@ -26,7 +26,7 @@ package org.spongepowered.common.mixin.api.minecraft.world.level.block;
 
 import net.minecraft.world.level.block.Portal;
 import org.spongepowered.api.entity.Entity;
-import org.spongepowered.api.world.portal.PortalLogic;
+import org.spongepowered.api.content.world.portal.PortalLogic;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.bridge.world.level.block.PortalBlockBridge;

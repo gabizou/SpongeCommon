@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.DirectionalUtil;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class TripWireData {
 
@@ -39,37 +40,37 @@ public final class TripWireData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.CONNECTED_DIRECTIONS)
+                    .create(ContentKeys.CONNECTED_DIRECTIONS)
                         .get(h -> DirectionalUtil.getHorizontalFrom(h, TripWireBlock.EAST, TripWireBlock.WEST, TripWireBlock.NORTH,
                                 TripWireBlock.SOUTH))
                         .set((h, v) -> DirectionalUtil.setHorizontal(h, v, TripWireBlock.EAST, TripWireBlock.WEST, TripWireBlock.NORTH,
                                 TripWireBlock.SOUTH))
                         .supports(h -> h.getBlock() instanceof TripWireBlock)
-                    .create(Keys.IS_ATTACHED)
+                    .create(ContentKeys.IS_ATTACHED)
                         .get(h -> h.getValue(TripWireBlock.ATTACHED))
                         .set((h, v) -> h.setValue(TripWireBlock.ATTACHED, v))
                         .supports(h -> h.getBlock() instanceof TripWireBlock)
-                    .create(Keys.IS_DISARMED)
+                    .create(ContentKeys.IS_DISARMED)
                         .get(h -> h.getValue(TripWireBlock.DISARMED))
                         .set((h, v) -> h.setValue(TripWireBlock.DISARMED, v))
                         .supports(h -> h.getBlock() instanceof TripWireBlock)
-                    .create(Keys.IS_POWERED)
+                    .create(ContentKeys.IS_POWERED)
                         .get(h -> h.getValue(TripWireBlock.POWERED))
                         .set((h, v) -> h.setValue(TripWireBlock.POWERED, v))
                         .supports(h -> h.getBlock() instanceof TripWireBlock)
-                    .create(Keys.IS_CONNECTED_EAST)
+                    .create(ContentKeys.IS_CONNECTED_EAST)
                         .get(h -> h.getValue(TripWireBlock.EAST))
                         .set((h, v) -> h.setValue(TripWireBlock.EAST, v))
                         .supports(h -> h.getBlock() instanceof TripWireBlock)
-                    .create(Keys.IS_CONNECTED_NORTH)
+                    .create(ContentKeys.IS_CONNECTED_NORTH)
                         .get(h -> h.getValue(TripWireBlock.NORTH))
                         .set((h, v) -> h.setValue(TripWireBlock.NORTH, v))
                         .supports(h -> h.getBlock() instanceof TripWireBlock)
-                    .create(Keys.IS_CONNECTED_SOUTH)
+                    .create(ContentKeys.IS_CONNECTED_SOUTH)
                         .get(h -> h.getValue(TripWireBlock.SOUTH))
                         .set((h, v) -> h.setValue(TripWireBlock.SOUTH, v))
                         .supports(h -> h.getBlock() instanceof TripWireBlock)
-                    .create(Keys.IS_CONNECTED_WEST)
+                    .create(ContentKeys.IS_CONNECTED_WEST)
                         .get(h -> h.getValue(TripWireBlock.WEST))
                         .set((h, v) -> h.setValue(TripWireBlock.WEST, v))
                         .supports(h -> h.getBlock() instanceof TripWireBlock);

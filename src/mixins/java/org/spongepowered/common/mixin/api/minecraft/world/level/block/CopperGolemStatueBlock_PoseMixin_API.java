@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.level.block;
 
 import net.minecraft.world.level.block.CopperGolemStatueBlock;
-import org.spongepowered.api.data.type.CopperGolemPose;
+import org.spongepowered.api.content.data.type.CopperGolemPose;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(CopperGolemStatueBlock.Pose.class)

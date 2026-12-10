@@ -39,8 +39,8 @@ import net.minecraft.world.level.levelgen.synth.NormalNoise;
 import org.spongepowered.api.block.BlockState;
 import org.spongepowered.api.registry.RegistryReference;
 import org.spongepowered.api.world.biome.Biome;
-import org.spongepowered.api.world.generation.config.SurfaceRule;
-import org.spongepowered.api.world.generation.config.noise.Noise;
+import org.spongepowered.api.content.world.generation.config.SurfaceRule;
+import org.spongepowered.api.content.world.generation.config.noise.Noise;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.accessor.data.worldgen.material.OverworldMaterialRulesAccessor;
 

@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.mixin.inventory.api.world.inventory;
 
-import org.spongepowered.api.item.inventory.slot.PotionSlot;
+import org.spongepowered.api.content.item.inventory.slot.PotionSlot;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(targets = "net/minecraft/world/inventory/BrewingStandMenu$PotionSlot")

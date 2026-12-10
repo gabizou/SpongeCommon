@@ -26,11 +26,12 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.monster;
 
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.monster.Phantom;
+import org.spongepowered.api.content.entity.living.monster.Phantom;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.MobMixin_API;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(net.minecraft.world.entity.monster.Phantom.class)
 public abstract class PhantomMixin_API extends MobMixin_API implements Phantom {
@@ -39,9 +40,9 @@ public abstract class PhantomMixin_API extends MobMixin_API implements Phantom {
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.PHANTOM_PHASE).asImmutable());
-        values.add(this.requireValue(Keys.SCALE).asImmutable());
-        values.add(this.requireValue(Keys.SIZE).asImmutable());
+        values.add(this.requireValue(ContentKeys.PHANTOM_PHASE).asImmutable());
+        values.add(this.requireValue(ContentKeys.SCALE).asImmutable());
+        values.add(this.requireValue(ContentKeys.SIZE).asImmutable());
 
         return values;
     }

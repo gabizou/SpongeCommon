@@ -27,9 +27,9 @@ package org.spongepowered.common.mixin.api.minecraft.advancements;
 import net.kyori.adventure.text.Component;
 import net.minecraft.advancements.DisplayInfo;
 import net.minecraft.world.item.ItemStackTemplate;
-import org.spongepowered.api.advancement.Advancement;
-import org.spongepowered.api.advancement.AdvancementType;
-import org.spongepowered.api.advancement.TreeLayoutElement;
+import org.spongepowered.api.content.advancement.Advancement;
+import org.spongepowered.api.content.advancement.AdvancementType;
+import org.spongepowered.api.content.advancement.TreeLayoutElement;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Implements;
@@ -44,8 +44,8 @@ import org.spongepowered.common.item.util.ItemStackUtil;
 import org.spongepowered.math.vector.Vector2d;
 
 @Mixin(DisplayInfo.class)
-@Implements(@Interface(iface = org.spongepowered.api.advancement.DisplayInfo.class, prefix = "displayInfo$", remap = Remap.NONE))
-public abstract class DisplayInfoMixin_API implements TreeLayoutElement, org.spongepowered.api.advancement.DisplayInfo {
+@Implements(@Interface(iface = org.spongepowered.api.content.advancement.DisplayInfo.class, prefix = "displayInfo$", remap = Remap.NONE))
+public abstract class DisplayInfoMixin_API implements TreeLayoutElement, org.spongepowered.api.content.advancement.DisplayInfo {
 
     @Shadow @Final private net.minecraft.advancements.AdvancementType type;
     @Shadow @Final private net.minecraft.network.chat.Component title;

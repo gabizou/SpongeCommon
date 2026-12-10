@@ -31,6 +31,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.AgeableMobMixin_API;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(AbstractCubeMob.class)
 public abstract class AbstractCubeMobMixin_API extends AgeableMobMixin_API {
@@ -39,8 +40,8 @@ public abstract class AbstractCubeMobMixin_API extends AgeableMobMixin_API {
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.SCALE).asImmutable());
-        values.add(this.requireValue(Keys.SIZE).asImmutable());
+        values.add(this.requireValue(ContentKeys.SCALE).asImmutable());
+        values.add(this.requireValue(ContentKeys.SIZE).asImmutable());
 
         return values;
     }

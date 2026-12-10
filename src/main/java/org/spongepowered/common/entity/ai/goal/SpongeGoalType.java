@@ -24,8 +24,8 @@
  */
 package org.spongepowered.common.entity.ai.goal;
 
-import org.spongepowered.api.entity.ai.goal.Goal;
-import org.spongepowered.api.entity.ai.goal.GoalType;
+import org.spongepowered.api.content.entity.ai.goal.Goal;
+import org.spongepowered.api.content.entity.ai.goal.GoalType;
 import org.spongepowered.api.entity.living.Agent;
 
 public final class SpongeGoalType implements GoalType {

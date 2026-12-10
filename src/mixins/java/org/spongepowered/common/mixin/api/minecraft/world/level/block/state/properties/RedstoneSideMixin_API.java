@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.level.block.state.properties;
 
 import net.minecraft.world.level.block.state.properties.RedstoneSide;
-import org.spongepowered.api.data.type.WireAttachmentType;
+import org.spongepowered.api.content.data.type.WireAttachmentType;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(RedstoneSide.class)

@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.network.chat;
 
 import net.minecraft.network.chat.numbers.NumberFormat;
-import org.spongepowered.api.scoreboard.ScoreFormat;
+import org.spongepowered.api.content.scoreboard.ScoreFormat;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(NumberFormat.class)

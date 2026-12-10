@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.BoundedUtil;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class CandleData {
 
@@ -38,7 +39,7 @@ public final class CandleData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.CANDLES)
+                    .create(ContentKeys.CANDLES)
                         .get(s -> s.getValue(CandleBlock.CANDLES))
                         .set((s, v) -> BoundedUtil.setInteger(s, v, CandleBlock.CANDLES))
                         .supports(s -> s.getBlock() instanceof CandleBlock);

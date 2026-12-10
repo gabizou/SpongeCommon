@@ -26,10 +26,10 @@ package org.spongepowered.common.mixin.core.world.entity.ai.goal;
 
 import net.minecraft.world.entity.ai.goal.RunAroundLikeCrazyGoal;
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
-import org.spongepowered.api.entity.living.animal.horse.HorseLike;
+import org.spongepowered.api.content.entity.living.animal.horse.HorseLike;
 import org.spongepowered.api.event.CauseStackManager;
 import org.spongepowered.api.event.SpongeEventFactory;
-import org.spongepowered.api.event.cause.entity.DismountTypes;
+import org.spongepowered.api.content.event.cause.entity.DismountTypes;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;

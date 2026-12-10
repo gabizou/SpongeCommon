@@ -26,11 +26,12 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.animal.feline;
 
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.animal.Cat;
+import org.spongepowered.api.content.entity.living.animal.Cat;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.TamableAnimalMixin_API;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(net.minecraft.world.entity.animal.feline.Cat.class)
 public abstract class CatMixin_API extends TamableAnimalMixin_API implements Cat {
@@ -39,16 +40,16 @@ public abstract class CatMixin_API extends TamableAnimalMixin_API implements Cat
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.CAT_TYPE).asImmutable());
-        values.add(this.requireValue(Keys.DYE_COLOR).asImmutable());
+        values.add(this.requireValue(ContentKeys.CAT_TYPE).asImmutable());
+        values.add(this.requireValue(ContentKeys.DYE_COLOR).asImmutable());
         // TODO MissingImplementationException
-        // values.add(this.requireValue(Keys.IS_BEGGING_FOR_FOOD).asImmutable());
+        // values.add(this.requireValue(ContentKeys.IS_BEGGING_FOR_FOOD).asImmutable());
         // TODO MissingImplementationException
-        // values.add(this.requireValue(Keys.IS_HISSING).asImmutable());
-        values.add(this.requireValue(Keys.IS_LYING_DOWN).asImmutable());
+        // values.add(this.requireValue(ContentKeys.IS_HISSING).asImmutable());
+        values.add(this.requireValue(ContentKeys.IS_LYING_DOWN).asImmutable());
         // TODO MissingImplementationException
-        // values.add(this.requireValue(Keys.IS_PURRING).asImmutable());
-        values.add(this.requireValue(Keys.IS_RELAXED).asImmutable());
+        // values.add(this.requireValue(ContentKeys.IS_PURRING).asImmutable());
+        values.add(this.requireValue(ContentKeys.IS_RELAXED).asImmutable());
 
         return values;
     }

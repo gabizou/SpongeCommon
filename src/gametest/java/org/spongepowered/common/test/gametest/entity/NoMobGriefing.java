@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.test.gametest.entity;
 
-import org.spongepowered.api.world.gamerule.GameRules;
+import org.spongepowered.api.content.world.gamerule.GameRules;
 import org.spongepowered.common.test.gametest.GameRulesEnvironment;
 
 /** The mobGriefing rule turned off, as a server owner would with {@code /gamerule} */

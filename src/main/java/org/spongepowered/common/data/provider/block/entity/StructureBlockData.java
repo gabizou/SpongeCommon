@@ -26,10 +26,11 @@ package org.spongepowered.common.data.provider.block.entity;
 
 import net.minecraft.world.level.block.entity.StructureBlockEntity;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.StructureMode;
+import org.spongepowered.api.content.data.type.StructureMode;
 import org.spongepowered.common.accessor.world.level.block.entity.StructureBlockEntityAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.VecHelper;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class StructureBlockData {
 
@@ -40,35 +41,35 @@ public final class StructureBlockData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(StructureBlockEntity.class)
-                    .create(Keys.STRUCTURE_IGNORE_ENTITIES)
+                    .create(ContentKeys.STRUCTURE_IGNORE_ENTITIES)
                         .get(h -> ((StructureBlockEntityAccessor) h).accessor$ignoreEntities())
                         .set(StructureBlockEntity::setIgnoreEntities)
-                    .create(Keys.STRUCTURE_INTEGRITY)
+                    .create(ContentKeys.STRUCTURE_INTEGRITY)
                         .get(h -> (double) ((StructureBlockEntityAccessor) h).accessor$integrity())
                         .set((h, v) -> h.setIntegrity(v.floatValue()))
-                    .create(Keys.STRUCTURE_MODE)
+                    .create(ContentKeys.STRUCTURE_MODE)
                         .get(h -> (StructureMode) (Object) ((StructureBlockEntityAccessor) h).accessor$mode())
                         .set((h, v) -> h.setMode((net.minecraft.world.level.block.state.properties.StructureMode) (Object) v))
-                    .create(Keys.STRUCTURE_POWERED)
+                    .create(ContentKeys.STRUCTURE_POWERED)
                         .get(StructureBlockEntity::isPowered)
                         .set(StructureBlockEntity::setPowered)
-                    .create(Keys.STRUCTURE_SEED)
+                    .create(ContentKeys.STRUCTURE_SEED)
                         .get(h -> ((StructureBlockEntityAccessor) h).accessor$seed())
                         .set(StructureBlockEntity::setSeed)
-                    .create(Keys.STRUCTURE_SHOW_AIR)
+                    .create(ContentKeys.STRUCTURE_SHOW_AIR)
                         .get(h -> ((StructureBlockEntityAccessor) h).accessor$showAir())
                         .set(StructureBlockEntity::setShowAir)
-                    .create(Keys.STRUCTURE_SHOW_BOUNDING_BOX)
+                    .create(ContentKeys.STRUCTURE_SHOW_BOUNDING_BOX)
                         .get(h -> ((StructureBlockEntityAccessor) h).accessor$showBoundingBox())
                         .set(StructureBlockEntity::setShowBoundingBox)
                 .asMutable(StructureBlockEntityAccessor.class)
-                    .create(Keys.STRUCTURE_AUTHOR)
+                    .create(ContentKeys.STRUCTURE_AUTHOR)
                         .get(StructureBlockEntityAccessor::accessor$author)
                         .set(StructureBlockEntityAccessor::accessor$author)
-                    .create(Keys.STRUCTURE_POSITION)
+                    .create(ContentKeys.STRUCTURE_POSITION)
                         .get(h -> VecHelper.toVector3i(h.accessor$structurePos()))
                         .set((h, v) -> h.accessor$structurePos(VecHelper.toBlockPos(v)))
-                    .create(Keys.STRUCTURE_SIZE)
+                    .create(ContentKeys.STRUCTURE_SIZE)
                         .get(h -> VecHelper.toVector3i(h.accessor$structureSize()))
                         .set((h, v) -> h.accessor$structureSize(VecHelper.toVanillaVector3i(v)));
     }

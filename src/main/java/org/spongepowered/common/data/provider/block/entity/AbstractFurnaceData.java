@@ -28,6 +28,7 @@ import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.accessor.world.level.block.entity.AbstractFurnaceBlockEntityAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.SpongeTicks;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class AbstractFurnaceData {
 
@@ -38,7 +39,7 @@ public final class AbstractFurnaceData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(AbstractFurnaceBlockEntityAccessor.class)
-                    .create(Keys.FUEL)
+                    .create(ContentKeys.FUEL)
                         .get(AbstractFurnaceBlockEntityAccessor::accessor$litTime)
                         .setAnd((h, v) -> {
                             if (v < 0) {
@@ -47,7 +48,7 @@ public final class AbstractFurnaceData {
                             h.accessor$litTime(v);
                             return true;
                         })
-                    .create(Keys.MAX_BURN_TIME)
+                    .create(ContentKeys.MAX_BURN_TIME)
                         .get(x -> new SpongeTicks(x.accessor$litDuration()))
                         .setAnd((h, v) -> {
                             if (v.isInfinite()) {
@@ -56,7 +57,7 @@ public final class AbstractFurnaceData {
                             h.accessor$litDuration(SpongeTicks.toSaturatedIntOrInfinite(v));
                             return true;
                         })
-                    .create(Keys.MAX_COOK_TIME)
+                    .create(ContentKeys.MAX_COOK_TIME)
                         .get(x -> new SpongeTicks(x.accessor$cookingTotalTime()))
                         .setAnd((h, v) -> {
                             if (v.isInfinite()) {
@@ -65,7 +66,7 @@ public final class AbstractFurnaceData {
                             h.accessor$cookingTotalTime(SpongeTicks.toSaturatedIntOrInfinite(v));
                             return true;
                         })
-                    .create(Keys.PASSED_COOK_TIME)
+                    .create(ContentKeys.PASSED_COOK_TIME)
                         .get(x -> new SpongeTicks(x.accessor$cookingProgress()))
                         .setAnd((h, v) -> {
                             if (v.isInfinite()) {

@@ -29,6 +29,7 @@ import org.spongepowered.common.accessor.world.level.block.entity.TheEndGatewayB
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.SpongeTicks;
 import org.spongepowered.common.util.VecHelper;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class EndGatewayData {
 
@@ -39,7 +40,7 @@ public final class EndGatewayData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(TheEndGatewayBlockEntityAccessor.class)
-                    .create(Keys.COOLDOWN)
+                    .create(ContentKeys.COOLDOWN)
                         .get(x -> new SpongeTicks(x.accessor$teleportCooldown()))
                         .setAnd((h, v) -> {
                             final int ticks = SpongeTicks.toSaturatedIntOrInfinite(v);
@@ -49,10 +50,10 @@ public final class EndGatewayData {
                             h.accessor$teleportCooldown(ticks);
                             return true;
                         })
-                    .create(Keys.DO_EXACT_TELEPORT)
+                    .create(ContentKeys.DO_EXACT_TELEPORT)
                         .get(TheEndGatewayBlockEntityAccessor::accessor$exactTeleport)
                         .set(TheEndGatewayBlockEntityAccessor::accessor$exactTeleport)
-                    .create(Keys.END_GATEWAY_AGE)
+                    .create(ContentKeys.END_GATEWAY_AGE)
                         .get(x -> new SpongeTicks(x.accessor$age()))
                         .setAnd((h, v) -> {
                             final int ticks = SpongeTicks.toSaturatedIntOrInfinite(v);
@@ -62,7 +63,7 @@ public final class EndGatewayData {
                             h.accessor$age(ticks);
                             return true;
                         })
-                    .create(Keys.TARGET_POSITION)
+                    .create(ContentKeys.TARGET_POSITION)
                         .get(h -> VecHelper.toVector3i(h.accessor$exitPortal()))
                         .set((h, v) -> h.accessor$exitPortal(VecHelper.toBlockPos(v)));
     }

@@ -29,13 +29,14 @@ import org.spongepowered.api.data.persistence.AbstractDataBuilder;
 import org.spongepowered.api.data.persistence.DataView;
 import org.spongepowered.api.data.persistence.InvalidDataException;
 import org.spongepowered.api.data.persistence.Queries;
-import org.spongepowered.api.item.enchantment.Enchantment;
-import org.spongepowered.api.item.enchantment.EnchantmentType;
+import org.spongepowered.api.content.item.enchantment.Enchantment;
+import org.spongepowered.api.content.item.enchantment.EnchantmentType;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.common.util.Preconditions;
 
 import java.util.Objects;
 import java.util.Optional;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 
 
 public final class SpongeEnchantmentBuilder extends AbstractDataBuilder<Enchantment> implements Enchantment.Builder {
@@ -89,7 +90,7 @@ public final class SpongeEnchantmentBuilder extends AbstractDataBuilder<Enchantm
         if (!container.contains(Queries.ENCHANTMENT_ID, Queries.LEVEL)) {
             return Optional.empty();
         }
-        final Optional<EnchantmentType> enchantmentType = container.getRegistryValue(Queries.ENCHANTMENT_ID, RegistryTypes.ENCHANTMENT_TYPE);
+        final Optional<EnchantmentType> enchantmentType = container.getRegistryValue(Queries.ENCHANTMENT_ID, ContentRegistryTypes.ENCHANTMENT_TYPE);
         final Optional<Integer> level = container.getInt(Queries.LEVEL);
         final Enchantment.Builder builder = Enchantment.builder();
         level.map(builder::level);

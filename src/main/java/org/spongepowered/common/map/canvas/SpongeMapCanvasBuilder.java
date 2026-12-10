@@ -27,8 +27,8 @@ package org.spongepowered.common.map.canvas;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.data.persistence.DataView;
-import org.spongepowered.api.map.MapCanvas;
-import org.spongepowered.api.map.color.MapColor;
+import org.spongepowered.api.content.map.MapCanvas;
+import org.spongepowered.api.content.map.color.MapColor;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.common.map.color.SpongeMapColor;
 import org.spongepowered.common.util.Constants;
@@ -42,6 +42,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 
 public final class SpongeMapCanvasBuilder implements MapCanvas.Builder {
     // If its being used to build from a DataView, or is blank
@@ -111,8 +112,8 @@ public final class SpongeMapCanvasBuilder implements MapCanvas.Builder {
         final int[] pixels = ((DataBufferInt) bufferedImage.getRaster().getDataBuffer()).getData();
         // Get the color palette we are working with
         final Map<Integer, SpongeMapColor> palette = new HashMap<>();
-        Sponge.game().registry(RegistryTypes.MAP_COLOR_TYPE).stream().forEach(color -> {
-            Sponge.game().registry(RegistryTypes.MAP_SHADE).stream().forEach(shade -> {
+        Sponge.game().registry(ContentRegistryTypes.MAP_COLOR_TYPE).stream().forEach(color -> {
+            Sponge.game().registry(ContentRegistryTypes.MAP_SHADE).stream().forEach(shade -> {
                 final SpongeMapColor spongeMapColor = new SpongeMapColor(color, shade);
                 palette.put(spongeMapColor.color().rgb(), spongeMapColor);
             });

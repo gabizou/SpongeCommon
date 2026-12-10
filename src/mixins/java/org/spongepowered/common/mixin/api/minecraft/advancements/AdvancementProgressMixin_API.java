@@ -25,11 +25,11 @@
 package org.spongepowered.common.mixin.api.minecraft.advancements;
 
 import net.minecraft.advancements.AdvancementProgress;
-import org.spongepowered.api.advancement.Advancement;
-import org.spongepowered.api.advancement.criteria.AdvancementCriterion;
-import org.spongepowered.api.advancement.criteria.CriterionProgress;
-import org.spongepowered.api.advancement.criteria.ScoreAdvancementCriterion;
-import org.spongepowered.api.advancement.criteria.ScoreCriterionProgress;
+import org.spongepowered.api.content.advancement.Advancement;
+import org.spongepowered.api.content.advancement.criteria.AdvancementCriterion;
+import org.spongepowered.api.content.advancement.criteria.CriterionProgress;
+import org.spongepowered.api.content.advancement.criteria.ScoreAdvancementCriterion;
+import org.spongepowered.api.content.advancement.criteria.ScoreCriterionProgress;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.advancement.criterion.ImplementationBackedCriterionProgress;
 import org.spongepowered.common.bridge.advancements.AdvancementProgressBridge;
@@ -41,7 +41,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 @Mixin(AdvancementProgress.class)
-public abstract class AdvancementProgressMixin_API implements org.spongepowered.api.advancement.AdvancementProgress {
+public abstract class AdvancementProgressMixin_API implements org.spongepowered.api.content.advancement.AdvancementProgress {
 
     @Override
     public Optional<Instant> get() {

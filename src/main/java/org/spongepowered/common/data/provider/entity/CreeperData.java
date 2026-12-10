@@ -28,6 +28,7 @@ import net.minecraft.world.entity.monster.Creeper;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.accessor.world.entity.monster.CreeperAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class CreeperData {
 
@@ -38,7 +39,7 @@ public final class CreeperData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(Creeper.class)
-                    .create(Keys.IS_CHARGED)
+                    .create(ContentKeys.IS_CHARGED)
                         .get(Creeper::isPowered)
                         .set((h, v) -> h.getEntityData().set(CreeperAccessor.accessor$DATA_IS_POWERED(), v));
     }

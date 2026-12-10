@@ -26,11 +26,12 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.animal.dolphin
 
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.aquatic.Dolphin;
+import org.spongepowered.api.content.entity.living.aquatic.Dolphin;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.animal.AgeableWaterCreatureMixin_API;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(net.minecraft.world.entity.animal.dolphin.Dolphin.class)
 public abstract class DolphinMixin_API extends AgeableWaterCreatureMixin_API implements Dolphin {
@@ -39,8 +40,8 @@ public abstract class DolphinMixin_API extends AgeableWaterCreatureMixin_API imp
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.HAS_FISH).asImmutable());
-        values.add(this.requireValue(Keys.SKIN_MOISTURE).asImmutable());
+        values.add(this.requireValue(ContentKeys.HAS_FISH).asImmutable());
+        values.add(this.requireValue(ContentKeys.SKIN_MOISTURE).asImmutable());
 
         return values;
     }

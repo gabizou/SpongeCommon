@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.level.block.entity;
 
 import net.minecraft.world.level.block.entity.BellBlockEntity;
-import org.spongepowered.api.block.entity.Bell;
+import org.spongepowered.api.content.block.entity.Bell;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(BellBlockEntity.class)

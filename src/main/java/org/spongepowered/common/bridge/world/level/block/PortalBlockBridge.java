@@ -26,7 +26,7 @@ package org.spongepowered.common.bridge.world.level.block;
 
 import org.spongepowered.api.entity.Entity;
 import org.spongepowered.api.util.Axis;
-import org.spongepowered.api.world.portal.Portal;
+import org.spongepowered.api.content.world.portal.Portal;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.math.vector.Vector3i;

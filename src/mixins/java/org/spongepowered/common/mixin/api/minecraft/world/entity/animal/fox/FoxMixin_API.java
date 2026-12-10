@@ -28,7 +28,7 @@ import net.minecraft.world.entity.EntityReference;
 import net.minecraft.world.entity.LivingEntity;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.animal.Fox;
+import org.spongepowered.api.content.entity.living.animal.Fox;
 import org.spongepowered.asm.mixin.Implements;
 import org.spongepowered.asm.mixin.Interface;
 import org.spongepowered.asm.mixin.Interface.Remap;
@@ -40,6 +40,7 @@ import org.spongepowered.common.mixin.api.minecraft.world.entity.animal.AnimalMi
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Stream;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(net.minecraft.world.entity.animal.fox.Fox.class)
 @Implements(@Interface(iface = Fox.class, prefix = "fox$", remap = Remap.NONE))
@@ -59,16 +60,16 @@ public abstract class FoxMixin_API extends AnimalMixin_API implements Fox {
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.FOX_TYPE).asImmutable());
-        values.add(this.requireValue(Keys.IS_CROUCHING).asImmutable());
-        values.add(this.requireValue(Keys.IS_DEFENDING).asImmutable());
-        values.add(this.requireValue(Keys.IS_FACEPLANTED).asImmutable());
-        values.add(this.requireValue(Keys.IS_INTERESTED).asImmutable());
-        values.add(this.requireValue(Keys.IS_POUNCING).asImmutable());
+        values.add(this.requireValue(ContentKeys.FOX_TYPE).asImmutable());
+        values.add(this.requireValue(ContentKeys.IS_CROUCHING).asImmutable());
+        values.add(this.requireValue(ContentKeys.IS_DEFENDING).asImmutable());
+        values.add(this.requireValue(ContentKeys.IS_FACEPLANTED).asImmutable());
+        values.add(this.requireValue(ContentKeys.IS_INTERESTED).asImmutable());
+        values.add(this.requireValue(ContentKeys.IS_POUNCING).asImmutable());
         values.add(this.requireValue(Keys.IS_SLEEPING).asImmutable());
 
-        this.getValue(Keys.FIRST_TRUSTED).map(Value::asImmutable).ifPresent(values::add);
-        this.getValue(Keys.SECOND_TRUSTED).map(Value::asImmutable).ifPresent(values::add);
+        this.getValue(ContentKeys.FIRST_TRUSTED).map(Value::asImmutable).ifPresent(values::add);
+        this.getValue(ContentKeys.SECOND_TRUSTED).map(Value::asImmutable).ifPresent(values::add);
 
         return values;
     }

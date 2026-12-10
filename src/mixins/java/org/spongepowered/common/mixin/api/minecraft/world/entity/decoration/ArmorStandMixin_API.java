@@ -26,13 +26,14 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.decoration;
 
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.ArmorStand;
+import org.spongepowered.api.content.entity.living.ArmorStand;
 import org.spongepowered.asm.mixin.Implements;
 import org.spongepowered.asm.mixin.Interface;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.LivingEntityMixin_API;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(net.minecraft.world.entity.decoration.ArmorStand.class)
 @Implements(@Interface(iface = ArmorStand.class, prefix = "armor$"))
@@ -44,17 +45,17 @@ public abstract class ArmorStandMixin_API extends LivingEntityMixin_API implemen
 
         values.add(this.requireValue(Keys.BODY_ROTATIONS).asImmutable());
         values.add(this.requireValue(Keys.CHEST_ROTATION).asImmutable());
-        values.add(this.requireValue(Keys.HAS_ARMS).asImmutable());
-        values.add(this.requireValue(Keys.HAS_BASE_PLATE).asImmutable());
-        values.add(this.requireValue(Keys.HAS_MARKER).asImmutable());
+        values.add(this.requireValue(ContentKeys.HAS_ARMS).asImmutable());
+        values.add(this.requireValue(ContentKeys.HAS_BASE_PLATE).asImmutable());
+        values.add(this.requireValue(ContentKeys.HAS_MARKER).asImmutable());
         values.add(this.requireValue(Keys.HEAD_ROTATION).asImmutable());
-        values.add(this.requireValue(Keys.IS_PLACING_DISABLED).asImmutable());
-        values.add(this.requireValue(Keys.IS_SMALL).asImmutable());
-        values.add(this.requireValue(Keys.IS_TAKING_DISABLED).asImmutable());
-        values.add(this.requireValue(Keys.LEFT_ARM_ROTATION).asImmutable());
-        values.add(this.requireValue(Keys.LEFT_LEG_ROTATION).asImmutable());
-        values.add(this.requireValue(Keys.RIGHT_ARM_ROTATION).asImmutable());
-        values.add(this.requireValue(Keys.RIGHT_LEG_ROTATION).asImmutable());
+        values.add(this.requireValue(ContentKeys.IS_PLACING_DISABLED).asImmutable());
+        values.add(this.requireValue(ContentKeys.IS_SMALL).asImmutable());
+        values.add(this.requireValue(ContentKeys.IS_TAKING_DISABLED).asImmutable());
+        values.add(this.requireValue(ContentKeys.LEFT_ARM_ROTATION).asImmutable());
+        values.add(this.requireValue(ContentKeys.LEFT_LEG_ROTATION).asImmutable());
+        values.add(this.requireValue(ContentKeys.RIGHT_ARM_ROTATION).asImmutable());
+        values.add(this.requireValue(ContentKeys.RIGHT_LEG_ROTATION).asImmutable());
 
         return values;
     }

@@ -27,11 +27,12 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.projectile.hur
 import net.minecraft.world.level.Level;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.projectile.explosive.WitherSkull;
+import org.spongepowered.api.content.entity.projectile.explosive.WitherSkull;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.bridge.world.entity.projectile.WitherSkullBridge;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(net.minecraft.world.entity.projectile.hurtingprojectile.WitherSkull.class)
 public abstract class WitherSkullMixin_API extends AbstractHurtingProjectileMixin_API implements WitherSkull {
@@ -48,7 +49,7 @@ public abstract class WitherSkullMixin_API extends AbstractHurtingProjectileMixi
 
         values.add(this.requireValue(Keys.CAN_GRIEF).asImmutable());
 
-        this.getValue(Keys.EXPLOSION_RADIUS).map(Value::asImmutable).ifPresent(values::add);
+        this.getValue(ContentKeys.EXPLOSION_RADIUS).map(Value::asImmutable).ifPresent(values::add);
 
         return values;
     }

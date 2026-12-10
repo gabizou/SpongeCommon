@@ -27,11 +27,12 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity;
 import net.minecraft.world.entity.TamableAnimal;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.animal.TameableAnimal;
+import org.spongepowered.api.content.entity.living.animal.TameableAnimal;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.animal.AnimalMixin_API;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(TamableAnimal.class)
 public abstract class TamableAnimalMixin_API extends AnimalMixin_API implements TameableAnimal {
@@ -40,10 +41,10 @@ public abstract class TamableAnimalMixin_API extends AnimalMixin_API implements 
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.IS_SITTING).asImmutable());
-        values.add(this.requireValue(Keys.IS_TAMED).asImmutable());
+        values.add(this.requireValue(ContentKeys.IS_SITTING).asImmutable());
+        values.add(this.requireValue(ContentKeys.IS_TAMED).asImmutable());
 
-        this.getValue(Keys.OWNER).map(Value::asImmutable).ifPresent(values::add);
+        this.getValue(ContentKeys.OWNER).map(Value::asImmutable).ifPresent(values::add);
 
         return values;
     }

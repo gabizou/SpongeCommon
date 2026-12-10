@@ -27,6 +27,7 @@ package org.spongepowered.common.data.provider.entity;
 import net.minecraft.world.entity.animal.equine.AbstractChestedHorse;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class AbstractChestedHorseData {
 
@@ -37,7 +38,7 @@ public final class AbstractChestedHorseData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(AbstractChestedHorse.class)
-                    .create(Keys.HAS_CHEST)
+                    .create(ContentKeys.HAS_CHEST)
                         .get(AbstractChestedHorse::hasChest)
                         .set(AbstractChestedHorse::setChest);
     }

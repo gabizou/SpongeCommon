@@ -24,8 +24,8 @@
  */
 package org.spongepowered.common.item.merchant;
 
-import org.spongepowered.api.item.merchant.TradeOffer;
-import org.spongepowered.api.item.merchant.TradeOfferGenerator;
+import org.spongepowered.api.content.item.merchant.TradeOffer;
+import org.spongepowered.api.content.item.merchant.TradeOfferGenerator;
 import org.spongepowered.api.util.RandomProvider;
 
 import java.util.Objects;

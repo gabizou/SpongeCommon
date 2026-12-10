@@ -34,20 +34,21 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Inventory;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.entity.living.player.Player;
-import org.spongepowered.api.item.ItemTypes;
+import org.spongepowered.api.content.item.ItemTypes;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.common.item.util.ItemStackUtil;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class BookUtil {
 
     public static ClientboundBundlePacket createFakeBookViewPacket(final Player player, final Book book) {
         final ItemStack item = ItemStack.of(ItemTypes.WRITTEN_BOOK);
         item.offer(Keys.CUSTOM_NAME, book.title());
-        item.offer(Keys.AUTHOR, book.author());
-        item.offer(Keys.PAGES, book.pages());
+        item.offer(ContentKeys.AUTHOR, book.author());
+        item.offer(ContentKeys.PAGES, book.pages());
 
         final Inventory inventory = ((net.minecraft.world.entity.player.Player) player).getInventory();
         final int bookSlot = inventory.getSelectedSlot();

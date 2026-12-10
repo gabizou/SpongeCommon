@@ -36,6 +36,7 @@ import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.inventory.custom.CustomInventory;
 import org.spongepowered.common.inventory.custom.ViewableCustomInventory;
 import org.spongepowered.common.inventory.util.InventoryUtil;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class InventoryData {
 
@@ -60,7 +61,7 @@ public final class InventoryData {
                             return null;
                         })
                 .asMutable(ViewableCustomInventory.class)
-                    .create(Keys.TRADE_OFFERS)
+                    .create(ContentKeys.TRADE_OFFERS)
                         .get(ViewableCustomInventory::tradeOffers)
                         .set(ViewableCustomInventory::tradeOffers);
 

@@ -32,23 +32,24 @@ import org.spongepowered.api.command.CommandResult;
 import org.spongepowered.api.command.parameter.CommandContext;
 import org.spongepowered.api.command.parameter.Parameter;
 import org.spongepowered.api.registry.RegistryTypes;
-import org.spongepowered.api.world.biome.Biomes;
-import org.spongepowered.api.world.biome.provider.BiomeProvider;
-import org.spongepowered.api.world.biome.provider.CheckerboardBiomeConfig;
-import org.spongepowered.api.world.biome.provider.ConfigurableBiomeProvider;
-import org.spongepowered.api.world.biome.provider.EndStyleBiomeConfig;
-import org.spongepowered.api.world.biome.provider.FixedBiomeProvider;
-import org.spongepowered.api.world.biome.provider.MultiNoiseBiomeConfig;
+import org.spongepowered.api.content.world.biome.Biomes;
+import org.spongepowered.api.content.world.biome.provider.BiomeProvider;
+import org.spongepowered.api.content.world.biome.provider.CheckerboardBiomeConfig;
+import org.spongepowered.api.content.world.biome.provider.ConfigurableBiomeProvider;
+import org.spongepowered.api.content.world.biome.provider.EndStyleBiomeConfig;
+import org.spongepowered.api.content.world.biome.provider.FixedBiomeProvider;
+import org.spongepowered.api.content.world.biome.provider.MultiNoiseBiomeConfig;
 import org.spongepowered.api.world.generation.ChunkGenerator;
-import org.spongepowered.api.world.generation.ConfigurableChunkGenerator;
-import org.spongepowered.api.world.generation.config.flat.FlatGeneratorConfig;
-import org.spongepowered.api.world.generation.config.flat.FlatGeneratorConfigs;
-import org.spongepowered.api.world.generation.config.noise.NoiseConfig;
-import org.spongepowered.api.world.generation.config.noise.NoiseConfigs;
-import org.spongepowered.api.world.generation.config.noise.NoiseGeneratorConfig;
-import org.spongepowered.api.world.generation.config.noise.NoiseGeneratorConfigs;
+import org.spongepowered.api.content.world.generation.ConfigurableChunkGenerator;
+import org.spongepowered.api.content.world.generation.config.flat.FlatGeneratorConfig;
+import org.spongepowered.api.content.world.generation.config.flat.FlatGeneratorConfigs;
+import org.spongepowered.api.content.world.generation.config.noise.NoiseConfig;
+import org.spongepowered.api.content.world.generation.config.noise.NoiseConfigs;
+import org.spongepowered.api.content.world.generation.config.noise.NoiseGeneratorConfig;
+import org.spongepowered.api.content.world.generation.config.noise.NoiseGeneratorConfigs;
 
 import java.util.List;
+import org.spongepowered.api.content.world.generation.ContentChunkGenerator;
 
 public final class ChunkGeneratorTest {
 
@@ -57,12 +58,12 @@ public final class ChunkGeneratorTest {
 
         ctx.sendMessage(Identity.nil(), Component.text("NoiseGeneratorConfig:", NamedTextColor.DARK_AQUA));
         NoiseGeneratorConfigs.registry().streamEntries().forEach(cfg -> {
-            final ConfigurableChunkGenerator<NoiseGeneratorConfig> gen = ChunkGenerator.noise(provider, cfg.value());
+            final ConfigurableChunkGenerator<NoiseGeneratorConfig> gen = ContentChunkGenerator.noise(provider, cfg.value());
             ctx.sendMessage(Identity.nil(), Component.text(" - " + cfg.key(), NamedTextColor.GRAY));
         });
         ctx.sendMessage(Identity.nil(), Component.text("FlatGeneratorConfig:", NamedTextColor.DARK_AQUA));
         FlatGeneratorConfigs.registry().streamEntries().forEach(cfg -> {
-            final ConfigurableChunkGenerator<FlatGeneratorConfig> gen = ChunkGenerator.flat(cfg.value());
+            final ConfigurableChunkGenerator<FlatGeneratorConfig> gen = ContentChunkGenerator.flat(cfg.value());
             ctx.sendMessage(Identity.nil(), Component.text(" - " + cfg.key(), NamedTextColor.GRAY));
         });
 

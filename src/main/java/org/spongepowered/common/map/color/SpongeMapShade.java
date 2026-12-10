@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.map.color;
 
-import org.spongepowered.api.map.color.MapShade;
+import org.spongepowered.api.content.map.color.MapShade;
 import org.spongepowered.common.util.Constants;
 
 public final class SpongeMapShade implements MapShade {

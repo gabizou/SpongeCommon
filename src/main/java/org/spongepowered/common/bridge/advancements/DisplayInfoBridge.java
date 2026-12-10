@@ -25,7 +25,7 @@
 package org.spongepowered.common.bridge.advancements;
 
 import net.minecraft.advancements.AdvancementNode;
-import org.spongepowered.api.advancement.Advancement;
+import org.spongepowered.api.content.advancement.Advancement;
 
 public interface DisplayInfoBridge {
 

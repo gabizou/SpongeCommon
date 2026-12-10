@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.npc.villager;
 
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
-import org.spongepowered.api.data.type.ProfessionType;
+import org.spongepowered.api.content.data.type.ProfessionType;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(VillagerProfession.class)

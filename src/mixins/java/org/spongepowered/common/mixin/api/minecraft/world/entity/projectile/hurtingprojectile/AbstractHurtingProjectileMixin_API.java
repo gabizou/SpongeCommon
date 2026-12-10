@@ -27,11 +27,12 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.projectile.hur
 import net.minecraft.world.entity.projectile.hurtingprojectile.AbstractHurtingProjectile;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.projectile.AcceleratingProjectile;
+import org.spongepowered.api.content.entity.projectile.AcceleratingProjectile;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.projectile.ProjectileMixin_API;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(AbstractHurtingProjectile.class)
 public abstract class AbstractHurtingProjectileMixin_API extends ProjectileMixin_API implements AcceleratingProjectile {
@@ -40,7 +41,7 @@ public abstract class AbstractHurtingProjectileMixin_API extends ProjectileMixin
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.ACCELERATION).asImmutable());
+        values.add(this.requireValue(ContentKeys.ACCELERATION).asImmutable());
 
         return values;
     }

@@ -37,8 +37,8 @@ import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.level.storage.SavedDataStorage;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.map.MapInfo;
-import org.spongepowered.api.map.MapStorage;
+import org.spongepowered.api.content.map.MapInfo;
+import org.spongepowered.api.content.map.MapStorage;
 import org.spongepowered.common.test.gametest.GameTest;
 import org.spongepowered.common.test.gametest.GameTestAssertions;
 import org.spongepowered.common.test.gametest.GameTestGroup;
@@ -54,6 +54,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import org.spongepowered.api.content.ContentServer;
 
 /**
  * Tests for Sponge's map UUIDs, which live in the server's {@code data/sponge/map_uuids.dat} beside vanilla's maps.
@@ -65,7 +66,7 @@ public final class MapUUIDGameTests {
     @GameTest(maxTicks = 1)
     void createdMapUuidIsSaved(final GameTestHelper helper) {
         final MinecraftServer server = helper.getLevel().getServer();
-        final MapStorage maps = Sponge.server().mapStorage();
+        final MapStorage maps = ContentServer.of(Sponge.server()).mapStorage();
         // Have the map UUIDs' saved data made and saved first, so the next save only writes it because of the new UUID
         maps.mapInfo(UUID.randomUUID());
         server.saveAllChunks(true, true, true);

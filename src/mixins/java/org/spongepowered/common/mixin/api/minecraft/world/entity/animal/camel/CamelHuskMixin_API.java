@@ -28,6 +28,6 @@ import net.minecraft.world.entity.animal.camel.CamelHusk;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(CamelHusk.class)
-public abstract class CamelHuskMixin_API extends CamelMixin_API implements org.spongepowered.api.entity.living.animal.camel.CamelHusk {
+public abstract class CamelHuskMixin_API extends CamelMixin_API implements org.spongepowered.api.content.entity.living.animal.camel.CamelHusk {
 
 }

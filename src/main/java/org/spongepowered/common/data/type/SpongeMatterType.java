@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.data.type;
 
-import org.spongepowered.api.data.type.MatterType;
+import org.spongepowered.api.content.data.type.MatterType;
 
 public final class SpongeMatterType implements MatterType {
 }

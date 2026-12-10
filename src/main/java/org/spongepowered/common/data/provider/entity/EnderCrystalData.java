@@ -32,6 +32,7 @@ import org.spongepowered.common.accessor.world.entity.EntityAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.event.cause.entity.damage.SpongeDamageSources;
 import org.spongepowered.common.util.VecHelper;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class EnderCrystalData {
 
@@ -61,10 +62,10 @@ public final class EnderCrystalData {
                             }
                             return true;
                         })
-                    .create(Keys.SHOW_BOTTOM)
+                    .create(ContentKeys.SHOW_BOTTOM)
                         .get(EndCrystal::showsBottom)
                         .set(EndCrystal::setShowBottom)
-                    .create(Keys.TARGET_POSITION)
+                    .create(ContentKeys.TARGET_POSITION)
                         .get(h -> VecHelper.toVector3i(h.getBeamTarget()))
                         .set((h, v) -> h.setBeamTarget(VecHelper.toBlockPos(v)));
     }

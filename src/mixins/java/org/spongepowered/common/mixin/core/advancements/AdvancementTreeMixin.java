@@ -27,14 +27,15 @@ package org.spongepowered.common.mixin.core.advancements;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.advancements.AdvancementNode;
-import org.spongepowered.api.advancement.AdvancementTree;
+import org.spongepowered.api.content.advancement.AdvancementTree;
 import org.spongepowered.api.event.Cause;
 import org.spongepowered.api.event.SpongeEventFactory;
-import org.spongepowered.api.event.advancement.AdvancementTreeEvent;
+import org.spongepowered.api.content.event.advancement.AdvancementTreeEvent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.event.tracking.PhaseTracker;
+import org.spongepowered.api.content.event.ContentEventFactory;
 
 @Mixin(net.minecraft.advancements.AdvancementTree.class)
 public abstract class AdvancementTreeMixin {
@@ -50,7 +51,7 @@ public abstract class AdvancementTreeMixin {
         original.call(instance);
 
         final Cause cause = PhaseTracker.getInstance().currentCause();
-        final AdvancementTreeEvent.GenerateLayout event = SpongeEventFactory.createAdvancementTreeEventGenerateLayout(
+        final AdvancementTreeEvent.GenerateLayout event = ContentEventFactory.createAdvancementTreeEventGenerateLayout(
             cause, SpongeCommon.scopedHolder().registryHolder(), (AdvancementTree) instance);
         SpongeCommon.post(event);
     }

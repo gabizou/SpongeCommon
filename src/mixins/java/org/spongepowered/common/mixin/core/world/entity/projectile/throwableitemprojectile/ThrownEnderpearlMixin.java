@@ -29,13 +29,14 @@ import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnder
 import net.minecraft.world.level.portal.TeleportTransition;
 import org.spongepowered.api.event.CauseStackManager;
 import org.spongepowered.api.event.EventContextKeys;
-import org.spongepowered.api.event.cause.entity.MovementTypes;
+import org.spongepowered.api.content.event.cause.entity.MovementTypes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.event.tracking.PhaseTracker;
 import org.spongepowered.common.mixin.core.world.entity.projectile.ThrowableProjectileMixin;
+import org.spongepowered.api.content.event.ContentEventContextKeys;
 
 @Mixin(ThrownEnderpearl.class)
 public abstract class ThrownEnderpearlMixin extends ThrowableProjectileMixin {
@@ -56,7 +57,7 @@ public abstract class ThrownEnderpearlMixin extends ThrowableProjectileMixin {
     private Entity impl$callMoveEntityEventForThrower(final Entity instance, final TeleportTransition $$0) {
         try (final CauseStackManager.StackFrame frame = PhaseTracker.getInstance().pushCauseFrame()) {
             frame.pushCause(instance);
-            frame.addContext(EventContextKeys.MOVEMENT_TYPE, MovementTypes.ENDER_PEARL);
+            frame.addContext(ContentEventContextKeys.MOVEMENT_TYPE, MovementTypes.ENDER_PEARL);
 
             return instance.teleport($$0);
         }

@@ -36,10 +36,10 @@ import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.registry.RegistryReference;
 import org.spongepowered.api.registry.RegistryTypes;
-import org.spongepowered.api.world.biome.AttributedBiome;
+import org.spongepowered.api.content.world.biome.AttributedBiome;
 import org.spongepowered.api.world.biome.Biome;
-import org.spongepowered.api.world.biome.BiomeAttributes;
-import org.spongepowered.api.world.biome.provider.MultiNoiseBiomeConfig;
+import org.spongepowered.api.content.world.biome.BiomeAttributes;
+import org.spongepowered.api.content.world.biome.provider.MultiNoiseBiomeConfig;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.accessor.world.level.biome.MultiNoiseBiomeSourceAccessor;
 

@@ -25,8 +25,8 @@
 package org.spongepowered.common.mixin.api.minecraft.world.attribute;
 
 import net.minecraft.world.attribute.AmbientParticle;
-import org.spongepowered.api.effect.particle.ParticleType;
-import org.spongepowered.api.world.biome.ambient.ParticleConfig;
+import org.spongepowered.api.content.effect.particle.ParticleType;
+import org.spongepowered.api.content.world.biome.ambient.ParticleConfig;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Implements;
 import org.spongepowered.asm.mixin.Interface;

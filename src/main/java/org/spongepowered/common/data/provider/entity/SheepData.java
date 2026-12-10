@@ -26,8 +26,9 @@ package org.spongepowered.common.data.provider.entity;
 
 import net.minecraft.world.entity.animal.sheep.Sheep;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.DyeColor;
+import org.spongepowered.api.content.data.type.DyeColor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class SheepData {
 
@@ -38,10 +39,10 @@ public final class SheepData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(Sheep.class)
-                    .create(Keys.DYE_COLOR)
+                    .create(ContentKeys.DYE_COLOR)
                         .get(h -> (DyeColor) (Object) h.getColor())
                         .set((h, v) -> h.setColor((net.minecraft.world.item.DyeColor) (Object) v))
-                    .create(Keys.IS_SHEARED)
+                    .create(ContentKeys.IS_SHEARED)
                         .get(Sheep::isSheared)
                         .set(Sheep::setSheared);
     }

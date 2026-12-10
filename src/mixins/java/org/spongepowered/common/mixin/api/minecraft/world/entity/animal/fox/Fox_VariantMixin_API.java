@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.animal.fox;
 
 import net.minecraft.world.entity.animal.fox.Fox;
-import org.spongepowered.api.data.type.FoxType;
+import org.spongepowered.api.content.data.type.FoxType;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(Fox.Variant.class)

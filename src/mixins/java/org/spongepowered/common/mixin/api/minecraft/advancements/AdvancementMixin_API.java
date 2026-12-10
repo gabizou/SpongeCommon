@@ -32,7 +32,7 @@ import net.minecraft.advancements.DisplayInfo;
 import net.minecraft.advancements.triggers.Criterion;
 import net.minecraft.resources.Identifier;
 import org.spongepowered.api.ResourceKey;
-import org.spongepowered.api.advancement.criteria.AdvancementCriterion;
+import org.spongepowered.api.content.advancement.criteria.AdvancementCriterion;
 import org.spongepowered.api.data.persistence.DataContainer;
 import org.spongepowered.api.registry.RegistryHolder;
 import org.spongepowered.asm.mixin.Final;
@@ -47,7 +47,7 @@ import java.util.Map;
 import java.util.Optional;
 
 @Mixin(Advancement.class)
-public abstract class AdvancementMixin_API implements org.spongepowered.api.advancement.Advancement {
+public abstract class AdvancementMixin_API implements org.spongepowered.api.content.advancement.Advancement {
 
    @Shadow @Final private Optional<Identifier> parent;
    @Shadow @Final private Optional<DisplayInfo> display;
@@ -69,8 +69,8 @@ public abstract class AdvancementMixin_API implements org.spongepowered.api.adva
     }
 
     @Override
-    public Optional<org.spongepowered.api.advancement.DisplayInfo> displayInfo() {
-        return this.display.map(org.spongepowered.api.advancement.DisplayInfo.class::cast);
+    public Optional<org.spongepowered.api.content.advancement.DisplayInfo> displayInfo() {
+        return this.display.map(org.spongepowered.api.content.advancement.DisplayInfo.class::cast);
     }
 
     @Override

@@ -27,6 +27,7 @@ package org.spongepowered.common.data.provider.entity;
 import net.minecraft.world.entity.animal.dolphin.Dolphin;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class DolphinData {
 
@@ -37,10 +38,10 @@ public final class DolphinData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(Dolphin.class)
-                    .create(Keys.HAS_FISH)
+                    .create(ContentKeys.HAS_FISH)
                         .get(Dolphin::gotFish)
                         .set(Dolphin::setGotFish)
-                    .create(Keys.SKIN_MOISTURE)
+                    .create(ContentKeys.SKIN_MOISTURE)
                         .get(Dolphin::getMoistnessLevel)
                         .set(Dolphin::setMoisntessLevel);
     }

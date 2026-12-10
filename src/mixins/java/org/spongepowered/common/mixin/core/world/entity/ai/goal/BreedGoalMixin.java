@@ -26,7 +26,7 @@ package org.spongepowered.common.mixin.core.world.entity.ai.goal;
 
 import net.minecraft.world.entity.ai.goal.BreedGoal;
 import org.checkerframework.checker.nullness.qual.Nullable;
-import org.spongepowered.api.entity.living.animal.Animal;
+import org.spongepowered.api.content.entity.living.animal.Animal;
 import org.spongepowered.api.event.CauseStackManager;
 import org.spongepowered.api.event.SpongeEventFactory;
 import org.spongepowered.api.event.TristateResult;
@@ -38,6 +38,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.event.ShouldFire;
 import org.spongepowered.common.event.tracking.PhaseTracker;
+import org.spongepowered.api.content.event.ContentEventFactory;
 
 @Mixin(BreedGoal.class)
 public abstract class BreedGoalMixin {
@@ -65,8 +66,8 @@ public abstract class BreedGoalMixin {
         if (ShouldFire.BREEDING_EVENT_FIND_MATE) {
             try (final CauseStackManager.StackFrame frame = PhaseTracker.getInstance().pushCauseFrame()) {
                 frame.pushCause(this.animal);
-                final org.spongepowered.api.event.entity.BreedingEvent.FindMate event =
-                    SpongeEventFactory.createBreedingEventFindMate(frame.currentCause(), TristateResult.Result.DEFAULT,
+                final org.spongepowered.api.content.event.entity.BreedingEvent.FindMate event =
+                    ContentEventFactory.createBreedingEventFindMate(frame.currentCause(), TristateResult.Result.DEFAULT,
                         TristateResult.Result.DEFAULT, (Animal) nearbyMate, true);
                 if (SpongeCommon.post(event) || event.result() == TristateResult.Result.DENY) {
                     nearbyMate = null;

@@ -36,8 +36,8 @@ import net.minecraft.world.level.portal.TeleportTransition;
 import org.spongepowered.api.event.CauseStackManager;
 import org.spongepowered.api.event.EventContextKeys;
 import org.spongepowered.api.event.SpongeEventFactory;
-import org.spongepowered.api.event.cause.entity.MovementTypes;
-import org.spongepowered.api.world.portal.PortalLogic;
+import org.spongepowered.api.content.event.cause.entity.MovementTypes;
+import org.spongepowered.api.content.world.portal.PortalLogic;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -52,6 +52,8 @@ import org.spongepowered.common.util.VecHelper;
 import org.spongepowered.math.vector.Vector3d;
 
 import java.util.EnumSet;
+import org.spongepowered.api.content.event.ContentEventContextKeys;
+import org.spongepowered.api.content.event.ContentEventFactory;
 
 @Mixin(PortalProcessor.class)
 public abstract class PortalProcessorMixin implements PortalProcessorBridge {
@@ -92,10 +94,10 @@ public abstract class PortalProcessorMixin implements PortalProcessorBridge {
             var wrapperTransaction = context.getTransactor().logWrapper();
 
             var movementType = this.portal == Blocks.END_GATEWAY ? MovementTypes.END_GATEWAY : MovementTypes.PORTAL;
-            frame.addContext(EventContextKeys.MOVEMENT_TYPE, movementType);
-            frame.addContext(EventContextKeys.PORTAL_LOGIC, (PortalLogic) portal);
+            frame.addContext(ContentEventContextKeys.MOVEMENT_TYPE, movementType);
+            frame.addContext(ContentEventContextKeys.PORTAL_LOGIC, (PortalLogic) portal);
 
-            var preEvent = SpongeEventFactory.createInvokePortalEventPrepare(frame.currentCause(), spongeEntity, (PortalLogic) this.portal);
+            var preEvent = ContentEventFactory.createInvokePortalEventPrepare(frame.currentCause(), spongeEntity, (PortalLogic) this.portal);
             if (SpongeCommon.post(preEvent)) {
                 return null;
             }
@@ -110,7 +112,7 @@ public abstract class PortalProcessorMixin implements PortalProcessorBridge {
             }
 
             frame.pushCause(finalPortal);
-            frame.addContext(EventContextKeys.PORTAL, (org.spongepowered.api.world.portal.Portal) this);
+            frame.addContext(ContentEventContextKeys.PORTAL, (org.spongepowered.api.content.world.portal.Portal) this);
 
             final var preWorldChangeEvent = SpongeEventFactory.createChangeEntityWorldEventPre(
                 frame.currentCause(),
@@ -123,7 +125,7 @@ public abstract class PortalProcessorMixin implements PortalProcessorBridge {
                 return null;
             }
 
-            var tpEvent = SpongeEventFactory.createInvokePortalEventExecute(frame.currentCause(),
+            var tpEvent = ContentEventFactory.createInvokePortalEventExecute(frame.currentCause(),
                     spongeEntity,
                     (ServerWorld) entity.level(),
                     new Vector3d(transition.xRot(), transition.yRot(), 0),

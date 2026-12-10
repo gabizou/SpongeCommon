@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.BoundedUtil;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class FarmlandData {
 
@@ -39,8 +40,8 @@ public final class FarmlandData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.MOISTURE)
-                        .constructValue((h, v) -> BoundedUtil.constructImmutableValueInteger(v, Keys.MOISTURE, FarmlandBlock.MOISTURE))
+                    .create(ContentKeys.MOISTURE)
+                        .constructValue((h, v) -> BoundedUtil.constructImmutableValueInteger(v, ContentKeys.MOISTURE, FarmlandBlock.MOISTURE))
                         .get(h -> h.getValue(FarmlandBlock.MOISTURE))
                         .set((h, v) -> BoundedUtil.setInteger(h, v, FarmlandBlock.MOISTURE))
                         .supports(h -> h.getBlock() instanceof FarmlandBlock);

@@ -40,6 +40,7 @@ import org.spongepowered.common.bridge.CustomNameableBridge;
 import org.spongepowered.common.bridge.world.level.chunk.LevelChunkBridge;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.VecHelper;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class ServerLocationData {
 
@@ -50,7 +51,7 @@ public final class ServerLocationData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(ServerLocation.class)
-                    .create(Keys.BIOME_TEMPERATURE)
+                    .create(ContentKeys.BIOME_TEMPERATURE)
                         .get(h -> {
                             final Level world = (Level) h.world();
                             final BlockPos pos = VecHelper.toBlockPos(h);
@@ -62,7 +63,7 @@ public final class ServerLocationData {
                             final Level world = (Level) h.world();
                             return world.getBrightness(LightLayer.BLOCK, VecHelper.toBlockPos(h));
                         })
-                    .create(Keys.BLOCK_TEMPERATURE)
+                    .create(ContentKeys.BLOCK_TEMPERATURE)
                         .get(h -> {
                             final Level world = (Level) h.world();
                             final BlockPos pos = VecHelper.toBlockPos(h);
@@ -75,14 +76,14 @@ public final class ServerLocationData {
                             final BlockPos pos = VecHelper.toBlockPos(h);
                             return world.getBrightness(LightLayer.SKY, pos);
                         })
-                    .create(Keys.IS_FULL_BLOCK)
+                    .create(ContentKeys.IS_FULL_BLOCK)
                         .get(h -> {
                             final BlockState block = (BlockState) h.block();
                             final Level world = (Level) h.world();
                             final BlockPos pos = VecHelper.toBlockPos(h.position());
                             return block.isSolidRender();
                         })
-                    .create(Keys.IS_INDIRECTLY_POWERED)
+                    .create(ContentKeys.IS_INDIRECTLY_POWERED)
                         .get(h -> {
                             final Level world = (Level) h.world();
                             final BlockPos pos = VecHelper.toBlockPos(h);

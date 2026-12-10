@@ -32,9 +32,9 @@ import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 import org.spongepowered.api.block.BlockType;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.persistence.DataContainer;
-import org.spongepowered.api.item.ItemTypes;
+import org.spongepowered.api.content.item.ItemTypes;
 import org.spongepowered.api.item.inventory.ItemStack;
-import org.spongepowered.api.map.MapInfo;
+import org.spongepowered.api.content.map.MapInfo;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -46,6 +46,7 @@ import org.spongepowered.common.util.Preconditions;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(MapItemSavedData.class)
 public abstract class MapInfoMixin_API extends SavedData implements MapInfo, SpongeMutableDataHolder {
@@ -57,7 +58,7 @@ public abstract class MapInfoMixin_API extends SavedData implements MapInfo, Spo
     @Override
     public boolean isLinked(final ItemStack itemStack) {
         return itemStack.type() == ItemTypes.FILLED_MAP.get()
-                && itemStack.get(Keys.MAP_INFO).isPresent() && itemStack.get(Keys.MAP_INFO).get() == this;
+                && itemStack.get(ContentKeys.MAP_INFO).isPresent() && itemStack.get(ContentKeys.MAP_INFO).get() == this;
     }
 
     @Override
@@ -82,22 +83,22 @@ public abstract class MapInfoMixin_API extends SavedData implements MapInfo, Spo
 
     @Override
     public DataContainer toContainer() {
-        final List<org.spongepowered.api.map.decoration.MapDecoration> decorationList = new ArrayList<>();
-        this.require(Keys.MAP_DECORATIONS).stream()
-                .filter(org.spongepowered.api.map.decoration.MapDecoration::isPersistent)
+        final List<org.spongepowered.api.content.map.decoration.MapDecoration> decorationList = new ArrayList<>();
+        this.require(ContentKeys.MAP_DECORATIONS).stream()
+                .filter(org.spongepowered.api.content.map.decoration.MapDecoration::isPersistent)
                 .forEach(decorationList::add);
 
         return DataContainer.createNew()
                 .set(Constants.Map.MAP_UNSAFE_ID, ((MapItemSavedDataBridge) this).bridge$getMapId())
                 .set(Constants.Map.MAP_DATA,
                         DataContainer.createNew()
-                                .set(Constants.Map.MAP_LOCATION,            this.require(Keys.MAP_LOCATION)))
-                                .set(Constants.Map.MAP_WORLD,               this.require(Keys.MAP_WORLD))
-                                .set(Constants.Map.MAP_TRACKS_PLAYERS,      this.require(Keys.MAP_TRACKS_PLAYERS))
-                                .set(Constants.Map.MAP_UNLIMITED_TRACKING,  this.require(Keys.MAP_UNLIMITED_TRACKING))
-                                .set(Constants.Map.MAP_SCALE,               this.require(Keys.MAP_SCALE))
-                                .set(Constants.Map.MAP_CANVAS,              this.require(Keys.MAP_CANVAS))
-                                .set(Constants.Map.MAP_LOCKED,              this.require(Keys.MAP_LOCKED))
+                                .set(Constants.Map.MAP_LOCATION,            this.require(ContentKeys.MAP_LOCATION)))
+                                .set(Constants.Map.MAP_WORLD,               this.require(ContentKeys.MAP_WORLD))
+                                .set(Constants.Map.MAP_TRACKS_PLAYERS,      this.require(ContentKeys.MAP_TRACKS_PLAYERS))
+                                .set(Constants.Map.MAP_UNLIMITED_TRACKING,  this.require(ContentKeys.MAP_UNLIMITED_TRACKING))
+                                .set(Constants.Map.MAP_SCALE,               this.require(ContentKeys.MAP_SCALE))
+                                .set(Constants.Map.MAP_CANVAS,              this.require(ContentKeys.MAP_CANVAS))
+                                .set(Constants.Map.MAP_LOCKED,              this.require(ContentKeys.MAP_LOCKED))
                                 .set(Constants.Map.MAP_DECORATIONS,         decorationList);
     }
 }

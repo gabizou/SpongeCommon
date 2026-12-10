@@ -28,6 +28,7 @@ import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class FenceGateData {
 
@@ -38,15 +39,15 @@ public final class FenceGateData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.IS_OPEN)
+                    .create(ContentKeys.IS_OPEN)
                         .get(h -> h.getValue(FenceGateBlock.OPEN))
                         .set((h, v) -> h.setValue(FenceGateBlock.OPEN, v))
                         .supports(h -> h.getBlock() instanceof FenceGateBlock)
-                    .create(Keys.IS_POWERED)
+                    .create(ContentKeys.IS_POWERED)
                         .get(h -> h.getValue(FenceGateBlock.POWERED))
                         .set((h, v) -> h.setValue(FenceGateBlock.POWERED, v))
                         .supports(h -> h.getBlock() instanceof FenceGateBlock)
-                    .create(Keys.IN_WALL)
+                    .create(ContentKeys.IN_WALL)
                         .get(h -> h.getValue(FenceGateBlock.IN_WALL))
                         .set((h, v) -> h.setValue(FenceGateBlock.IN_WALL, v))
                         .supports(h -> h.getBlock() instanceof FenceGateBlock);

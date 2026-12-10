@@ -33,14 +33,14 @@ import org.spongepowered.api.Sponge;
 import org.spongepowered.api.command.parameter.CommandContext;
 import org.spongepowered.api.data.DataManipulator;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.ProfessionTypes;
-import org.spongepowered.api.entity.EntityTypes;
+import org.spongepowered.api.content.data.type.ProfessionTypes;
+import org.spongepowered.api.content.entity.EntityTypes;
 import org.spongepowered.api.event.Listener;
 import org.spongepowered.api.event.entity.SpawnEntityEvent;
 import org.spongepowered.api.item.ItemType;
-import org.spongepowered.api.item.ItemTypes;
+import org.spongepowered.api.content.item.ItemTypes;
 import org.spongepowered.api.item.inventory.ItemStackGenerator;
-import org.spongepowered.api.item.merchant.TradeOfferGenerator;
+import org.spongepowered.api.content.item.merchant.TradeOfferGenerator;
 import org.spongepowered.api.util.Ticks;
 import org.spongepowered.api.util.weighted.VariableAmount;
 import org.spongepowered.api.util.weighted.WeightedTable;
@@ -50,6 +50,7 @@ import org.spongepowered.test.LoadableModule;
 
 import java.util.List;
 import java.util.function.Supplier;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Plugin("tradetest")
 public class TradeTest implements LoadableModule {
@@ -156,14 +157,14 @@ public class TradeTest implements LoadableModule {
                 .filter(entity1 -> entity1.type().equals(EntityTypes.VILLAGER.get()) && Math.random() > 0.7)
                 .forEach(villager -> {
                     final DataManipulator.Mutable container = DataManipulator.mutableOf()
-                        .set(Keys.PROFESSION_TYPE, ProfessionTypes.CLERIC.get(villager.world()))
+                        .set(ContentKeys.PROFESSION_TYPE, ProfessionTypes.CLERIC.get(villager.world()))
                         .set(Keys.CUSTOM_NAME, TradeTest.FLARDIAN)
                         .set(Keys.INVULNERABILITY_TICKS, Ticks.of(10000))
                         // We have to specify the experience and level because otherwise the villager's brains reset
                         // the job.... because they have a mind of their own...
                         .set(Keys.EXPERIENCE, 1)
                         .set(Keys.EXPERIENCE_LEVEL, 1)
-                        .set(Keys.TRADE_OFFERS, List.of(SpawnListener.generateTradeOffer().apply(villager, villager.random())));
+                        .set(ContentKeys.TRADE_OFFERS, List.of(SpawnListener.generateTradeOffer().apply(villager, villager.random())));
                     villager.copyFrom(container);
                 });
         }

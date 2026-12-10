@@ -27,7 +27,7 @@ package org.spongepowered.common.mixin.core.world.entity.animal;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.animal.Animal;
-import org.spongepowered.api.entity.Ageable;
+import org.spongepowered.api.content.entity.Ageable;
 import org.spongepowered.api.event.CauseStackManager;
 import org.spongepowered.api.event.SpongeEventFactory;
 import org.spongepowered.asm.mixin.Mixin;
@@ -39,6 +39,7 @@ import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.event.ShouldFire;
 import org.spongepowered.common.event.tracking.PhaseTracker;
 import org.spongepowered.common.mixin.core.world.entity.AgableMobMixin;
+import org.spongepowered.api.content.event.ContentEventFactory;
 
 @Mixin(Animal.class)
 public abstract class AnimalMixin extends AgableMobMixin {
@@ -54,8 +55,8 @@ public abstract class AnimalMixin extends AgableMobMixin {
             try (final CauseStackManager.StackFrame frame = PhaseTracker.getInstance().pushCauseFrame()) {
                 frame.pushCause(this);
                 frame.pushCause(partner);
-                final org.spongepowered.api.event.entity.BreedingEvent.Breed event =
-                        SpongeEventFactory.createBreedingEventBreed(PhaseTracker.getInstance().currentCause(), (Ageable) offspring);
+                final org.spongepowered.api.content.event.entity.BreedingEvent.Breed event =
+                        ContentEventFactory.createBreedingEventBreed(PhaseTracker.getInstance().currentCause(), (Ageable) offspring);
 
                 if (!(!SpongeCommon.post(event) && this.shadow$level().addFreshEntity(offspring))) {
                     ci.cancel();

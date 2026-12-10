@@ -49,8 +49,8 @@ import org.spongepowered.api.data.persistence.DataFormats;
 import org.spongepowered.api.data.persistence.DataView;
 import org.spongepowered.api.entity.EntityCategory;
 import org.spongepowered.api.registry.RegistryHolder;
-import org.spongepowered.api.world.generation.feature.DecorationStep;
-import org.spongepowered.api.world.generation.structure.StructureType;
+import org.spongepowered.api.content.world.generation.feature.DecorationStep;
+import org.spongepowered.api.content.world.generation.structure.StructureType;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.asm.mixin.Mixin;
@@ -66,7 +66,7 @@ import java.util.Map;
 import java.util.Optional;
 
 @Mixin(Structure.class)
-public abstract class StructureMixin_API implements org.spongepowered.api.world.generation.structure.Structure {
+public abstract class StructureMixin_API implements org.spongepowered.api.content.world.generation.structure.Structure {
 
     // @formatter:off
     @Shadow public abstract net.minecraft.world.level.levelgen.structure.StructureType<?> shadow$type();

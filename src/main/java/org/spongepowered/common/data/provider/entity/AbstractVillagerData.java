@@ -28,6 +28,7 @@ import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.entity.living.player.Player;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class AbstractVillagerData {
 
@@ -38,7 +39,7 @@ public final class AbstractVillagerData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(AbstractVillager.class)
-                    .create(Keys.CUSTOMER)
+                    .create(ContentKeys.CUSTOMER)
                         .get(v -> (Player) v.getTradingPlayer());
     }
     // @formatter:on

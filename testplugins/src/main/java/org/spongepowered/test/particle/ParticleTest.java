@@ -28,19 +28,19 @@ import com.google.inject.Inject;
 import io.leangen.geantyref.TypeToken;
 import net.kyori.adventure.text.Component;
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.block.BlockTypes;
+import org.spongepowered.api.content.block.BlockTypes;
 import org.spongepowered.api.command.Command;
 import org.spongepowered.api.command.CommandResult;
 import org.spongepowered.api.command.parameter.Parameter;
 import org.spongepowered.api.data.persistence.DataContainer;
 import org.spongepowered.api.data.persistence.DataFormats;
-import org.spongepowered.api.effect.particle.ParticleEffect;
-import org.spongepowered.api.effect.particle.ParticleOptions;
-import org.spongepowered.api.effect.particle.ParticleType;
+import org.spongepowered.api.content.effect.particle.ParticleEffect;
+import org.spongepowered.api.content.effect.particle.ParticleOptions;
+import org.spongepowered.api.content.effect.particle.ParticleType;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.event.Listener;
 import org.spongepowered.api.event.lifecycle.RegisterCommandEvent;
-import org.spongepowered.api.item.ItemTypes;
+import org.spongepowered.api.content.item.ItemTypes;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.api.util.Color;
@@ -51,6 +51,8 @@ import org.spongepowered.plugin.builtin.jvm.Plugin;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
+import org.spongepowered.api.content.entity.living.player.server.ContentServerPlayer;
 
 @Plugin("particletest")
 public final class ParticleTest {
@@ -67,7 +69,7 @@ public final class ParticleTest {
         final Parameter.Value<ParticleType> particleType =
                 Parameter.registryElement(TypeToken.get(ParticleType.class),
                         (ctx) -> Sponge.game(),
-                        RegistryTypes.PARTICLE_TYPE,
+                        ContentRegistryTypes.PARTICLE_TYPE,
                         "minecraft",
                         "sponge")
                         .key("particletype").build();
@@ -105,6 +107,6 @@ public final class ParticleTest {
             throw new IllegalStateException(e);
         }
 
-        serverPlayer.spawnParticles(effect, serverPlayer.position().add(-2, 1, -2));
+        ContentServerPlayer.of(serverPlayer).spawnParticles(effect, serverPlayer.position().add(-2, 1, -2));
     }
 }

@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.level.block.state.properties;
 
 import net.minecraft.world.level.block.state.properties.AttachFace;
-import org.spongepowered.api.data.type.AttachmentSurface;
+import org.spongepowered.api.content.data.type.AttachmentSurface;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(AttachFace.class)

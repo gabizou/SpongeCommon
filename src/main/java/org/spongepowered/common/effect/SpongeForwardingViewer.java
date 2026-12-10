@@ -30,8 +30,8 @@ import net.kyori.adventure.title.Title;
 import net.kyori.adventure.title.TitlePart;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import org.spongepowered.api.effect.ForwardingViewer;
-import org.spongepowered.api.effect.sound.music.MusicDisc;
+import org.spongepowered.api.content.effect.ForwardingViewer;
+import org.spongepowered.api.content.effect.sound.music.MusicDisc;
 import org.spongepowered.api.item.inventory.ItemStackLike;
 import org.spongepowered.common.bridge.effect.ViewerBridge;
 

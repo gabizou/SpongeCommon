@@ -38,16 +38,16 @@ import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.entity.EntityCategory;
 import org.spongepowered.api.entity.EntityType;
 import org.spongepowered.api.util.Color;
-import org.spongepowered.api.world.biome.ambient.ParticleConfig;
-import org.spongepowered.api.world.biome.ambient.SoundConfig;
-import org.spongepowered.api.world.biome.climate.GrassColorModifier;
-import org.spongepowered.api.world.biome.climate.Precipitation;
-import org.spongepowered.api.world.biome.climate.TemperatureModifier;
-import org.spongepowered.api.world.biome.spawner.NaturalSpawnCost;
-import org.spongepowered.api.world.biome.spawner.NaturalSpawner;
-import org.spongepowered.api.world.generation.carver.Carver;
-import org.spongepowered.api.world.generation.feature.DecorationStep;
-import org.spongepowered.api.world.generation.feature.PlacedFeature;
+import org.spongepowered.api.content.world.biome.ambient.ParticleConfig;
+import org.spongepowered.api.content.world.biome.ambient.SoundConfig;
+import org.spongepowered.api.content.world.biome.climate.GrassColorModifier;
+import org.spongepowered.api.content.world.biome.climate.Precipitation;
+import org.spongepowered.api.content.world.biome.climate.TemperatureModifier;
+import org.spongepowered.api.content.world.biome.spawner.NaturalSpawnCost;
+import org.spongepowered.api.content.world.biome.spawner.NaturalSpawner;
+import org.spongepowered.api.content.world.generation.carver.Carver;
+import org.spongepowered.api.content.world.generation.feature.DecorationStep;
+import org.spongepowered.api.content.world.generation.feature.PlacedFeature;
 import org.spongepowered.common.accessor.world.level.biome.BiomeAccessor;
 import org.spongepowered.common.accessor.world.level.biome.Biome_ClimateSettingsAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
@@ -60,6 +60,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class BiomeData {
 
@@ -70,66 +71,66 @@ public final class BiomeData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(Biome.class)
-                    .create(Keys.BIOME_TEMPERATURE)
+                    .create(ContentKeys.BIOME_TEMPERATURE)
                         .get(h -> (double) h.getBaseTemperature())
-                    .create(Keys.PRECIPITATION)
+                    .create(ContentKeys.PRECIPITATION)
                         .get(h -> (Precipitation) (Object) (h.hasPrecipitation() ?
                                                             h.getBaseTemperature() >= 0.15F ? Biome.Precipitation.RAIN
                                                                                             : Biome.Precipitation.SNOW
                                                                                  : Biome.Precipitation.NONE))
-                    .create(Keys.HAS_PRECIPITATION)
+                    .create(ContentKeys.HAS_PRECIPITATION)
                         .get(Biome::hasPrecipitation)
-                    .create(Keys.CARVERS)
+                    .create(ContentKeys.CARVERS)
                         .get(BiomeData::carvers)
-                    .create(Keys.FEATURES)
+                    .create(ContentKeys.FEATURES)
                         .get(BiomeData::features)
-                    .create(Keys.SPAWN_CHANCE)
+                    .create(ContentKeys.SPAWN_CHANCE)
                         .get(h -> (double) h.getAttributes().applyModifier(EnvironmentAttributes.CREATURE_WORLD_GEN_SPAWN_PROBABILITY, EnvironmentAttributes.CREATURE_WORLD_GEN_SPAWN_PROBABILITY.defaultValue()))
-                    .create(Keys.NATURAL_SPAWNERS)
+                    .create(ContentKeys.NATURAL_SPAWNERS)
                         .get(BiomeData::naturalSpawners)
-                    .create(Keys.NATURAL_SPAWNER_COST)
+                    .create(ContentKeys.NATURAL_SPAWNER_COST)
                         .get(BiomeData::naturalSpawnerCost)
-                    .create(Keys.FOG_COLOR)
+                    .create(ContentKeys.FOG_COLOR)
                     .get(h -> {
                         final var value = h.getAttributes().applyModifier(EnvironmentAttributes.FOG_COLOR, EnvironmentAttributes.FOG_COLOR.defaultValue());
                         return Color.ofRgb(ARGB.colorFromVector3f(value));
                     })
-                    .create(Keys.WATER_COLOR)
+                    .create(ContentKeys.WATER_COLOR)
                         .get(h -> Color.ofRgb(h.getSpecialEffects().waterColor()))
-                    .create(Keys.WATER_FOG_COLOR)
+                    .create(ContentKeys.WATER_FOG_COLOR)
                     .get(h -> {
                         final var value = h.getAttributes().applyModifier(EnvironmentAttributes.WATER_FOG_COLOR, EnvironmentAttributes.WATER_FOG_COLOR.defaultValue());
                         return Color.ofRgb(ARGB.colorFromVector3f(value));
                     })
-                    .create(Keys.SKY_COLOR)
+                    .create(ContentKeys.SKY_COLOR)
                     .get(h -> {
                         final var value = h.getAttributes().applyModifier(EnvironmentAttributes.SKY_COLOR, EnvironmentAttributes.SKY_COLOR.defaultValue());
                         return Color.ofRgb(ARGB.colorFromVector3f(value));
                     })
-                    .create(Keys.FOLIAGE_COLOR)
+                    .create(ContentKeys.FOLIAGE_COLOR)
                         .get(h -> h.getSpecialEffects().foliageColorOverride().map(Color::ofRgb).orElse(null))
-                    .create(Keys.GRASS_COLOR)
+                    .create(ContentKeys.GRASS_COLOR)
                         .get(h -> h.getSpecialEffects().grassColorOverride().map(Color::ofRgb).orElse(null))
-                    .create(Keys.GRASS_COLOR_MODIFIER)
+                    .create(ContentKeys.GRASS_COLOR_MODIFIER)
                         .get(h -> (GrassColorModifier) (Object) h.getSpecialEffects().grassColorModifier())
-                    .create(Keys.BACKGROUND_MUSIC)
+                    .create(ContentKeys.BACKGROUND_MUSIC)
                         .get(h -> {
                             final var value = h.getAttributes().applyModifier(EnvironmentAttributes.BACKGROUND_MUSIC, EnvironmentAttributes.BACKGROUND_MUSIC.defaultValue());
                             return (SoundConfig.BackgroundMusic) (Object) value.defaultMusic().orElse(null);
                         })
-                    .create(Keys.AMBIENT_ADDITIONAL_SOUND)
+                    .create(ContentKeys.AMBIENT_ADDITIONAL_SOUND)
                         .get(h -> {
                             final var value = h.getAttributes().applyModifier(EnvironmentAttributes.AMBIENT_SOUNDS, EnvironmentAttributes.AMBIENT_SOUNDS.defaultValue());
                             return (SoundConfig.Additional) (Object) value.additions().stream().findFirst().orElse(null);
                         })
-                    .create(Keys.AMBIENT_MOOD)
+                    .create(ContentKeys.AMBIENT_MOOD)
                         .get(h -> h.getAttributes().applyModifier(EnvironmentAttributes.AMBIENT_SOUNDS, AmbientSounds.EMPTY).mood().map(SoundConfig.Mood.class::cast).orElse(null))
-                    .create(Keys.AMBIENT_PARTICLE)
+                    .create(ContentKeys.AMBIENT_PARTICLE)
                         .get(h -> h.getAttributes().applyModifier(EnvironmentAttributes.AMBIENT_PARTICLES,List.of()).stream().findFirst().map(ParticleConfig.class::cast).orElse(null))
                 .asImmutable(BiomeAccessor.class)
-                    .create(Keys.HUMIDITY)
+                    .create(ContentKeys.HUMIDITY)
                         .get(h -> (double) h.accessor$climateSettings().downfall())
-                    .create(Keys.TEMPERATURE_MODIFIER)
+                    .create(ContentKeys.TEMPERATURE_MODIFIER)
                         .get(h -> (TemperatureModifier) (Object) ((Biome_ClimateSettingsAccessor) (Object) h.accessor$climateSettings()).accessor$temperatureModifier())
         ;
 

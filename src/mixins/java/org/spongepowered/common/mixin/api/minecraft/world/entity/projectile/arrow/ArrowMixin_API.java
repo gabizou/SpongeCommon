@@ -26,10 +26,11 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.projectile.arr
 
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.projectile.arrow.Arrow;
+import org.spongepowered.api.content.entity.projectile.arrow.Arrow;
 import org.spongepowered.asm.mixin.Mixin;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(net.minecraft.world.entity.projectile.arrow.Arrow.class)
 public abstract class ArrowMixin_API extends AbstractArrowMixin_API implements Arrow {
@@ -38,7 +39,7 @@ public abstract class ArrowMixin_API extends AbstractArrowMixin_API implements A
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.POTION_EFFECTS).asImmutable());
+        values.add(this.requireValue(ContentKeys.POTION_EFFECTS).asImmutable());
 
         return values;
     }

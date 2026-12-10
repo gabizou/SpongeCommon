@@ -32,16 +32,16 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.PlayerAdvancements;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.ResourceKey;
-import org.spongepowered.api.advancement.Advancement;
-import org.spongepowered.api.advancement.criteria.AdvancementCriterion;
-import org.spongepowered.api.advancement.criteria.AndCriterion;
-import org.spongepowered.api.advancement.criteria.CriterionProgress;
-import org.spongepowered.api.advancement.criteria.OperatorCriterion;
-import org.spongepowered.api.advancement.criteria.OrCriterion;
+import org.spongepowered.api.content.advancement.Advancement;
+import org.spongepowered.api.content.advancement.criteria.AdvancementCriterion;
+import org.spongepowered.api.content.advancement.criteria.AndCriterion;
+import org.spongepowered.api.content.advancement.criteria.CriterionProgress;
+import org.spongepowered.api.content.advancement.criteria.OperatorCriterion;
+import org.spongepowered.api.content.advancement.criteria.OrCriterion;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.event.Cause;
 import org.spongepowered.api.event.SpongeEventFactory;
-import org.spongepowered.api.event.advancement.CriterionEvent;
+import org.spongepowered.api.content.event.advancement.CriterionEvent;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -72,6 +72,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import org.spongepowered.api.content.event.ContentEventFactory;
 
 @Mixin(AdvancementProgress.class)
 public abstract class AdvancementProgressMixin implements AdvancementProgressBridge {
@@ -186,23 +187,23 @@ public abstract class AdvancementProgressMixin implements AdvancementProgressBri
         if (criterion instanceof OperatorCriterion) {
             ((OperatorCriterion) criterion).criteria().forEach(child -> this.impl$processProgressMap(child, progressMap));
             if (criterion instanceof AndCriterion) {
-                progressMap.put(criterion.name(), new SpongeAndCriterionProgress((org.spongepowered.api.advancement.AdvancementProgress) this, (SpongeAndCriterion) criterion));
+                progressMap.put(criterion.name(), new SpongeAndCriterionProgress((org.spongepowered.api.content.advancement.AdvancementProgress) this, (SpongeAndCriterion) criterion));
             } else if (criterion instanceof OrCriterion) {
-                progressMap.put(criterion.name(), new SpongeOrCriterionProgress((org.spongepowered.api.advancement.AdvancementProgress) this, (SpongeOrCriterion) criterion));
+                progressMap.put(criterion.name(), new SpongeOrCriterionProgress((org.spongepowered.api.content.advancement.AdvancementProgress) this, (SpongeOrCriterion) criterion));
             }
         } else if (criterion instanceof SpongeScoreCriterion) {
             final SpongeScoreCriterion scoreCriterion = (SpongeScoreCriterion) criterion;
             for (final AdvancementCriterion internalCriterion : scoreCriterion.internalCriteria) {
                 final CriterionProgressBridge progress = (CriterionProgressBridge) this.criteria.get(internalCriterion.name());
                 progress.bridge$setCriterion(internalCriterion);
-                progress.bridge$setAdvancementProgress((org.spongepowered.api.advancement.AdvancementProgress) this);
+                progress.bridge$setAdvancementProgress((org.spongepowered.api.content.advancement.AdvancementProgress) this);
                 progressMap.put(internalCriterion.name(), (ImplementationBackedCriterionProgress) progress);
             }
-            progressMap.put(scoreCriterion.name(), new SpongeScoreCriterionProgress((org.spongepowered.api.advancement.AdvancementProgress) this, scoreCriterion));
+            progressMap.put(scoreCriterion.name(), new SpongeScoreCriterionProgress((org.spongepowered.api.content.advancement.AdvancementProgress) this, scoreCriterion));
         } else if (!(criterion instanceof SpongeEmptyCriterion)) {
             final CriterionProgressBridge progress = (CriterionProgressBridge) this.criteria.get(criterion.name());
             progress.bridge$setCriterion(criterion);
-            progress.bridge$setAdvancementProgress((org.spongepowered.api.advancement.AdvancementProgress) this);
+            progress.bridge$setAdvancementProgress((org.spongepowered.api.content.advancement.AdvancementProgress) this);
             progressMap.put(criterion.name(), (ImplementationBackedCriterionProgress) progress);
         }
     }
@@ -264,17 +265,17 @@ public abstract class AdvancementProgressMixin implements AdvancementProgressBri
             final int lastScore = scoreProgress.score();
             final int score = lastScore + 1;
             if (lastScore == scoreCriterion.goal()) {
-                event = SpongeEventFactory.createCriterionEventScoreRevoke(
+                event = ContentEventFactory.createCriterionEventScoreRevoke(
                         cause, this.bridge$getAdvancement(), (ResourceKey) (Object) this.impl$advancementKey, scoreCriterion, player, lastScore, score);
             } else if (score == scoreCriterion.goal()) {
-                event = SpongeEventFactory.createCriterionEventScoreGrant(
+                event = ContentEventFactory.createCriterionEventScoreGrant(
                         cause, this.bridge$getAdvancement(), (ResourceKey) (Object) this.impl$advancementKey, scoreCriterion, player, Instant.now(), lastScore, score);
             } else {
-                event = SpongeEventFactory.createCriterionEventScoreChange(
+                event = ContentEventFactory.createCriterionEventScoreChange(
                         cause, this.bridge$getAdvancement(), (ResourceKey) (Object) this.impl$advancementKey, scoreCriterion, player, lastScore, score);
             }
         } else {
-            event = SpongeEventFactory.createCriterionEventGrant(
+            event = ContentEventFactory.createCriterionEventGrant(
                     cause, this.bridge$getAdvancement(), (ResourceKey) (Object) this.impl$advancementKey, criterion, player, Instant.now());
         }
         if (SpongeCommon.post(event)) {
@@ -314,27 +315,27 @@ public abstract class AdvancementProgressMixin implements AdvancementProgressBri
         // The score criterion needs special care
         final SpongeScoreCriterion scoreCriterion = criterionBridge.bridge$getScoreCriterion();
         final CriterionEvent event;
-        final Advancement advancement = ((org.spongepowered.api.advancement.AdvancementProgress) this).advancement();
+        final Advancement advancement = ((org.spongepowered.api.content.advancement.AdvancementProgress) this).advancement();
         final ResourceKey key = (ResourceKey) (Object) this.impl$advancementKey;
         if (scoreCriterion != null) {
             final SpongeScoreCriterionProgress scoreProgress = (SpongeScoreCriterionProgress) this.impl$progressMap.get(scoreCriterion.name());
             final int lastScore = scoreProgress.score();
             final int score = lastScore + 1;
             if (lastScore == scoreCriterion.goal()) {
-                event = SpongeEventFactory.createCriterionEventScoreRevoke(
+                event = ContentEventFactory.createCriterionEventScoreRevoke(
                         cause, advancement, key, scoreCriterion, player, lastScore,
                         score);
             } else if (score == scoreCriterion.goal()) {
-                event = SpongeEventFactory.createCriterionEventScoreGrant(
+                event = ContentEventFactory.createCriterionEventScoreGrant(
                         cause, advancement, key, scoreCriterion, player, Instant.now(),
                         lastScore, score);
             } else {
-                event = SpongeEventFactory.createCriterionEventScoreChange(
+                event = ContentEventFactory.createCriterionEventScoreChange(
                         cause, advancement, key, scoreCriterion, player, lastScore,
                         score);
             }
         } else {
-            event = SpongeEventFactory.createCriterionEventRevoke(
+            event = ContentEventFactory.createCriterionEventRevoke(
                     cause, advancement, key, criterion, player);
         }
         if (SpongeCommon.post(event)) {

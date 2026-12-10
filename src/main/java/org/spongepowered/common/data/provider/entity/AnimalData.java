@@ -28,6 +28,7 @@ import net.minecraft.world.entity.EntityReference;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.accessor.world.entity.animal.AnimalAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class AnimalData {
 
@@ -38,7 +39,7 @@ public final class AnimalData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(AnimalAccessor.class)
-                    .create(Keys.BREEDER)
+                    .create(ContentKeys.BREEDER)
                         .get(a -> {
                             final var cause = a.accessor$loveCause();
                             return cause == null ? null : cause.getUUID();

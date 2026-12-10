@@ -29,6 +29,7 @@ import org.spongepowered.common.accessor.world.entity.projectile.EyeOfEnderAcces
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.Constants;
 import org.spongepowered.common.util.SpongeTicks;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class EyeOfEnderData {
 
@@ -39,7 +40,7 @@ public final class EyeOfEnderData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(EyeOfEnderAccessor.class)
-                    .create(Keys.WILL_SHATTER)
+                    .create(ContentKeys.WILL_SHATTER)
                         .get(h -> !h.accessor$surviveAfterDeath())
                         .set((h, v) -> h.accessor$surviveAfterDeath(!v))
                     .create(Keys.DESPAWN_DELAY)

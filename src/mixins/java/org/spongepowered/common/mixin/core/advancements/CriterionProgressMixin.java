@@ -26,7 +26,7 @@ package org.spongepowered.common.mixin.core.advancements;
 
 import net.minecraft.advancements.CriterionProgress;
 import org.checkerframework.checker.nullness.qual.Nullable;
-import org.spongepowered.api.advancement.criteria.AdvancementCriterion;
+import org.spongepowered.api.content.advancement.criteria.AdvancementCriterion;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -40,7 +40,7 @@ public abstract class CriterionProgressMixin implements CriterionProgressBridge,
 
 
     @Nullable private AdvancementCriterion impl$criterion;
-    private org.spongepowered.api.advancement.AdvancementProgress impl$advancementProgress;
+    private org.spongepowered.api.content.advancement.AdvancementProgress impl$advancementProgress;
 
     @Inject(method = "grant", at = @At("RETURN"))
     private void onObtain(CallbackInfo ci) {
@@ -63,12 +63,12 @@ public abstract class CriterionProgressMixin implements CriterionProgressBridge,
     }
 
     @Override
-    public org.spongepowered.api.advancement.AdvancementProgress bridge$getAdvancementProgress() {
+    public org.spongepowered.api.content.advancement.AdvancementProgress bridge$getAdvancementProgress() {
         return this.impl$advancementProgress;
     }
 
     @Override
-    public void bridge$setAdvancementProgress(org.spongepowered.api.advancement.AdvancementProgress advancementProgress) {
+    public void bridge$setAdvancementProgress(org.spongepowered.api.content.advancement.AdvancementProgress advancementProgress) {
         this.impl$advancementProgress = advancementProgress;
     }
 

@@ -27,9 +27,10 @@ package org.spongepowered.common.data.provider.block.state;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.StainedGlassPaneBlock;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.DyeColor;
+import org.spongepowered.api.content.data.type.DyeColor;
 import org.spongepowered.common.accessor.world.level.block.StainedGlassPaneBlockAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class StainedGlassPaneBlockData {
 
@@ -40,7 +41,7 @@ public final class StainedGlassPaneBlockData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(Block.class)
-                    .create(Keys.DYE_COLOR)
+                    .create(ContentKeys.DYE_COLOR)
                         .get(h -> (DyeColor) (Object) ((StainedGlassPaneBlockAccessor) h).accessor$color())
                         .supports(h -> h instanceof StainedGlassPaneBlock);
     }

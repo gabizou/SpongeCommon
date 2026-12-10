@@ -99,23 +99,23 @@ import org.spongepowered.api.Sponge;
 import org.spongepowered.api.block.BlockSnapshot;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.Transaction;
-import org.spongepowered.api.effect.sound.music.MusicDisc;
+import org.spongepowered.api.content.effect.sound.music.MusicDisc;
 import org.spongepowered.api.entity.EntityType;
-import org.spongepowered.api.entity.projectile.EnderPearl;
+import org.spongepowered.api.content.entity.projectile.EnderPearl;
 import org.spongepowered.api.event.Cause;
 import org.spongepowered.api.event.CauseStackManager;
 import org.spongepowered.api.event.EventContextKeys;
 import org.spongepowered.api.event.SpongeEventFactory;
-import org.spongepowered.api.event.action.LightningEvent;
-import org.spongepowered.api.event.sound.PlaySoundEvent;
-import org.spongepowered.api.event.world.ChangeWeatherEvent;
-import org.spongepowered.api.event.world.ExplosionEvent;
+import org.spongepowered.api.content.event.action.LightningEvent;
+import org.spongepowered.api.content.event.sound.PlaySoundEvent;
+import org.spongepowered.api.content.event.world.ChangeWeatherEvent;
+import org.spongepowered.api.content.event.world.ExplosionEvent;
 import org.spongepowered.api.world.BlockChangeFlags;
 import org.spongepowered.api.world.SerializationBehavior;
-import org.spongepowered.api.world.explosion.Explosion;
+import org.spongepowered.api.content.world.explosion.Explosion;
 import org.spongepowered.api.world.server.ServerWorld;
-import org.spongepowered.api.world.weather.Weather;
-import org.spongepowered.api.world.weather.WeatherTypes;
+import org.spongepowered.api.content.world.weather.Weather;
+import org.spongepowered.api.content.world.weather.WeatherTypes;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -165,6 +165,10 @@ import java.util.Optional;
 import java.util.StringJoiner;
 import java.util.concurrent.Executor;
 import java.util.function.BooleanSupplier;
+import org.spongepowered.api.content.data.ContentKeys;
+import org.spongepowered.api.content.event.ContentEventFactory;
+import org.spongepowered.api.content.world.server.ContentServerWorld;
+import org.spongepowered.api.content.world.server.storage.ContentServerWorldProperties;
 
 @Mixin(ServerLevel.class)
 public abstract class ServerLevelMixin extends LevelMixin implements ServerLevelBridge {
@@ -418,7 +422,7 @@ public abstract class ServerLevelMixin extends LevelMixin implements ServerLevel
         final PhaseTracker phaseTracker = PhaseTracker.getWorldInstance((ServerLevel) (Object) this);
         if (ShouldFire.EXPLOSION_EVENT_PRE) {
             final var cause = phaseTracker.currentCause();
-            final ExplosionEvent.Pre event = SpongeEventFactory.createExplosionEventPre(cause, explosion, (ServerWorld) this);
+            final ExplosionEvent.Pre event = ContentEventFactory.createExplosionEventPre(cause, explosion, (ServerWorld) this);
             if (SpongeCommon.post(event)) {
                 return;
             }
@@ -591,10 +595,10 @@ public abstract class ServerLevelMixin extends LevelMixin implements ServerLevel
     public void impl$onSetWeatherParameters(final CallbackInfo ci, final @Coerce boolean wasRaining) {
         final boolean isRaining = this.shadow$isRaining();
         if (this.oRainLevel != this.rainLevel || this.oThunderLevel != this.thunderLevel || wasRaining != isRaining) {
-            Weather newWeather = ((ServerWorld) this).properties().weather();
+            Weather newWeather = ContentServerWorldProperties.of(((ServerWorld) this).properties()).weather();
             final Cause currentCause = PhaseTracker.getInstance().currentCause();
             final Transaction<Weather> weatherTransaction = new Transaction<>(this.impl$prevWeather, newWeather);
-            final ChangeWeatherEvent event = SpongeEventFactory.createChangeWeatherEvent(currentCause, ((ServerWorld) this), weatherTransaction);
+            final ChangeWeatherEvent event = ContentEventFactory.createChangeWeatherEvent(currentCause, ContentServerWorld.of((ServerWorld) this), weatherTransaction);
             if (Sponge.eventManager().post(event)) {
                 newWeather = event.weather().original();
             } else {
@@ -636,7 +640,7 @@ public abstract class ServerLevelMixin extends LevelMixin implements ServerLevel
     ) {
         final boolean rainingAt = wrapped.call(serverLevel, param0);
         if (rainingAt) {
-            final LightningEvent.Pre strike = SpongeEventFactory.createLightningEventPre(PhaseTracker.getInstance().currentCause());
+            final LightningEvent.Pre strike = ContentEventFactory.createLightningEventPre(PhaseTracker.getInstance().currentCause());
             if (Sponge.eventManager().post(strike)) {
                 return false;
             }
@@ -683,7 +687,7 @@ public abstract class ServerLevelMixin extends LevelMixin implements ServerLevel
                     frame.pushCause(jukebox);
                     frame.addContext(EventContextKeys.USED_ITEM, ItemStackUtil.snapshotOf(record));
                     if (!record.isEmpty()) {
-                        final Optional<MusicDisc> recordProperty = ((org.spongepowered.api.item.inventory.ItemStack) (Object) record).get(Keys.MUSIC_DISC);
+                        final Optional<MusicDisc> recordProperty = ((org.spongepowered.api.item.inventory.ItemStack) (Object) record).get(ContentKeys.MUSIC_DISC);
                         if (!recordProperty.isPresent()) {
                             //Safeguard for https://github.com/SpongePowered/SpongeCommon/issues/2337
                             return;

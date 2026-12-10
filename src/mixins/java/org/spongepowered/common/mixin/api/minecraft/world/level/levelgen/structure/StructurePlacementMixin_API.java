@@ -28,6 +28,6 @@ import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(StructurePlacement.class)
-public interface StructurePlacementMixin_API extends org.spongepowered.api.world.generation.structure.StructurePlacement {
+public interface StructurePlacementMixin_API extends org.spongepowered.api.content.world.generation.structure.StructurePlacement {
 
 }

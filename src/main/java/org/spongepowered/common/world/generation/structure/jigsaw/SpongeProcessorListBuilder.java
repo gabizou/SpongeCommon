@@ -26,8 +26,8 @@ package org.spongepowered.common.world.generation.structure.jigsaw;
 
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList;
 import org.checkerframework.checker.nullness.qual.Nullable;
-import org.spongepowered.api.world.generation.structure.jigsaw.Processor;
-import org.spongepowered.api.world.generation.structure.jigsaw.ProcessorList;
+import org.spongepowered.api.content.world.generation.structure.jigsaw.Processor;
+import org.spongepowered.api.content.world.generation.structure.jigsaw.ProcessorList;
 
 import java.util.List;
 import java.util.Objects;

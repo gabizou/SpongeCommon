@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity;
 
 import net.minecraft.world.entity.OwnableEntity;
-import org.spongepowered.api.entity.Ownable;
+import org.spongepowered.api.content.entity.Ownable;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(OwnableEntity.class)

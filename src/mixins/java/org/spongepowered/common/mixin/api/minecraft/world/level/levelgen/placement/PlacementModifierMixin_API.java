@@ -31,12 +31,13 @@ import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.registry.RegistryTypes;
-import org.spongepowered.api.world.generation.feature.PlacementModifierType;
+import org.spongepowered.api.content.world.generation.feature.PlacementModifierType;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 
 @Mixin(PlacementModifier.class)
-public interface PlacementModifierMixin_API extends org.spongepowered.api.world.generation.feature.PlacementModifier {
+public interface PlacementModifierMixin_API extends org.spongepowered.api.content.world.generation.feature.PlacementModifier {
 
     //@formatter:off
     @Shadow MapCodec<? extends PlacementModifier> shadow$codec();
@@ -45,6 +46,6 @@ public interface PlacementModifierMixin_API extends org.spongepowered.api.world.
     @Override
     default PlacementModifierType type() {
         final Identifier location = BuiltInRegistries.PLACEMENT_MODIFIER_TYPE.getKey(this.shadow$codec());
-        return Sponge.game().registry(RegistryTypes.PLACEMENT_MODIFIER).value((ResourceKey) (Object) location);
+        return Sponge.game().registry(ContentRegistryTypes.PLACEMENT_MODIFIER).value((ResourceKey) (Object) location);
     }
 }

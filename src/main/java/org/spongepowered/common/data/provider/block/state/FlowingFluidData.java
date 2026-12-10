@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.BoundedUtil;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class FlowingFluidData {
 
@@ -39,7 +40,7 @@ public final class FlowingFluidData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.FLUID_LEVEL)
+                    .create(ContentKeys.FLUID_LEVEL)
                         .get(h -> h.getValue(LiquidBlock.LEVEL))
                         .set((h, v) -> BoundedUtil.setInteger(h, v, LiquidBlock.LEVEL))
                         .supports(h -> h.getBlock() instanceof LiquidBlock);

@@ -24,8 +24,8 @@
  */
 package org.spongepowered.common.advancement.criterion;
 
-import org.spongepowered.api.advancement.criteria.AdvancementCriterion;
-import org.spongepowered.api.advancement.criteria.OrCriterion;
+import org.spongepowered.api.content.advancement.criteria.AdvancementCriterion;
+import org.spongepowered.api.content.advancement.criteria.OrCriterion;
 
 import java.util.Set;
 

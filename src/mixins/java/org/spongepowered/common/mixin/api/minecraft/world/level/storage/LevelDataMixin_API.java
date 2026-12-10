@@ -33,7 +33,7 @@ import org.spongepowered.common.util.SpongeMinecraftDayTime;
 
 
 @Mixin(LevelData.class)
-public interface LevelDataMixin_API extends WorldProperties {
+public interface LevelDataMixin_API extends WorldProperties, org.spongepowered.api.content.world.storage.ContentWorldProperties {
 
     // @formatter:off
     @Shadow long shadow$getGameTime();

@@ -33,8 +33,8 @@ import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceKey;
 import org.spongepowered.api.data.persistence.DataFormats;
 import org.spongepowered.api.data.persistence.DataView;
-import org.spongepowered.api.world.generation.feature.Feature;
-import org.spongepowered.api.world.generation.feature.FeatureType;
+import org.spongepowered.api.content.world.generation.feature.Feature;
+import org.spongepowered.api.content.world.generation.feature.FeatureType;
 import org.spongepowered.common.SpongeCommon;
 
 import java.io.IOException;

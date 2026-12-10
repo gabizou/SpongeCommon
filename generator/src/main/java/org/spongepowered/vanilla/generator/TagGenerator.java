@@ -88,7 +88,7 @@ public final class TagGenerator implements Generator {
                 .addCode(
                         "return $T.of($T.$L, $N);",
                         Types.DEFAULTED_TAG,
-                        Types.REGISTRY_TYPES,
+                        ctx.registryTypes(this.registryTypeName),
                         this.registryTypeName.toUpperCase(Locale.ROOT),
                         locationParam
                 ).build();

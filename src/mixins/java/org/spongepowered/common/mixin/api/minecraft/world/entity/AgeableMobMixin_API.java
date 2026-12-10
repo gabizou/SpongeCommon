@@ -27,11 +27,12 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity;
 import net.minecraft.world.entity.AgeableMob;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.Ageable;
-import org.spongepowered.api.entity.Breedable;
+import org.spongepowered.api.content.entity.Ageable;
+import org.spongepowered.api.content.entity.Breedable;
 import org.spongepowered.asm.mixin.Mixin;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(AgeableMob.class)
 public abstract class AgeableMobMixin_API extends PathfinderMobMixin_API implements Ageable, Breedable {
@@ -40,11 +41,11 @@ public abstract class AgeableMobMixin_API extends PathfinderMobMixin_API impleme
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.CAN_BREED).asImmutable());
+        values.add(this.requireValue(ContentKeys.CAN_BREED).asImmutable());
         values.add(this.requireValue(Keys.IS_ADULT).asImmutable());
 
-        this.getValue(Keys.BABY_TICKS).map(Value::asImmutable).ifPresent(values::add);
-        this.getValue(Keys.BREEDING_COOLDOWN).map(Value::asImmutable).ifPresent(values::add);
+        this.getValue(ContentKeys.BABY_TICKS).map(Value::asImmutable).ifPresent(values::add);
+        this.getValue(ContentKeys.BREEDING_COOLDOWN).map(Value::asImmutable).ifPresent(values::add);
 
         return values;
     }

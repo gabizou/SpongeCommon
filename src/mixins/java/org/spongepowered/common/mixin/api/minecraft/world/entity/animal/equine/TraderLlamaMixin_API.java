@@ -26,7 +26,7 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.animal.equine;
 
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.animal.horse.llama.TraderLlama;
+import org.spongepowered.api.content.entity.living.animal.horse.llama.TraderLlama;
 import org.spongepowered.asm.mixin.Mixin;
 
 import java.util.Set;

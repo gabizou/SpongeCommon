@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.projectile.arrow;
 
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
-import org.spongepowered.api.data.type.PickupRule;
+import org.spongepowered.api.content.data.type.PickupRule;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(AbstractArrow.Pickup.class)

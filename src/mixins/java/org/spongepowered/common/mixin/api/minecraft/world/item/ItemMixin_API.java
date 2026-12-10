@@ -31,7 +31,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.block.BlockType;
-import org.spongepowered.api.item.ItemRarity;
+import org.spongepowered.api.content.item.ItemRarity;
 import org.spongepowered.api.item.ItemType;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -67,7 +67,6 @@ public abstract class ItemMixin_API implements ItemType, SpongeImmutableDataHold
         return this.shadow$getDefaultMaxStackSize();
     }
 
-    @Override
     public ItemRarity rarity() {
         return (ItemRarity) (Object) this.shadow$components().get(DataComponents.RARITY);
     }

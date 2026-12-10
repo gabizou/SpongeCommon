@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.DirectionalUtil;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class HugeMushroomData {
 
@@ -39,31 +40,31 @@ public final class HugeMushroomData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.HAS_PORES_DOWN)
+                    .create(ContentKeys.HAS_PORES_DOWN)
                         .get(h -> h.getValue(HugeMushroomBlock.DOWN))
                         .set((h, v) -> h.setValue(HugeMushroomBlock.DOWN, v))
                         .supports(h -> h.getBlock() instanceof HugeMushroomBlock)
-                    .create(Keys.HAS_PORES_EAST)
+                    .create(ContentKeys.HAS_PORES_EAST)
                         .get(h -> h.getValue(HugeMushroomBlock.EAST))
                         .set((h, v) -> h.setValue(HugeMushroomBlock.EAST, v))
                         .supports(h -> h.getBlock() instanceof HugeMushroomBlock)
-                    .create(Keys.HAS_PORES_NORTH)
+                    .create(ContentKeys.HAS_PORES_NORTH)
                         .get(h -> h.getValue(HugeMushroomBlock.NORTH))
                         .set((h, v) -> h.setValue(HugeMushroomBlock.NORTH, v))
                         .supports(h -> h.getBlock() instanceof HugeMushroomBlock)
-                    .create(Keys.HAS_PORES_SOUTH)
+                    .create(ContentKeys.HAS_PORES_SOUTH)
                         .get(h -> h.getValue(HugeMushroomBlock.SOUTH))
                         .set((h, v) -> h.setValue(HugeMushroomBlock.SOUTH, v))
                         .supports(h -> h.getBlock() instanceof HugeMushroomBlock)
-                    .create(Keys.HAS_PORES_UP)
+                    .create(ContentKeys.HAS_PORES_UP)
                         .get(h -> h.getValue(HugeMushroomBlock.UP))
                         .set((h, v) -> h.setValue(HugeMushroomBlock.UP, v))
                         .supports(h -> h.getBlock() instanceof HugeMushroomBlock)
-                    .create(Keys.HAS_PORES_WEST)
+                    .create(ContentKeys.HAS_PORES_WEST)
                         .get(h -> h.getValue(HugeMushroomBlock.WEST))
                         .set((h, v) -> h.setValue(HugeMushroomBlock.WEST, v))
                         .supports(h -> h.getBlock() instanceof HugeMushroomBlock)
-                    .create(Keys.PORES)
+                    .create(ContentKeys.PORES)
                         .get(h -> DirectionalUtil.getHorizontalUpDownFrom(h, HugeMushroomBlock.EAST, HugeMushroomBlock.WEST, HugeMushroomBlock.NORTH,
                                 HugeMushroomBlock.SOUTH, HugeMushroomBlock.UP, HugeMushroomBlock.DOWN))
                         .set((h, v) -> DirectionalUtil.setHorizontalUpDownFor(h, v, HugeMushroomBlock.EAST, HugeMushroomBlock.WEST,

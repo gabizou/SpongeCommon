@@ -29,6 +29,7 @@ import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.accessor.world.level.block.entity.CrafterBlockEntityAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.SpongeTicks;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class CrafterData {
 
@@ -39,7 +40,7 @@ public final class CrafterData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(CrafterBlockEntity.class)
-                    .create(Keys.COOLDOWN)
+                    .create(ContentKeys.COOLDOWN)
                         .get(h -> new SpongeTicks(((CrafterBlockEntityAccessor)h).accessor$craftingTicksRemaining()))
                         .set((h, v) -> h.setCraftingTicksRemaining(SpongeTicks.toSaturatedIntOrInfinite(v)));
     }

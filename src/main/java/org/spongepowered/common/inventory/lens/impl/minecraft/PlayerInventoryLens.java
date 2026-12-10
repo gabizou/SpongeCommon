@@ -30,7 +30,7 @@ import org.spongepowered.api.entity.living.player.Player;
 import org.spongepowered.api.item.inventory.Inventory;
 import org.spongepowered.api.item.inventory.entity.PlayerInventory;
 import org.spongepowered.api.item.inventory.equipment.EquipmentType;
-import org.spongepowered.api.item.inventory.equipment.EquipmentTypes;
+import org.spongepowered.api.content.item.inventory.equipment.EquipmentTypes;
 import org.spongepowered.api.item.inventory.type.CarriedInventory;
 import org.spongepowered.common.inventory.fabric.Fabric;
 import org.spongepowered.common.inventory.lens.impl.AbstractLens;
@@ -45,6 +45,7 @@ import org.spongepowered.common.inventory.property.KeyValuePair;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public class PlayerInventoryLens extends AbstractLens {
 
@@ -127,7 +128,7 @@ public class PlayerInventoryLens extends AbstractLens {
         this.equipment = new EquipmentInventoryLens(equipmentLenses);
 
         for (Map.Entry<EquipmentType, SlotLens> entry : equipmentLenses.entrySet()) {
-            this.addChild(entry.getValue(), KeyValuePair.of(Keys.EQUIPMENT_TYPE, entry.getKey()));
+            this.addChild(entry.getValue(), KeyValuePair.of(ContentKeys.EQUIPMENT_TYPE, entry.getKey()));
         }
         this.addChild(this.equipment);
         this.addMissingSpanningSlots(base, slots);

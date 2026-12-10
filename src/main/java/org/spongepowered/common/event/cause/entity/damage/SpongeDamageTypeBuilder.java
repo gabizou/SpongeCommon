@@ -26,9 +26,9 @@ package org.spongepowered.common.event.cause.entity.damage;
 
 import net.minecraft.world.damagesource.DamageEffects;
 import net.minecraft.world.damagesource.DeathMessageType;
-import org.spongepowered.api.event.cause.entity.damage.DamageEffect;
-import org.spongepowered.api.event.cause.entity.damage.DamageScaling;
-import org.spongepowered.api.event.cause.entity.damage.DamageType;
+import org.spongepowered.api.content.event.cause.entity.damage.DamageEffect;
+import org.spongepowered.api.content.event.cause.entity.damage.DamageScaling;
+import org.spongepowered.api.content.event.cause.entity.damage.DamageType;
 
 import java.util.Objects;
 

@@ -42,7 +42,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 @Mixin(DimensionType.class)
-public abstract class DimensionTypeMixin_API implements WorldType, SpongeDataHolder {
+public abstract class DimensionTypeMixin_API implements WorldType, SpongeDataHolder, org.spongepowered.api.content.world.WorldTypeDataFetcher {
 
     @Nullable private Context api$context;
 

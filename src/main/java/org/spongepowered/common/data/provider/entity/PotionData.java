@@ -30,8 +30,9 @@ import net.minecraft.world.entity.projectile.throwableitemprojectile.AbstractThr
 import net.minecraft.world.item.alchemy.PotionContents;
 import org.apache.commons.lang3.stream.Streams;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.effect.potion.PotionEffect;
+import org.spongepowered.api.content.effect.potion.PotionEffect;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class PotionData {
 
@@ -42,7 +43,7 @@ public final class PotionData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(AbstractThrownPotion.class)
-                    .create(Keys.POTION_EFFECTS)
+                    .create(ContentKeys.POTION_EFFECTS)
                         .get(h -> Streams.of(h.getItem().getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).getAllEffects()).map(PotionEffect.class::cast).toList())
                         .set((h, v) -> {
                             final var mcEffects = v.stream().map(MobEffectInstance.class::cast).toList();

@@ -73,6 +73,10 @@ includeBuild("build-logic")
 includeBuild("SpongeAPI") {
     dependencySubstitution {
         substitute(module("org.spongepowered:spongeapi")).using(project(":"))
+        // this branch implements Minecraft 26.4: its content module, and the content every supported version shares
+        substitute(module("org.spongepowered:spongeapi-content-shared")).using(project(":content:shared"))
+        substitute(module("org.spongepowered:spongeapi-content")).using(project(":content:minecraft-26.4"))
+        substitute(module("org.spongepowered:spongeapi-incubating")).using(project(":incubating"))
     }
 }
 include("library-manager")

@@ -29,7 +29,7 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.level.block.Block;
 import org.spongepowered.api.block.BlockType;
-import org.spongepowered.api.data.type.ToolRule;
+import org.spongepowered.api.content.data.type.ToolRule;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Implements;
 import org.spongepowered.asm.mixin.Interface;

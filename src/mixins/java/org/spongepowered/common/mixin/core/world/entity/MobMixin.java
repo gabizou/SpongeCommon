@@ -31,7 +31,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.entity.Entity;
-import org.spongepowered.api.entity.ai.goal.GoalExecutorTypes;
+import org.spongepowered.api.content.entity.ai.goal.GoalExecutorTypes;
 import org.spongepowered.api.entity.living.Agent;
 import org.spongepowered.api.event.entity.ai.SetAITargetEvent;
 import org.spongepowered.asm.mixin.Final;

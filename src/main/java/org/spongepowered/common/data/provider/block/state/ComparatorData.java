@@ -27,8 +27,9 @@ package org.spongepowered.common.data.provider.block.state;
 import net.minecraft.world.level.block.ComparatorBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.ComparatorMode;
+import org.spongepowered.api.content.data.type.ComparatorMode;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class ComparatorData {
 
@@ -39,7 +40,7 @@ public final class ComparatorData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.COMPARATOR_MODE)
+                    .create(ContentKeys.COMPARATOR_MODE)
                         .get(h -> (ComparatorMode) (Object) h.getValue(ComparatorBlock.MODE))
                         .set((h, v) -> h.setValue(ComparatorBlock.MODE, (net.minecraft.world.level.block.state.properties.ComparatorMode) (Object) v))
                         .supports(h -> h.getBlock() instanceof ComparatorBlock);

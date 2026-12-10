@@ -209,6 +209,9 @@ dependencies {
 
     val game = gameLibrariesConfig.name
     game("org.spongepowered:spongeapi:$apiVersion")
+    game("org.spongepowered:spongeapi-content-shared:$apiVersion")
+    game("org.spongepowered:spongeapi-content:$minecraftVersion-$apiVersion")
+    game("org.spongepowered:spongeapi-incubating:$minecraftVersion-$apiVersion")
     game(libs.javaxInject)
     game(platform(apiLibs.adventure.bom))
     game(libs.adventure.serializerConfigurate4)
@@ -219,6 +222,9 @@ dependencies {
 
     val gameShadedLibraries = gameShadedLibrariesConfig.name
     gameShadedLibraries("org.spongepowered:spongeapi:$apiVersion") { isTransitive = false }
+    gameShadedLibraries("org.spongepowered:spongeapi-content-shared:$apiVersion") { isTransitive = false }
+    gameShadedLibraries("org.spongepowered:spongeapi-content:$minecraftVersion-$apiVersion") { isTransitive = false }
+    gameShadedLibraries("org.spongepowered:spongeapi-incubating:$minecraftVersion-$apiVersion") { isTransitive = false }
 
     spongeImpl.copyModulesExcludingProvided(serviceLibrariesConfig.get(), bootLayerConfig.get(), serviceShadedLibrariesConfig.get())
     spongeImpl.copyModulesExcludingProvided(gameLibrariesConfig.get(), serviceLayerConfig.get(), gameManagedLibrariesConfig.get())

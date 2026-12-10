@@ -26,8 +26,8 @@ package org.spongepowered.test.worldborder;
 
 import org.apache.logging.log4j.Logger;
 import org.spongepowered.api.event.Listener;
-import org.spongepowered.api.event.world.ChangeWorldBorderEvent;
-import org.spongepowered.api.world.border.WorldBorder;
+import org.spongepowered.api.content.event.world.ChangeWorldBorderEvent;
+import org.spongepowered.api.content.world.border.WorldBorder;
 
 public final class WorldBorderListener {
 

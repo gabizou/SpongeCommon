@@ -25,9 +25,9 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.ai.goal;
 
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
-import org.spongepowered.api.entity.ai.goal.builtin.creature.AvoidLivingGoal;
+import org.spongepowered.api.content.entity.ai.goal.builtin.creature.AvoidLivingGoal;
 import org.spongepowered.api.entity.living.Living;
-import org.spongepowered.api.entity.living.PathfinderAgent;
+import org.spongepowered.api.content.entity.living.PathfinderAgent;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;

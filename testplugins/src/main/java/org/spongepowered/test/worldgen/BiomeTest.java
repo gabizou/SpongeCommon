@@ -35,26 +35,28 @@ import org.spongepowered.api.command.CommandResult;
 import org.spongepowered.api.command.parameter.CommandContext;
 import org.spongepowered.api.command.parameter.Parameter;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.effect.particle.ParticleTypes;
-import org.spongepowered.api.effect.sound.SoundTypes;
-import org.spongepowered.api.entity.EntityCategories;
+import org.spongepowered.api.content.effect.particle.ParticleTypes;
+import org.spongepowered.api.content.effect.sound.SoundTypes;
+import org.spongepowered.api.content.entity.EntityCategories;
 import org.spongepowered.api.event.lifecycle.RegisterRegistryValueEvent;
 import org.spongepowered.api.registry.Registry;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.api.world.biome.Biome;
-import org.spongepowered.api.world.biome.Biomes;
-import org.spongepowered.api.world.biome.ambient.ParticleConfig;
-import org.spongepowered.api.world.biome.ambient.SoundConfig;
-import org.spongepowered.api.world.biome.spawner.NaturalSpawner;
-import org.spongepowered.api.world.generation.feature.DecorationSteps;
-import org.spongepowered.api.world.generation.feature.FeatureType;
-import org.spongepowered.api.world.generation.feature.PlacedFeatures;
+import org.spongepowered.api.content.world.biome.Biomes;
+import org.spongepowered.api.content.world.biome.ambient.ParticleConfig;
+import org.spongepowered.api.content.world.biome.ambient.SoundConfig;
+import org.spongepowered.api.content.world.biome.spawner.NaturalSpawner;
+import org.spongepowered.api.content.world.generation.feature.DecorationSteps;
+import org.spongepowered.api.content.world.generation.feature.FeatureType;
+import org.spongepowered.api.content.world.generation.feature.PlacedFeatures;
 
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import org.spongepowered.api.content.data.ContentKeys;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 
 public final class BiomeTest {
 
@@ -65,7 +67,7 @@ public final class BiomeTest {
     private CommandResult info(final CommandContext ctx, final Parameter.Value<Biome> biomeParam) {
         final Biome biome = ctx.requireOne(biomeParam);
         ctx.sendMessage(Identity.nil(), Component.text("Biome Info:", NamedTextColor.GOLD));
-        biome.features().forEach((step, list) -> {
+        biome.require(ContentKeys.FEATURES).forEach((step, list) -> {
             if (!list.isEmpty()) {
                 ctx.sendMessage(Identity.nil(), Component.text("Feature Step:", NamedTextColor.DARK_AQUA));
                 list.forEach(placedFeature -> {
@@ -76,23 +78,23 @@ public final class BiomeTest {
                 });
             }
         });
-        if (!biome.carvers().isEmpty()) {
+        if (!biome.require(ContentKeys.CARVERS).isEmpty()) {
             ctx.sendMessage(Identity.nil(), Component.text("Carvers Step:", NamedTextColor.DARK_AQUA));
-            biome.carvers().forEach(configuredCarver -> {
+            biome.require(ContentKeys.CARVERS).forEach(configuredCarver -> {
                 ctx.sendMessage(Identity.nil(), Component.text(" - " + configuredCarver.type().getClass().getSimpleName(), NamedTextColor.GRAY));
             });
         }
 
-        biome.ambientMood().ifPresent(mood -> {
+        biome.get(ContentKeys.AMBIENT_MOOD).ifPresent(mood -> {
             ctx.sendMessage(Identity.nil(), Component.text("Mood: " + mood, NamedTextColor.DARK_AQUA));
         });
-        biome.additionalAmbientSound().ifPresent(additional -> {
+        biome.get(ContentKeys.AMBIENT_ADDITIONAL_SOUND).ifPresent(additional -> {
             ctx.sendMessage(Identity.nil(), Component.text("AdditionalSound: " + additional, NamedTextColor.DARK_AQUA));
         });
-        biome.backgroundMusic().ifPresent(bgm -> {
+        biome.get(ContentKeys.BACKGROUND_MUSIC).ifPresent(bgm -> {
             ctx.sendMessage(Identity.nil(), Component.text("BGM: " + bgm, NamedTextColor.DARK_AQUA));
         });
-        biome.ambientParticle().ifPresent(particle -> {
+        biome.get(ContentKeys.AMBIENT_PARTICLE).ifPresent(particle -> {
             ctx.sendMessage(Identity.nil(), Component.text("Particle: " + particle, NamedTextColor.DARK_AQUA));
         });
 
@@ -102,23 +104,23 @@ public final class BiomeTest {
     public void register(final RegisterRegistryValueEvent event) {
         event.registry(RegistryTypes.BIOME, (h, s) -> {
             final Biome defaultBiome = Biomes.PLAINS.get(h);
-            final List<NaturalSpawner> naturalSpawners = defaultBiome.spawners().get(EntityCategories.MONSTER.get());
+            final List<NaturalSpawner> naturalSpawners = defaultBiome.require(ContentKeys.NATURAL_SPAWNERS).get(EntityCategories.MONSTER.get());
             Collections.shuffle(naturalSpawners);
             final List<NaturalSpawner> spawner = Arrays.asList(naturalSpawners.get(0));
 
             s.register(ResourceKey.of(NAMESPACE, CUSTOM_PLAINS), Biome.builder().from(defaultBiome)
-                .add(Keys.FEATURES, Map.of(DecorationSteps.LAKES.get(), List.of(PlacedFeatures.LAKE_LAVA_SURFACE.get(h))))
-                .add(Keys.CARVERS, List.of())
-                .add(Keys.NATURAL_SPAWNERS, Map.of(EntityCategories.MONSTER.get(), spawner))
-                .add(Keys.AMBIENT_ADDITIONAL_SOUND, SoundConfig.factory().ofAdditional(SoundTypes.ENTITY_CREEPER_PRIMED.get(h), 0.001))
-                .add(Keys.AMBIENT_PARTICLE, ParticleConfig.of(ParticleTypes.BUBBLE.get(h), 0.01f))
+                .add(ContentKeys.FEATURES, Map.of(DecorationSteps.LAKES.get(), List.of(PlacedFeatures.LAKE_LAVA_SURFACE.get(h))))
+                .add(ContentKeys.CARVERS, List.of())
+                .add(ContentKeys.NATURAL_SPAWNERS, Map.of(EntityCategories.MONSTER.get(), spawner))
+                .add(ContentKeys.AMBIENT_ADDITIONAL_SOUND, SoundConfig.factory().ofAdditional(SoundTypes.ENTITY_CREEPER_PRIMED.get(h), 0.001))
+                .add(ContentKeys.AMBIENT_PARTICLE, ParticleConfig.of(ParticleTypes.BUBBLE.get(h), 0.01f))
                 .build());
 
             final Biome defaultBiome2 = Biomes.FLOWER_FOREST.get(h);
             s.register(ResourceKey.of(NAMESPACE, CUSTOM_FOREST), Biome.builder().from(defaultBiome2)
-                .add(Keys.NATURAL_SPAWNERS, Map.of(EntityCategories.MONSTER.get(), spawner))
+                .add(ContentKeys.NATURAL_SPAWNERS, Map.of(EntityCategories.MONSTER.get(), spawner))
                 .build());
-        }, RegistryTypes.PLACED_FEATURE);
+        }, ContentRegistryTypes.PLACED_FEATURE);
     }
 
     private CommandResult list(CommandContext ctx, final Parameter.Value<String> filterParam) {

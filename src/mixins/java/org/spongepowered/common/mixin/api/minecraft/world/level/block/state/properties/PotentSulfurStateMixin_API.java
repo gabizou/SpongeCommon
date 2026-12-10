@@ -28,6 +28,6 @@ import net.minecraft.world.level.block.state.properties.PotentSulfurState;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(PotentSulfurState.class)
-public abstract class PotentSulfurStateMixin_API implements org.spongepowered.api.data.type.PotentSulfurState {
+public abstract class PotentSulfurStateMixin_API implements org.spongepowered.api.content.data.type.PotentSulfurState {
 
 }

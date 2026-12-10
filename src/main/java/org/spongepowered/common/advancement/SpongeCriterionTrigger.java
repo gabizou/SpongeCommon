@@ -34,15 +34,15 @@ import net.minecraft.advancements.triggers.CriterionTrigger;
 import net.minecraft.server.PlayerAdvancements;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.ResourceKey;
-import org.spongepowered.api.advancement.Advancement;
-import org.spongepowered.api.advancement.criteria.AdvancementCriterion;
-import org.spongepowered.api.advancement.criteria.trigger.FilteredTrigger;
-import org.spongepowered.api.advancement.criteria.trigger.FilteredTriggerConfiguration;
-import org.spongepowered.api.advancement.criteria.trigger.Trigger;
+import org.spongepowered.api.content.advancement.Advancement;
+import org.spongepowered.api.content.advancement.criteria.AdvancementCriterion;
+import org.spongepowered.api.content.advancement.criteria.trigger.FilteredTrigger;
+import org.spongepowered.api.content.advancement.criteria.trigger.FilteredTriggerConfiguration;
+import org.spongepowered.api.content.advancement.criteria.trigger.Trigger;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.event.Cause;
 import org.spongepowered.api.event.SpongeEventFactory;
-import org.spongepowered.api.event.advancement.CriterionEvent;
+import org.spongepowered.api.content.event.advancement.CriterionEvent;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.bridge.advancements.CriterionTriggerBridge;
 import org.spongepowered.common.event.tracking.PhaseTracker;
@@ -52,6 +52,7 @@ import java.util.ArrayList;
 import java.util.Map;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import org.spongepowered.api.content.event.ContentEventFactory;
 
 @SuppressWarnings("rawtypes")
 public class SpongeCriterionTrigger implements CriterionTrigger<SpongeFilteredTrigger>, CriterionTriggerBridge {
@@ -104,7 +105,7 @@ public class SpongeCriterionTrigger implements CriterionTrigger<SpongeFilteredTr
             final var advancement = key.advancement().value();
             final var advancementKey = (ResourceKey) (Object) key.advancement().id();
             final AdvancementCriterion advancementCriterion = (AdvancementCriterion) (Object) advancement.criteria().get(key.criterion());
-            final CriterionEvent.Trigger event = SpongeEventFactory.createCriterionEventTrigger(cause, (Advancement) (Object) advancement, advancementKey, advancementCriterion,
+            final CriterionEvent.Trigger event = ContentEventFactory.createCriterionEventTrigger(cause, (Advancement) (Object) advancement, advancementKey, advancementCriterion,
                 typeToken, player, (FilteredTrigger) triggerInstance, (Trigger<FilteredTriggerConfiguration>) advancementCriterion.type().get(), this.eventHandler == null);
             if (this.eventHandler != null) {
                 this.eventHandler.accept(event);

@@ -25,9 +25,9 @@
 package org.spongepowered.common.mixin.core.world.entity;
 
 import net.minecraft.world.entity.AgeableMob;
-import org.spongepowered.api.entity.living.animal.Animal;
+import org.spongepowered.api.content.entity.living.animal.Animal;
 import org.spongepowered.api.event.SpongeEventFactory;
-import org.spongepowered.api.event.entity.BreedingEvent;
+import org.spongepowered.api.content.event.entity.BreedingEvent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -35,6 +35,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.event.ShouldFire;
 import org.spongepowered.common.event.tracking.PhaseTracker;
+import org.spongepowered.api.content.event.ContentEventFactory;
 
 @Mixin(AgeableMob.class)
 public abstract class AgableMobMixin extends MobMixin {
@@ -44,7 +45,7 @@ public abstract class AgableMobMixin extends MobMixin {
     private void impl$callReadyToMateOnAgeUp(final int age, final CallbackInfo ci) {
         if (age == 0 && ShouldFire.BREEDING_EVENT_READY_TO_MATE) {
             if (((AgeableMob) (Object) this) instanceof net.minecraft.world.entity.animal.Animal) {
-                final BreedingEvent.ReadyToMate event = SpongeEventFactory.createBreedingEventReadyToMate(PhaseTracker.getInstance().currentCause(), (Animal) this);
+                final BreedingEvent.ReadyToMate event = ContentEventFactory.createBreedingEventReadyToMate(PhaseTracker.getInstance().currentCause(), (Animal) this);
                 SpongeCommon.post(event);
             }
         }

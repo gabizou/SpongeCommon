@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.mixin.api.item.merchant;
 
-import org.spongepowered.api.item.merchant.Merchant;
+import org.spongepowered.api.content.item.merchant.Merchant;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(net.minecraft.world.item.trading.Merchant.class)

@@ -26,10 +26,11 @@ package org.spongepowered.common.data.provider.entity;
 
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.PickupRule;
+import org.spongepowered.api.content.data.type.PickupRule;
 import org.spongepowered.common.accessor.world.entity.projectile.arrow.AbstractArrowAccessor;
 import org.spongepowered.common.bridge.world.entity.projectile.AbstractArrowBridge;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class AbstractArrowData {
 
@@ -40,17 +41,17 @@ public final class AbstractArrowData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(AbstractArrow.class)
-                    .create(Keys.ATTACK_DAMAGE)
+                    .create(ContentKeys.ATTACK_DAMAGE)
                         .get(a -> ((AbstractArrowAccessor) a).accessor$baseDamage())
                         .set(AbstractArrow::setBaseDamage)
-                    .create(Keys.IS_CRITICAL_HIT)
+                    .create(ContentKeys.IS_CRITICAL_HIT)
                         .get(AbstractArrow::isCritArrow)
                         .set(AbstractArrow::setCritArrow)
-                    .create(Keys.KNOCKBACK_STRENGTH)
+                    .create(ContentKeys.KNOCKBACK_STRENGTH)
                         // TODO calculating the knockback strength now requires the target entity and damage source
                         .get(h -> ((AbstractArrowBridge) h).bridge$getKnockback())
                         .set((h, v) -> ((AbstractArrowBridge) h).bridge$setKnockback(v))
-                    .create(Keys.PICKUP_RULE)
+                    .create(ContentKeys.PICKUP_RULE)
                         .get(h -> (PickupRule) (Object) h.pickup)
                         .set((h, v) -> h.pickup = ((AbstractArrow.Pickup) (Object) v));
     }

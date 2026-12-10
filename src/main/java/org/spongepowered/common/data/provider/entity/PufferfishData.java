@@ -28,6 +28,7 @@ import net.minecraft.world.entity.animal.fish.Pufferfish;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.accessor.world.entity.animal.fish.PufferfishAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class PufferfishData {
 
@@ -38,9 +39,9 @@ public final class PufferfishData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(Pufferfish.class)
-                    .create(Keys.SCALE)
+                    .create(ContentKeys.SCALE)
                         .get(h -> (double) PufferfishAccessor.invoker$getScale(h.getPuffState()))
-                    .create(Keys.PUFFER_FISH_PUFFINESS_STATE)
+                    .create(ContentKeys.PUFFER_FISH_PUFFINESS_STATE)
                         .get(Pufferfish::getPuffState)
                         .set(Pufferfish::setPuffState)
         ;

@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.level.block.entity;
 
 import net.minecraft.world.level.block.entity.BeehiveBlockEntity;
-import org.spongepowered.api.block.entity.Beehive;
+import org.spongepowered.api.content.block.entity.Beehive;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(BeehiveBlockEntity.class)

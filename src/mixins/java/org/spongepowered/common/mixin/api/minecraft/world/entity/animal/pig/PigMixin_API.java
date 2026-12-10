@@ -26,11 +26,12 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.animal.pig;
 
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.animal.Pig;
+import org.spongepowered.api.content.entity.living.animal.Pig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.animal.AnimalMixin_API;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(net.minecraft.world.entity.animal.pig.Pig.class)
 public abstract class PigMixin_API extends AnimalMixin_API implements Pig {
@@ -39,7 +40,7 @@ public abstract class PigMixin_API extends AnimalMixin_API implements Pig {
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.IS_SADDLED).asImmutable());
+        values.add(this.requireValue(ContentKeys.IS_SADDLED).asImmutable());
 
         return values;
     }

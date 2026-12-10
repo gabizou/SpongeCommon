@@ -26,7 +26,7 @@ package org.spongepowered.common.bridge.world.entity;
 
 import net.minecraft.core.BlockPos;
 import org.checkerframework.checker.nullness.qual.Nullable;
-import org.spongepowered.api.event.cause.entity.DismountType;
+import org.spongepowered.api.content.event.cause.entity.DismountType;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.common.event.tracking.phase.tick.EntityTickContext;
 import org.spongepowered.math.vector.Vector3d;

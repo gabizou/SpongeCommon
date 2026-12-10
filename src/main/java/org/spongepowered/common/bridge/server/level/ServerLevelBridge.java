@@ -30,7 +30,7 @@ import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.storage.LevelStorageSource;
 import org.spongepowered.api.block.BlockSnapshot;
-import org.spongepowered.api.world.explosion.Explosion;
+import org.spongepowered.api.content.world.explosion.Explosion;
 
 public interface ServerLevelBridge {
 

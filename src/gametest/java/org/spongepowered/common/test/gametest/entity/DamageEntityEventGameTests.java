@@ -28,12 +28,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.animal.pig.Pig;
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.entity.EntityTypes;
+import org.spongepowered.api.content.entity.EntityTypes;
 import org.spongepowered.api.event.EventListener;
 import org.spongepowered.api.event.cause.entity.damage.DamageModifier;
 import org.spongepowered.api.event.cause.entity.damage.DamageStepType;
 import org.spongepowered.api.event.cause.entity.damage.DamageStepTypes;
-import org.spongepowered.api.event.cause.entity.damage.source.DamageSources;
+import org.spongepowered.api.content.event.cause.entity.damage.source.DamageSources;
 import org.spongepowered.api.event.entity.DamageEntityEvent;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.common.test.gametest.GameTest;
@@ -44,6 +44,7 @@ import org.spongepowered.math.vector.Vector3d;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
+import org.spongepowered.api.content.entity.ContentEntity;
 
 /**
  * Health changes by the final damage {@link DamageEntityEvent} leaves, and not at all when it is cancelled. Forge and
@@ -89,7 +90,7 @@ public final class DamageEntityEventGameTests {
         };
         SpongeGameTests.listen(type, onDamage);
         try {
-            pig.damage(DamageEntityEventGameTests.DAMAGE, DamageSources.GENERIC);
+            ContentEntity.of(pig).damage(DamageEntityEventGameTests.DAMAGE, DamageSources.GENERIC);
         } finally {
             Sponge.eventManager().unregisterListeners(onDamage);
         }

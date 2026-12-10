@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.monster;
 
 import net.minecraft.world.entity.monster.Phantom;
-import org.spongepowered.api.data.type.PhantomPhase;
+import org.spongepowered.api.content.data.type.PhantomPhase;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(Phantom.AttackPhase.class)

@@ -66,10 +66,10 @@ import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.block.BlockState;
 import org.spongepowered.api.data.DataTransactionResult;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.ItemAction;
+import org.spongepowered.api.content.data.type.ItemAction;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.attribute.ItemAttribute;
-import org.spongepowered.api.item.ItemRarity;
+import org.spongepowered.api.content.entity.attribute.ItemAttribute;
+import org.spongepowered.api.content.item.ItemRarity;
 import org.spongepowered.api.item.ItemType;
 import org.spongepowered.api.item.inventory.Inventory;
 import org.spongepowered.api.item.inventory.Slot;
@@ -86,6 +86,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @SuppressWarnings({"unchecked", "UnstableApiUsage"})
 public final class ItemStackData {
@@ -114,7 +115,7 @@ public final class ItemStackData {
 
         registrator
                 .asMutable(ItemStack.class)
-                    .create(Keys.BURN_TIME)
+                    .create(ContentKeys.BURN_TIME)
                         .get(h -> {
                             if (!SpongeCommon.game().isServerAvailable()) {
                                 return null;
@@ -123,35 +124,35 @@ public final class ItemStackData {
                             final LootContext context = new LootContext.Builder(new LootParams.Builder(level).create(LootContextParamSets.EMPTY)).create(Optional.empty());
                             return ResolvableInt.getFromItem(h, DataComponents.COOKING_FUEL, CookingFuel::burnTime, context, 0);
                         })
-                    .create(Keys.CONTAINER_ITEM)
+                    .create(ContentKeys.CONTAINER_ITEM)
                         .get(h -> {
                             final ItemStackTemplate remainder = h.getItem().getCraftingRemainder();
                             return remainder == null ? null : (ItemType) remainder.item().value();
                         })
                     .create(Keys.DISPLAY_NAME)
                         .get(h -> SpongeAdventure.asAdventure(h.getDisplayName()))
-                    .create(Keys.CUSTOM_MODEL_DATA_FLOATS)
+                    .create(ContentKeys.CUSTOM_MODEL_DATA_FLOATS)
                         .get(h -> List.copyOf(h.getOrDefault(DataComponents.CUSTOM_MODEL_DATA, CustomModelData.EMPTY).floats()))
                         .set((h, v) -> {
                             final CustomModelData current = h.getOrDefault(DataComponents.CUSTOM_MODEL_DATA, CustomModelData.EMPTY);
 
                             h.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(List.copyOf(v), current.flags(), current.strings(), current.colors()));
                         })
-                    .create(Keys.CUSTOM_MODEL_DATA_FLAGS)
+                    .create(ContentKeys.CUSTOM_MODEL_DATA_FLAGS)
                         .get(h -> List.copyOf(h.getOrDefault(DataComponents.CUSTOM_MODEL_DATA, CustomModelData.EMPTY).flags()))
                         .set((h, v) -> {
                             final CustomModelData current = h.getOrDefault(DataComponents.CUSTOM_MODEL_DATA, CustomModelData.EMPTY);
 
                             h.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(current.floats(), List.copyOf(v), current.strings(), current.colors()));
                         })
-                    .create(Keys.CUSTOM_MODEL_DATA_STRINGS)
+                    .create(ContentKeys.CUSTOM_MODEL_DATA_STRINGS)
                         .get(h -> List.copyOf(h.getOrDefault(DataComponents.CUSTOM_MODEL_DATA, CustomModelData.EMPTY).strings()))
                         .set((h, v) -> {
                             final CustomModelData current = h.getOrDefault(DataComponents.CUSTOM_MODEL_DATA, CustomModelData.EMPTY);
 
                             h.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(current.floats(), current.flags(), List.copyOf(v), current.colors()));
                         })
-                    .create(Keys.CUSTOM_MODEL_DATA_COLORS)
+                    .create(ContentKeys.CUSTOM_MODEL_DATA_COLORS)
                         .get(h -> h.getOrDefault(DataComponents.CUSTOM_MODEL_DATA, CustomModelData.EMPTY).colors().stream()
                             .map(Color::ofRgb)
                             .toList())
@@ -180,7 +181,7 @@ public final class ItemStackData {
                         })
                         .set((h, v) -> h.set(DataComponents.CUSTOM_NAME, SpongeAdventure.asVanillaMutable(v)))
                         .delete(h -> h.remove(DataComponents.CUSTOM_NAME))
-                    .create(Keys.IS_UNBREAKABLE)
+                    .create(ContentKeys.IS_UNBREAKABLE)
                         .get(h -> h.has(DataComponents.UNBREAKABLE))
                         .set(ItemStackData::setIsUnbrekable)
                         .delete(h -> ItemStackData.setIsUnbrekable(h, false))
@@ -200,7 +201,7 @@ public final class ItemStackData {
                             h.set(DataComponents.LORE, new ItemLore(v.stream().map(SpongeAdventure::asVanillaMutable).map(Component.class::cast).toList()));
                         })
                         .delete(h -> h.remove(DataComponents.LORE))
-                    .create(Keys.MAX_DURABILITY)
+                    .create(ContentKeys.MAX_DURABILITY)
                         .get(h -> h.get(DataComponents.MAX_DAMAGE))
                         .setAnd((h, v) -> {
                             if (v <= 0 || h.getMaxStackSize() > 1) {
@@ -222,78 +223,78 @@ public final class ItemStackData {
                             return true;
                         })
                         .delete(h -> h.remove(DataComponents.MAX_STACK_SIZE))
-                    .create(Keys.MODEL)
+                    .create(ContentKeys.MODEL)
                         .get(stack -> (ResourceKey) (Object) stack.get(DataComponents.ITEM_MODEL))
                         .set((stack, model) -> stack.set(DataComponents.ITEM_MODEL, (Identifier) (Object) model))
-                    .create(Keys.ITEM_DURABILITY)
+                    .create(ContentKeys.ITEM_DURABILITY)
                         .get(stack -> stack.getMaxDamage() - stack.getDamageValue())
                         .set((stack, durability) -> stack.setDamageValue(stack.getMaxDamage() - durability))
                         .supports(h -> h.getMaxDamage() != 0)
-                    .create(Keys.ITEM_RARITY)
+                    .create(ContentKeys.ITEM_RARITY)
                         .get(stack -> (ItemRarity) (Object) stack.getRarity())
                         .set((h, v) -> h.set(DataComponents.RARITY, (Rarity) (Object) v))
-                    .create(Keys.REPLENISHED_FOOD)
+                    .create(ContentKeys.REPLENISHED_FOOD)
                         .get(h -> {
                             final var food = h.get(DataComponents.FOOD);
                             return food == null ? null : food.nutrition();
                         })
                         .set((h, v) -> h.update(DataComponents.FOOD, DEFAULT_FOOD_PROPERTIES,
                                 fp -> new FoodProperties(v, fp.saturation(), fp.canAlwaysEat())))
-                    .create(Keys.REPLENISHED_SATURATION)
+                    .create(ContentKeys.REPLENISHED_SATURATION)
                         .get(h -> {
                             final var food = h.get(DataComponents.FOOD);
                             return food == null ? null : (double) food.saturation();
                         })
                         .set((h, v) -> h.update(DataComponents.FOOD, DEFAULT_FOOD_PROPERTIES,
                                 fp -> new FoodProperties(fp.nutrition(), v.floatValue(), fp.canAlwaysEat())))
-                    .create(Keys.CAN_ALWAYS_EAT)
+                    .create(ContentKeys.CAN_ALWAYS_EAT)
                         .get(h -> {
                             final var food = h.get(DataComponents.FOOD);
                             return food == null ? null : food.canAlwaysEat();
                         })
                         .set((h, v) -> h.update(DataComponents.FOOD, DEFAULT_FOOD_PROPERTIES,
                                 fp -> new FoodProperties(fp.nutrition(), fp.saturation(), v)))
-                    .create(Keys.EATING_TIME)
+                    .create(ContentKeys.EATING_TIME)
                         .get(h -> {
                             final var consumable = h.get(DataComponents.CONSUMABLE);
                             return consumable == null ? null : Ticks.of(consumable.consumeTicks());
                         })
                         .set((h, v) -> h.update(DataComponents.CONSUMABLE, DEFAULT_CONSUMABLE_PROPERTIES,
                                 c -> new Consumable(v.ticks() / 20f, c.animation(), c.sound(), c.hasConsumeParticles(), c.onConsumeEffects())))
-                    .create(Keys.CONSUME_ACTIONS)
+                    .create(ContentKeys.CONSUME_ACTIONS)
                         .get(h -> {
                             final var consumable = h.get(DataComponents.CONSUMABLE);
                             return consumable == null ? null : (List<ItemAction>) (Object) consumable.onConsumeEffects();
                         })
                         .set((h, v) -> h.update(DataComponents.CONSUMABLE, DEFAULT_CONSUMABLE_PROPERTIES,
                                 c -> new Consumable(c.consumeSeconds(), c.animation(), c.sound(), c.hasConsumeParticles(), (List<ConsumeEffect>) (Object) v)))
-                    .create(Keys.DEATH_PROTECTION_ACTIONS)
+                    .create(ContentKeys.DEATH_PROTECTION_ACTIONS)
                         .get(h -> {
                             final var deathProtection = h.get(DataComponents.DEATH_PROTECTION);
                             return deathProtection == null ? null : (List<ItemAction>) (Object) deathProtection.deathEffects();
                         })
                         .set((h, v) -> h.set(DataComponents.DEATH_PROTECTION, new DeathProtection((List<ConsumeEffect>) (Object) v)))
                         .delete(h -> h.remove(DataComponents.DEATH_PROTECTION))
-                    .create(Keys.FOOD_CONVERTS_TO)
+                    .create(ContentKeys.FOOD_CONVERTS_TO)
                         .get(h -> {
                             final var remainder = h.get(DataComponents.USE_REMAINDER);
                             return remainder == null ? null : ItemStackUtil.fromTemplate(remainder.convertInto());
                         })
                         .set((h, v) -> h.set(DataComponents.USE_REMAINDER, new UseRemainder(ItemStackUtil.toTemplate(v))))
                         .delete(h -> h.remove(DataComponents.USE_REMAINDER))
-                    .create(Keys.REPAIR_COST)
+                    .create(ContentKeys.REPAIR_COST)
                         .get(h -> h.getOrDefault(DataComponents.REPAIR_COST, 0))
                         .set((stack, cost) -> stack.set(DataComponents.REPAIR_COST, cost))
                         .delete(stack -> stack.remove(DataComponents.REPAIR_COST))
-                    .create(Keys.ENCHANTMENT_GLINT_OVERRIDE)
+                    .create(ContentKeys.ENCHANTMENT_GLINT_OVERRIDE)
                         .get(h -> h.get(DataComponents.ENCHANTMENT_GLINT_OVERRIDE))
                         .set((stack, value) -> stack.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, value))
                         .delete(stack -> stack.remove(DataComponents.ENCHANTMENT_GLINT_OVERRIDE))
-                    .create(Keys.CHARGED_PROJECTILES)
+                    .create(ContentKeys.CHARGED_PROJECTILES)
                         .get(h -> ItemStackUtil.snapshotOf(h.getOrDefault(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.EMPTY).items()))
                         .set((stack, value) -> stack.set(DataComponents.CHARGED_PROJECTILES, new ChargedProjectiles(ItemStackUtil.toTemplate(value))))
                         .delete(stack -> stack.remove(DataComponents.CHARGED_PROJECTILES))
-                    .create(Keys.INTANGIBLE_PROJECTILE)
+                    .create(ContentKeys.INTANGIBLE_PROJECTILE)
                         .get(h -> h.get(DataComponents.INTANGIBLE_PROJECTILE) != null)
                         .set((stack, value) -> {
                             if (value) {
@@ -303,7 +304,7 @@ public final class ItemStackData {
                             }
                         })
                         .delete(stack -> stack.remove(DataComponents.INTANGIBLE_PROJECTILE))
-                    .create(Keys.INVENTORY)
+                    .create(ContentKeys.INVENTORY)
                         .get(h -> ItemStackData.inventoryFromItemContainerContents(h.get(DataComponents.CONTAINER)))
                         .set((h, value) -> {
                             final List<ItemStack> items = value.slots().stream().map(Slot::peek).map(ItemStackUtil::toNative).toList();
@@ -311,7 +312,7 @@ public final class ItemStackData {
                         })
                         .delete(stack -> stack.remove(DataComponents.CONTAINER))
                         .supports(h -> h.has(DataComponents.CONTAINER))
-                    .create(Keys.FIRE_RESISTANT)
+                    .create(ContentKeys.FIRE_RESISTANT)
                         .get(h -> {
                             final @Nullable DamageResistant resist = h.get(DataComponents.DAMAGE_RESISTANT);
                             if (resist == null) {
@@ -343,7 +344,7 @@ public final class ItemStackData {
                         })
                         .set((h, value) -> h.set(DataComponents.ITEM_NAME, SpongeAdventure.asVanillaMutable(value)))
                         .delete(stack -> stack.remove(DataComponents.ITEM_NAME))
-                    .create(Keys.COOLDOWN_GROUP)
+                    .create(ContentKeys.COOLDOWN_GROUP)
                         .get(h -> {
                             final @Nullable UseCooldown cooldown = h.get(DataComponents.USE_COOLDOWN);
                             if (cooldown == null) {
@@ -359,7 +360,7 @@ public final class ItemStackData {
                             h.set(DataComponents.USE_COOLDOWN, new UseCooldown(1, Optional.of((Identifier) (Object) value)));
                         })
                         .deleteAndGet(ItemStackData::deleteAndTransactUseCooldown)
-                    .create(Keys.COOLDOWN)
+                    .create(ContentKeys.COOLDOWN)
                         .get(h -> {
                             final @Nullable UseCooldown cooldown = h.get(DataComponents.USE_COOLDOWN);
                             if (cooldown == null) {
@@ -373,18 +374,18 @@ public final class ItemStackData {
                             }
                             final var existing = h.get(DataComponents.USE_COOLDOWN);
                             var builder = DataTransactionResult.builder()
-                                .success(Value.immutableOf(Keys.COOLDOWN, value));
+                                .success(Value.immutableOf(ContentKeys.COOLDOWN, value));
                             if (existing != null) {
                                 h.set(DataComponents.USE_COOLDOWN, new UseCooldown(value.ticks(), existing.cooldownGroup()));
                                 builder.replace(existing.cooldownGroup().map(ResourceKey.class::cast)
                                     .map(group ->
                                         List.of(
-                                            Value.immutableOf(Keys.COOLDOWN, Ticks.of(existing.ticks())),
-                                            Value.immutableOf(Keys.COOLDOWN_GROUP, group)
+                                            Value.immutableOf(ContentKeys.COOLDOWN, Ticks.of(existing.ticks())),
+                                            Value.immutableOf(ContentKeys.COOLDOWN_GROUP, group)
                                         )
                                     )
                                     .orElseGet(() -> List.of(
-                                        Value.immutableOf(Keys.COOLDOWN, Ticks.of(existing.ticks()))
+                                        Value.immutableOf(ContentKeys.COOLDOWN, Ticks.of(existing.ticks()))
                                     )));
                             } else {
                                 h.set(DataComponents.USE_COOLDOWN, new UseCooldown(value.ticks(), Optional.empty()));
@@ -392,11 +393,11 @@ public final class ItemStackData {
                             return builder.build();
                         })
                         .deleteAndGet(ItemStackData::deleteAndTransactUseCooldown)
-                    .create(Keys.TOOLTIP_STYLE)
+                    .create(ContentKeys.TOOLTIP_STYLE)
                         .get(h -> (ResourceKey) (Object) h.get(DataComponents.TOOLTIP_STYLE))
                         .set((h, v) -> h.set(DataComponents.TOOLTIP_STYLE, (Identifier) (Object) v))
                         .delete(h -> h.remove(DataComponents.TOOLTIP_STYLE))
-                    .create(Keys.WEAPON_DAMAGE_PER_ATTACK)
+                    .create(ContentKeys.WEAPON_DAMAGE_PER_ATTACK)
                         .get(h -> {
                             final @Nullable Weapon weapon = h.get(DataComponents.WEAPON);
                             if (weapon == null) {
@@ -419,7 +420,7 @@ public final class ItemStackData {
                                 h.set(DataComponents.WEAPON, new Weapon(0, weapon.disableBlockingForSeconds()));
                             }
                         })
-                    .create(Keys.DISABLE_SHIELD_TICKS)
+                    .create(ContentKeys.DISABLE_SHIELD_TICKS)
                         .get(h -> {
                             final @Nullable Weapon weapon = h.get(DataComponents.WEAPON);
                             if (weapon == null) {
@@ -447,7 +448,7 @@ public final class ItemStackData {
                                 h.set(DataComponents.WEAPON, new Weapon(weapon.itemDamagePerAttack()));
                             }
                         })
-                    .create(Keys.ITEM_ATTRIBUTES)
+                    .create(ContentKeys.ITEM_ATTRIBUTES)
                         .get(stack -> {
                             final var attributes = stack.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY).modifiers();
                             return attributes.isEmpty() ? null : (List<ItemAttribute>) (Object) List.copyOf(attributes);
@@ -517,10 +518,10 @@ public final class ItemStackData {
         }
         return cooldown.cooldownGroup()
                 .map(group -> DataTransactionResult.successRemove(List.of(
-                        Value.immutableOf(Keys.COOLDOWN, Ticks.of(cooldown.ticks())),
-                        Value.immutableOf(Keys.COOLDOWN_GROUP, (ResourceKey) (Object) group)
+                        Value.immutableOf(ContentKeys.COOLDOWN, Ticks.of(cooldown.ticks())),
+                        Value.immutableOf(ContentKeys.COOLDOWN_GROUP, (ResourceKey) (Object) group)
                 ))).orElseGet(() -> DataTransactionResult.successRemove(List.of(
-                        Value.immutableOf(Keys.COOLDOWN, Ticks.of(cooldown.ticks()))
+                        Value.immutableOf(ContentKeys.COOLDOWN, Ticks.of(cooldown.ticks()))
                 )));
     }
 

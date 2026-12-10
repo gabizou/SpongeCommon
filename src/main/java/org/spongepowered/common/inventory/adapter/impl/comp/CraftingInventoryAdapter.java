@@ -32,7 +32,7 @@ import org.spongepowered.common.inventory.adapter.impl.BasicInventoryAdapter;
 import org.spongepowered.common.inventory.fabric.Fabric;
 import org.spongepowered.common.inventory.lens.impl.comp.CraftingInventoryLens;
 
-public class CraftingInventoryAdapter extends BasicInventoryAdapter implements CraftingInventory {
+public class CraftingInventoryAdapter extends BasicInventoryAdapter implements CraftingInventory, org.spongepowered.api.content.item.inventory.crafting.ContentCraftingInventory {
 
     protected final CraftingInventoryLens craftingLens;
 

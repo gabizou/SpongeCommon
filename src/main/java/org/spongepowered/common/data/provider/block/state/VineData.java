@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.DirectionalUtil;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class VineData {
 
@@ -39,29 +40,29 @@ public final class VineData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.CONNECTED_DIRECTIONS)
+                    .create(ContentKeys.CONNECTED_DIRECTIONS)
                         .get(h -> DirectionalUtil.getHorizontalUpFrom(h, VineBlock.EAST, VineBlock.WEST, VineBlock.NORTH, VineBlock.SOUTH,
                                 VineBlock.UP))
                         .set((h, v) -> DirectionalUtil.setHorizontalUpFor(h, v, VineBlock.EAST, VineBlock.WEST, VineBlock.NORTH, VineBlock.SOUTH,
                                 VineBlock.UP))
                         .supports(h -> h.getBlock() instanceof VineBlock)
-                    .create(Keys.IS_CONNECTED_EAST)
+                    .create(ContentKeys.IS_CONNECTED_EAST)
                         .get(h -> h.getValue(VineBlock.EAST))
                         .set((h, v) -> h.setValue(VineBlock.EAST, v))
                         .supports(h -> h.getBlock() instanceof VineBlock)
-                    .create(Keys.IS_CONNECTED_NORTH)
+                    .create(ContentKeys.IS_CONNECTED_NORTH)
                         .get(h -> h.getValue(VineBlock.NORTH))
                         .set((h, v) -> h.setValue(VineBlock.NORTH, v))
                         .supports(h -> h.getBlock() instanceof VineBlock)
-                    .create(Keys.IS_CONNECTED_SOUTH)
+                    .create(ContentKeys.IS_CONNECTED_SOUTH)
                         .get(h -> h.getValue(VineBlock.SOUTH))
                         .set((h, v) -> h.setValue(VineBlock.SOUTH, v))
                         .supports(h -> h.getBlock() instanceof VineBlock)
-                    .create(Keys.IS_CONNECTED_UP)
+                    .create(ContentKeys.IS_CONNECTED_UP)
                         .get(h -> h.getValue(VineBlock.UP))
                         .set((h, v) -> h.setValue(VineBlock.UP, v))
                         .supports(h -> h.getBlock() instanceof VineBlock)
-                    .create(Keys.IS_CONNECTED_WEST)
+                    .create(ContentKeys.IS_CONNECTED_WEST)
                         .get(h -> h.getValue(VineBlock.WEST))
                         .set((h, v) -> h.setValue(VineBlock.WEST, v))
                         .supports(h -> h.getBlock() instanceof VineBlock);

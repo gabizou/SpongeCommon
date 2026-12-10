@@ -30,6 +30,7 @@ import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.accessor.world.entity.animal.equine.AbstractHorseAccessor;
 import org.spongepowered.common.bridge.world.entity.animal.horse.AbstractHorseBridge;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class AbstractHorseData {
 
@@ -40,10 +41,10 @@ public final class AbstractHorseData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(AbstractHorse.class)
-                    .create(Keys.IS_TAMED)
+                    .create(ContentKeys.IS_TAMED)
                         .get(AbstractHorse::isTamed)
                         .set(AbstractHorse::setTamed)
-                    .create(Keys.OWNER)
+                    .create(ContentKeys.OWNER)
                         .get(h -> {
                             final var owner = h.getOwnerReference();
                             if (owner == null) {
@@ -58,7 +59,7 @@ public final class AbstractHorseData {
                             h.setOwner(null);
                         })
                 .asMutable(AbstractHorseBridge.class)
-                    .create(Keys.IS_SADDLED)
+                    .create(ContentKeys.IS_SADDLED)
                         .get(AbstractHorseBridge::bridge$isSaddled)
                         .set(AbstractHorseBridge::bridge$setSaddled);
     }

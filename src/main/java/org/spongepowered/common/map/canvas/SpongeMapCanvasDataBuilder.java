@@ -27,7 +27,7 @@ package org.spongepowered.common.map.canvas;
 import org.spongepowered.api.data.persistence.AbstractDataBuilder;
 import org.spongepowered.api.data.persistence.DataView;
 import org.spongepowered.api.data.persistence.InvalidDataException;
-import org.spongepowered.api.map.MapCanvas;
+import org.spongepowered.api.content.map.MapCanvas;
 import org.spongepowered.common.util.Constants;
 import org.spongepowered.common.util.MapUtil;
 

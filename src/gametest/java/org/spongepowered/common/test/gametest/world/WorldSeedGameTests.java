@@ -34,10 +34,10 @@ import net.minecraft.world.level.levelgen.structure.StructureCheck;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.world.WorldTypes;
+import org.spongepowered.api.content.world.WorldTypes;
 import org.spongepowered.api.world.generation.ChunkGenerator;
 import org.spongepowered.api.world.generation.config.WorldGenerationConfig;
-import org.spongepowered.api.world.generation.config.flat.FlatGeneratorConfigs;
+import org.spongepowered.api.content.world.generation.config.flat.FlatGeneratorConfigs;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.api.world.server.WorldArchetype;
 import org.spongepowered.api.world.server.WorldArchetypeType;
@@ -49,6 +49,7 @@ import org.spongepowered.common.test.gametest.GameTestAssertions;
 import org.spongepowered.common.test.gametest.GameTestGroup;
 
 import java.util.concurrent.CompletableFuture;
+import org.spongepowered.api.content.world.generation.ContentChunkGenerator;
 
 /**
  * A world created with a seed in its {@link WorldGenerationConfig} reports, generates and locates structures with that
@@ -121,7 +122,7 @@ public final class WorldSeedGameTests {
 
     // A superflat, so creating the world generates next to nothing
     private static WorldArchetype archetype(final @Nullable WorldGenerationConfig config) {
-        final WorldArchetypeType type = WorldArchetypeType.of(WorldTypes.OVERWORLD.get(), ChunkGenerator.flat(FlatGeneratorConfigs.CLASSIC_FLAT.get()));
+        final WorldArchetypeType type = WorldArchetypeType.of(WorldTypes.OVERWORLD.get(), ContentChunkGenerator.flat(FlatGeneratorConfigs.CLASSIC_FLAT.get()));
         return config == null ? WorldArchetype.of(type) : WorldArchetype.of(type, config);
     }
 

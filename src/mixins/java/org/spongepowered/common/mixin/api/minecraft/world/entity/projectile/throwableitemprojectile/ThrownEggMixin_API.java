@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.projectile.throwableitemprojectile;
 
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEgg;
-import org.spongepowered.api.entity.projectile.Egg;
+import org.spongepowered.api.content.entity.projectile.Egg;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(ThrownEgg.class)

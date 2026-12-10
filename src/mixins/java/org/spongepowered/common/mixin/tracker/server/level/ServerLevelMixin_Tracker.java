@@ -62,12 +62,12 @@ import net.minecraft.world.phys.Vec3;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.block.entity.BlockEntity;
-import org.spongepowered.api.entity.explosive.Explosive;
+import org.spongepowered.api.content.entity.explosive.Explosive;
 import org.spongepowered.api.event.CauseStackManager;
 import org.spongepowered.api.event.EventContextKeys;
 import org.spongepowered.api.event.SpongeEventFactory;
 import org.spongepowered.api.event.entity.SpawnEntityEvent;
-import org.spongepowered.api.event.world.ExplosionEvent;
+import org.spongepowered.api.content.event.world.ExplosionEvent;
 import org.spongepowered.api.world.BlockChangeFlag;
 import org.spongepowered.api.world.LocatableBlock;
 import org.spongepowered.api.world.server.ServerWorld;
@@ -113,6 +113,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Consumer;
+import org.spongepowered.api.content.event.ContentEventFactory;
 
 @Mixin(ServerLevel.class)
 public abstract class ServerLevelMixin_Tracker extends LevelMixin_Tracker implements TrackedWorldBridge {
@@ -293,7 +294,7 @@ public abstract class ServerLevelMixin_Tracker extends LevelMixin_Tracker implem
         return new ServerExplosion($$0, entity, $$2, $$3, $$4, finalRadius, $$6, cannotGrief ? Explosion.BlockInteraction.KEEP : blockInteraction);
     }
 
-    private org.spongepowered.api.world.explosion.Explosion tracker$apiExplosion;
+    private org.spongepowered.api.content.world.explosion.Explosion tracker$apiExplosion;
 
     @WrapOperation(method = "explode", at = @At(value = "INVOKE",
         target = "Lnet/minecraft/world/level/ServerExplosion;explode()I"))
@@ -304,7 +305,7 @@ public abstract class ServerLevelMixin_Tracker extends LevelMixin_Tracker implem
         // TODO API explosive can be smth. that is not an entity?
         final var thisWorld = (ServerWorld) this;
 
-        final var explosionBuilder = org.spongepowered.api.world.explosion.Explosion.builder().from((org.spongepowered.api.world.explosion.Explosion) mcExplosion);
+        final var explosionBuilder = org.spongepowered.api.content.world.explosion.Explosion.builder().from((org.spongepowered.api.content.world.explosion.Explosion) mcExplosion);
 
         if (!(entity instanceof final Explosive apiExplosive)) {
             mcExplosion.explode();
@@ -312,8 +313,8 @@ public abstract class ServerLevelMixin_Tracker extends LevelMixin_Tracker implem
             return 0;
         }
         final PhaseTracker phaseTracker = PhaseTracker.getWorldInstance((ServerLevel) (Object) this);
-        final var detonateEvent = SpongeEventFactory.createDetonateExplosiveEvent(phaseTracker.currentCause(),
-                explosionBuilder, apiExplosive, (org.spongepowered.api.world.explosion.Explosion) instance);
+        final var detonateEvent = ContentEventFactory.createDetonateExplosiveEvent(phaseTracker.currentCause(),
+                explosionBuilder, apiExplosive, (org.spongepowered.api.content.world.explosion.Explosion) instance);
         if (Sponge.eventManager().post(detonateEvent)) {
             this.tracker$cancelExplosionEffects(entity);
             return 0;
@@ -327,14 +328,14 @@ public abstract class ServerLevelMixin_Tracker extends LevelMixin_Tracker implem
         }
         // Explode with what the listeners changed. The builder knows nothing of vanilla's damage source or calculator, so
         // the explosion it builds only replaces the original when it differs, and an unchanged explosion stays vanilla's
-        if (!this.tracker$sameExplosion(apiExplosion, (org.spongepowered.api.world.explosion.Explosion) instance)) {
+        if (!this.tracker$sameExplosion(apiExplosion, (org.spongepowered.api.content.world.explosion.Explosion) instance)) {
             mcExplosion = (ServerExplosion) apiExplosion;
         }
 
         if (ShouldFire.EXPLOSION_EVENT_PRE) {
             // Set up the pre event
             final ExplosionEvent.Pre event =
-                SpongeEventFactory.createExplosionEventPre(phaseTracker.currentCause(), apiExplosion, thisWorld);
+                ContentEventFactory.createExplosionEventPre(phaseTracker.currentCause(), apiExplosion, thisWorld);
             if (SpongeCommon.post(event)) {
                 this.tracker$cancelExplosionEffects(entity);
                 return 0;
@@ -389,8 +390,8 @@ public abstract class ServerLevelMixin_Tracker extends LevelMixin_Tracker implem
     }
 
     @Unique
-    private boolean tracker$sameExplosion(final org.spongepowered.api.world.explosion.Explosion built,
-        final org.spongepowered.api.world.explosion.Explosion original) {
+    private boolean tracker$sameExplosion(final org.spongepowered.api.content.world.explosion.Explosion built,
+        final org.spongepowered.api.content.world.explosion.Explosion original) {
         return built.serverLocation().equals(original.serverLocation())
             && built.sourceExplosive().equals(original.sourceExplosive())
             && built.radius() == original.radius()

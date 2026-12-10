@@ -29,7 +29,7 @@ import net.kyori.adventure.text.format.Style;
 import net.minecraft.network.chat.numbers.BlankFormat;
 import net.minecraft.network.chat.numbers.FixedFormat;
 import net.minecraft.network.chat.numbers.StyledFormat;
-import org.spongepowered.api.scoreboard.ScoreFormat;
+import org.spongepowered.api.content.scoreboard.ScoreFormat;
 import org.spongepowered.common.adventure.SpongeAdventure;
 
 public class SpongeScoreFormatFactory implements ScoreFormat.Factory {

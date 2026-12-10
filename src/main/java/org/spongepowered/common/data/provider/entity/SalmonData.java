@@ -28,6 +28,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.animal.fish.Salmon;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class SalmonData {
 
@@ -35,7 +36,7 @@ public final class SalmonData {
 
     // @formatter:off
     public static void register(final DataProviderRegistrator registrator) {
-        EntityDataProviders.enumOf(Keys.SALMON_SIZE, DataComponents.SALMON_SIZE).applyToRegistrator(registrator.asMutable(Salmon.class));
+        EntityDataProviders.enumOf(ContentKeys.SALMON_SIZE, DataComponents.SALMON_SIZE).applyToRegistrator(registrator.asMutable(Salmon.class));
     }
     // @formatter:on
 }

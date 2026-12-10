@@ -37,7 +37,7 @@ import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.data.persistence.DataFormats;
 import org.spongepowered.api.data.persistence.DataView;
 import org.spongepowered.api.registry.RegistryHolder;
-import org.spongepowered.api.world.generation.structure.jigsaw.Processor;
+import org.spongepowered.api.content.world.generation.structure.jigsaw.Processor;
 import org.spongepowered.common.registry.SpongeRegistryHolder;
 
 import java.io.IOException;

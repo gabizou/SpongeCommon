@@ -123,7 +123,7 @@ public enum RegistryScope {
 
     abstract void populateRegistryGetter(final MethodSpec.Builder builder, final CodeBlock registryType);
 
-    final MethodSpec registryReferenceFactory(final String registryTypeName, final TypeName valueType) {
+    final MethodSpec registryReferenceFactory(final ClassName registryTypes, final String registryTypeName, final TypeName valueType) {
         final var locationParam = ParameterSpec.builder(Types.RESOURCE_KEY, "location", Modifier.FINAL).build();
         return MethodSpec.methodBuilder("key")
             .addModifiers(Modifier.PRIVATE, Modifier.STATIC)
@@ -132,19 +132,19 @@ public enum RegistryScope {
             .addCode(
                 "return $T.of($T.$L, $N).$L;",
                 Types.REGISTRY_KEY,
-                Types.REGISTRY_TYPES,
+                registryTypes,
                 registryTypeName.toUpperCase(Locale.ROOT),
                 locationParam,
                 this.registryKeyToReference()
             ).build();
     }
 
-    final MethodSpec registryGetter(final String registryTypeName, final TypeName valueType) {
+    final MethodSpec registryGetter(final ClassName registryTypes, final String registryTypeName, final TypeName valueType) {
         final var methodBuilder = MethodSpec.methodBuilder("registry")
                 .addModifiers(Modifier.PUBLIC, Modifier.STATIC)
                 .returns(ParameterizedTypeName.get(Types.REGISTRY, valueType));
 
-        final CodeBlock registryType = CodeBlock.of("$T.$L", Types.REGISTRY_TYPES, registryTypeName.toUpperCase(Locale.ROOT));
+        final CodeBlock registryType = CodeBlock.of("$T.$L", registryTypes, registryTypeName.toUpperCase(Locale.ROOT));
         this.populateRegistryGetter(methodBuilder, registryType);
         return methodBuilder.build();
     }

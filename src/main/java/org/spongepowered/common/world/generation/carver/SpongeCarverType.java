@@ -34,8 +34,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.carver.WorldCarver;
 import org.spongepowered.api.data.persistence.DataFormats;
 import org.spongepowered.api.data.persistence.DataView;
-import org.spongepowered.api.world.generation.carver.Carver;
-import org.spongepowered.api.world.generation.carver.CarverType;
+import org.spongepowered.api.content.world.generation.carver.Carver;
+import org.spongepowered.api.content.world.generation.carver.CarverType;
 import org.spongepowered.common.SpongeCommon;
 
 import java.io.IOException;

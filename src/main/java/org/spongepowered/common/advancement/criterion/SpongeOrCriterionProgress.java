@@ -24,8 +24,8 @@
  */
 package org.spongepowered.common.advancement.criterion;
 
-import org.spongepowered.api.advancement.AdvancementProgress;
-import org.spongepowered.api.advancement.criteria.AdvancementCriterion;
+import org.spongepowered.api.content.advancement.AdvancementProgress;
+import org.spongepowered.api.content.advancement.criteria.AdvancementCriterion;
 
 import java.time.Instant;
 import java.util.Optional;

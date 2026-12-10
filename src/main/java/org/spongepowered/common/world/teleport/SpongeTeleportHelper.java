@@ -48,6 +48,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Stream;
+import org.spongepowered.api.content.world.volume.game.ContentRegion;
 
 @Singleton
 public final class SpongeTeleportHelper implements TeleportHelper {
@@ -73,7 +74,7 @@ public final class SpongeTeleportHelper implements TeleportHelper {
 
     private Stream<Vector3i> getBlockLocations(ServerLocation worldLocation, int height, int width) {
         // We don't want to warp outside of the world border, so we want to check that we're within it.
-        final WorldBorder.Settings worldBorder = (WorldBorder.Settings) (Object) worldLocation.world().border();
+        final WorldBorder.Settings worldBorder = (WorldBorder.Settings) (Object) ContentRegion.of(worldLocation.world()).border();
         final double radius = worldBorder.size() / 2.0D;
         int worldBorderMinX = GenericMath.floor(worldBorder.centerX() - radius);
         int worldBorderMinZ = GenericMath.floor(worldBorder.centerZ() - radius);

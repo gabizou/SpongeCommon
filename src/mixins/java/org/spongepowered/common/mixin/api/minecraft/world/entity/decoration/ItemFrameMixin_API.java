@@ -26,7 +26,7 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.decoration;
 
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.hanging.ItemFrame;
+import org.spongepowered.api.content.entity.hanging.ItemFrame;
 import org.spongepowered.asm.mixin.Mixin;
 
 import java.util.Set;

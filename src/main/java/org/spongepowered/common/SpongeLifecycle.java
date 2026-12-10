@@ -82,6 +82,7 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 
 @Singleton
 public final class SpongeLifecycle implements Lifecycle {
@@ -226,7 +227,7 @@ public final class SpongeLifecycle implements Lifecycle {
         ((SpongeRegistryHolder) server).registryHolder().freezeSpongeRootRegistry();
 
         this.processServerRegistries(server, server.streamRegistries(RegistryRoots.SPONGE)
-            .filter(r -> !r.type().equals(RegistryTypes.ADVANCEMENT) && !r.type().equals(RegistryTypes.RECIPE)));
+            .filter(r -> !r.type().equals(ContentRegistryTypes.ADVANCEMENT) && !r.type().equals(ContentRegistryTypes.RECIPE)));
     }
 
     @Override

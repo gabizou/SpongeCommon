@@ -26,7 +26,7 @@ package org.spongepowered.common.world.biome.provider;
 
 import org.spongepowered.api.registry.RegistryReference;
 import org.spongepowered.api.world.biome.Biome;
-import org.spongepowered.api.world.biome.provider.BiomeProviderConfig;
+import org.spongepowered.api.content.world.biome.provider.BiomeProviderConfig;
 
 import java.util.Collections;
 import java.util.List;

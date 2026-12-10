@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.monster.warden;
 
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.monster.Warden;
+import org.spongepowered.api.content.entity.living.monster.Warden;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.monster.MonsterMixin_API;
 

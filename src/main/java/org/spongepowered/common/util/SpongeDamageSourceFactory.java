@@ -25,7 +25,7 @@
 package org.spongepowered.common.util;
 
 import net.minecraft.world.damagesource.DamageSources;
-import org.spongepowered.api.event.cause.entity.damage.source.DamageSource;
+import org.spongepowered.api.content.event.cause.entity.damage.source.DamageSource;
 import org.spongepowered.common.SpongeCommon;
 
 public final class SpongeDamageSourceFactory implements DamageSource.Factory {

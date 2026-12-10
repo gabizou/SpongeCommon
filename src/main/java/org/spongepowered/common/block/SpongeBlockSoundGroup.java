@@ -27,8 +27,8 @@ package org.spongepowered.common.block;
 import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.level.block.sounds.BlockSoundSet;
-import org.spongepowered.api.block.BlockSoundGroup;
-import org.spongepowered.api.effect.sound.SoundType;
+import org.spongepowered.api.content.block.BlockSoundGroup;
+import org.spongepowered.api.content.effect.sound.SoundType;
 
 import java.util.Optional;
 

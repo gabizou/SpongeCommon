@@ -29,7 +29,7 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.event.SpongeEventFactory;
-import org.spongepowered.api.event.world.ChangeWorldBorderEvent;
+import org.spongepowered.api.content.event.world.ChangeWorldBorderEvent;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -44,6 +44,7 @@ import org.spongepowered.common.world.border.SpongeWorldBorderBuilder;
 
 import java.util.Optional;
 import java.util.function.Supplier;
+import org.spongepowered.api.content.event.ContentEventFactory;
 
 @Mixin(WorldBorder.class)
 public abstract class WorldBorderMixin implements WorldBorderBridge {
@@ -59,7 +60,7 @@ public abstract class WorldBorderMixin implements WorldBorderBridge {
     @Inject(method = "setCenter", at = @At(value = "HEAD"), cancellable = true)
     private void impl$onSetCenter(final double x, final double z, final CallbackInfo ci) {
         if (this.impl$fireEvent) {
-            final Supplier<org.spongepowered.api.world.border.WorldBorder> proposed =
+            final Supplier<org.spongepowered.api.content.world.border.WorldBorder> proposed =
                 () -> new SpongeWorldBorderBuilder().from(this)
                     .center(x, z)
                     .build();
@@ -72,7 +73,7 @@ public abstract class WorldBorderMixin implements WorldBorderBridge {
     @Inject(method = "setSize", at = @At(value = "HEAD"), cancellable = true)
     private void impl$onSetSize(final double size, final CallbackInfo ci) {
         if (this.impl$fireEvent) {
-            final Supplier<org.spongepowered.api.world.border.WorldBorder> proposed =
+            final Supplier<org.spongepowered.api.content.world.border.WorldBorder> proposed =
                 () -> new SpongeWorldBorderBuilder().from(this)
                     .initialDiameter(size)
                     .build();
@@ -85,7 +86,7 @@ public abstract class WorldBorderMixin implements WorldBorderBridge {
     @Inject(method = "lerpSizeBetween", at = @At(value = "HEAD"), cancellable = true)
     private void impl$onLerping(final double initial, final double target, final long ticks, final long delay, final CallbackInfo ci) {
         if (this.impl$fireEvent) {
-            final Supplier<org.spongepowered.api.world.border.WorldBorder> proposed =
+            final Supplier<org.spongepowered.api.content.world.border.WorldBorder> proposed =
                 () -> new SpongeWorldBorderBuilder().from(this)
                     .initialDiameter(initial)
                     .targetDiameter(target)
@@ -100,7 +101,7 @@ public abstract class WorldBorderMixin implements WorldBorderBridge {
     @Inject(method = "setWarningBlocks", at = @At(value = "HEAD"), cancellable = true)
     private void impl$onSetWarningBlocks(final int distance, final CallbackInfo ci) {
         if (this.impl$fireEvent) {
-            final Supplier<org.spongepowered.api.world.border.WorldBorder> proposed =
+            final Supplier<org.spongepowered.api.content.world.border.WorldBorder> proposed =
                 () -> new SpongeWorldBorderBuilder().from(this)
                     .warningDistance(distance)
                     .build();
@@ -113,7 +114,7 @@ public abstract class WorldBorderMixin implements WorldBorderBridge {
     @Inject(method = "setSafeZone", at = @At(value = "HEAD"), cancellable = true)
     private void impl$onSetDamageSafeZone(final double size, final CallbackInfo ci) {
         if (this.impl$fireEvent) {
-            final Supplier<org.spongepowered.api.world.border.WorldBorder> proposed =
+            final Supplier<org.spongepowered.api.content.world.border.WorldBorder> proposed =
                 () -> new SpongeWorldBorderBuilder().from(this)
                     .safeZone(size)
                     .build();
@@ -126,7 +127,7 @@ public abstract class WorldBorderMixin implements WorldBorderBridge {
     @Inject(method = "setDamagePerBlock", at = @At(value = "HEAD"), cancellable = true)
     private void impl$onSetDamagePerBlock(final double damagePerBlock, final CallbackInfo ci) {
         if (this.impl$fireEvent) {
-            final Supplier<org.spongepowered.api.world.border.WorldBorder> proposed =
+            final Supplier<org.spongepowered.api.content.world.border.WorldBorder> proposed =
                 () -> new SpongeWorldBorderBuilder().from(this)
                     .damagePerBlock(damagePerBlock)
                     .build();
@@ -139,7 +140,7 @@ public abstract class WorldBorderMixin implements WorldBorderBridge {
     @Inject(method = "setWarningTime", at = @At(value = "HEAD"), cancellable = true)
     private void impl$onSetWarningTime(final int warningTime, final CallbackInfo ci) {
         if (this.impl$fireEvent) {
-            final Supplier<org.spongepowered.api.world.border.WorldBorder> proposed =
+            final Supplier<org.spongepowered.api.content.world.border.WorldBorder> proposed =
                 () -> new SpongeWorldBorderBuilder().from(this)
                     .warningTime(SpongeTicks.ticksOrInfinite(warningTime))
                     .build();
@@ -149,17 +150,17 @@ public abstract class WorldBorderMixin implements WorldBorderBridge {
         }
     }
 
-    private boolean impl$suppressOriginalAction(final Supplier<org.spongepowered.api.world.border.WorldBorder> proposed) {
+    private boolean impl$suppressOriginalAction(final Supplier<org.spongepowered.api.content.world.border.WorldBorder> proposed) {
         final ChangeWorldBorderEvent.World result = this.impl$fireWorldBorderEvent(proposed);
         return result != null && (result.isCancelled() || result.originalNewBorder().orElse(null) != result.newBorder().orElse(null));
     }
 
-    private ChangeWorldBorderEvent.@Nullable World impl$fireWorldBorderEvent(final Supplier<org.spongepowered.api.world.border.WorldBorder> supplier) {
+    private ChangeWorldBorderEvent.@Nullable World impl$fireWorldBorderEvent(final Supplier<org.spongepowered.api.content.world.border.WorldBorder> supplier) {
         if (this.impl$associatedWorld != null && SpongeCommon.game().isServerAvailable()) {
             final Optional<ServerWorld> world = Sponge.server().worldManager().world(this.impl$associatedWorld);
             if (world.isPresent()) {
-                final org.spongepowered.api.world.border.WorldBorder originalNewBorder = supplier.get();
-                final ChangeWorldBorderEvent.World event = SpongeEventFactory.createChangeWorldBorderEventWorld(
+                final org.spongepowered.api.content.world.border.WorldBorder originalNewBorder = supplier.get();
+                final ChangeWorldBorderEvent.World event = ContentEventFactory.createChangeWorldBorderEventWorld(
                     PhaseTracker.getInstance().currentCause(),
                     Optional.of(originalNewBorder),
                     Optional.of(originalNewBorder),
@@ -168,8 +169,8 @@ public abstract class WorldBorderMixin implements WorldBorderBridge {
                 );
                 final boolean isCancelled = Sponge.eventManager().post(event);
                 if (!isCancelled) {
-                    final org.spongepowered.api.world.border.WorldBorder toSet =
-                        event.newBorder().orElse((org.spongepowered.api.world.border.WorldBorder) (Object) WorldBorder.Settings.DEFAULT);
+                    final org.spongepowered.api.content.world.border.WorldBorder toSet =
+                        event.newBorder().orElse((org.spongepowered.api.content.world.border.WorldBorder) (Object) WorldBorder.Settings.DEFAULT);
                     if (originalNewBorder != toSet) {
                         // set the values, suppress this call.
                         this.impl$fireEvent = false;
@@ -184,25 +185,25 @@ public abstract class WorldBorderMixin implements WorldBorderBridge {
     }
 
     @Override
-    public org.spongepowered.api.world.border.WorldBorder bridge$asImmutable() {
-        return (org.spongepowered.api.world.border.WorldBorder) (Object) new WorldBorder.Settings(((WorldBorder) (Object) this));
+    public org.spongepowered.api.content.world.border.WorldBorder bridge$asImmutable() {
+        return (org.spongepowered.api.content.world.border.WorldBorder) (Object) new WorldBorder.Settings(((WorldBorder) (Object) this));
     }
 
     @Override
-    public org.spongepowered.api.world.border.@Nullable WorldBorder bridge$applyFrom(final org.spongepowered.api.world.border.WorldBorder worldBorder) {
+    public org.spongepowered.api.content.world.border.@Nullable WorldBorder bridge$applyFrom(final org.spongepowered.api.content.world.border.WorldBorder worldBorder) {
         if (!this.impl$fireEvent) {
             this.impl$applySettings((WorldBorder.Settings) (Object) worldBorder);
             return worldBorder;
         }
 
         final ChangeWorldBorderEvent.World event = this.impl$fireWorldBorderEvent(() -> worldBorder);
-        final org.spongepowered.api.world.border.WorldBorder toSet;
+        final org.spongepowered.api.content.world.border.WorldBorder toSet;
         if (event != null) {
             if (event.isCancelled()) {
                 return this.bridge$asImmutable();
             }
 
-            final var defaultSettings = (org.spongepowered.api.world.border.WorldBorder) (Object) WorldBorder.Settings.DEFAULT;
+            final var defaultSettings = (org.spongepowered.api.content.world.border.WorldBorder) (Object) WorldBorder.Settings.DEFAULT;
             toSet = event.newBorder().orElse(defaultSettings);
         } else {
             toSet = worldBorder;

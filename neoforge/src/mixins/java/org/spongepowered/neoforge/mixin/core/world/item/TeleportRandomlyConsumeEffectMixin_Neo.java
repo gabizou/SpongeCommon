@@ -31,11 +31,12 @@ import net.minecraft.world.item.consume_effects.TeleportRandomlyConsumeEffect;
 import net.minecraft.world.level.block.Block;
 import org.spongepowered.api.event.CauseStackManager;
 import org.spongepowered.api.event.EventContextKeys;
-import org.spongepowered.api.event.cause.entity.MovementTypes;
+import org.spongepowered.api.content.event.cause.entity.MovementTypes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.common.event.tracking.PhaseTracker;
+import org.spongepowered.api.content.event.ContentEventContextKeys;
 
 // Neo PR #3119 (26.1.2.31-beta) changed TeleportRandomlyConsumeEffect#apply to call the new
 // 5-arg randomTeleport(...,ItemStack) overload directly so it can fire EntityTeleportEvent.ItemConsumption.
@@ -48,7 +49,7 @@ public abstract class TeleportRandomlyConsumeEffectMixin_Neo {
     private boolean neo$createCauseFrameForTeleport(final LivingEntity entity, final double x, final double y, final double z,
                                                     final boolean changeState, final TagKey<Block> avoidanceTag, final ItemStack consumedStack) {
         try (final CauseStackManager.StackFrame frame = PhaseTracker.getInstance().pushCauseFrame()) {
-            frame.addContext(EventContextKeys.MOVEMENT_TYPE, MovementTypes.CHORUS_FRUIT.get());
+            frame.addContext(ContentEventContextKeys.MOVEMENT_TYPE, MovementTypes.CHORUS_FRUIT.get());
 
             return entity.randomTeleport(x, y, z, changeState, avoidanceTag, consumedStack);
         }

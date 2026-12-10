@@ -50,7 +50,7 @@ import org.spongepowered.api.world.HeightType;
 import org.spongepowered.api.world.SignalType;
 import org.spongepowered.api.world.WorldType;
 import org.spongepowered.api.world.biome.Biome;
-import org.spongepowered.api.world.border.WorldBorder;
+import org.spongepowered.api.content.world.border.WorldBorder;
 import org.spongepowered.api.world.chunk.Chunk;
 import org.spongepowered.api.world.schematic.Palette;
 import org.spongepowered.api.world.schematic.PaletteTypes;
@@ -71,7 +71,7 @@ import java.util.Objects;
 
 @SuppressWarnings({"RedundantTypeArguments", "RedundantCast"})
 @Mixin(LevelReader.class)
-public interface LevelReaderMixin_API<R extends Region<R>> extends Region<R> {
+public interface LevelReaderMixin_API<R extends Region<R>> extends Region<R>, org.spongepowered.api.content.world.volume.game.ContentRegion<R> {
 
     // @formatter:off
     @Nullable @Shadow ChunkAccess shadow$getChunk(int p_217353_1_, int p_217353_2_, ChunkStatus p_217353_3_, boolean p_217353_4_);

@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.PortionTypeUtil;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class TrapDoorData {
 
@@ -39,15 +40,15 @@ public final class TrapDoorData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.PORTION_TYPE)
+                    .create(ContentKeys.PORTION_TYPE)
                         .get(h -> PortionTypeUtil.getFromHalfBlock(h, TrapDoorBlock.HALF))
                         .set((h, v) -> PortionTypeUtil.setForHalfBlock(h, v, TrapDoorBlock.HALF))
                         .supports(h -> h.getBlock() instanceof TrapDoorBlock)
-                    .create(Keys.IS_OPEN)
+                    .create(ContentKeys.IS_OPEN)
                         .get(h -> h.getValue(TrapDoorBlock.OPEN))
                         .set((h, v) -> h.setValue(TrapDoorBlock.OPEN, v))
                         .supports(h -> h.getBlock() instanceof TrapDoorBlock)
-                    .create(Keys.IS_POWERED)
+                    .create(ContentKeys.IS_POWERED)
                         .get(h -> h.getValue(TrapDoorBlock.POWERED))
                         .set((h, v) -> h.setValue(TrapDoorBlock.POWERED, v))
                         .supports(h -> h.getBlock() instanceof TrapDoorBlock);

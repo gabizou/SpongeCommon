@@ -35,8 +35,8 @@ import net.minecraft.world.item.crafting.Ingredient;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.item.ItemType;
 import org.spongepowered.api.item.inventory.ItemStackLike;
-import org.spongepowered.api.item.recipe.crafting.RecipeInput;
-import org.spongepowered.api.item.recipe.crafting.ShapelessCraftingRecipe;
+import org.spongepowered.api.content.item.recipe.crafting.RecipeInput;
+import org.spongepowered.api.content.item.recipe.crafting.ShapelessCraftingRecipe;
 import org.spongepowered.common.inventory.util.InventoryUtil;
 import org.spongepowered.common.item.recipe.ingredient.IngredientUtil;
 import org.spongepowered.common.item.util.ItemStackUtil;
@@ -75,8 +75,8 @@ public class SpongeShapelessCraftingRecipeBuilder implements ShapelessCraftingRe
     }
 
     @Override
-    public ResultStep addIngredients(org.spongepowered.api.item.recipe.crafting.Ingredient... ingredients) {
-        for (org.spongepowered.api.item.recipe.crafting.Ingredient ingredient : ingredients) {
+    public ResultStep addIngredients(org.spongepowered.api.content.item.recipe.crafting.Ingredient... ingredients) {
+        for (org.spongepowered.api.content.item.recipe.crafting.Ingredient ingredient : ingredients) {
             this.ingredients.add(IngredientUtil.toNative(ingredient));
         }
         return this;

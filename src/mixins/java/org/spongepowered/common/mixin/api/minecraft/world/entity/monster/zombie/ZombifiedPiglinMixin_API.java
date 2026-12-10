@@ -26,10 +26,11 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.monster.zombie
 
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.monster.zombie.ZombifiedPiglin;
+import org.spongepowered.api.content.entity.living.monster.zombie.ZombifiedPiglin;
 import org.spongepowered.asm.mixin.Mixin;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(net.minecraft.world.entity.monster.zombie.ZombifiedPiglin.class)
 public abstract class ZombifiedPiglinMixin_API extends ZombieMixin_API implements ZombifiedPiglin {
@@ -38,8 +39,8 @@ public abstract class ZombifiedPiglinMixin_API extends ZombieMixin_API implement
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.ANGER_LEVEL).asImmutable());
-        values.add(this.requireValue(Keys.IS_ANGRY).asImmutable());
+        values.add(this.requireValue(ContentKeys.ANGER_LEVEL).asImmutable());
+        values.add(this.requireValue(ContentKeys.IS_ANGRY).asImmutable());
 
         return values;
     }

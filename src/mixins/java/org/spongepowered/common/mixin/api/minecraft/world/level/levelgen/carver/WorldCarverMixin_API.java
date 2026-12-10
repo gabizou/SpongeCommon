@@ -36,8 +36,8 @@ import org.spongepowered.api.data.persistence.DataFormats;
 import org.spongepowered.api.data.persistence.DataView;
 import org.spongepowered.api.registry.RegistryHolder;
 import org.spongepowered.api.registry.RegistryTypes;
-import org.spongepowered.api.world.generation.carver.Carver;
-import org.spongepowered.api.world.generation.carver.CarverType;
+import org.spongepowered.api.content.world.generation.carver.Carver;
+import org.spongepowered.api.content.world.generation.carver.CarverType;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.common.util.DataPackUtil;
@@ -45,6 +45,7 @@ import org.spongepowered.common.world.generation.carver.SpongeCarverType;
 
 import java.io.IOException;
 import java.util.Optional;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 
 @Mixin(WorldCarver.class)
 public interface WorldCarverMixin_API extends Carver {
@@ -56,7 +57,7 @@ public interface WorldCarverMixin_API extends Carver {
     @Override
     default CarverType type() {
         final Identifier location = BuiltInRegistries.CARVER_TYPE.getKey(this.shadow$codec());
-        return Sponge.game().registry(RegistryTypes.CARVER_TYPE).value((ResourceKey) (Object) location);
+        return Sponge.game().registry(ContentRegistryTypes.CARVER_TYPE).value((ResourceKey) (Object) location);
     }
 
     @Override

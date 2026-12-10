@@ -28,5 +28,5 @@ import net.minecraft.world.entity.animal.chicken.ChickenVariant;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(ChickenVariant.class)
-public abstract class ChickenVariantMixin_API implements org.spongepowered.api.data.type.ChickenVariant {
+public abstract class ChickenVariantMixin_API implements org.spongepowered.api.content.data.type.ChickenVariant {
 }

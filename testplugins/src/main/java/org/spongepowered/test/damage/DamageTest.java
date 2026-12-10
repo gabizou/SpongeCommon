@@ -42,13 +42,13 @@ import org.spongepowered.api.command.parameter.CommandContext;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.event.Listener;
 import org.spongepowered.api.event.cause.entity.damage.DamageModifier;
-import org.spongepowered.api.event.cause.entity.damage.DamageScalings;
+import org.spongepowered.api.content.event.cause.entity.damage.DamageScalings;
 import org.spongepowered.api.event.cause.entity.damage.DamageStep;
 import org.spongepowered.api.event.cause.entity.damage.DamageStepType;
 import org.spongepowered.api.event.cause.entity.damage.DamageStepTypes;
-import org.spongepowered.api.event.cause.entity.damage.DamageType;
-import org.spongepowered.api.event.cause.entity.damage.DamageTypes;
-import org.spongepowered.api.event.cause.entity.damage.source.DamageSource;
+import org.spongepowered.api.content.event.cause.entity.damage.DamageType;
+import org.spongepowered.api.content.event.cause.entity.damage.DamageTypes;
+import org.spongepowered.api.content.event.cause.entity.damage.source.DamageSource;
 import org.spongepowered.api.event.entity.AttackEntityEvent;
 import org.spongepowered.api.event.entity.DamageCalculationEvent;
 import org.spongepowered.api.event.filter.cause.Root;
@@ -59,7 +59,7 @@ import org.spongepowered.api.registry.DefaultedRegistryReference;
 import org.spongepowered.api.registry.RegistryKey;
 import org.spongepowered.api.registry.RegistryRegistrationSet;
 import org.spongepowered.api.registry.RegistryTypes;
-import org.spongepowered.api.tag.DamageTypeTags;
+import org.spongepowered.api.content.tag.DamageTypeTags;
 import org.spongepowered.plugin.PluginContainer;
 import org.spongepowered.plugin.builtin.jvm.Plugin;
 import org.spongepowered.test.LoadableModule;
@@ -70,6 +70,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.OptionalDouble;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
+import org.spongepowered.api.content.entity.ContentEntity;
 
 @Plugin("damagetest")
 public class DamageTest implements LoadableModule {
@@ -86,7 +88,7 @@ public class DamageTest implements LoadableModule {
             public static final RegistryRegistrationSet<DamageType> DAMAGE_TYPES = BUILDER.build();
         }
 
-        private static final RegistryRegistrationSet.Builder<DamageType> BUILDER = RegistryRegistrationSet.builder(RegistryTypes.DAMAGE_TYPE, Sponge::server);
+        private static final RegistryRegistrationSet.Builder<DamageType> BUILDER = RegistryRegistrationSet.builder(ContentRegistryTypes.DAMAGE_TYPE, Sponge::server);
 
         public static final DefaultedRegistryReference<DamageType> EXHAUSTING_DAMAGE = BUILDER.register(
             ResourceKey.of("damagetest", "test"),
@@ -121,7 +123,7 @@ public class DamageTest implements LoadableModule {
                         .executor(context -> {
                             final DamageType value = DamageTypes.registry().value(EXHAUSTING_DAMAGE);
                             final DamageSource source = DamageSource.builder().type(value).build();
-                            context.cause().first(ServerPlayer.class).get().damage(1, source);
+                            ContentEntity.of(context.cause().first(ServerPlayer.class).get()).damage(1, source);
                             return CommandResult.success();
                         })
                         .build(),
@@ -135,7 +137,7 @@ public class DamageTest implements LoadableModule {
 
     @Listener
     private void onRegisterTagEvent(final RegisterTagEvent event) {
-        event.tag(DamageTypeTags.BYPASSES_INVULNERABILITY).append(RegistryKey.of(RegistryTypes.DAMAGE_TYPE, EXHAUSTING_DAMAGE));
+        event.tag(DamageTypeTags.BYPASSES_INVULNERABILITY).append(RegistryKey.of(ContentRegistryTypes.DAMAGE_TYPE, EXHAUSTING_DAMAGE));
     }
 
     @Listener
@@ -189,7 +191,7 @@ public class DamageTest implements LoadableModule {
 
             final Audience audience = Sponge.server();
             audience.sendMessage(text().content("-------------").append(eventName, text(".Pre", NamedTextColor.YELLOW), text("---------------")));
-            audience.sendMessage(text().content(damageSource.type().key(RegistryTypes.DAMAGE_TYPE).value())
+            audience.sendMessage(text().content(damageSource.type().key(ContentRegistryTypes.DAMAGE_TYPE).value())
                 .color(NamedTextColor.GOLD).append(text(" → ", NamedTextColor.WHITE), event.entity().displayName().get()));
             audience.sendMessage(text("base damage: " + format(event.baseDamage())));
             audience.sendMessage(text("-----------------------------------------------"));
@@ -202,7 +204,7 @@ public class DamageTest implements LoadableModule {
 
             final Audience audience = Sponge.server();
             audience.sendMessage(text().content("-------------").append(eventName, text(".Post", NamedTextColor.GREEN), text("--------------")));
-            audience.sendMessage(text().content(damageSource.type().key(RegistryTypes.DAMAGE_TYPE).value())
+            audience.sendMessage(text().content(damageSource.type().key(ContentRegistryTypes.DAMAGE_TYPE).value())
                 .color(NamedTextColor.GOLD).append(text(" → ", NamedTextColor.WHITE), event.entity().displayName().get()));
             audience.sendMessage(text("base damage: " + format(event.baseDamage())));
             audience.sendMessage(text("steps:"));

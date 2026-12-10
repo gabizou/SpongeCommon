@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.level.block.entity;
 
 import net.minecraft.world.level.block.entity.DecoratedPotBlockEntity;
-import org.spongepowered.api.block.entity.DecoratedPot;
+import org.spongepowered.api.content.block.entity.DecoratedPot;
 import org.spongepowered.api.data.value.Value;
 import org.spongepowered.asm.mixin.Mixin;
 

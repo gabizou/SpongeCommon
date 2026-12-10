@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.level.biome;
 
 import net.minecraft.world.level.biome.Biome;
-import org.spongepowered.api.world.biome.climate.Precipitation;
+import org.spongepowered.api.content.world.biome.climate.Precipitation;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(Biome.Precipitation.class)

@@ -27,8 +27,8 @@ package org.spongepowered.common.util;
 
 import com.google.common.collect.ImmutableSet;
 import net.minecraft.advancements.triggers.Criterion;
-import org.spongepowered.api.advancement.criteria.AdvancementCriterion;
-import org.spongepowered.api.advancement.criteria.OperatorCriterion;
+import org.spongepowered.api.content.advancement.criteria.AdvancementCriterion;
+import org.spongepowered.api.content.advancement.criteria.OperatorCriterion;
 import org.spongepowered.api.util.Tuple;
 import org.spongepowered.common.advancement.criterion.DefaultedAdvancementCriterion;
 import org.spongepowered.common.advancement.criterion.SpongeAndCriterion;

@@ -29,8 +29,8 @@ import net.minecraft.sounds.Music;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.attribute.AmbientAdditionsSettings;
 import net.minecraft.world.attribute.AmbientMoodSettings;
-import org.spongepowered.api.effect.sound.SoundType;
-import org.spongepowered.api.world.biome.ambient.SoundConfig;
+import org.spongepowered.api.content.effect.sound.SoundType;
+import org.spongepowered.api.content.world.biome.ambient.SoundConfig;
 
 public class SpongeSoundConfigFactory implements SoundConfig.Factory {
 

@@ -35,7 +35,7 @@ import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.world.level.GameType;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
-import org.spongepowered.api.entity.living.player.gamemode.GameMode;
+import org.spongepowered.api.content.entity.living.player.gamemode.GameMode;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.entity.living.player.tab.TabList;
 import org.spongepowered.api.entity.living.player.tab.TabListEntry;
@@ -54,6 +54,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.StringJoiner;
 import java.util.UUID;
+import org.spongepowered.api.content.entity.living.player.tab.ContentTabListEntry;
 
 public final class SpongeTabList implements TabList {
 
@@ -183,7 +184,7 @@ public final class SpongeTabList implements TabList {
         final RemoteChatSession.Data chatSessionData = ((SpongeTabListEntry) entry).profilePublicKey() == null ? null : new RemoteChatSession.Data(entry.profile().uuid(), ((SpongeTabListEntry) entry).profilePublicKey());
         final net.minecraft.network.chat.Component displayName = entry.displayName().isPresent() ? SpongeAdventure.asVanilla(entry.displayName().get()) : null;
         final ClientboundPlayerInfoUpdatePacket.Entry data = new ClientboundPlayerInfoUpdatePacket.Entry(entry.profile().uniqueId(), SpongeGameProfile.toMcProfile(entry.profile()),
-            entry.listed(), entry.latency(), (GameType) (Object) entry.gameMode(), displayName, false, entry.weight(), chatSessionData);
+            entry.listed(), entry.latency(), (GameType) (Object) ContentTabListEntry.of(entry).gameMode(), displayName, false, entry.weight(), chatSessionData);
         ((ClientboundPlayerInfoUpdatePacketAccessor) packet).accessor$entries(List.of(data));
         this.connection.send(packet);
     }
@@ -224,7 +225,7 @@ public final class SpongeTabList implements TabList {
                 }
                 if (actions.contains(ClientboundPlayerInfoUpdatePacket.Action.UPDATE_GAME_MODE)) {
                     ((SpongeTabListEntry) entry).updateWithoutSend();
-                    entry.setGameMode((GameMode) (Object) update.gameMode());
+                    ContentTabListEntry.of(entry).setGameMode((GameMode) (Object) update.gameMode());
                 }
                 if (actions.contains(ClientboundPlayerInfoUpdatePacket.Action.UPDATE_LISTED)) {
                     ((SpongeTabListEntry) entry).updateWithoutSend();

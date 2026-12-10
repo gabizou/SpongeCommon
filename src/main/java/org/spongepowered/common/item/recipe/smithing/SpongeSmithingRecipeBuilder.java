@@ -36,8 +36,8 @@ import org.checkerframework.framework.qual.DefaultQualifier;
 import org.spongepowered.api.item.ItemType;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.api.item.inventory.ItemStackLike;
-import org.spongepowered.api.item.recipe.crafting.RecipeInput;
-import org.spongepowered.api.item.recipe.smithing.SmithingRecipe;
+import org.spongepowered.api.content.item.recipe.crafting.RecipeInput;
+import org.spongepowered.api.content.item.recipe.smithing.SmithingRecipe;
 import org.spongepowered.common.inventory.util.InventoryUtil;
 import org.spongepowered.common.item.recipe.ingredient.IngredientUtil;
 import org.spongepowered.common.item.util.ItemStackUtil;
@@ -67,7 +67,7 @@ public final class SpongeSmithingRecipeBuilder implements
     }
 
     @Override
-    public BaseStep template(final org.spongepowered.api.item.recipe.crafting.Ingredient ingredient) {
+    public BaseStep template(final org.spongepowered.api.content.item.recipe.crafting.Ingredient ingredient) {
         this.template = IngredientUtil.toNative(ingredient);
         return this;
     }
@@ -79,7 +79,7 @@ public final class SpongeSmithingRecipeBuilder implements
     }
 
     @Override
-    public AdditionStep base(org.spongepowered.api.item.recipe.crafting.Ingredient ingredient) {
+    public AdditionStep base(org.spongepowered.api.content.item.recipe.crafting.Ingredient ingredient) {
         this.base = IngredientUtil.toNative(ingredient);
         return this;
     }
@@ -91,7 +91,7 @@ public final class SpongeSmithingRecipeBuilder implements
     }
 
     @Override
-    public ResultStep addition(org.spongepowered.api.item.recipe.crafting.Ingredient ingredient) {
+    public ResultStep addition(org.spongepowered.api.content.item.recipe.crafting.Ingredient ingredient) {
         this.addition = IngredientUtil.toNative(ingredient);
         return this;
     }

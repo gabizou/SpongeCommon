@@ -32,16 +32,17 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.entity.Entity;
-import org.spongepowered.api.entity.EntityTypes;
+import org.spongepowered.api.content.entity.EntityTypes;
 import org.spongepowered.api.event.EventManager;
 import org.spongepowered.api.event.Listener;
-import org.spongepowered.api.event.cause.entity.damage.DamageTypes;
-import org.spongepowered.api.event.cause.entity.damage.source.DamageSource;
+import org.spongepowered.api.content.event.cause.entity.damage.DamageTypes;
+import org.spongepowered.api.content.event.cause.entity.damage.source.DamageSource;
 import org.spongepowered.api.event.entity.DamageEntityEvent;
 import org.spongepowered.api.world.DefaultWorldKeys;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.math.vector.Vector3d;
 import org.spongepowered.plugin.PluginContainer;
+import org.spongepowered.api.content.entity.ContentEntity;
 
 public class DamageEventTest {
     private ServerLocation location;
@@ -61,7 +62,7 @@ public class DamageEventTest {
 
         eventManager.registerListeners(plugin, listener);
 
-        sheep.damage(15, damageSource);
+        ContentEntity.of(sheep).damage(15, damageSource);
 
         // There's a Pre and Post
         assertEquals(2, listener.events, "events count");

@@ -36,7 +36,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.entity.living.Living;
 import org.spongepowered.api.event.CauseStackManager;
 import org.spongepowered.api.event.EventContextKeys;
-import org.spongepowered.api.event.cause.entity.damage.DamageTypes;
+import org.spongepowered.api.content.event.cause.entity.damage.DamageTypes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -50,6 +50,7 @@ import org.spongepowered.common.bridge.world.entity.item.PrimedTntBridge;
 import org.spongepowered.common.event.ShouldFire;
 import org.spongepowered.common.event.tracking.PhaseTracker;
 import org.spongepowered.common.mixin.core.block.BlockMixin;
+import org.spongepowered.api.content.event.ContentEventContextKeys;
 
 @Mixin(TntBlock.class)
 public abstract class TntBlockMixin extends BlockMixin {
@@ -95,7 +96,7 @@ public abstract class TntBlockMixin extends BlockMixin {
         final ServerLevel worldIn, final BlockPos pos, final Explosion explosionIn, final CallbackInfo ci, final PrimedTnt tnt) {
         if (ShouldFire.PRIME_EXPLOSIVE_EVENT_PRE) {
             try (final CauseStackManager.StackFrame frame = PhaseTracker.getInstance().pushCauseFrame()) {
-                frame.addContext(EventContextKeys.DAMAGE_TYPE, DamageTypes.EXPLOSION);
+                frame.addContext(ContentEventContextKeys.DAMAGE_TYPE, DamageTypes.EXPLOSION);
                 if (!((FusedExplosiveBridge) tnt).bridge$shouldPrime()) {
                     ci.cancel();
                 }

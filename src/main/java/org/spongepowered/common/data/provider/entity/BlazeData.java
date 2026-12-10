@@ -28,6 +28,7 @@ import net.minecraft.world.entity.monster.Blaze;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.accessor.world.entity.monster.BlazeAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class BlazeData {
 
@@ -38,7 +39,7 @@ public final class BlazeData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(Blaze.class)
-                    .create(Keys.IS_AFLAME)
+                    .create(ContentKeys.IS_AFLAME)
                         .get(Blaze::isOnFire)
                         .set((h, v) -> ((BlazeAccessor) h).invoker$setCharged(v));
     }

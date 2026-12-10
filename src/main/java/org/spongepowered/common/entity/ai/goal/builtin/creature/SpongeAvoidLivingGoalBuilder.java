@@ -26,9 +26,9 @@ package org.spongepowered.common.entity.ai.goal.builtin.creature;
 
 import net.minecraft.world.entity.PathfinderMob;
 import org.spongepowered.api.entity.Entity;
-import org.spongepowered.api.entity.ai.goal.builtin.creature.AvoidLivingGoal;
+import org.spongepowered.api.content.entity.ai.goal.builtin.creature.AvoidLivingGoal;
 import org.spongepowered.api.entity.living.Living;
-import org.spongepowered.api.entity.living.PathfinderAgent;
+import org.spongepowered.api.content.entity.living.PathfinderAgent;
 import org.spongepowered.api.world.server.ServerWorld;
 
 import java.util.Objects;

@@ -41,8 +41,8 @@ import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.event.EventContextKeys;
 import org.spongepowered.api.event.Listener;
-import org.spongepowered.api.event.cause.entity.MovementType;
-import org.spongepowered.api.event.cause.entity.MovementTypes;
+import org.spongepowered.api.content.event.cause.entity.MovementType;
+import org.spongepowered.api.content.event.cause.entity.MovementTypes;
 import org.spongepowered.api.event.entity.MoveEntityEvent;
 import org.spongepowered.api.event.entity.RotateEntityEvent;
 import org.spongepowered.api.event.filter.Getter;
@@ -54,6 +54,8 @@ import org.spongepowered.plugin.builtin.jvm.Plugin;
 import org.spongepowered.test.LoadableModule;
 
 import java.util.Optional;
+import org.spongepowered.api.content.event.ContentEventContextKeys;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 
 @Plugin("movementtest")
 public final class MovementTest implements LoadableModule {
@@ -190,9 +192,9 @@ public final class MovementTest implements LoadableModule {
                 name = player.name() + " (vehicle)";
             }
 
-            final Optional<MovementType> type = event.context().get(EventContextKeys.MOVEMENT_TYPE);
+            final Optional<MovementType> type = event.context().get(ContentEventContextKeys.MOVEMENT_TYPE);
             final Logger logger = MovementTest.this.plugin.logger();
-            logger.info(MovementTest.marker, name + ": Movement Type: " + type.map(t -> RegistryTypes.MOVEMENT_TYPE.get().valueKey(t).toString()).orElse("?"));
+            logger.info(MovementTest.marker, name + ": Movement Type: " + type.map(t -> ContentRegistryTypes.MOVEMENT_TYPE.get().valueKey(t).toString()).orElse("?"));
             if (type.isEmpty()) {
                 Thread.dumpStack();
             }

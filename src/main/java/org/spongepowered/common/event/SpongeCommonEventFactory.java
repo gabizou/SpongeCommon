@@ -53,16 +53,16 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.block.BlockSnapshot;
 import org.spongepowered.api.block.BlockState;
-import org.spongepowered.api.block.entity.Jukebox;
+import org.spongepowered.api.content.block.entity.Jukebox;
 import org.spongepowered.api.data.type.HandType;
-import org.spongepowered.api.data.type.InstrumentType;
-import org.spongepowered.api.data.type.NotePitch;
+import org.spongepowered.api.content.data.type.InstrumentType;
+import org.spongepowered.api.content.data.type.NotePitch;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.effect.sound.SoundType;
-import org.spongepowered.api.effect.sound.SoundTypes;
-import org.spongepowered.api.effect.sound.music.MusicDisc;
+import org.spongepowered.api.content.effect.sound.SoundType;
+import org.spongepowered.api.content.effect.sound.SoundTypes;
+import org.spongepowered.api.content.effect.sound.music.MusicDisc;
 import org.spongepowered.api.entity.Entity;
-import org.spongepowered.api.entity.EntityTypes;
+import org.spongepowered.api.content.entity.EntityTypes;
 import org.spongepowered.api.entity.living.Agent;
 import org.spongepowered.api.entity.living.Living;
 import org.spongepowered.api.entity.living.player.CooldownTracker;
@@ -72,11 +72,11 @@ import org.spongepowered.api.event.Cause;
 import org.spongepowered.api.event.CauseStackManager;
 import org.spongepowered.api.event.EventContextKeys;
 import org.spongepowered.api.event.SpongeEventFactory;
-import org.spongepowered.api.event.action.CreateMapEvent;
+import org.spongepowered.api.content.event.action.CreateMapEvent;
 import org.spongepowered.api.event.block.ChangeBlockEvent;
 import org.spongepowered.api.event.block.CollideBlockEvent;
 import org.spongepowered.api.event.block.InteractBlockEvent;
-import org.spongepowered.api.event.cause.entity.MovementTypes;
+import org.spongepowered.api.content.event.cause.entity.MovementTypes;
 import org.spongepowered.api.event.cause.entity.SpawnTypes;
 import org.spongepowered.api.event.entity.CollideEntityEvent;
 import org.spongepowered.api.event.entity.ConstructEntityEvent;
@@ -87,9 +87,9 @@ import org.spongepowered.api.event.entity.RotateEntityEvent;
 import org.spongepowered.api.event.entity.ai.SetAITargetEvent;
 import org.spongepowered.api.event.item.inventory.DropItemEvent;
 import org.spongepowered.api.event.item.inventory.InteractItemEvent;
-import org.spongepowered.api.event.sound.PlaySoundEvent;
+import org.spongepowered.api.content.event.sound.PlaySoundEvent;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
-import org.spongepowered.api.map.MapInfo;
+import org.spongepowered.api.content.map.MapInfo;
 import org.spongepowered.api.projectile.source.ProjectileSource;
 import org.spongepowered.api.util.Direction;
 import org.spongepowered.api.util.Tristate;
@@ -131,6 +131,10 @@ import java.util.UUID;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+import org.spongepowered.api.content.event.ContentEventContextKeys;
+import org.spongepowered.api.content.event.ContentEventFactory;
+import org.spongepowered.api.content.ContentServer;
+import org.spongepowered.api.content.world.server.storage.ContentServerWorldProperties;
 
 public final class SpongeCommonEventFactory {
 
@@ -269,7 +273,7 @@ public final class SpongeCommonEventFactory {
         try (final CauseStackManager.StackFrame frame = PhaseTracker.getInstance().pushCauseFrame()) {
             SpongeCommonEventFactory.applyCommonInteractContext(player, stack, hand, null, entity, frame);
             final InteractEntityEvent.Primary event = SpongeEventFactory.createInteractEntityEventPrimary(frame.currentCause(), (Entity) entity);
-            if (entity instanceof Player && !((ServerWorld) player.level()).properties().pvp()) {
+            if (entity instanceof Player && !ContentServerWorldProperties.of(((ServerWorld) player.level()).properties()).pvp()) {
                 event.setCancelled(true); // if PvP is disabled for world, cancel
             }
             SpongeCommon.post(event);
@@ -414,7 +418,7 @@ public final class SpongeCommonEventFactory {
 
         try (final CauseStackManager.StackFrame frame = PhaseTracker.getInstance().pushCauseFrame()) {
             frame.pushCause(entity);
-            frame.addContext(EventContextKeys.MOVEMENT_TYPE, MovementTypes.NATURAL);
+            frame.addContext(ContentEventContextKeys.MOVEMENT_TYPE, MovementTypes.NATURAL);
 
             final Vector3d originalToPosition = ((Entity) entity).position();
             final @Nullable Vector3d finalPosition =
@@ -705,7 +709,7 @@ public final class SpongeCommonEventFactory {
             return null;
         }
         final ServerLocation location = ServerLocation.of((ServerWorld) bridge, pos.getX(), pos.getY(), pos.getZ());
-        final PlaySoundEvent.Broadcast event = SpongeEventFactory.createPlaySoundEventBroadcast(frame.currentCause(), location,
+        final PlaySoundEvent.Broadcast event = ContentEventFactory.createPlaySoundEventBroadcast(frame.currentCause(), location,
             Sound.Source.HOSTILE, soundType.get(), 1.0F, volume);
         SpongeCommon.post(event);
         return event;
@@ -717,9 +721,9 @@ public final class SpongeCommonEventFactory {
         final ServerLocation location = (ServerLocation) apiJuke.location();
         final PlaySoundEvent.FromJukebox
             event =
-            data == 0 ? SpongeEventFactory
+            data == 0 ? ContentEventFactory
                 .createPlaySoundEventFromJukeboxStart(cause, apiJuke, location, recordType, Sound.Source.RECORD, recordType.sound(), 1.0F, 4.0F)
-                      : SpongeEventFactory
+                      : ContentEventFactory
                 .createPlaySoundEventFromJukeboxStop(cause, apiJuke, location, recordType, Sound.Source.RECORD, recordType.sound(), 1.0F, 4.0F);
         SpongeCommon.post(event);
         return event;
@@ -730,7 +734,7 @@ public final class SpongeCommonEventFactory {
         final LevelBridge worldMixin, final double x, final double y, final double z, final net.minecraft.sounds.SoundSource category,
         final SoundEvent name, final float pitch, final float volume) {
         final ServerLocation location = ServerLocation.of((ServerWorld) worldMixin, x, y, z);
-        final PlaySoundEvent.AtEntity event = SpongeEventFactory.createPlaySoundEventAtEntity(cause, location,
+        final PlaySoundEvent.AtEntity event = ContentEventFactory.createPlaySoundEventAtEntity(cause, location,
             Optional.ofNullable((ServerPlayer) entity), SpongeAdventure.asAdventure(category), (SoundType) (Object) name, pitch, volume);
         SpongeCommon.post(event);
         return event;
@@ -738,7 +742,7 @@ public final class SpongeCommonEventFactory {
 
     public static PlaySoundEvent.NoteBlock callPlaySoundNoteBlockEvent(final Cause cause, final World world, final BlockPos pos, final SoundEvent soundEvent, final InstrumentType instrument, final NotePitch notePitch, final Float pitch) {
         final ServerLocation location = ServerLocation.of((ServerWorld) world, pos.getX(), pos.getY(), pos.getZ());
-        final PlaySoundEvent.NoteBlock event = SpongeEventFactory.createPlaySoundEventNoteBlock(cause, instrument, location, notePitch, Sound.Source.RECORD, (SoundType) (Object) soundEvent, pitch, 3.0F);
+        final PlaySoundEvent.NoteBlock event = ContentEventFactory.createPlaySoundEventNoteBlock(cause, instrument, location, notePitch, Sound.Source.RECORD, (SoundType) (Object) soundEvent, pitch, 3.0F);
         SpongeCommon.post(event);
         return event;
     }
@@ -768,7 +772,7 @@ public final class SpongeCommonEventFactory {
             mapInfo.offer(value);
         }
 
-        final CreateMapEvent event = SpongeEventFactory.createCreateMapEvent(cause, mapInfo);
+        final CreateMapEvent event = ContentEventFactory.createCreateMapEvent(cause, mapInfo);
         SpongeCommon.post(event);
         if (event.isCancelled()) {
             return Optional.empty();
@@ -790,7 +794,7 @@ public final class SpongeCommonEventFactory {
         defaultWorld.setMapData(new MapId(id), mapData);
         ((MapItemSavedDataBridge) mapData).bridge$initMapId(id);
 
-        ((SpongeMapStorage) Sponge.server().mapStorage()).addMapInfo(mapInfo);
+        ((SpongeMapStorage) ContentServer.of(Sponge.server()).mapStorage()).addMapInfo(mapInfo);
 
         return Optional.of(mapInfo);
     }

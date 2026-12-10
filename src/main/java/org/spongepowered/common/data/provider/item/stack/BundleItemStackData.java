@@ -39,6 +39,7 @@ import org.spongepowered.common.item.util.ItemStackUtil;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class BundleItemStackData {
 
@@ -49,7 +50,7 @@ public final class BundleItemStackData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(ItemStack.class)
-                    .create(Keys.INVENTORY)
+                    .create(ContentKeys.INVENTORY)
                         .get(h -> {
                             final @Nullable BundleContents contents = h.get(DataComponents.BUNDLE_CONTENTS);
                             if (contents == null) {

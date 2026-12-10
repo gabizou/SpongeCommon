@@ -36,8 +36,8 @@ import org.spongepowered.math.vector.Vector2d;
 
 
 @Mixin(WorldBorder.Settings.class)
-@Implements(@Interface(iface = org.spongepowered.api.world.border.WorldBorder.class, prefix = "api$"))
-public abstract class WorldBorderMixin_Settings_API implements org.spongepowered.api.world.border.WorldBorder {
+@Implements(@Interface(iface = org.spongepowered.api.content.world.border.WorldBorder.class, prefix = "api$"))
+public abstract class WorldBorderMixin_Settings_API implements org.spongepowered.api.content.world.border.WorldBorder {
 
     //@formatter:off
     @Shadow public abstract double shadow$centerX();

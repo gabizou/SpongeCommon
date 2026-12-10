@@ -3,9 +3,12 @@ plugins {
 }
 
 val apiVersion: String by project
+val minecraftVersion: String by project
 
 dependencies {
     annotationProcessor(implementation("org.spongepowered:spongeapi:$apiVersion")!!)
+    implementation("org.spongepowered:spongeapi-content-shared:$apiVersion")
+    implementation("org.spongepowered:spongeapi-content:$minecraftVersion-$apiVersion")
 }
 
 sourceSets {

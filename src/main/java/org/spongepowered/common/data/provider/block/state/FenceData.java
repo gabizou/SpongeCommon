@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.DirectionalUtil;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class FenceData {
 
@@ -39,23 +40,23 @@ public final class FenceData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.CONNECTED_DIRECTIONS)
+                    .create(ContentKeys.CONNECTED_DIRECTIONS)
                         .get(h -> DirectionalUtil.getHorizontalFrom(h, FenceBlock.EAST, FenceBlock.WEST, FenceBlock.NORTH, FenceBlock.SOUTH))
                         .set((h, v) -> DirectionalUtil.setHorizontal(h, v, FenceBlock.EAST, FenceBlock.WEST, FenceBlock.NORTH, FenceBlock.SOUTH))
                         .supports(h -> h.getBlock() instanceof FenceBlock)
-                    .create(Keys.IS_CONNECTED_EAST)
+                    .create(ContentKeys.IS_CONNECTED_EAST)
                         .get(h -> h.getValue(FenceBlock.EAST))
                         .set((h, v) -> h.setValue(FenceBlock.EAST, v))
                         .supports(h -> h.getBlock() instanceof FenceBlock)
-                    .create(Keys.IS_CONNECTED_NORTH)
+                    .create(ContentKeys.IS_CONNECTED_NORTH)
                         .get(h -> h.getValue(FenceBlock.NORTH))
                         .set((h, v) -> h.setValue(FenceBlock.NORTH, v))
                         .supports(h -> h.getBlock() instanceof FenceBlock)
-                    .create(Keys.IS_CONNECTED_SOUTH)
+                    .create(ContentKeys.IS_CONNECTED_SOUTH)
                         .get(h -> h.getValue(FenceBlock.SOUTH))
                         .set((h, v) -> h.setValue(FenceBlock.SOUTH, v))
                         .supports(h -> h.getBlock() instanceof FenceBlock)
-                    .create(Keys.IS_CONNECTED_WEST)
+                    .create(ContentKeys.IS_CONNECTED_WEST)
                         .get(h -> h.getValue(FenceBlock.WEST))
                         .set((h, v) -> h.setValue(FenceBlock.WEST, v))
                         .supports(h -> h.getBlock() instanceof FenceBlock);

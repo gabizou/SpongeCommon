@@ -25,12 +25,12 @@
 package org.spongepowered.common.mixin.api.minecraft.world.level.chunk;
 
 import net.minecraft.world.level.chunk.ChunkGenerator;
-import org.spongepowered.api.world.biome.provider.BiomeProvider;
+import org.spongepowered.api.content.world.biome.provider.BiomeProvider;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(ChunkGenerator.class)
-public abstract class ChunkGeneratorMixin_API implements org.spongepowered.api.world.generation.ChunkGenerator {
+public abstract class ChunkGeneratorMixin_API implements org.spongepowered.api.world.generation.ChunkGenerator, org.spongepowered.api.content.world.generation.ContentChunkGenerator {
 
     // @formatter:off
     @Shadow public abstract net.minecraft.world.level.biome.BiomeSource shadow$getBiomeSource();

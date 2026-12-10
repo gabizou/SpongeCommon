@@ -26,8 +26,8 @@ package org.spongepowered.common.world.biome.ambient;
 
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.world.attribute.AmbientParticle;
-import org.spongepowered.api.effect.particle.ParticleType;
-import org.spongepowered.api.world.biome.ambient.ParticleConfig;
+import org.spongepowered.api.content.effect.particle.ParticleType;
+import org.spongepowered.api.content.world.biome.ambient.ParticleConfig;
 
 public class SpongeParticleConfigFactory implements ParticleConfig.Factory {
 

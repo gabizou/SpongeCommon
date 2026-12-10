@@ -44,7 +44,7 @@ import org.spongepowered.api.block.entity.BlockEntity;
 import org.spongepowered.api.util.PositionOutOfBoundsException;
 import org.spongepowered.api.util.Ticks;
 import org.spongepowered.api.world.biome.Biome;
-import org.spongepowered.api.world.generation.GenerationChunk;
+import org.spongepowered.api.content.world.generation.GenerationChunk;
 import org.spongepowered.api.world.schematic.Palette;
 import org.spongepowered.api.world.schematic.PaletteTypes;
 import org.spongepowered.api.world.server.ServerLocation;

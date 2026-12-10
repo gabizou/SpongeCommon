@@ -26,11 +26,12 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.npc.wanderingt
 
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.trader.WanderingTrader;
+import org.spongepowered.api.content.entity.living.trader.WanderingTrader;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.npc.villager.AbstractVillagerMixin_API;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader.class)
 public abstract class WanderingTraderMixin_API extends AbstractVillagerMixin_API implements WanderingTrader {
@@ -39,7 +40,7 @@ public abstract class WanderingTraderMixin_API extends AbstractVillagerMixin_API
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.TRADE_OFFERS).asImmutable());
+        values.add(this.requireValue(ContentKeys.TRADE_OFFERS).asImmutable());
 
         return values;
     }

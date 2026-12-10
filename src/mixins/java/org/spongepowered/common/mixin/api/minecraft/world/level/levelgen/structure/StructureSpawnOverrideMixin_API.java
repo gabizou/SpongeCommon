@@ -27,8 +27,8 @@ package org.spongepowered.common.mixin.api.minecraft.world.level.levelgen.struct
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.levelgen.structure.StructureSpawnOverride;
-import org.spongepowered.api.world.biome.spawner.NaturalSpawner;
-import org.spongepowered.api.world.generation.structure.Structure.StructureNaturalSpawner;
+import org.spongepowered.api.content.world.biome.spawner.NaturalSpawner;
+import org.spongepowered.api.content.world.generation.structure.Structure.StructureNaturalSpawner;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;

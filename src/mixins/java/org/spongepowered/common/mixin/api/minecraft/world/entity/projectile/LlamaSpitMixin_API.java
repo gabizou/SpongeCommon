@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.mixin.api.minecraft.world.entity.projectile;
 
-import org.spongepowered.api.entity.projectile.LlamaSpit;
+import org.spongepowered.api.content.entity.projectile.LlamaSpit;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(net.minecraft.world.entity.projectile.LlamaSpit.class)

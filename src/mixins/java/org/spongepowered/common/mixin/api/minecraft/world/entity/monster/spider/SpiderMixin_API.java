@@ -26,11 +26,12 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.monster.spider
 
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.monster.spider.Spider;
+import org.spongepowered.api.content.entity.living.monster.spider.Spider;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.monster.MonsterMixin_API;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(net.minecraft.world.entity.monster.spider.Spider.class)
 public abstract class SpiderMixin_API extends MonsterMixin_API implements Spider {
@@ -39,7 +40,7 @@ public abstract class SpiderMixin_API extends MonsterMixin_API implements Spider
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.IS_CLIMBING).asImmutable());
+        values.add(this.requireValue(ContentKeys.IS_CLIMBING).asImmutable());
 
         return values;
     }

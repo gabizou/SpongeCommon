@@ -30,6 +30,7 @@ import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.accessor.world.entity.raid.RaiderAccessor;
 import org.spongepowered.common.bridge.world.entity.raid.RaidBridge;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class AbstractRaiderData {
 
@@ -40,13 +41,13 @@ public final class AbstractRaiderData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(Raider.class)
-                    .create(Keys.CAN_JOIN_RAID)
+                    .create(ContentKeys.CAN_JOIN_RAID)
                         .get(Raider::canJoinRaid)
                         .set(Raider::setCanJoinRaid)
-                    .create(Keys.IS_CELEBRATING)
+                    .create(ContentKeys.IS_CELEBRATING)
                         .get(h -> h.getEntityData().get(RaiderAccessor.accessor$IS_CELEBRATING()))
                         .set(Raider::setCelebrating)
-                    .create(Keys.RAID_WAVE)
+                    .create(ContentKeys.RAID_WAVE)
                         .get(h -> {
                             @Nullable
                             RaidBridge raid = (RaidBridge) h.getCurrentRaid();

@@ -38,8 +38,8 @@ import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.registry.RegistryReference;
-import org.spongepowered.api.world.generation.config.flat.FlatGeneratorConfig;
-import org.spongepowered.api.world.generation.config.flat.LayerConfig;
+import org.spongepowered.api.content.world.generation.config.flat.FlatGeneratorConfig;
+import org.spongepowered.api.content.world.generation.config.flat.LayerConfig;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.accessor.world.level.levelgen.flat.FlatLevelGeneratorSettingsAccessor;
 
@@ -56,7 +56,7 @@ public final class SpongeFlatGeneratorConfig {
         public final List<LayerConfig> layers = new ArrayList<>();
         @Nullable public RegistryReference<org.spongepowered.api.world.biome.Biome> biome;
         public boolean performDecoration, populateLakes;
-        @Nullable private List<org.spongepowered.api.world.generation.structure.StructureSet> structureSets;
+        @Nullable private List<org.spongepowered.api.content.world.generation.structure.StructureSet> structureSets;
 
         public BuilderImpl() {
             this.reset();
@@ -105,7 +105,7 @@ public final class SpongeFlatGeneratorConfig {
         }
 
         @Override
-        public FlatGeneratorConfig.Builder structureSets(@Nullable final List<org.spongepowered.api.world.generation.structure.StructureSet> structureSets) {
+        public FlatGeneratorConfig.Builder structureSets(@Nullable final List<org.spongepowered.api.content.world.generation.structure.StructureSet> structureSets) {
             this.structureSets = structureSets;
             return this;
         }

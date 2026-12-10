@@ -29,11 +29,11 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.GoalSelector;
 import net.minecraft.world.entity.ai.goal.WrappedGoal;
 import org.checkerframework.checker.nullness.qual.Nullable;
-import org.spongepowered.api.entity.ai.goal.GoalExecutor;
-import org.spongepowered.api.entity.ai.goal.GoalExecutorType;
+import org.spongepowered.api.content.entity.ai.goal.GoalExecutor;
+import org.spongepowered.api.content.entity.ai.goal.GoalExecutorType;
 import org.spongepowered.api.entity.living.Agent;
 import org.spongepowered.api.event.SpongeEventFactory;
-import org.spongepowered.api.event.entity.ai.goal.GoalEvent;
+import org.spongepowered.api.content.event.entity.ai.goal.GoalEvent;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
@@ -49,6 +49,7 @@ import org.spongepowered.common.event.tracking.PhaseTracker;
 
 import java.util.Set;
 import java.util.StringJoiner;
+import org.spongepowered.api.content.event.ContentEventFactory;
 
 @Mixin(GoalSelector.class)
 public abstract class GoalSelectorMixin implements GoalSelectorBridge {
@@ -74,8 +75,8 @@ public abstract class GoalSelectorMixin implements GoalSelectorBridge {
             // Event is fired in bridge$fireConstructors
             return goals.add(new WrappedGoal(priority, base));
         }
-        final GoalEvent.Add event = SpongeEventFactory.createGoalEventAdd(PhaseTracker.getInstance().currentCause(), priority, priority,
-                (Agent) this.owner, (GoalExecutor<?>) this, (org.spongepowered.api.entity.ai.goal.Goal<?>) base);
+        final GoalEvent.Add event = ContentEventFactory.createGoalEventAdd(PhaseTracker.getInstance().currentCause(), priority, priority,
+                (Agent) this.owner, (GoalExecutor<?>) this, (org.spongepowered.api.content.entity.ai.goal.Goal<?>) base);
         SpongeCommon.post(event);
         if (event.isCancelled()) {
             ((GoalBridge) base).bridge$setGoalExecutor(null);
@@ -118,8 +119,8 @@ public abstract class GoalSelectorMixin implements GoalSelectorBridge {
         this.availableGoals.removeIf(prioritizedGoal -> {
             if (prioritizedGoal.getGoal() == task) {
                 if (ShouldFire.GOAL_EVENT_REMOVE && this.owner != null && !((EntityBridge) this.owner).bridge$isConstructing()) {
-                    GoalEvent.Remove event = SpongeEventFactory.createGoalEventRemove(PhaseTracker.getInstance().currentCause(),
-                            (Agent) this.owner, (GoalExecutor) this, (org.spongepowered.api.entity.ai.goal.Goal) task, prioritizedGoal.getPriority());
+                    GoalEvent.Remove event = ContentEventFactory.createGoalEventRemove(PhaseTracker.getInstance().currentCause(),
+                            (Agent) this.owner, (GoalExecutor) this, (org.spongepowered.api.content.entity.ai.goal.Goal) task, prioritizedGoal.getPriority());
                     SpongeCommon.post(event);
                     if (event.isCancelled()) {
                         return false;

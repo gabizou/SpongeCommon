@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.bridge.block;
 
-import org.spongepowered.api.data.type.DyeColor;
+import org.spongepowered.api.content.data.type.DyeColor;
 
 import java.util.Optional;
 

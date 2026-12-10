@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.mixin.api.minecraft.world.entity.monster;
 
-import org.spongepowered.api.entity.living.monster.raider.Witch;
+import org.spongepowered.api.content.entity.living.monster.raider.Witch;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.raid.RaiderMixin_API;
 

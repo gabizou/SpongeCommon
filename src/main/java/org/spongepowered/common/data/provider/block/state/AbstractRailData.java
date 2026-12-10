@@ -29,8 +29,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.block.state.properties.RailShape;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.RailDirection;
+import org.spongepowered.api.content.data.type.RailDirection;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class AbstractRailData {
 
@@ -41,7 +42,7 @@ public final class AbstractRailData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.RAIL_DIRECTION)
+                    .create(ContentKeys.RAIL_DIRECTION)
                         .get(h -> (RailDirection) (Object) h.getValue(((BaseRailBlock) h.getBlock()).getShapeProperty()))
                         .set((h, v) -> {
                             final RailShape shape = (RailShape) (Object) v;

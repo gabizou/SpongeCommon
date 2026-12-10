@@ -30,7 +30,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.WallSide;
 import org.checkerframework.checker.nullness.qual.Nullable;
-import org.spongepowered.api.data.type.WallConnectionState;
+import org.spongepowered.api.content.data.type.WallConnectionState;
 import org.spongepowered.api.util.Direction;
 
 import java.util.HashMap;

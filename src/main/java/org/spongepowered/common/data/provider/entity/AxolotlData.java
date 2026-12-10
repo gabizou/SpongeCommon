@@ -28,6 +28,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.animal.axolotl.Axolotl;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public class AxolotlData {
     private AxolotlData() {
@@ -35,7 +36,7 @@ public class AxolotlData {
 
     // @formatter:off
     public static void register(final DataProviderRegistrator registrator) {
-        EntityDataProviders.enumOf(Keys.AXOLOTL_VARIANT, DataComponents.AXOLOTL_VARIANT).applyToRegistrator(registrator.asMutable(Axolotl.class));
+        EntityDataProviders.enumOf(ContentKeys.AXOLOTL_VARIANT, DataComponents.AXOLOTL_VARIANT).applyToRegistrator(registrator.asMutable(Axolotl.class));
     }
     // @formatter:on
 }

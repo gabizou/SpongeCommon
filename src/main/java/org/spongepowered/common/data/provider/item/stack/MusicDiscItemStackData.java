@@ -29,8 +29,9 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.JukeboxSong;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.effect.sound.music.MusicDisc;
+import org.spongepowered.api.content.effect.sound.music.MusicDisc;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class MusicDiscItemStackData {
 
@@ -41,7 +42,7 @@ public final class MusicDiscItemStackData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(ItemStack.class)
-                    .create(Keys.MUSIC_DISC)
+                    .create(ContentKeys.MUSIC_DISC)
                         .get(h -> (MusicDisc) (Object) JukeboxSong.fromStack(h).map(Holder::value).orElse(null))
                         .supports(h -> h.has(DataComponents.JUKEBOX_PLAYABLE));
     }

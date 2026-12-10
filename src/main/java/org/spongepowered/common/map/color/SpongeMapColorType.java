@@ -25,7 +25,7 @@
 package org.spongepowered.common.map.color;
 
 import net.minecraft.world.level.material.MapColor;
-import org.spongepowered.api.map.color.MapColorType;
+import org.spongepowered.api.content.map.color.MapColorType;
 import org.spongepowered.api.util.Color;
 
 public final class SpongeMapColorType implements MapColorType {

@@ -31,12 +31,13 @@ import org.spongepowered.api.data.persistence.DataContainer;
 import org.spongepowered.api.data.persistence.Queries;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.api.util.Ticks;
-import org.spongepowered.api.world.weather.Weather;
-import org.spongepowered.api.world.weather.WeatherType;
-import org.spongepowered.api.world.weather.WeatherTypes;
+import org.spongepowered.api.content.world.weather.Weather;
+import org.spongepowered.api.content.world.weather.WeatherType;
+import org.spongepowered.api.content.world.weather.WeatherTypes;
 import org.spongepowered.common.bridge.world.level.storage.ServerLevelDataBridge;
 import org.spongepowered.common.util.Constants;
 import org.spongepowered.common.util.SpongeTicks;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 
 public final class SpongeWeather implements Weather {
 
@@ -127,7 +128,7 @@ public final class SpongeWeather implements Weather {
     public DataContainer toContainer() {
         return DataContainer.createNew()
                 .set(Queries.CONTENT_VERSION, this.contentVersion())
-                .set(Constants.Universe.Weather.TYPE, this.type.key(RegistryTypes.WEATHER_TYPE))
+                .set(Constants.Universe.Weather.TYPE, this.type.key(ContentRegistryTypes.WEATHER_TYPE))
                 .set(Constants.Universe.Weather.REMAINING_DURATION, this.remainingDuration.ticks())
                 .set(Constants.Universe.Weather.RUNNING_DURATION, this.runningDuration.ticks());
     }

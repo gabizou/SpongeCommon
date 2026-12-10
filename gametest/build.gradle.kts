@@ -46,6 +46,8 @@ sourceSets.main {
 
 dependencies {
     api("org.spongepowered:spongeapi:$apiVersion")
+    api("org.spongepowered:spongeapi-content-shared:$apiVersion")
+    api("org.spongepowered:spongeapi-content:$minecraftVersion-$apiVersion")
     // The JUnit engine and @Testable: a plugin's tests compile against them through this module, and its test JVM needs
     // the launcher at runtime to find Sponge's interceptor. The headless game test server loads no dependencies anyway.
     compileOnlyApi(platform(apiLibs.junit.bom))

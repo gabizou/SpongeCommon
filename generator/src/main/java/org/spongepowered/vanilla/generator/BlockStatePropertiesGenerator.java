@@ -229,6 +229,7 @@ public class BlockStatePropertiesGenerator implements Generator {
             Generator.GENERATED_FILE_JAVADOCS
         );
         clazz.addAnnotation(Types.suppressWarnings("unused"));
+        ctx.catalogFor("state", type.catalogClassName, type.valueType).ifPresent(clazz::addAnnotation);
 
         properties.forEach((name, property) -> clazz.addMethod(this.makeMethod(type.valueType, name, property)));
 
@@ -251,10 +252,10 @@ public class BlockStatePropertiesGenerator implements Generator {
     }
 
     private static ClassName inDataTypePkg(final String name) {
-        return ClassName.get("org.spongepowered.api.data.type", name);
+        return Context.apiClass("data.type", name);
     }
 
     private static ClassName inStatePkg(final String name) {
-        return ClassName.get("org.spongepowered.api.state", name);
+        return Context.apiClass("state", name);
     }
 }

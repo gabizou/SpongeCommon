@@ -36,6 +36,7 @@ import org.spongepowered.common.adventure.SpongeAdventure;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 
 import java.util.Collections;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class BookItemStackData {
 
@@ -46,7 +47,7 @@ public final class BookItemStackData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(ItemStack.class)
-                    .create(Keys.AUTHOR)
+                    .create(ContentKeys.AUTHOR)
                         .get(h -> {
                             final WrittenBookContent content = h.get(DataComponents.WRITTEN_BOOK_CONTENT);
                             if (content == null) {
@@ -60,7 +61,7 @@ public final class BookItemStackData {
                             h.set(DataComponents.WRITTEN_BOOK_CONTENT,
                                     new WrittenBookContent(content.title(), author, content.generation(), content.pages(), content.resolved()));
                         })
-                    .create(Keys.GENERATION)
+                    .create(ContentKeys.GENERATION)
                         .get(h -> {
                             final WrittenBookContent content = h.get(DataComponents.WRITTEN_BOOK_CONTENT);
                             if (content == null) {
@@ -77,7 +78,7 @@ public final class BookItemStackData {
                                     new WrittenBookContent(content.title(), content.author(), v, content.pages(), content.resolved()));
                             return true;
                         })
-                    .create(Keys.PAGES)
+                    .create(ContentKeys.PAGES)
                         .get(h -> {
                             final WrittenBookContent content = h.get(DataComponents.WRITTEN_BOOK_CONTENT);
                             if (content == null) {
@@ -96,7 +97,7 @@ public final class BookItemStackData {
                             h.set(DataComponents.WRITTEN_BOOK_CONTENT,
                                     new WrittenBookContent(content.title(), content.author(), content.generation(), Collections.emptyList(), content.resolved()));
                         })
-                    .create(Keys.PLAIN_PAGES)
+                    .create(ContentKeys.PLAIN_PAGES)
                         .get(h -> {
                             final WritableBookContent content = h.get(DataComponents.WRITABLE_BOOK_CONTENT);
                             if (content == null) {

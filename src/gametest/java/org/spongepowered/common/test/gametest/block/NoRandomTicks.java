@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.test.gametest.block;
 
-import org.spongepowered.api.world.gamerule.GameRules;
+import org.spongepowered.api.content.world.gamerule.GameRules;
 import org.spongepowered.common.test.gametest.GameRulesEnvironment;
 
 /** The server gives no random ticks, so a block only ticks when a test ticks it */

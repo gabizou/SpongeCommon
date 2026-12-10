@@ -25,7 +25,7 @@
 package org.spongepowered.common.event.cause.entity.damage;
 
 import net.minecraft.core.BlockPos;
-import org.spongepowered.api.event.cause.entity.damage.source.DamageSource;
+import org.spongepowered.api.content.event.cause.entity.damage.source.DamageSource;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.api.world.server.ServerWorld;
 

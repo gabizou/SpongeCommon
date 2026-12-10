@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.SignBlock;
 import net.minecraft.world.level.block.WallSignBlock;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class AbstractSignData {
 
@@ -39,7 +40,7 @@ public final class AbstractSignData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(Block.class)
-                    .create(Keys.IS_ATTACHED)
+                    .create(ContentKeys.IS_ATTACHED)
                         .get(h -> h instanceof WallSignBlock)
                         .set((h, v) -> null)
                         .supports(h -> h instanceof SignBlock);

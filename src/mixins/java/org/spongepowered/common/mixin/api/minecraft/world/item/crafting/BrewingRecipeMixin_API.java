@@ -31,7 +31,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.common.item.recipe.ingredient.IngredientUtil;
 
 @Mixin(BrewingRecipe.class)
-public abstract class BrewingRecipeMixin_API implements org.spongepowered.api.item.recipe.brewing.BrewingRecipe {
+public abstract class BrewingRecipeMixin_API implements org.spongepowered.api.content.item.recipe.brewing.BrewingRecipe {
 
     // @formatter:off
     @Shadow public abstract PotionIngredient shadow$getInput();
@@ -39,12 +39,12 @@ public abstract class BrewingRecipeMixin_API implements org.spongepowered.api.it
     // @formatter:on
 
     @Override
-    public org.spongepowered.api.item.recipe.crafting.Ingredient input() {
+    public org.spongepowered.api.content.item.recipe.crafting.Ingredient input() {
         return IngredientUtil.fromNative(this.shadow$getInput().ingredient());
     }
 
     @Override
-    public org.spongepowered.api.item.recipe.crafting.Ingredient reagent() {
+    public org.spongepowered.api.content.item.recipe.crafting.Ingredient reagent() {
         return IngredientUtil.fromNative(this.shadow$getReagent().ingredient());
     }
 }

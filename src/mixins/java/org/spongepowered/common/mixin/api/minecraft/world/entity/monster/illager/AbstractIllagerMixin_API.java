@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.monster.illager;
 
 import net.minecraft.world.entity.monster.illager.AbstractIllager;
-import org.spongepowered.api.entity.living.monster.raider.illager.Illager;
+import org.spongepowered.api.content.entity.living.monster.raider.illager.Illager;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.raid.RaiderMixin_API;
 

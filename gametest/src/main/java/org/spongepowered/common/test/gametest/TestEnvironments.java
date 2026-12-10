@@ -32,7 +32,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Unit;
 import net.minecraft.world.level.gamerules.GameRuleMap;
-import org.spongepowered.api.world.gamerule.GameRule;
+import org.spongepowered.api.content.world.gamerule.GameRule;
 import org.spongepowered.api.world.server.ServerWorld;
 
 import java.util.Map;

@@ -37,16 +37,16 @@ import org.spongepowered.api.event.world.LoadWorldEvent;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.api.util.Ticks;
 import org.spongepowered.api.world.DefaultWorldKeys;
-import org.spongepowered.api.world.WorldTypes;
-import org.spongepowered.api.world.gamerule.GameRuleHolder;
-import org.spongepowered.api.world.gamerule.GameRules;
+import org.spongepowered.api.content.world.WorldTypes;
+import org.spongepowered.api.content.world.gamerule.GameRuleHolder;
+import org.spongepowered.api.content.world.gamerule.GameRules;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.api.world.server.WorldArchetype;
 import org.spongepowered.api.world.server.WorldArchetypeType;
 import org.spongepowered.api.world.server.WorldManager;
 import org.spongepowered.api.world.server.storage.ServerWorldProperties;
-import org.spongepowered.api.world.weather.Weather;
-import org.spongepowered.api.world.weather.WeatherTypes;
+import org.spongepowered.api.content.world.weather.Weather;
+import org.spongepowered.api.content.world.weather.WeatherTypes;
 import org.spongepowered.common.test.gametest.GameTest;
 import org.spongepowered.common.test.gametest.GameTestAssertions;
 import org.spongepowered.common.test.gametest.GameTestGroup;
@@ -58,6 +58,9 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
+import org.spongepowered.api.content.data.ContentKeys;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
+import org.spongepowered.api.content.world.server.storage.ContentServerWorldProperties;
 
 /**
  * Tests that the load and create callbacks of {@link ServerWorldProperties.LoadOptions} read and change a world's game
@@ -144,7 +147,7 @@ public final class WorldLoadPropertiesGameTests {
         WorldLoadPropertiesGameTests.succeedWithWeather(
             helper,
             ResourceKey.sponge("gametest_create_rain"),
-            properties -> properties.setWeather(WeatherTypes.RAIN.get(), duration),
+            properties -> ContentServerWorldProperties.of(properties).setWeather(WeatherTypes.RAIN.get(), duration),
             new Forecast(WeatherTypes.RAIN.location(), duration)
         );
     }
@@ -155,7 +158,7 @@ public final class WorldLoadPropertiesGameTests {
         WorldLoadPropertiesGameTests.succeedWithWeather(
             helper,
             ResourceKey.sponge("gametest_create_thunder"),
-            properties -> properties.setWeather(WeatherTypes.THUNDER.get(), Ticks.infinite()),
+            properties -> ContentServerWorldProperties.of(properties).setWeather(WeatherTypes.THUNDER.get(), Ticks.infinite()),
             new Forecast(WeatherTypes.THUNDER.location(), Ticks.infinite())
         );
     }
@@ -168,8 +171,8 @@ public final class WorldLoadPropertiesGameTests {
             helper,
             ResourceKey.sponge("gametest_create_clear"),
             properties -> {
-                properties.setWeather(WeatherTypes.THUNDER.get());
-                properties.setWeather(WeatherTypes.CLEAR.get(), duration);
+                ContentServerWorldProperties.of(properties).setWeather(WeatherTypes.THUNDER.get());
+                ContentServerWorldProperties.of(properties).setWeather(WeatherTypes.CLEAR.get(), duration);
             },
             new Forecast(WeatherTypes.CLEAR.location(), duration)
         );
@@ -186,14 +189,14 @@ public final class WorldLoadPropertiesGameTests {
         final Consumer<ServerWorldProperties> callback = properties -> {
             // The calls with a null argument come first, so the reads after them show that they changed nothing
             final List<Boolean> rejectedNulls = List.of(
-                WorldLoadPropertiesGameTests.rejectsNull(() -> properties.gameRule(null)),
-                WorldLoadPropertiesGameTests.rejectsNull(() -> properties.setGameRule(null, true)),
+                WorldLoadPropertiesGameTests.rejectsNull(() -> ContentServerWorldProperties.of(properties).gameRule(null)),
+                WorldLoadPropertiesGameTests.rejectsNull(() -> ContentServerWorldProperties.of(properties).setGameRule(null, true)),
                 WorldLoadPropertiesGameTests.rejectsNull(
-                    () -> properties.setGameRule(GameRules.KEEP_INVENTORY.get(), null)
+                    () -> ContentServerWorldProperties.of(properties).setGameRule(GameRules.KEEP_INVENTORY.get(), null)
                 ),
-                WorldLoadPropertiesGameTests.rejectsNull(() -> properties.setWeather(null)),
-                WorldLoadPropertiesGameTests.rejectsNull(() -> properties.setWeather(null, Ticks.zero())),
-                WorldLoadPropertiesGameTests.rejectsNull(() -> properties.setWeather(WeatherTypes.RAIN.get(), null))
+                WorldLoadPropertiesGameTests.rejectsNull(() -> ContentServerWorldProperties.of(properties).setWeather(null)),
+                WorldLoadPropertiesGameTests.rejectsNull(() -> ContentServerWorldProperties.of(properties).setWeather(null, Ticks.zero())),
+                WorldLoadPropertiesGameTests.rejectsNull(() -> ContentServerWorldProperties.of(properties).setWeather(WeatherTypes.RAIN.get(), null))
             );
             // We compare with the server's rules as they are when the world copies them
             final net.minecraft.world.level.gamerules.GameRules rules = server.getGameRules();
@@ -201,9 +204,9 @@ public final class WorldLoadPropertiesGameTests {
                 .collect(Collectors.toMap(rule -> rule, rules::get));
             read.add(new NewWorld(
                 properties.world().isPresent(),
-                properties.gameRules(),
+                ContentServerWorldProperties.of(properties).gameRules(),
                 serverGameRules,
-                Forecast.of(properties.require(Keys.WEATHER)),
+                Forecast.of(properties.require(ContentKeys.WEATHER)),
                 rejectedNulls
             ));
         };
@@ -261,7 +264,7 @@ public final class WorldLoadPropertiesGameTests {
         final List<Integer> radii = new CopyOnWriteArrayList<>();
         final ServerWorldProperties.LoadOptions create = ServerWorldProperties.LoadOptions.create(
             WorldLoadPropertiesGameTests.archetype(),
-            properties -> properties.setPerformsSpawnLogic(false)
+            properties -> ContentServerWorldProperties.of(properties).setPerformsSpawnLogic(false)
         );
         // Properties created without their world keep no dimension, so loading them needs one to fall back on
         final ServerWorldProperties.LoadOptions load = ServerWorldProperties.LoadOptions.builder()
@@ -271,7 +274,7 @@ public final class WorldLoadPropertiesGameTests {
                 server.getGameRules().set(radiusRule, radius + 1, null);
                 try {
                     changed.set(properties);
-                    radii.add(properties.gameRule(GameRules.RESPAWN_RADIUS.get()));
+                    radii.add(ContentServerWorldProperties.of(properties).gameRule(GameRules.RESPAWN_RADIUS.get()));
                 } finally {
                     server.getGameRules().set(radiusRule, radius, null);
                 }
@@ -284,12 +287,12 @@ public final class WorldLoadPropertiesGameTests {
                 .thenCompose($ -> WorldLoadPropertiesGameTests.loadProperties(key, create))
                 .thenComposeAsync(properties -> {
                     readRules.add(Rules.of(properties));
-                    readWeather.add(Forecast.of(properties.require(Keys.WEATHER)));
+                    readWeather.add(Forecast.of(properties.require(ContentKeys.WEATHER)));
                     return WorldLoadPropertiesGameTests.save(properties);
                 }, server)
                 .thenCompose($ -> manager.loadWorld(key, load))
                 .thenApplyAsync(world -> {
-                    radii.add(world.orElseThrow().properties().gameRule(GameRules.RESPAWN_RADIUS.get()));
+                    radii.add(ContentServerWorldProperties.of(world.orElseThrow().properties()).gameRule(GameRules.RESPAWN_RADIUS.get()));
                     radii.add(((ServerLevel) world.orElseThrow()).getGameRules().get(radiusRule));
                     return Snapshot.of(world.orElseThrow());
                 }, server)
@@ -337,16 +340,16 @@ public final class WorldLoadPropertiesGameTests {
             .loadCallback(properties -> {
                 callbacks.add("load");
                 savedRules.add(Rules.of(properties));
-                savedWeather.add(Forecast.of(properties.require(Keys.WEATHER)));
-                properties.setGameRule(GameRules.MAX_ENTITY_CRAMMING.get(), changed.entityCramming());
+                savedWeather.add(Forecast.of(properties.require(ContentKeys.WEATHER)));
+                ContentServerWorldProperties.of(properties).setGameRule(GameRules.MAX_ENTITY_CRAMMING.get(), changed.entityCramming());
             })
             .create(WorldLoadPropertiesGameTests.archetype())
             .createCallback(properties -> {
                 callbacks.add("create");
-                properties.setPerformsSpawnLogic(false);
-                properties.setGameRule(GameRules.ADVANCE_WEATHER.get(), false);
-                properties.setGameRule(GameRules.KEEP_INVENTORY.get(), created.keepInventory());
-                properties.setWeather(WeatherTypes.RAIN.get(), rain.remaining());
+                ContentServerWorldProperties.of(properties).setPerformsSpawnLogic(false);
+                ContentServerWorldProperties.of(properties).setGameRule(GameRules.ADVANCE_WEATHER.get(), false);
+                ContentServerWorldProperties.of(properties).setGameRule(GameRules.KEEP_INVENTORY.get(), created.keepInventory());
+                ContentServerWorldProperties.of(properties).setWeather(WeatherTypes.RAIN.get(), rain.remaining());
             })
             .build();
 
@@ -404,10 +407,10 @@ public final class WorldLoadPropertiesGameTests {
         final ServerWorldProperties.LoadOptions create = ServerWorldProperties.LoadOptions.create(
             WorldLoadPropertiesGameTests.archetype(),
             properties -> {
-                properties.setPerformsSpawnLogic(false);
-                properties.setGameRule(GameRules.ADVANCE_WEATHER.get(), false);
+                ContentServerWorldProperties.of(properties).setPerformsSpawnLogic(false);
+                ContentServerWorldProperties.of(properties).setGameRule(GameRules.ADVANCE_WEATHER.get(), false);
                 created.set(properties);
-                properties.setWeather(WeatherTypes.RAIN.get(), rain.remaining());
+                ContentServerWorldProperties.of(properties).setWeather(WeatherTypes.RAIN.get(), rain.remaining());
             }
         );
         // Properties created without their world keep no dimension, so loading them needs one to fall back on
@@ -424,18 +427,18 @@ public final class WorldLoadPropertiesGameTests {
                 .thenCompose($ -> WorldLoadPropertiesGameTests.loadProperties(key, load))
                 .thenComposeAsync(properties -> {
                     rules.add(Rules.of(properties));
-                    weather.add(Forecast.of(properties.require(Keys.WEATHER)));
+                    weather.add(Forecast.of(properties.require(ContentKeys.WEATHER)));
                     changed.set(properties);
-                    properties.setWeather(WeatherTypes.THUNDER.get(), thunder.remaining());
+                    ContentServerWorldProperties.of(properties).setWeather(WeatherTypes.THUNDER.get(), thunder.remaining());
                     return WorldLoadPropertiesGameTests.save(properties);
                 }, server)
                 .thenCompose($ -> WorldLoadPropertiesGameTests.loadProperties(key, load))
                 .thenApplyAsync(properties -> {
                     rules.add(Rules.of(properties));
-                    weather.add(Forecast.of(properties.require(Keys.WEATHER)));
+                    weather.add(Forecast.of(properties.require(ContentKeys.WEATHER)));
                     // We never save these, so the world loads without them
                     serverRules.set(properties);
-                    properties.setWeather(WeatherTypes.CLEAR.get(), rain.remaining());
+                    ContentServerWorldProperties.of(properties).setWeather(WeatherTypes.CLEAR.get(), rain.remaining());
                     return true;
                 }, server)
                 .thenCompose($ -> manager.loadWorld(key, load))
@@ -470,7 +473,7 @@ public final class WorldLoadPropertiesGameTests {
         final ServerWorldProperties.LoadOptions failing = ServerWorldProperties.LoadOptions.create(
             WorldLoadPropertiesGameTests.archetype(),
             properties -> {
-                properties.setPerformsSpawnLogic(false);
+                ContentServerWorldProperties.of(properties).setPerformsSpawnLogic(false);
                 serverRules.changed().set(properties);
                 throw failure;
             }
@@ -527,7 +530,7 @@ public final class WorldLoadPropertiesGameTests {
             WorldLoadPropertiesGameTests.create(key, properties -> { })
                 .thenApplyAsync(world -> {
                     changed.set(world.properties());
-                    world.properties().setWeather(WeatherTypes.RAIN.get(), rain.remaining());
+                    ContentServerWorldProperties.of(world.properties()).setWeather(WeatherTypes.RAIN.get(), rain.remaining());
                     serverAfter.add(Rules.of(server.getGameRules()));
                     return Snapshot.of(world);
                 }, server)
@@ -573,9 +576,9 @@ public final class WorldLoadPropertiesGameTests {
         final ServerWorldProperties.LoadOptions create = ServerWorldProperties.LoadOptions.create(
             WorldArchetype.of(type),
             properties -> {
-                properties.setPerformsSpawnLogic(false);
+                ContentServerWorldProperties.of(properties).setPerformsSpawnLogic(false);
                 changed.set(properties);
-                properties.setWeather(WeatherTypes.RAIN.get(), rain.remaining());
+                ContentServerWorldProperties.of(properties).setWeather(WeatherTypes.RAIN.get(), rain.remaining());
             }
         );
         final List<ServerWorldProperties> kept = new CopyOnWriteArrayList<>();
@@ -597,7 +600,7 @@ public final class WorldLoadPropertiesGameTests {
                 .thenCompose(snapshot -> WorldLoadPropertiesGameTests.unload(key)
                     .thenApplyAsync($ -> {
                         keptRules.add(Rules.of(kept.get(0)));
-                        keptWeather.add(Forecast.of(kept.get(0).require(Keys.WEATHER)));
+                        keptWeather.add(Forecast.of(kept.get(0).require(ContentKeys.WEATHER)));
                         return snapshot;
                     }, server))
         );
@@ -633,9 +636,9 @@ public final class WorldLoadPropertiesGameTests {
         final List<Forecast> readBack = new CopyOnWriteArrayList<>();
         final List<Snapshot> loads = WorldLoadPropertiesGameTests.loads(key);
         final Consumer<ServerWorldProperties> callback = properties -> {
-            properties.setGameRule(GameRules.ADVANCE_WEATHER.get(), false);
+            ContentServerWorldProperties.of(properties).setGameRule(GameRules.ADVANCE_WEATHER.get(), false);
             weather.accept(properties);
-            readBack.add(Forecast.of(properties.require(Keys.WEATHER)));
+            readBack.add(Forecast.of(properties.require(ContentKeys.WEATHER)));
         };
 
         final CompletableFuture<Snapshot> loaded = WorldLoadPropertiesGameTests.deleteAfter(
@@ -675,7 +678,7 @@ public final class WorldLoadPropertiesGameTests {
         final ServerWorldProperties.LoadOptions options = ServerWorldProperties.LoadOptions.create(
             WorldLoadPropertiesGameTests.archetype(),
             properties -> {
-                properties.setPerformsSpawnLogic(false);
+                ContentServerWorldProperties.of(properties).setPerformsSpawnLogic(false);
                 callback.accept(properties);
             }
         );
@@ -778,7 +781,8 @@ public final class WorldLoadPropertiesGameTests {
     private record Rules(boolean keepInventory, int entityCramming) {
 
         // Reads the rules through the API
-        static Rules of(final GameRuleHolder holder) {
+        static Rules of(final ServerWorldProperties properties) {
+            final GameRuleHolder holder = ContentServerWorldProperties.of(properties);
             return new Rules(
                 holder.gameRule(GameRules.KEEP_INVENTORY.get()),
                 holder.gameRule(GameRules.MAX_ENTITY_CRAMMING.get())
@@ -797,7 +801,8 @@ public final class WorldLoadPropertiesGameTests {
             return new Rules(!this.keepInventory, this.entityCramming + 1);
         }
 
-        void set(final GameRuleHolder holder) {
+        void set(final ServerWorldProperties properties) {
+            final GameRuleHolder holder = ContentServerWorldProperties.of(properties);
             holder.setGameRule(GameRules.KEEP_INVENTORY.get(), this.keepInventory);
             holder.setGameRule(GameRules.MAX_ENTITY_CRAMMING.get(), this.entityCramming);
         }
@@ -807,7 +812,7 @@ public final class WorldLoadPropertiesGameTests {
     private record Forecast(ResourceKey type, Ticks remaining) {
 
         static Forecast of(final Weather weather) {
-            return new Forecast(weather.type().key(RegistryTypes.WEATHER_TYPE), weather.remainingDuration());
+            return new Forecast(weather.type().key(ContentRegistryTypes.WEATHER_TYPE), weather.remainingDuration());
         }
     }
 
@@ -820,7 +825,7 @@ public final class WorldLoadPropertiesGameTests {
             return new Snapshot(
                 Rules.of(world.properties()),
                 Rules.of(level.getGameRules()),
-                Forecast.of(world.properties().require(Keys.WEATHER)),
+                Forecast.of(world.properties().require(ContentKeys.WEATHER)),
                 level.isRaining(),
                 level.isThundering()
             );

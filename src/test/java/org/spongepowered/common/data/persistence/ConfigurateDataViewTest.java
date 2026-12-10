@@ -35,7 +35,7 @@ import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.data.persistence.DataContainer;
 import org.spongepowered.api.data.persistence.DataQuery;
 import org.spongepowered.api.data.persistence.DataView;
-import org.spongepowered.api.item.FireworkEffect;
+import org.spongepowered.api.content.item.FireworkEffect;
 import org.spongepowered.api.util.Color;
 import org.spongepowered.api.util.RespawnLocation;
 import org.spongepowered.common.item.SpongeFireworkEffectBuilder;

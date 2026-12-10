@@ -37,13 +37,13 @@ import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.api.ResourceKey;
-import org.spongepowered.api.block.entity.carrier.furnace.FurnaceBlockEntity;
+import org.spongepowered.api.content.block.entity.carrier.furnace.FurnaceBlockEntity;
 import org.spongepowered.api.event.Cause;
 import org.spongepowered.api.event.SpongeEventFactory;
-import org.spongepowered.api.event.block.entity.CookingEvent;
+import org.spongepowered.api.content.event.block.entity.CookingEvent;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
 import org.spongepowered.api.item.inventory.transaction.SlotTransaction;
-import org.spongepowered.api.item.recipe.cooking.CookingRecipe;
+import org.spongepowered.api.content.item.recipe.cooking.CookingRecipe;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -64,6 +64,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
+import org.spongepowered.api.content.event.ContentEventFactory;
 
 @Mixin(AbstractFurnaceBlockEntity.class)
 public abstract class AbstractFurnaceBlockEntityMixin_Neo extends BaseContainerBlockEntityMixin implements AbstractFurnaceBlockEntityBridge {
@@ -112,13 +113,13 @@ public abstract class AbstractFurnaceBlockEntityMixin_Neo extends BaseContainerB
             .buildAndSwitch();
         switched.set(context);
         if (entity.cookingTimer == 0) { // Start
-            final CookingEvent.Start event = SpongeEventFactory.createCookingEventStart(cause, (FurnaceBlockEntity) entityIn, Optional.of(fuel),
+            final CookingEvent.Start event = ContentEventFactory.createCookingEventStart(cause, (FurnaceBlockEntity) entityIn, Optional.of(fuel),
                 Optional.of((CookingRecipe) cookingRecipe), Optional.of((ResourceKey) (Object) identifier));
             SpongeCommon.post(event);
             return !event.isCancelled();
         } else { // Tick up
             final ItemStackSnapshot cooking = ItemStackUtil.snapshotOf(entity.items.get(0));
-            final CookingEvent.Tick event = SpongeEventFactory.createCookingEventTick(cause, (FurnaceBlockEntity) entityIn, cooking, Optional.of(fuel),
+            final CookingEvent.Tick event = ContentEventFactory.createCookingEventTick(cause, (FurnaceBlockEntity) entityIn, cooking, Optional.of(fuel),
                 Optional.of((CookingRecipe) cookingRecipe), Optional.of((ResourceKey) (Object) identifier));
             SpongeCommon.post(event);
             return !event.isCancelled();
@@ -157,7 +158,7 @@ public abstract class AbstractFurnaceBlockEntityMixin_Neo extends BaseContainerB
         final Cause cause = PhaseTracker.getInstance().currentCause();
         final var recipe = switched.get().recipe();
         final ItemStackSnapshot cooking = ItemStackUtil.snapshotOf(entity.items.get(0));
-        final CookingEvent.Tick event = SpongeEventFactory.createCookingEventTick(cause, (FurnaceBlockEntity) entityIn, cooking, Optional.of(fuel),
+        final CookingEvent.Tick event = ContentEventFactory.createCookingEventTick(cause, (FurnaceBlockEntity) entityIn, cooking, Optional.of(fuel),
            Optional.of((CookingRecipe) recipe), Optional.of((ResourceKey) (Object) switched.get().recipeID()));
         SpongeCommon.post(event);
         if (event.isCancelled()) {
@@ -216,7 +217,7 @@ public abstract class AbstractFurnaceBlockEntityMixin_Neo extends BaseContainerB
             transactions.add(new SlotTransaction(entity.inventory().slot(2).get(), originalResult, ItemStackUtil.snapshotOf(itemOut)));
         }
         final Optional<ItemStackSnapshot> fuel = hasFuel && !items.get(1).isEmpty() ? Optional.of(ItemStackUtil.snapshotOf(items.get(1))) : Optional.empty();
-        final CookingEvent.Finish event = SpongeEventFactory.createCookingEventFinish(cause, entity,
+        final CookingEvent.Finish event = ContentEventFactory.createCookingEventFinish(cause, entity,
             fuel, Optional.of((CookingRecipe) recipe), Optional.of((ResourceKey) (Object) recipeID), Collections.unmodifiableList(transactions));
         SpongeCommon.post(event);
 

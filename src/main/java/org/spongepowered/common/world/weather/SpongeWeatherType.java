@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.world.weather;
 
-import org.spongepowered.api.world.weather.WeatherType;
+import org.spongepowered.api.content.world.weather.WeatherType;
 
 public final class SpongeWeatherType implements WeatherType {
 

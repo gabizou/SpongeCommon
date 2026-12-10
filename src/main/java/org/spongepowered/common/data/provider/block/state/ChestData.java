@@ -28,13 +28,14 @@ import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.ChestType;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.ChestAttachmentType;
+import org.spongepowered.api.content.data.type.ChestAttachmentType;
 import org.spongepowered.api.util.Direction;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.Constants;
 import org.spongepowered.common.util.DirectionUtil;
 
 import java.util.Collections;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class ChestData {
 
@@ -45,11 +46,11 @@ public final class ChestData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.CHEST_ATTACHMENT_TYPE)
+                    .create(ContentKeys.CHEST_ATTACHMENT_TYPE)
                         .get(h -> (ChestAttachmentType) (Object) h.getValue(ChestBlock.TYPE))
                         .set((h, v) -> h.setValue(ChestBlock.TYPE, (ChestType) (Object) v))
                         .supports(h -> h.getBlock() instanceof ChestBlock)
-                    .create(Keys.CONNECTED_DIRECTIONS)
+                    .create(ContentKeys.CONNECTED_DIRECTIONS)
                         .get(h -> {
                             if (h.getValue(ChestBlock.TYPE) == ChestType.SINGLE) {
                                 return null;
@@ -61,7 +62,7 @@ public final class ChestData {
                         .get(h -> DirectionUtil.getFor(h.getValue(ChestBlock.FACING)))
                         .set((h, v) -> DirectionUtil.set(h, v, ChestBlock.FACING))
                         .supports(h -> h.getBlock() instanceof ChestBlock)
-                    .create(Keys.IS_CONNECTED_EAST)
+                    .create(ContentKeys.IS_CONNECTED_EAST)
                         .get(h -> {
                             if (h.getValue(ChestBlock.TYPE) == ChestType.SINGLE) {
                                 return null;
@@ -69,7 +70,7 @@ public final class ChestData {
                             return Constants.DirectionFunctions.getFor(ChestBlock.getConnectedDirection(h)) == Direction.EAST;
                         })
                         .supports(h -> h.getBlock() instanceof ChestBlock)
-                    .create(Keys.IS_CONNECTED_NORTH)
+                    .create(ContentKeys.IS_CONNECTED_NORTH)
                         .get(h -> {
                             if (h.getValue(ChestBlock.TYPE) == ChestType.SINGLE) {
                                 return null;
@@ -77,7 +78,7 @@ public final class ChestData {
                             return Constants.DirectionFunctions.getFor(ChestBlock.getConnectedDirection(h)) == Direction.NORTH;
                         })
                         .supports(h -> h.getBlock() instanceof ChestBlock)
-                    .create(Keys.IS_CONNECTED_SOUTH)
+                    .create(ContentKeys.IS_CONNECTED_SOUTH)
                         .get(h -> {
                             if (h.getValue(ChestBlock.TYPE) == ChestType.SINGLE) {
                                 return null;
@@ -85,7 +86,7 @@ public final class ChestData {
                             return Constants.DirectionFunctions.getFor(ChestBlock.getConnectedDirection(h)) == Direction.SOUTH;
                         })
                         .supports(h -> h.getBlock() instanceof ChestBlock)
-                    .create(Keys.IS_CONNECTED_WEST)
+                    .create(ContentKeys.IS_CONNECTED_WEST)
                         .get(h -> {
                             if (h.getValue(ChestBlock.TYPE) == ChestType.SINGLE) {
                                 return null;

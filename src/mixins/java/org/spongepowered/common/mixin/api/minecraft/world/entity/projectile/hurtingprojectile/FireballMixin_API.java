@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.projectile.hurtingprojectile;
 
 import net.minecraft.world.entity.projectile.hurtingprojectile.Fireball;
-import org.spongepowered.api.entity.projectile.IgnitingProjectile;
+import org.spongepowered.api.content.entity.projectile.IgnitingProjectile;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(Fireball.class)

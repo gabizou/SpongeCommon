@@ -49,8 +49,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
-import org.spongepowered.api.advancement.AdvancementProgress;
-import org.spongepowered.api.advancement.AdvancementTree;
+import org.spongepowered.api.content.advancement.AdvancementProgress;
+import org.spongepowered.api.content.advancement.AdvancementTree;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
 import org.spongepowered.api.entity.living.player.CooldownTracker;
@@ -59,14 +59,14 @@ import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.entity.living.player.tab.TabList;
 import org.spongepowered.api.event.Cause;
 import org.spongepowered.api.event.SpongeEventFactory;
-import org.spongepowered.api.event.message.PlayerChatEvent;
-import org.spongepowered.api.event.world.ChangeWorldBorderEvent;
+import org.spongepowered.api.content.event.message.PlayerChatEvent;
+import org.spongepowered.api.content.event.world.ChangeWorldBorderEvent;
 import org.spongepowered.api.network.ServerConnectionState;
 import org.spongepowered.api.network.ServerSideConnection;
 import org.spongepowered.api.profile.GameProfile;
 import org.spongepowered.api.registry.RegistryTypes;
-import org.spongepowered.api.scoreboard.Scoreboard;
-import org.spongepowered.api.world.border.WorldBorder;
+import org.spongepowered.api.content.scoreboard.Scoreboard;
+import org.spongepowered.api.content.world.border.WorldBorder;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -97,9 +97,12 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import org.spongepowered.api.content.data.ContentKeys;
+import org.spongepowered.api.content.event.ContentEventFactory;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 
 @Mixin(net.minecraft.server.level.ServerPlayer.class)
-public abstract class ServerPlayerMixin_API extends PlayerMixin_API implements ServerPlayer {
+public abstract class ServerPlayerMixin_API extends PlayerMixin_API implements ServerPlayer, org.spongepowered.api.content.entity.living.player.server.ContentServerPlayer {
 
     // @formatter:off
     @Shadow @Final public MinecraftServer server;
@@ -217,7 +220,7 @@ public abstract class ServerPlayerMixin_API extends PlayerMixin_API implements S
         // TODO maybe deprecate & remove this as we cannot fake player messages anymore
         Objects.requireNonNull(message, "message");
         Objects.requireNonNull(cause, "cause");
-        final PlayerChatEvent.Decorate event = SpongeEventFactory.createPlayerChatEventDecorate(cause, message, message, Optional.of(this));
+        final PlayerChatEvent.Decorate event = ContentEventFactory.createPlayerChatEventDecorate(cause, message, message, Optional.of(this));
         if (!SpongeCommon.post(event)) {
             final net.minecraft.network.chat.Component decoratedMessage = SpongeAdventure.asVanilla(event.message());
             final ChatType.Bound boundType = ChatType.bind(ChatType.CHAT, this.server.registryAccess(), this.getName());
@@ -242,9 +245,9 @@ public abstract class ServerPlayerMixin_API extends PlayerMixin_API implements S
     }
 
     @Override
-    public AdvancementProgress progress(final org.spongepowered.api.advancement.Advancement advancement) {
+    public AdvancementProgress progress(final org.spongepowered.api.content.advancement.Advancement advancement) {
         Objects.requireNonNull(advancement, "advancement");
-        final AdvancementHolder holder = new AdvancementHolder((Identifier) (Object) advancement.key(RegistryTypes.ADVANCEMENT), (Advancement) (Object) advancement);
+        final AdvancementHolder holder = new AdvancementHolder((Identifier) (Object) advancement.key(ContentRegistryTypes.ADVANCEMENT), (Advancement) (Object) advancement);
         return (AdvancementProgress) this.advancements.getOrStartProgress(holder);
     }
 
@@ -268,7 +271,7 @@ public abstract class ServerPlayerMixin_API extends PlayerMixin_API implements S
             return currentBorder; // do not fire an event since nothing would have changed
         }
         final ChangeWorldBorderEvent.Player event =
-            SpongeEventFactory.createChangeWorldBorderEventPlayer(PhaseTracker.getInstance().currentCause(),
+            ContentEventFactory.createChangeWorldBorderEventPlayer(PhaseTracker.getInstance().currentCause(),
                 Optional.ofNullable(border), Optional.ofNullable(border), this, Optional.ofNullable(border));
         if (SpongeCommon.post(event)) {
             return currentBorder;
@@ -300,15 +303,15 @@ public abstract class ServerPlayerMixin_API extends PlayerMixin_API implements S
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
         values.add(this.requireValue(Keys.CHAT_COLORS_ENABLED).asImmutable());
-        values.add(this.requireValue(Keys.CHAT_VISIBILITY).asImmutable());
-        values.add(this.requireValue(Keys.GAME_MODE).asImmutable());
+        values.add(this.requireValue(ContentKeys.CHAT_VISIBILITY).asImmutable());
+        values.add(this.requireValue(ContentKeys.GAME_MODE).asImmutable());
         values.add(this.requireValue(Keys.HAS_VIEWED_CREDITS).asImmutable());
         values.add(this.requireValue(Keys.LOCALE).asImmutable());
-        values.add(this.requireValue(Keys.PREVIOUS_GAME_MODE).asImmutable());
+        values.add(this.requireValue(ContentKeys.PREVIOUS_GAME_MODE).asImmutable());
         values.add(this.requireValue(Keys.SKIN_PARTS).asImmutable());
         values.add(this.requireValue(Keys.SPECTATOR_TARGET).asImmutable());
         // TODO ClassCastException: ServerStatsCounter -> StatsCounterBridge
-        // values.add(this.requireValue(Keys.STATISTICS).asImmutable());
+        // values.add(this.requireValue(ContentKeys.STATISTICS).asImmutable());
         values.add(this.requireValue(Keys.VIEW_DISTANCE).asImmutable());
 
         this.getValue(Keys.HEALTH_SCALE).map(Value::asImmutable).ifPresent(values::add);

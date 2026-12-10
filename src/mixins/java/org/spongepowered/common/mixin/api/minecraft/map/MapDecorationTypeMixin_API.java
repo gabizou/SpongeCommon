@@ -27,9 +27,9 @@ package org.spongepowered.common.mixin.api.minecraft.map;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.saveddata.maps.MapDecorationTypes;
-import org.spongepowered.api.data.type.DyeColor;
-import org.spongepowered.api.data.type.DyeColors;
-import org.spongepowered.api.map.decoration.MapDecorationType;
+import org.spongepowered.api.content.data.type.DyeColor;
+import org.spongepowered.api.content.data.type.DyeColors;
+import org.spongepowered.api.content.map.decoration.MapDecorationType;
 import org.spongepowered.api.registry.DefaultedRegistryReference;
 import org.spongepowered.asm.mixin.Mixin;
 

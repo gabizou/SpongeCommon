@@ -27,9 +27,9 @@ package org.spongepowered.common.effect.particle;
 import com.google.common.collect.ImmutableMap;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.data.persistence.DataContainer;
-import org.spongepowered.api.effect.particle.ParticleEffect;
-import org.spongepowered.api.effect.particle.ParticleOption;
-import org.spongepowered.api.effect.particle.ParticleType;
+import org.spongepowered.api.content.effect.particle.ParticleEffect;
+import org.spongepowered.api.content.effect.particle.ParticleOption;
+import org.spongepowered.api.content.effect.particle.ParticleType;
 import org.spongepowered.common.util.Constants;
 
 import java.util.Map;

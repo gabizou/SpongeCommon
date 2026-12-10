@@ -34,8 +34,8 @@ import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
 import org.spongepowered.api.entity.Entity;
 import org.spongepowered.api.entity.EntityType;
-import org.spongepowered.api.entity.attribute.Attribute;
-import org.spongepowered.api.entity.attribute.type.AttributeType;
+import org.spongepowered.api.content.entity.attribute.Attribute;
+import org.spongepowered.api.content.entity.attribute.type.AttributeType;
 import org.spongepowered.api.entity.living.Living;
 import org.spongepowered.api.entity.projectile.Projectile;
 import org.spongepowered.asm.mixin.Mixin;
@@ -49,9 +49,10 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(LivingEntity.class)
-public abstract class LivingEntityMixin_API extends EntityMixin_API implements Living {
+public abstract class LivingEntityMixin_API extends EntityMixin_API implements Living, org.spongepowered.api.content.entity.living.ContentLiving {
 
     // @formatter:off
     @Shadow public abstract float shadow$getHealth();
@@ -79,8 +80,8 @@ public abstract class LivingEntityMixin_API extends EntityMixin_API implements L
         values.add(this.requireValue(Keys.IS_ELYTRA_FLYING).asImmutable());
         values.add(this.requireValue(Keys.LAST_DAMAGE_RECEIVED).asImmutable());
         values.add(this.requireValue(Keys.MAX_HEALTH).asImmutable());
-        values.add(this.requireValue(Keys.POTION_EFFECTS).asImmutable());
-        values.add(this.requireValue(Keys.SCALE).asImmutable());
+        values.add(this.requireValue(ContentKeys.POTION_EFFECTS).asImmutable());
+        values.add(this.requireValue(ContentKeys.SCALE).asImmutable());
         values.add(this.requireValue(Keys.STUCK_ARROWS).asImmutable());
         values.add(this.requireValue(Keys.WALKING_SPEED).asImmutable());
 

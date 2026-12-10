@@ -37,6 +37,7 @@ import org.spongepowered.api.data.Keys;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin({EggItem.class, CrossbowItem.class, EnderpearlItem.class, SnowballItem.class, ThrowablePotionItem.class})
 public abstract class ThrowableInaccurateItemMixin {
@@ -44,6 +45,6 @@ public abstract class ThrowableInaccurateItemMixin {
     @ModifyConstant(method = "use", constant = @Constant(floatValue = 1.0F, ordinal = 0))
     public float impl$configureInaccuracy(final float inaccuracy, final Level level, final Player player, final InteractionHand hand) {
         final ItemStack handItem = player.getItemInHand(hand);
-        return ((org.spongepowered.api.item.inventory.ItemStack) (Object) handItem).getOrElse(Keys.INACCURACY, (double) inaccuracy).floatValue();
+        return ((org.spongepowered.api.item.inventory.ItemStack) (Object) handItem).getOrElse(ContentKeys.INACCURACY, (double) inaccuracy).floatValue();
     }
 }

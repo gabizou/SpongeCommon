@@ -36,6 +36,7 @@ import org.spongepowered.common.entity.EntityUtil;
 import org.spongepowered.common.util.SpongeTicks;
 
 import java.util.Optional;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class TrialSpawnerDataProvider {
 
@@ -46,13 +47,13 @@ public final class TrialSpawnerDataProvider {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(TrialSpawnerBlockEntity.class)
-                    .create(Keys.MAX_NEARBY_ENTITIES)
+                    .create(ContentKeys.MAX_NEARBY_ENTITIES)
                         .get(h -> h.getTrialSpawner().activeConfig().calculateTargetSimultaneousMobs(h.getTrialSpawner().getStateData().countAdditionalPlayers(h.getBlockPos())))
-                    .create(Keys.NEXT_ENTITY_TO_SPAWN)
+                    .create(ContentKeys.NEXT_ENTITY_TO_SPAWN)
                         .get(h -> ((TrialSpawnerDataAccessor) h.getTrialSpawner().getStateData()).accessor$nextSpawnData().map(EntityUtil::toArchetype).orElse(null))
                         .set((h, v) -> ((TrialSpawnerDataAccessor) h.getTrialSpawner().getStateData()).accessor$nextSpawnData(Optional.of(EntityUtil.toSpawnData(v))))
                         .delete(h -> ((TrialSpawnerDataAccessor) h.getTrialSpawner().getStateData()).accessor$nextSpawnData(Optional.empty()))
-                    .create(Keys.REMAINING_SPAWN_DELAY)
+                    .create(ContentKeys.REMAINING_SPAWN_DELAY)
                         .get(h -> new SpongeTicks(((TrialSpawnerDataAccessor) h.getTrialSpawner().getStateData()).accessor$nextMobSpawnsAt() - h.getLevel().getGameTime()))
                         .setAnd((h, v) -> {
                             if (v.isInfinite()) {
@@ -61,7 +62,7 @@ public final class TrialSpawnerDataProvider {
                             ((TrialSpawnerDataAccessor) h.getTrialSpawner().getStateData()).accessor$nextMobSpawnsAt(h.getLevel().getGameTime() + v.ticks());
                             return true;
                         })
-                    .create(Keys.SPAWN_RANGE)
+                    .create(ContentKeys.SPAWN_RANGE)
                         .get(h -> (double) h.getTrialSpawner().activeConfig().spawnRange())
                         .set((h, v) -> {
                             final var trialSpawner = h.getTrialSpawner();
@@ -78,12 +79,12 @@ public final class TrialSpawnerDataProvider {
                     // TODO simultaneousMobs
                     // TODO totalMobsAddedPerPlayer
                     // TODO simultaneousMobsAddedPerPlayer
-                    .create(Keys.MAX_SPAWN_DELAY)
+                    .create(ContentKeys.MAX_SPAWN_DELAY)
                         .get(h -> new SpongeTicks(h.getTrialSpawner().activeConfig().ticksBetweenSpawn()))
                     // TODO set ticksBetweenSpawn
-                    .create(Keys.MIN_SPAWN_DELAY)
+                    .create(ContentKeys.MIN_SPAWN_DELAY)
                         .get(h -> new SpongeTicks(h.getTrialSpawner().activeConfig().ticksBetweenSpawn()))
-                    .create(Keys.SPAWNABLE_ENTITIES)
+                    .create(ContentKeys.SPAWNABLE_ENTITIES)
                         .get(h -> EntityUtil.toWeightedArchetypes(h.getTrialSpawner().activeConfig().spawnPotentialsDefinition()))
                         .set((h, v) -> {
                             final var spawnPotentials = EntityUtil.toSpawnPotentials(v);

@@ -51,6 +51,7 @@ import org.spongepowered.common.event.tracking.phase.entity.EntityPhase;
 import org.spongepowered.common.event.tracking.phase.tick.EntityTickContext;
 
 import java.util.List;
+import org.spongepowered.api.content.event.ContentEventContextKeys;
 
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin_Tracker extends EntityMixin_Tracker {
@@ -104,8 +105,8 @@ public abstract class LivingEntityMixin_Tracker extends EntityMixin_Tracker {
             final DamageSource source = entry.source();
             if (source != null) {
                 frame.addContext(
-                    EventContextKeys.LAST_DAMAGE_SOURCE,
-                    (org.spongepowered.api.event.cause.entity.damage.source.DamageSource) source
+                    ContentEventContextKeys.LAST_DAMAGE_SOURCE,
+                    (org.spongepowered.api.content.event.cause.entity.damage.source.DamageSource) source
                 );
             }
         }

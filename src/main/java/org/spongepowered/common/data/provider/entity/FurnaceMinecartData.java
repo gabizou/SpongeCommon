@@ -27,6 +27,7 @@ package org.spongepowered.common.data.provider.entity;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.accessor.world.entity.vehicle.minecart.MinecartFurnaceAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class FurnaceMinecartData {
 
@@ -37,7 +38,7 @@ public final class FurnaceMinecartData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(MinecartFurnaceAccessor.class)
-                    .create(Keys.FUEL)
+                    .create(ContentKeys.FUEL)
                         .get(MinecartFurnaceAccessor::accessor$fuel)
                         .setAnd((h, v) -> {
                             if (v < 0) {

@@ -38,7 +38,7 @@ import org.spongepowered.api.data.persistence.InvalidDataException;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.api.item.inventory.ItemStackLike;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
-import org.spongepowered.api.item.merchant.TradeOffer;
+import org.spongepowered.api.content.item.merchant.TradeOffer;
 import org.spongepowered.common.accessor.world.item.trading.MerchantOfferAccessor;
 import org.spongepowered.common.item.util.ItemStackUtil;
 import org.spongepowered.common.util.Constants;

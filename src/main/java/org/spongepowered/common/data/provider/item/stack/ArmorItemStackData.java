@@ -40,16 +40,18 @@ import net.minecraft.world.item.equipment.Equippable;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.effect.sound.SoundType;
+import org.spongepowered.api.content.effect.sound.SoundType;
 import org.spongepowered.api.entity.EntityType;
 import org.spongepowered.api.item.inventory.equipment.EquipmentType;
-import org.spongepowered.api.item.recipe.smithing.ArmorTrim;
+import org.spongepowered.api.content.item.recipe.smithing.ArmorTrim;
 import org.spongepowered.api.registry.RegistryEntry;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 
 import java.util.Optional;
 import java.util.stream.Collectors;
+import org.spongepowered.api.content.data.ContentKeys;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 
 public final class ArmorItemStackData {
 
@@ -60,7 +62,7 @@ public final class ArmorItemStackData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(ItemStack.class)
-                    .create(Keys.ALLOWED_ENTITIES)
+                    .create(ContentKeys.ALLOWED_ENTITIES)
                         .get(h -> {
                             final @Nullable Equippable equippable = h.get(DataComponents.EQUIPPABLE);
                             if (equippable == null || equippable.allowedEntities().isEmpty()) {
@@ -103,7 +105,7 @@ public final class ArmorItemStackData {
                             ));
                             return true;
                         })
-                    .create(Keys.ARMOR_MATERIAL)
+                    .create(ContentKeys.ARMOR_MATERIAL)
                         .get(h -> {
                             final @Nullable Equippable equippable = h.get(DataComponents.EQUIPPABLE);
                             if (equippable == null) {
@@ -111,7 +113,7 @@ public final class ArmorItemStackData {
                             }
                             return equippable.assetId()
                                 .map(rl -> (ResourceKey) (Object) rl.identifier())
-                                .flatMap(rk -> RegistryTypes.ARMOR_MATERIAL.get().findEntry(rk))
+                                .flatMap(rk -> ContentRegistryTypes.ARMOR_MATERIAL.get().findEntry(rk))
                                 .map(RegistryEntry::value)
                                 .orElse(null);
                         })
@@ -120,7 +122,7 @@ public final class ArmorItemStackData {
                             if (equippable == null) {
                                 return false;
                             }
-                            final ResourceKey key = RegistryTypes.ARMOR_MATERIAL.get().valueKey(v);
+                            final ResourceKey key = ContentRegistryTypes.ARMOR_MATERIAL.get().valueKey(v);
                             final net.minecraft.resources.ResourceKey<EquipmentAsset> assetKey =
                                 net.minecraft.resources.ResourceKey.create(EquipmentAssets.ROOT_ID, (Identifier) (Object) key);
                             h.set(DataComponents.EQUIPPABLE, ArmorItemStackData.asBuilder(equippable).setAsset(assetKey).build());
@@ -146,7 +148,7 @@ public final class ArmorItemStackData {
                             ));
                             return true;
                         })
-                    .create(Keys.ARMOR_TRIM)
+                    .create(ContentKeys.ARMOR_TRIM)
                         .get(h -> {
                             final net.minecraft.world.item.equipment.trim.@Nullable ArmorTrim trim = h.get(DataComponents.TRIM);
                             if (trim != null) {
@@ -162,7 +164,7 @@ public final class ArmorItemStackData {
                             h.set(DataComponents.TRIM, (net.minecraft.world.item.equipment.trim.ArmorTrim) (Object) v);
                         })
                         .delete(h -> h.remove(DataComponents.TRIM))
-                    .create(Keys.CAMERA_OVERLAY)
+                    .create(ContentKeys.CAMERA_OVERLAY)
                         .get(h -> {
                             final @Nullable Equippable equippable = h.get(DataComponents.EQUIPPABLE);
                             if (equippable == null || equippable.cameraOverlay().isEmpty()) {
@@ -198,7 +200,7 @@ public final class ArmorItemStackData {
                             ));
                             return true;
                         })
-                    .create(Keys.CAN_BE_SHEARED)
+                    .create(ContentKeys.CAN_BE_SHEARED)
                         .get(h -> {
                             final @Nullable Equippable equippable = h.get(DataComponents.EQUIPPABLE);
                             if (equippable == null) {
@@ -214,7 +216,7 @@ public final class ArmorItemStackData {
                             h.set(DataComponents.EQUIPPABLE, ArmorItemStackData.asBuilder(equippable).setCanBeSheared(v).build());
                             return true;
                         })
-                    .create(Keys.DAMAGE_ABSORPTION)
+                    .create(ContentKeys.DAMAGE_ABSORPTION)
                         .get(h -> {
                             final @Nullable ItemAttributeModifiers modifiersContainer = h.get(DataComponents.ATTRIBUTE_MODIFIERS);
                             if (modifiersContainer == null) {
@@ -226,7 +228,7 @@ public final class ArmorItemStackData {
                                 .map(e -> e.modifier().amount())
                                 .orElse(null);
                         })
-                    .create(Keys.DAMAGE_ON_HURT)
+                    .create(ContentKeys.DAMAGE_ON_HURT)
                         .get(h -> {
                             final @Nullable Equippable equippable = h.get(DataComponents.EQUIPPABLE);
                             if (equippable == null) {
@@ -242,7 +244,7 @@ public final class ArmorItemStackData {
                             h.set(DataComponents.EQUIPPABLE, ArmorItemStackData.asBuilder(equippable).setDamageOnHurt(v).build());
                             return true;
                         })
-                    .create(Keys.EQUIP_ON_INTERACT)
+                    .create(ContentKeys.EQUIP_ON_INTERACT)
                         .get(h -> {
                             final @Nullable Equippable equippable = h.get(DataComponents.EQUIPPABLE);
                             if (equippable == null) {
@@ -258,7 +260,7 @@ public final class ArmorItemStackData {
                             h.set(DataComponents.EQUIPPABLE, ArmorItemStackData.asBuilder(equippable).setEquipOnInteract(v).build());
                             return true;
                         })
-                    .create(Keys.EQUIP_SOUND)
+                    .create(ContentKeys.EQUIP_SOUND)
                         .get(h -> {
                             final @Nullable Equippable equippable = h.get(DataComponents.EQUIPPABLE);
                             if (equippable == null) {
@@ -274,7 +276,7 @@ public final class ArmorItemStackData {
                             h.set(DataComponents.EQUIPPABLE, ArmorItemStackData.asBuilder(equippable).setEquipSound(Holder.direct((SoundEvent) (Object) v)).build());
                             return true;
                         })
-                    .create(Keys.EQUIPMENT_TYPE)
+                    .create(ContentKeys.EQUIPMENT_TYPE)
                         .get(h -> {
                             final @Nullable Equippable equippable = h.get(DataComponents.EQUIPPABLE);
                             if (equippable == null) {
@@ -304,7 +306,7 @@ public final class ArmorItemStackData {
                             ));
                         })
                         .delete(h -> h.remove(DataComponents.EQUIPPABLE))
-                    .create(Keys.IS_DISPENSABLE)
+                    .create(ContentKeys.IS_DISPENSABLE)
                         .get(h -> {
                             final @Nullable Equippable equippable = h.get(DataComponents.EQUIPPABLE);
                             if (equippable == null) {
@@ -320,7 +322,7 @@ public final class ArmorItemStackData {
                             h.set(DataComponents.EQUIPPABLE, ArmorItemStackData.asBuilder(equippable).setDispensable(v).build());
                             return true;
                         })
-                    .create(Keys.IS_SWAPPABLE)
+                    .create(ContentKeys.IS_SWAPPABLE)
                         .get(h -> {
                             final @Nullable Equippable equippable = h.get(DataComponents.EQUIPPABLE);
                             if (equippable == null) {
@@ -336,7 +338,7 @@ public final class ArmorItemStackData {
                             h.set(DataComponents.EQUIPPABLE, ArmorItemStackData.asBuilder(equippable).setSwappable(v).build());
                             return true;
                         })
-                    .create(Keys.SHEARING_SOUND)
+                    .create(ContentKeys.SHEARING_SOUND)
                         .get(h -> {
                             final @Nullable Equippable equippable = h.get(DataComponents.EQUIPPABLE);
                             if (equippable == null) {

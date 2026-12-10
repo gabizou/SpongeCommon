@@ -26,10 +26,11 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.monster.illage
 
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.monster.raider.illager.spellcaster.Evoker;
+import org.spongepowered.api.content.entity.living.monster.raider.illager.spellcaster.Evoker;
 import org.spongepowered.asm.mixin.Mixin;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(net.minecraft.world.entity.monster.illager.Evoker.class)
 public abstract class EvokerMixin_API extends SpellcasterIllagerMixin_API implements Evoker {
@@ -38,7 +39,7 @@ public abstract class EvokerMixin_API extends SpellcasterIllagerMixin_API implem
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        this.getValue(Keys.WOLOLO_TARGET).map(Value::asImmutable).ifPresent(values::add);
+        this.getValue(ContentKeys.WOLOLO_TARGET).map(Value::asImmutable).ifPresent(values::add);
 
         return values;
     }

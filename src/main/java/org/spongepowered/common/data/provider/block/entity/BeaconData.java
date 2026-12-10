@@ -28,12 +28,13 @@ import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.level.block.entity.BeaconBlockEntity;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.effect.potion.PotionEffectType;
+import org.spongepowered.api.content.effect.potion.PotionEffectType;
 import org.spongepowered.common.accessor.world.level.block.entity.BeaconBlockEntityAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 
 import java.util.function.BiConsumer;
 import java.util.function.Function;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class BeaconData {
 
@@ -44,12 +45,12 @@ public final class BeaconData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(BeaconBlockEntity.class)
-                    .create(Keys.PRIMARY_POTION_EFFECT_TYPE)
+                    .create(ContentKeys.PRIMARY_POTION_EFFECT_TYPE)
                         .get(h -> BeaconData.get(h, BeaconBlockEntityAccessor::accessor$primaryPower))
                         .setAnd((h, v) -> BeaconData.set(h, v, BeaconBlockEntityAccessor::accessor$primaryPower))
                         .deleteAnd(h -> BeaconData.delete(h, BeaconBlockEntityAccessor::accessor$primaryPower,
                                 BeaconBlockEntityAccessor::accessor$primaryPower))
-                    .create(Keys.SECONDARY_POTION_EFFECT_TYPE)
+                    .create(ContentKeys.SECONDARY_POTION_EFFECT_TYPE)
                         .get(h -> BeaconData.get(h, BeaconBlockEntityAccessor::accessor$secondaryPower))
                         .setAnd((h, v) -> BeaconData.set(h, v, BeaconBlockEntityAccessor::accessor$secondaryPower))
                         .deleteAnd(h -> BeaconData.delete(h, BeaconBlockEntityAccessor::accessor$secondaryPower,

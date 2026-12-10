@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.item;
 
 import net.minecraft.world.item.ItemDisplayContext;
-import org.spongepowered.api.entity.display.ItemDisplayType;
+import org.spongepowered.api.content.entity.display.ItemDisplayType;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(ItemDisplayContext.class)

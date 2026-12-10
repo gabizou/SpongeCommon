@@ -42,13 +42,13 @@ import org.spongepowered.api.data.DataTransactionResult;
 import org.spongepowered.api.data.Key;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.effect.potion.PotionEffect;
-import org.spongepowered.api.effect.potion.PotionEffectType;
+import org.spongepowered.api.content.effect.potion.PotionEffect;
+import org.spongepowered.api.content.effect.potion.PotionEffectType;
 import org.spongepowered.api.entity.Entity;
-import org.spongepowered.api.entity.ai.goal.Goal;
-import org.spongepowered.api.entity.ai.goal.GoalExecutorTypes;
-import org.spongepowered.api.entity.ai.goal.GoalTypes;
-import org.spongepowered.api.entity.ai.goal.builtin.creature.RangedAttackAgainstAgentGoal;
+import org.spongepowered.api.content.entity.ai.goal.Goal;
+import org.spongepowered.api.content.entity.ai.goal.GoalExecutorTypes;
+import org.spongepowered.api.content.entity.ai.goal.GoalTypes;
+import org.spongepowered.api.content.entity.ai.goal.builtin.creature.RangedAttackAgainstAgentGoal;
 import org.spongepowered.api.entity.living.Agent;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.event.Listener;
@@ -56,17 +56,17 @@ import org.spongepowered.api.event.entity.living.player.CooldownEvent;
 import org.spongepowered.api.event.item.inventory.UseItemStackEvent;
 import org.spongepowered.api.event.lifecycle.RegisterCommandEvent;
 import org.spongepowered.api.event.lifecycle.RegisterRegistryValueEvent;
-import org.spongepowered.api.event.world.ChangeWeatherEvent;
+import org.spongepowered.api.content.event.world.ChangeWeatherEvent;
 import org.spongepowered.api.item.ItemType;
-import org.spongepowered.api.item.ItemTypes;
-import org.spongepowered.api.item.recipe.RecipeType;
-import org.spongepowered.api.item.recipe.RecipeTypes;
-import org.spongepowered.api.item.recipe.cooking.CookingRecipe;
+import org.spongepowered.api.content.item.ItemTypes;
+import org.spongepowered.api.content.item.recipe.RecipeType;
+import org.spongepowered.api.content.item.recipe.RecipeTypes;
+import org.spongepowered.api.content.item.recipe.cooking.CookingRecipe;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.api.util.Ticks;
 import org.spongepowered.api.world.server.ServerLocation;
-import org.spongepowered.api.world.weather.Weather;
-import org.spongepowered.api.world.weather.WeatherType;
+import org.spongepowered.api.content.world.weather.Weather;
+import org.spongepowered.api.content.world.weather.WeatherType;
 import org.spongepowered.plugin.PluginContainer;
 import org.spongepowered.plugin.builtin.jvm.Plugin;
 import org.spongepowered.test.LoadableModule;
@@ -74,49 +74,54 @@ import org.spongepowered.test.LoadableModule;
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
+import org.spongepowered.api.content.data.ContentKeys;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
+import org.spongepowered.api.content.world.server.ContentServerWorld;
+import org.spongepowered.api.content.world.server.storage.ContentServerWorldProperties;
+import org.spongepowered.api.content.entity.living.ContentAgent;
 
 @SuppressWarnings({"unchecked", "rawtypes"})
 @Plugin("infiniteticksdatatest")
 public final class InfiniteTicksDataTest implements LoadableModule {
 
     private static final List<Key<@NonNull Value<Ticks>>> KEYS = List.of(
-            Keys.ATTACK_TIME,
-            Keys.AUTO_SPIN_ATTACK_TICKS,
-            Keys.BABY_TICKS,
-            Keys.BREEDING_COOLDOWN,
-            Keys.COOLDOWN,
+            ContentKeys.ATTACK_TIME,
+            ContentKeys.AUTO_SPIN_ATTACK_TICKS,
+            ContentKeys.BABY_TICKS,
+            ContentKeys.BREEDING_COOLDOWN,
+            ContentKeys.COOLDOWN,
             Keys.DESPAWN_DELAY,
-            Keys.DURATION,
-            Keys.DURATION_ON_USE,
-            Keys.EATING_TIME,
-            Keys.EGG_TIME,
-            Keys.END_GATEWAY_AGE,
-            Keys.FALL_TIME,
-            Keys.FIREWORK_FLIGHT_MODIFIER,
+            ContentKeys.DURATION,
+            ContentKeys.DURATION_ON_USE,
+            ContentKeys.EATING_TIME,
+            ContentKeys.EGG_TIME,
+            ContentKeys.END_GATEWAY_AGE,
+            ContentKeys.FALL_TIME,
+            ContentKeys.FIREWORK_FLIGHT_MODIFIER,
             Keys.FIRE_DAMAGE_DELAY,
             Keys.FIRE_TICKS,
             Keys.FROZEN_TIME,
-            Keys.FUSE_DURATION,
-            Keys.INTERPOLATION_DELAY,
-            Keys.INTERPOLATION_DURATION,
+            ContentKeys.FUSE_DURATION,
+            ContentKeys.INTERPOLATION_DELAY,
+            ContentKeys.INTERPOLATION_DURATION,
             Keys.INVULNERABILITY_TICKS,
-            Keys.LIFE_TICKS,
-            Keys.MAX_BURN_TIME,
-            Keys.MAX_COOK_TIME,
+            ContentKeys.LIFE_TICKS,
+            ContentKeys.MAX_BURN_TIME,
+            ContentKeys.MAX_COOK_TIME,
             Keys.MAX_FROZEN_TIME,
-            Keys.MAX_SPAWN_DELAY,
-            Keys.MIN_SPAWN_DELAY,
-            Keys.PASSED_COOK_TIME,
+            ContentKeys.MAX_SPAWN_DELAY,
+            ContentKeys.MIN_SPAWN_DELAY,
+            ContentKeys.PASSED_COOK_TIME,
             Keys.PICKUP_DELAY,
-            Keys.REAPPLICATION_DELAY,
-            Keys.REMAINING_BREW_TIME,
-            Keys.REMAINING_SPAWN_DELAY,
-            Keys.ROARING_TIME,
-            Keys.SNEEZING_TIME,
-            Keys.STUNNED_TIME,
-            Keys.TICKS_REMAINING,
-            Keys.UNHAPPY_TIME,
-            Keys.WAIT_TIME
+            ContentKeys.REAPPLICATION_DELAY,
+            ContentKeys.REMAINING_BREW_TIME,
+            ContentKeys.REMAINING_SPAWN_DELAY,
+            ContentKeys.ROARING_TIME,
+            ContentKeys.SNEEZING_TIME,
+            ContentKeys.STUNNED_TIME,
+            ContentKeys.TICKS_REMAINING,
+            ContentKeys.UNHAPPY_TIME,
+            ContentKeys.WAIT_TIME
     );
 
     private final PluginContainer plugin;
@@ -156,9 +161,9 @@ public final class InfiniteTicksDataTest implements LoadableModule {
                         .build())
                 .key("key")
                 .build();
-        final Parameter.Value<PotionEffectType> potionEffectParameter = Parameter.registryElement(TypeToken.get(PotionEffectType.class), RegistryTypes.POTION_EFFECT_TYPE, "minecraft").key("potionEffectType").build();
+        final Parameter.Value<PotionEffectType> potionEffectParameter = Parameter.registryElement(TypeToken.get(PotionEffectType.class), ContentRegistryTypes.POTION_EFFECT_TYPE, "minecraft").key("potionEffectType").build();
         final Parameter.Value<ItemType> itemTypeParameter = Parameter.registryElement(TypeToken.get(ItemType.class), RegistryTypes.ITEM_TYPE, "minecraft").key("itemType").build();
-        final Parameter.Value<WeatherType> weatherTypeParameter = Parameter.registryElement(TypeToken.get(WeatherType.class), RegistryTypes.WEATHER_TYPE, "sponge").key("weatherType").build();
+        final Parameter.Value<WeatherType> weatherTypeParameter = Parameter.registryElement(TypeToken.get(WeatherType.class), ContentRegistryTypes.WEATHER_TYPE, "sponge").key("weatherType").build();
         final Parameter.Value<ResourceKey> resourceKeyParameter = Parameter.resourceKey().key("resourceKey").build();
 
         event.register(this.plugin, Command.builder()
@@ -201,21 +206,21 @@ public final class InfiniteTicksDataTest implements LoadableModule {
                 .executor(context -> {
                     final Entity entity = context.requireOne(entityParameter);
                     final PotionEffectType potionEffectType = context.requireOne(potionEffectParameter);
-                    if (!entity.supports(Keys.POTION_EFFECTS)) {
+                    if (!entity.supports(ContentKeys.POTION_EFFECTS)) {
                         return CommandResult.error(Component.text("Unsupported key for entity: " + entity.type().findKey(RegistryTypes.ENTITY_TYPE).get()));
                     }
-                    final DataTransactionResult result = entity.offerSingle(Keys.POTION_EFFECTS, PotionEffect.builder()
+                    final DataTransactionResult result = entity.offerSingle(ContentKeys.POTION_EFFECTS, PotionEffect.builder()
                             .potionType(potionEffectType)
                             .duration(Ticks.infinite())
                             .build());
                     if (result.isSuccessful()) {
                         context.sendMessage(Component.text("Applied! ", NamedTextColor.GREEN)
-                                .append(Component.text(result.successfulValue(Keys.POTION_EFFECTS)
+                                .append(Component.text(result.successfulValue(ContentKeys.POTION_EFFECTS)
                                         .map(Value::get)
                                         .stream()
                                         .flatMap(List::stream)
                                         .filter(e -> e.duration().isInfinite())
-                                        .map(e -> e.type().key(RegistryTypes.POTION_EFFECT_TYPE).asString())
+                                        .map(e -> e.type().key(ContentRegistryTypes.POTION_EFFECT_TYPE).asString())
                                         .collect(Collectors.joining(", ")))));
                         return CommandResult.success();
                     }
@@ -229,7 +234,7 @@ public final class InfiniteTicksDataTest implements LoadableModule {
                     if (!(entity instanceof Agent agent)) {
                         return CommandResult.error(Component.text("Entity is not agent: " + entity.type().findKey(RegistryTypes.ENTITY_TYPE).get()));
                     }
-                    final List<? super Goal<?>> goals = agent.goal(GoalExecutorTypes.NORMAL.get())
+                    final List<? super Goal<?>> goals = ContentAgent.of(agent).goal(GoalExecutorTypes.NORMAL.get())
                             .map(e -> e.tasksByType(GoalTypes.RANGED_ATTACK_AGAINST_AGENT.get()))
                             .orElse(Collections.emptyList());
                     if (goals.isEmpty()) {
@@ -258,8 +263,8 @@ public final class InfiniteTicksDataTest implements LoadableModule {
                 .executor(context -> {
                     final ServerPlayer player = context.cause().first(ServerPlayer.class).get();
                     final WeatherType weatherType = context.requireOne(weatherTypeParameter);
-                    player.world().setWeather(weatherType, Ticks.infinite());
-                    final Weather weather = player.world().weather();
+                    ContentServerWorld.of(player.world()).setWeather(weatherType, Ticks.infinite());
+                    final Weather weather = ContentServerWorld.of(player.world()).weather();
                     if (weather.type() == weatherType && weather.remainingDuration().isInfinite()) {
                         context.sendMessage(Component.text("Applied! ", NamedTextColor.GREEN));
                     } else {
@@ -271,8 +276,8 @@ public final class InfiniteTicksDataTest implements LoadableModule {
         event.register(this.plugin, Command.builder()
                 .executor(context -> {
                     final ServerPlayer player = context.cause().first(ServerPlayer.class).get();
-                    player.world().properties().setWanderingTraderSpawnDelay(Ticks.infinite());
-                    if (player.world().properties().wanderingTraderSpawnDelay() == Ticks.infinite()) {
+                    ContentServerWorldProperties.of(player.world().properties()).setWanderingTraderSpawnDelay(Ticks.infinite());
+                    if (ContentServerWorldProperties.of(player.world().properties()).wanderingTraderSpawnDelay() == Ticks.infinite()) {
                         context.sendMessage(Component.text("Applied! ", NamedTextColor.GREEN));
                     } else {
                         return CommandResult.error(Component.text("Failed to apply!"));
@@ -320,7 +325,7 @@ public final class InfiniteTicksDataTest implements LoadableModule {
             return;
         }
 
-        event.registry(RegistryTypes.RECIPE, registry -> {
+        event.registry(ContentRegistryTypes.RECIPE, registry -> {
             registry.register(ResourceKey.of(this.plugin, "infinite_blasting_sponge"), this.createCookingRecipe(RecipeTypes.BLASTING.get()));
             registry.register(ResourceKey.of(this.plugin, "infinite_campire_cooking_sponge"), this.createCookingRecipe(RecipeTypes.CAMPFIRE_COOKING.get()));
             registry.register(ResourceKey.of(this.plugin, "infinite_smelting_sponge"), this.createCookingRecipe(RecipeTypes.SMELTING.get()));

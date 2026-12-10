@@ -28,7 +28,7 @@ import net.minecraft.world.entity.Interaction;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(Interaction.class)
-public abstract class InteractionMixin_API implements org.spongepowered.api.entity.Interaction {
+public abstract class InteractionMixin_API implements org.spongepowered.api.content.entity.Interaction {
 
 
 }

@@ -35,18 +35,19 @@ import org.spongepowered.api.data.Transaction;
 import org.spongepowered.api.entity.Entity;
 import org.spongepowered.api.event.Cause;
 import org.spongepowered.api.event.SpongeEventFactory;
-import org.spongepowered.api.event.block.entity.CookingEvent;
-import org.spongepowered.api.event.item.inventory.container.ClickContainerEvent;
+import org.spongepowered.api.content.event.block.entity.CookingEvent;
+import org.spongepowered.api.content.event.item.inventory.container.ClickContainerEvent;
 import org.spongepowered.api.item.inventory.Container;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
 import org.spongepowered.api.item.inventory.transaction.SlotTransaction;
-import org.spongepowered.api.item.recipe.cooking.CookingRecipe;
+import org.spongepowered.api.content.item.recipe.cooking.CookingRecipe;
 import org.spongepowered.common.event.tracking.PhaseContext;
 import org.spongepowered.common.event.tracking.phase.packet.inventory.InventoryPacketContext;
 import org.spongepowered.common.item.util.ItemStackUtil;
 
 import java.util.List;
 import java.util.Optional;
+import org.spongepowered.api.content.event.ContentEventFactory;
 
 public class PlaceCookingRecipeTransaction extends ContainerBasedTransaction {
 
@@ -78,7 +79,7 @@ public class PlaceCookingRecipeTransaction extends ContainerBasedTransaction {
         final Transaction<ItemStackSnapshot> cursorTransaction = new Transaction<>(this.originalCursor, ItemStackUtil.snapshotOf(this.player.containerMenu.getCarried()));
         if (this.shift) {
             return Optional.of(
-                SpongeEventFactory.createCookingEventRecipeAll(cause,
+                ContentEventFactory.createCookingEventRecipeAll(cause,
                     (org.spongepowered.api.block.entity.BlockEntity) this.blockEntity,
                     (Container) this.menu,  cursorTransaction, Optional.empty(),
                     Optional.of(this.recipe).map(RecipeHolder::value).map(CookingRecipe.class::cast),
@@ -86,7 +87,7 @@ public class PlaceCookingRecipeTransaction extends ContainerBasedTransaction {
                     Optional.empty(), slotTransactions)
             );
         }
-        final CookingEvent.Recipe event = SpongeEventFactory.createCookingEventRecipeSingle(cause,
+        final CookingEvent.Recipe event = ContentEventFactory.createCookingEventRecipeSingle(cause,
             (org.spongepowered.api.block.entity.BlockEntity) this.blockEntity,
             (Container) this.menu,  cursorTransaction, Optional.empty(),
             Optional.of(this.recipe).map(RecipeHolder::value).map(CookingRecipe.class::cast),

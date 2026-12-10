@@ -33,10 +33,10 @@ import org.joml.Quaterniond;
 import org.joml.Vector3f;
 import org.spongepowered.api.block.BlockState;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.entity.display.BillboardType;
-import org.spongepowered.api.entity.display.DisplayEntity;
-import org.spongepowered.api.entity.display.ItemDisplayType;
-import org.spongepowered.api.entity.display.TextAlignment;
+import org.spongepowered.api.content.entity.display.BillboardType;
+import org.spongepowered.api.content.entity.display.DisplayEntity;
+import org.spongepowered.api.content.entity.display.ItemDisplayType;
+import org.spongepowered.api.content.entity.display.TextAlignment;
 import org.spongepowered.api.util.Color;
 import org.spongepowered.api.util.Ticks;
 import org.spongepowered.api.util.Transform;
@@ -50,6 +50,7 @@ import org.spongepowered.common.item.util.ItemStackUtil;
 import org.spongepowered.common.util.SpongeTicks;
 import org.spongepowered.math.matrix.Matrix4d;
 import org.spongepowered.math.vector.Vector3d;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public class DisplayEntityData {
 
@@ -63,11 +64,11 @@ public class DisplayEntityData {
                     .create(Keys.TRANSFORM)
                         .get(DisplayEntityData::getTransform)
                         .set((h, v) -> DisplayEntityData.setTransform(h, v.toMatrix()))
-                    .create(Keys.MATRIX)
+                    .create(ContentKeys.MATRIX)
                         .get(DisplayEntityData::getMatrix)
                         .set(DisplayEntityData::setTransform)
                 .asMutable(DisplayAccessor.class)
-                    .create(Keys.BILLBOARD_TYPE)
+                    .create(ContentKeys.BILLBOARD_TYPE)
                         .get(h -> (BillboardType) (Object) h.invoker$getBillboardConstraints())
                         .set((h, v) -> h.invoker$setBillboardConstraints((Display.BillboardConstraints) (Object) v))
                     .create(Keys.SKY_LIGHT)
@@ -78,7 +79,7 @@ public class DisplayEntityData {
                         .get(h -> DisplayEntityData.blockLight(h.invoker$getPackedBrightnessOverride()))
                         .set((h, v) -> h.invoker$setBrightnessOverride(DisplayEntityData.brightness(h.invoker$getPackedBrightnessOverride(), null, v)))
                         .delete(h -> h.invoker$setBrightnessOverride(null))
-                    .create(Keys.INTERPOLATION_DURATION)
+                    .create(ContentKeys.INTERPOLATION_DURATION)
                         .get(h -> Ticks.of(h.invoker$getInterpolationDuration()))
                         .setAnd((h ,v) -> {
                             if (v.isInfinite()) {
@@ -87,7 +88,7 @@ public class DisplayEntityData {
                             h.invoker$setInterpolationDuration(SpongeTicks.toSaturatedIntOrInfinite(v));
                             return true;
                         })
-                    .create(Keys.INTERPOLATION_DELAY)
+                    .create(ContentKeys.INTERPOLATION_DELAY)
                         .get(h -> Ticks.of(h.invoker$getInterpolationDelay()))
                         .setAnd((h ,v) -> {
                             if (v.isInfinite()) {
@@ -96,7 +97,7 @@ public class DisplayEntityData {
                             h.invoker$setInterpolationDelay(SpongeTicks.toSaturatedIntOrInfinite(v));
                             return true;
                         })
-                    .create(Keys.TELEPORT_DURATION)
+                    .create(ContentKeys.TELEPORT_DURATION)
                         .get(h -> Ticks.of(h.invoker$getPosRotInterpolationDuration()))
                         .setAnd((h ,v) -> {
                             if (v.isInfinite()) {
@@ -105,13 +106,13 @@ public class DisplayEntityData {
                             h.invoker$setPosRotInterpolationDuration(SpongeTicks.toSaturatedIntOrInfinite(v));
                             return true;
                         })
-                    .create(Keys.SHADOW_RADIUS)
+                    .create(ContentKeys.SHADOW_RADIUS)
                         .get(h -> (double) h.invoker$getShadowRadius())
                         .set((h ,v) -> h.invoker$setShadowRadius(v.floatValue()))
-                    .create(Keys.SHADOW_STRENGTH)
+                    .create(ContentKeys.SHADOW_STRENGTH)
                         .get(h -> (double) h.invoker$getShadowStrength())
                         .set((h ,v) -> h.invoker$setShadowStrength(v.floatValue()))
-                    .create(Keys.VIEW_RANGE)
+                    .create(ContentKeys.VIEW_RANGE)
                         .get(h -> (double) h.invoker$getViewRange())
                         .set((h ,v) -> h.invoker$setViewRange(v.floatValue()))
                 .asMutable(Display_BlockDisplayAccessor.class)
@@ -122,39 +123,39 @@ public class DisplayEntityData {
                     .create(Keys.ITEM_STACK_SNAPSHOT)
                         .get(h -> ItemStackUtil.snapshotOf(h.invoker$getItemStack()))
                         .set((h, v) -> h.invoker$setItemStack(ItemStackUtil.fromSnapshotToNative(v)))
-                    .create(Keys.ITEM_DISPLAY_TYPE)
+                    .create(ContentKeys.ITEM_DISPLAY_TYPE)
                         .get(h -> (ItemDisplayType) (Object) h.invoker$getItemTransform())
                         .set((h, v) -> h.invoker$setItemTransform(((ItemDisplayContext) (Object) v)))
                 .asMutable(Display_TextDisplayAccessor.class)
                     .create(Keys.DISPLAY_NAME)
                         .get(h -> SpongeAdventure.asAdventure(h.invoker$getText()))
                         .set((h, v) -> h.invoker$setText(SpongeAdventure.asVanilla(v)))
-                    .create(Keys.LINE_WIDTH)
+                    .create(ContentKeys.LINE_WIDTH)
                         .get(Display_TextDisplayAccessor::invoker$getLineWidth)
                         .set(Display_TextDisplayAccessor::invoker$setLineWidth)
-                    .create(Keys.OPACITY)
+                    .create(ContentKeys.OPACITY)
                         .get(Display_TextDisplayAccessor::invoker$getTextOpacity)
                         .set(Display_TextDisplayAccessor::invoker$setTextOpacity)
-                    .create(Keys.SEE_THROUGH_BLOCKS)
+                    .create(ContentKeys.SEE_THROUGH_BLOCKS)
                         .get(h -> DisplayEntityData.getFlagValue(h, Display.TextDisplay.FLAG_SEE_THROUGH))
                         .set((h, v) -> DisplayEntityData.setFlagValue(h, v, Display.TextDisplay.FLAG_SEE_THROUGH))
-                    .create(Keys.HAS_TEXT_SHADOW)
+                    .create(ContentKeys.HAS_TEXT_SHADOW)
                         .get(h -> DisplayEntityData.getFlagValue(h, Display.TextDisplay.FLAG_SHADOW))
                         .set((h, v) -> DisplayEntityData.setFlagValue(h, v, Display.TextDisplay.FLAG_SHADOW))
-                    .create(Keys.HAS_DEFAULT_BACKGROUND)
+                    .create(ContentKeys.HAS_DEFAULT_BACKGROUND)
                         .get(h -> DisplayEntityData.getFlagValue(h, Display.TextDisplay.FLAG_USE_DEFAULT_BACKGROUND))
                         .set((h, v) -> DisplayEntityData.setFlagValue(h, v, Display.TextDisplay.FLAG_USE_DEFAULT_BACKGROUND))
-                    .create(Keys.TEXT_ALIGNMENT)
+                    .create(ContentKeys.TEXT_ALIGNMENT)
                         .get(DisplayEntityData::getAlignment)
                         .set(DisplayEntityData::setAlignment)
-                    .create(Keys.TEXT_BACKGROUND_COLOR)
+                    .create(ContentKeys.TEXT_BACKGROUND_COLOR)
                         .get(h -> DisplayEntityData.argbToColor(h.invoker$getBackgroundColor()))
                         .set((h, v) -> h.invoker$setBackgroundColor(DisplayEntityData.argbWithColor(h.invoker$getBackgroundColor(), v)))
-                    .create(Keys.TEXT_BACKGROUND_OPACITY)
+                    .create(ContentKeys.TEXT_BACKGROUND_OPACITY)
                         .get(h -> DisplayEntityData.argbToOpacity(h.invoker$getBackgroundColor()))
                         .set((h, v) -> h.invoker$setBackgroundColor(DisplayEntityData.argbWithOpacity(h.invoker$getBackgroundColor(), v)))
         ;
-        registrator.spongeDataStore(Keys.TELEPORT_DURATION.key(), DisplayEntity.class, Keys.TELEPORT_DURATION);
+        registrator.spongeDataStore(ContentKeys.TELEPORT_DURATION.key(), DisplayEntity.class, ContentKeys.TELEPORT_DURATION);
     }
     // @formatter:on
 

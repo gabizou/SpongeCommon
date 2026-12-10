@@ -27,7 +27,7 @@ package org.spongepowered.common.mixin.api.minecraft.world.item.enchantment;
 import net.kyori.adventure.text.Component;
 import net.minecraft.core.Holder;
 import net.minecraft.world.item.enchantment.Enchantment;
-import org.spongepowered.api.item.enchantment.EnchantmentType;
+import org.spongepowered.api.content.item.enchantment.EnchantmentType;
 import org.spongepowered.api.item.inventory.ItemStackLike;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;

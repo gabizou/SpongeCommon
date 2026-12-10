@@ -29,6 +29,7 @@ import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.accessor.world.entity.monster.PatrollingMonsterAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.VecHelper;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class PatrollerData {
 
@@ -39,14 +40,14 @@ public final class PatrollerData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(PatrollingMonster.class)
-                    .create(Keys.TARGET_POSITION)
+                    .create(ContentKeys.TARGET_POSITION)
                         .get(h -> VecHelper.toVector3i(h.getPatrolTarget()))
                         .set((h, v) -> h.setPatrolTarget(VecHelper.toBlockPos(v)))
-                    .create(Keys.IS_LEADER)
+                    .create(ContentKeys.IS_LEADER)
                         .get(PatrollingMonster::isPatrolLeader)
                         .set(PatrollingMonster::setPatrolLeader)
                 .asMutable(PatrollingMonsterAccessor.class)
-                    .create(Keys.IS_PATROLLING)
+                    .create(ContentKeys.IS_PATROLLING)
                         .get(PatrollingMonsterAccessor::accessor$patrolling)
                         .set(PatrollingMonsterAccessor::accessor$patrolling);
     }

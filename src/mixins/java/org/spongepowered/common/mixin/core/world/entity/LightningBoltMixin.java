@@ -31,7 +31,7 @@ import net.minecraft.world.phys.AABB;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.event.CauseStackManager;
 import org.spongepowered.api.event.SpongeEventFactory;
-import org.spongepowered.api.event.action.LightningEvent;
+import org.spongepowered.api.content.event.action.LightningEvent;
 import org.spongepowered.api.event.entity.ExpireEntityEvent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -44,6 +44,7 @@ import org.spongepowered.common.event.tracking.PhaseTracker;
 import java.util.Collections;
 import java.util.List;
 import java.util.function.Predicate;
+import org.spongepowered.api.content.event.ContentEventFactory;
 
 @Mixin(LightningBolt.class)
 public abstract class LightningBoltMixin extends EntityMixin {
@@ -70,7 +71,7 @@ public abstract class LightningBoltMixin extends EntityMixin {
         }
         final List<Entity> originalEntities = level.getEntities(thisEntity, boundingBox, predicate);
         try (final CauseStackManager.StackFrame frame = PhaseTracker.getInstance().pushCauseFrame()) {
-            final LightningEvent.Strike strike = SpongeEventFactory.createLightningEventStrike(frame.currentCause(), (List<org.spongepowered.api.entity.Entity>) (List<?>) originalEntities);
+            final LightningEvent.Strike strike = ContentEventFactory.createLightningEventStrike(frame.currentCause(), (List<org.spongepowered.api.entity.Entity>) (List<?>) originalEntities);
             Sponge.eventManager().post(strike);
             if (strike.isCancelled()) {
                 return Collections.emptyList();
@@ -92,7 +93,7 @@ public abstract class LightningBoltMixin extends EntityMixin {
         }
         try (final CauseStackManager.StackFrame frame = PhaseTracker.getInstance().pushCauseFrame()) {
             frame.pushCause(this);
-            final LightningEvent.Post strike = SpongeEventFactory.createLightningEventPost(frame.currentCause());
+            final LightningEvent.Post strike = ContentEventFactory.createLightningEventPost(frame.currentCause());
             Sponge.eventManager().post(strike);
             final ExpireEntityEvent event = SpongeEventFactory.createExpireEntityEvent(frame.currentCause(), (org.spongepowered.api.entity.Entity) (Object) this);
             Sponge.eventManager().post(event);

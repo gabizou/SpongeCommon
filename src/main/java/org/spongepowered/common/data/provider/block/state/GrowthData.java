@@ -41,6 +41,7 @@ import org.spongepowered.common.util.BoundedUtil;
 import org.spongepowered.common.util.DataUtil;
 
 import java.util.function.Function;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class GrowthData {
 
@@ -64,12 +65,12 @@ public final class GrowthData {
     ) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.GROWTH_STAGE)
-                        .constructValue((h, v) -> BoundedUtil.constructImmutableValueInteger(v, Keys.GROWTH_STAGE, propertyFunction.apply(h)))
+                    .create(ContentKeys.GROWTH_STAGE)
+                        .constructValue((h, v) -> BoundedUtil.constructImmutableValueInteger(v, ContentKeys.GROWTH_STAGE, propertyFunction.apply(h)))
                         .get(h -> h.getValue(propertyFunction.apply(h)))
                         .set((h, v) -> BoundedUtil.setInteger(h, v, propertyFunction.apply(h)))
                         .supports(h -> cropClass.isInstance(h.getBlock()))
-                    .create(Keys.MAX_GROWTH_STAGE)
+                    .create(ContentKeys.MAX_GROWTH_STAGE)
                         .get(h -> DataUtil.maxi(propertyFunction.apply(h)))
                         .supports(h -> cropClass.isInstance(h.getBlock()));
     }

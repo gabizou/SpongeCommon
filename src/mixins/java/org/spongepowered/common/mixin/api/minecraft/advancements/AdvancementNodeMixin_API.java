@@ -30,9 +30,9 @@ import net.minecraft.advancements.AdvancementNode;
 import net.minecraft.advancements.DisplayInfo;
 import net.minecraft.resources.Identifier;
 import org.spongepowered.api.ResourceKey;
-import org.spongepowered.api.advancement.Advancement;
-import org.spongepowered.api.advancement.AdvancementTree;
-import org.spongepowered.api.advancement.TreeLayoutElement;
+import org.spongepowered.api.content.advancement.Advancement;
+import org.spongepowered.api.content.advancement.AdvancementTree;
+import org.spongepowered.api.content.advancement.TreeLayoutElement;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Implements;
 import org.spongepowered.asm.mixin.Interface;
@@ -64,10 +64,10 @@ public abstract class AdvancementNodeMixin_API implements AdvancementTree {
     }
 
     @Intrinsic
-    public Collection<org.spongepowered.api.advancement.AdvancementNode> tree$children() {
-        var set = new HashSet<org.spongepowered.api.advancement.AdvancementNode>();
+    public Collection<org.spongepowered.api.content.advancement.AdvancementNode> tree$children() {
+        var set = new HashSet<org.spongepowered.api.content.advancement.AdvancementNode>();
         for (AdvancementNode child : this.shadow$children()) {
-            set.add((org.spongepowered.api.advancement.AdvancementNode) child);
+            set.add((org.spongepowered.api.content.advancement.AdvancementNode) child);
         }
         return set;
     }

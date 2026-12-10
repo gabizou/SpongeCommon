@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.projectile.arrow;
 
 import net.minecraft.world.entity.projectile.arrow.ThrownTrident;
-import org.spongepowered.api.entity.projectile.arrow.Trident;
+import org.spongepowered.api.content.entity.projectile.arrow.Trident;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(ThrownTrident.class)

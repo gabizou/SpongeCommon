@@ -25,7 +25,7 @@
 package org.spongepowered.common.bridge.advancements;
 
 import net.kyori.adventure.text.Component;
-import org.spongepowered.api.advancement.criteria.AdvancementCriterion;
+import org.spongepowered.api.content.advancement.criteria.AdvancementCriterion;
 
 import java.util.List;
 

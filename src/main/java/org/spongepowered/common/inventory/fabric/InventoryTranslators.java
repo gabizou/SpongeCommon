@@ -25,7 +25,7 @@
 package org.spongepowered.common.inventory.fabric;
 
 import net.minecraft.world.Container;
-import org.spongepowered.api.item.recipe.crafting.RecipeInput;
+import org.spongepowered.api.content.item.recipe.crafting.RecipeInput;
 
 import java.util.HashMap;
 import java.util.Map;

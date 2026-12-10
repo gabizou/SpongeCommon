@@ -29,6 +29,7 @@ import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.accessor.world.entity.LightningBoltAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.SpongeTicks;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class LightningBoltData {
 
@@ -48,7 +49,7 @@ public final class LightningBoltData {
                             h.accessor$life(SpongeTicks.toSaturatedIntOrInfinite(v));
                             return true;
                         })
-                    .create(Keys.IS_EFFECT_ONLY)
+                    .create(ContentKeys.IS_EFFECT_ONLY)
                         .get(LightningBoltAccessor::accessor$visualOnly)
                         .setAnd((h, v) -> {
                             if (h.accessor$visualOnly() == v) {

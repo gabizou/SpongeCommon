@@ -31,6 +31,7 @@ import net.minecraft.world.level.block.state.properties.WallSide;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.DirectionalUtil;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class WallData {
 
@@ -41,31 +42,31 @@ public final class WallData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.CONNECTED_DIRECTIONS)
+                    .create(ContentKeys.CONNECTED_DIRECTIONS)
                         .get(h -> DirectionalUtil.getHorizontalUpFrom(h, WallBlock.EAST, WallBlock.WEST, WallBlock.NORTH, WallBlock.SOUTH, WallBlock.UP))
                         .set((h, v) -> DirectionalUtil.setHorizontalUpFor(h, v, WallBlock.EAST, WallBlock.WEST, WallBlock.NORTH, WallBlock.SOUTH, WallBlock.UP))
                         .supports(h -> h.getBlock() instanceof WallBlock)
-                    .create(Keys.IS_CONNECTED_EAST)
+                    .create(ContentKeys.IS_CONNECTED_EAST)
                         .get(h -> h.getValue(WallBlock.EAST) != WallSide.NONE)
                         .set((h, v) -> WallData.setWallSideProperty(h, WallBlock.EAST, v))
                         .supports(h -> h.getBlock() instanceof WallBlock)
-                    .create(Keys.IS_CONNECTED_NORTH)
+                    .create(ContentKeys.IS_CONNECTED_NORTH)
                         .get(h -> h.getValue(WallBlock.NORTH) != WallSide.NONE)
                         .set((h, v) -> WallData.setWallSideProperty(h, WallBlock.NORTH, v))
                         .supports(h -> h.getBlock() instanceof WallBlock)
-                    .create(Keys.IS_CONNECTED_SOUTH)
+                    .create(ContentKeys.IS_CONNECTED_SOUTH)
                         .get(h -> h.getValue(WallBlock.SOUTH) != WallSide.NONE)
                         .set((h, v) -> WallData.setWallSideProperty(h, WallBlock.SOUTH, v))
                         .supports(h -> h.getBlock() instanceof WallBlock)
-                    .create(Keys.IS_CONNECTED_UP)
+                    .create(ContentKeys.IS_CONNECTED_UP)
                         .get(h -> h.getValue(WallBlock.UP))
                         .set((h, v) -> h.setValue(WallBlock.UP, v))
                         .supports(h -> h.getBlock() instanceof WallBlock)
-                    .create(Keys.IS_CONNECTED_WEST)
+                    .create(ContentKeys.IS_CONNECTED_WEST)
                         .get(h -> h.getValue(WallBlock.WEST) != WallSide.NONE)
                         .set((h, v) -> WallData.setWallSideProperty(h, WallBlock.WEST, v))
                         .supports(h -> h.getBlock() instanceof WallBlock)
-                   .create(Keys.WALL_CONNECTION_STATES)
+                   .create(ContentKeys.WALL_CONNECTION_STATES)
                         .get(h -> DirectionalUtil.getHorizontalFrom(h, WallBlock.EAST, WallBlock.WEST, WallBlock.NORTH, WallBlock.SOUTH))
                         .set((h, v) -> DirectionalUtil.setHorizontalFor(h, v, WallBlock.EAST, WallBlock.WEST, WallBlock.NORTH, WallBlock.SOUTH))
                         .supports(h -> h.getBlock() instanceof WallBlock)

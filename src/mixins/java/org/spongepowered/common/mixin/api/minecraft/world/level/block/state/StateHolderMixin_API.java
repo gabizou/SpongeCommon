@@ -31,7 +31,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.Property;
 import org.spongepowered.api.data.Key;
-import org.spongepowered.api.data.type.PortionType;
+import org.spongepowered.api.content.data.type.PortionType;
 import org.spongepowered.api.data.value.Value;
 import org.spongepowered.api.state.State;
 import org.spongepowered.api.state.StateProperty;

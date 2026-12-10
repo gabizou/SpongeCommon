@@ -27,7 +27,7 @@ package org.spongepowered.common.scoreboard;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.minecraft.world.scores.TeamColor;
 import org.checkerframework.checker.nullness.qual.NonNull;
-import org.spongepowered.api.scoreboard.displayslot.DisplaySlot;
+import org.spongepowered.api.content.scoreboard.displayslot.DisplaySlot;
 import org.spongepowered.common.adventure.SpongeAdventure;
 
 import java.util.Optional;

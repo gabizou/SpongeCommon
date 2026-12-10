@@ -28,8 +28,8 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
 import net.minecraft.world.item.component.BlocksAttacks;
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.data.type.ShieldDamageReduction;
-import org.spongepowered.api.event.cause.entity.damage.DamageType;
+import org.spongepowered.api.content.data.type.ShieldDamageReduction;
+import org.spongepowered.api.content.event.cause.entity.damage.DamageType;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.api.tag.Tag;
 import org.spongepowered.common.bridge.tags.TagBridge;
@@ -37,6 +37,7 @@ import org.spongepowered.common.util.Preconditions;
 
 import java.util.Optional;
 import java.util.Set;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 
 public final class SpongeShieldDamageReductionMultiplyAddBuilder implements ShieldDamageReduction.MultiplyAdd.Builder {
     private HolderSet<net.minecraft.world.damagesource.DamageType> damageTypes;
@@ -46,7 +47,7 @@ public final class SpongeShieldDamageReductionMultiplyAddBuilder implements Shie
 
     @Override
     public ShieldDamageReduction.MultiplyAdd.Builder damageTypes(final Set<DamageType> damageTypes) {
-        final Registry<net.minecraft.world.damagesource.DamageType> registry = (Registry<net.minecraft.world.damagesource.DamageType>) Sponge.server().registry(RegistryTypes.DAMAGE_TYPE);
+        final Registry<net.minecraft.world.damagesource.DamageType> registry = (Registry<net.minecraft.world.damagesource.DamageType>) Sponge.server().registry(ContentRegistryTypes.DAMAGE_TYPE);
 
         this.damageTypes = HolderSet.direct(damageTypes.stream()
             .map(dt -> registry.wrapAsHolder((net.minecraft.world.damagesource.DamageType) (Object) dt))
@@ -57,7 +58,7 @@ public final class SpongeShieldDamageReductionMultiplyAddBuilder implements Shie
 
     @Override
     public ShieldDamageReduction.MultiplyAdd.Builder damageTypes(final Tag<DamageType> tag) {
-        final Registry<net.minecraft.world.damagesource.DamageType> registry = (Registry<net.minecraft.world.damagesource.DamageType>) Sponge.server().registry(RegistryTypes.DAMAGE_TYPE);
+        final Registry<net.minecraft.world.damagesource.DamageType> registry = (Registry<net.minecraft.world.damagesource.DamageType>) Sponge.server().registry(ContentRegistryTypes.DAMAGE_TYPE);
         final var vanillaTag = ((TagBridge<net.minecraft.world.damagesource.DamageType>) tag).bridge$asVanillaTag();
         this.damageTypes = registry.getOrThrow(vanillaTag);
 

@@ -25,7 +25,7 @@
 package org.spongepowered.common.effect.sound;
 
 import net.minecraft.resources.Identifier;
-import org.spongepowered.api.effect.sound.SoundType;
+import org.spongepowered.api.content.effect.sound.SoundType;
 import org.spongepowered.common.accessor.sounds.SoundEventAccessor;
 import org.spongepowered.common.util.AbstractResourceKeyedBuilder;
 

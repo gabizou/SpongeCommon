@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.bridge.world.storage;
 
-import org.spongepowered.api.map.MapInfo;
+import org.spongepowered.api.content.map.MapInfo;
 
 public interface MapDecorationBridge {
 
@@ -56,7 +56,7 @@ public interface MapDecorationBridge {
     String bridge$getKey();
 
     /**
-     * Notifies this {@link org.spongepowered.api.map.decoration.MapDecoration MapDecoration}
+     * Notifies this {@link org.spongepowered.api.content.map.decoration.MapDecoration MapDecoration}
      * that it has been added, from the given {@link MapInfo}, and therefore,
      * when the MapDecoration changes, the given MapData needs to be re-saved.
      * @param mapInfo that needs to be marked as dirty if this changes.
@@ -66,7 +66,7 @@ public interface MapDecorationBridge {
     void notifyAddedToMap(MapInfo mapInfo);
 
     /**
-     * Notifies this {@link org.spongepowered.api.map.decoration.MapDecoration MapDecoration}
+     * Notifies this {@link org.spongepowered.api.content.map.decoration.MapDecoration MapDecoration}
      * that it has been removed, from the given {@link MapInfo}, and therefore,
      * when the MapDecoration changes, the given MapData does not need to be need to be re-saved.
      * @param mapInfo that no longer needs to be marked as dirty if this changes.
@@ -77,7 +77,7 @@ public interface MapDecorationBridge {
 
     /**
      * If {@link #bridge$isPersistent()}, marks every {@link net.minecraft.world.storage.MapData MapData} that
-     * this {@link org.spongepowered.api.map.decoration.MapDecoration MapDecoration}
+     * this {@link org.spongepowered.api.content.map.decoration.MapDecoration MapDecoration}
      * is attached to, that this decoration has changed, and therefore all of those MapDatas need to be saved in order to preserve
      * the changes made to this Decoration.
      */

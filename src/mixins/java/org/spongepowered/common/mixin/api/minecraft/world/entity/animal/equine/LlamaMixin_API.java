@@ -26,10 +26,11 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.animal.equine;
 
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.animal.horse.llama.Llama;
+import org.spongepowered.api.content.entity.living.animal.horse.llama.Llama;
 import org.spongepowered.asm.mixin.Mixin;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(net.minecraft.world.entity.animal.equine.Llama.class)
 public abstract class LlamaMixin_API extends AbstractChestedHorseMixin_API implements Llama {
@@ -38,8 +39,8 @@ public abstract class LlamaMixin_API extends AbstractChestedHorseMixin_API imple
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.LLAMA_TYPE).asImmutable());
-        values.add(this.requireValue(Keys.STRENGTH).asImmutable());
+        values.add(this.requireValue(ContentKeys.LLAMA_TYPE).asImmutable());
+        values.add(this.requireValue(ContentKeys.STRENGTH).asImmutable());
 
         return values;
     }

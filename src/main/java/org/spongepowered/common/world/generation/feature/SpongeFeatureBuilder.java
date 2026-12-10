@@ -27,8 +27,8 @@ package org.spongepowered.common.world.generation.feature;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.data.persistence.DataQuery;
 import org.spongepowered.api.data.persistence.DataView;
-import org.spongepowered.api.world.generation.feature.Feature;
-import org.spongepowered.api.world.generation.feature.FeatureType;
+import org.spongepowered.api.content.world.generation.feature.Feature;
+import org.spongepowered.api.content.world.generation.feature.FeatureType;
 
 import java.util.Objects;
 

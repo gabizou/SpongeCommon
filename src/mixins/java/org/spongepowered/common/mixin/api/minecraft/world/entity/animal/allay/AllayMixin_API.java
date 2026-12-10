@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.animal.allay;
 
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.Allay;
+import org.spongepowered.api.content.entity.living.Allay;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.PathfinderMobMixin_API;
 

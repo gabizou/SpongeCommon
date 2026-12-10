@@ -34,10 +34,10 @@ import net.minecraft.world.item.consume_effects.ClearAllStatusEffectsConsumeEffe
 import net.minecraft.world.item.consume_effects.PlaySoundConsumeEffect;
 import net.minecraft.world.item.consume_effects.RemoveStatusEffectsConsumeEffect;
 import net.minecraft.world.item.consume_effects.TeleportRandomlyConsumeEffect;
-import org.spongepowered.api.data.type.ItemAction;
-import org.spongepowered.api.effect.potion.PotionEffect;
-import org.spongepowered.api.effect.potion.PotionEffectType;
-import org.spongepowered.api.effect.sound.SoundType;
+import org.spongepowered.api.content.data.type.ItemAction;
+import org.spongepowered.api.content.effect.potion.PotionEffect;
+import org.spongepowered.api.content.effect.potion.PotionEffectType;
+import org.spongepowered.api.content.effect.sound.SoundType;
 import org.spongepowered.api.tag.Tag;
 
 import java.util.List;

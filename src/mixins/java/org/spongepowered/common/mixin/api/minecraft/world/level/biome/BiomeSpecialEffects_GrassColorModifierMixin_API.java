@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.level.biome;
 
 import net.minecraft.world.level.biome.BiomeSpecialEffects;
-import org.spongepowered.api.world.biome.climate.GrassColorModifier;
+import org.spongepowered.api.content.world.biome.climate.GrassColorModifier;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(BiomeSpecialEffects.GrassColorModifier.class)

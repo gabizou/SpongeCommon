@@ -26,7 +26,7 @@ package org.spongepowered.common.mixin.api.minecraft.core.particles;
 
 import com.google.common.collect.ImmutableMap;
 import net.minecraft.core.particles.ParticleType;
-import org.spongepowered.api.effect.particle.ParticleOption;
+import org.spongepowered.api.content.effect.particle.ParticleOption;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.util.ParticleOptionUtil;
 
@@ -34,7 +34,7 @@ import java.util.Map;
 import java.util.Optional;
 
 @Mixin(net.minecraft.core.particles.ParticleType.class)
-public abstract class ParticleTypeMixin_API implements org.spongepowered.api.effect.particle.ParticleType {
+public abstract class ParticleTypeMixin_API implements org.spongepowered.api.content.effect.particle.ParticleType {
 
     private ImmutableMap<ParticleOption<?>, Object> api$defaultOptions = null;
 

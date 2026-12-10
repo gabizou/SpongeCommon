@@ -27,8 +27,8 @@ package org.spongepowered.common.world.generation.carver;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.data.persistence.DataQuery;
 import org.spongepowered.api.data.persistence.DataView;
-import org.spongepowered.api.world.generation.carver.Carver;
-import org.spongepowered.api.world.generation.carver.CarverType;
+import org.spongepowered.api.content.world.generation.carver.Carver;
+import org.spongepowered.api.content.world.generation.carver.CarverType;
 
 import java.util.Objects;
 

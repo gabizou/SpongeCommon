@@ -33,6 +33,7 @@ import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.inventory.lens.Lens;
 
 import java.util.Map;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @SuppressWarnings("unchecked")
 public final class SlotData {
@@ -44,8 +45,8 @@ public final class SlotData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(Slot.class)
-                    .create(Keys.EQUIPMENT_TYPE)
-                        .get(h -> SlotData.getter(h, Keys.EQUIPMENT_TYPE))
+                    .create(ContentKeys.EQUIPMENT_TYPE)
+                        .get(h -> SlotData.getter(h, ContentKeys.EQUIPMENT_TYPE))
                         .set((h, v) -> null)
                     .create(Keys.SLOT_INDEX)
                         .get(h -> SlotData.getter(h, Keys.SLOT_INDEX))

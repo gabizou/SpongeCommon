@@ -31,6 +31,7 @@ import org.spongepowered.api.util.orientation.Orientation;
 import org.spongepowered.common.accessor.world.entity.decoration.ItemFrameAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.item.util.ItemStackUtil;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class ItemFrameData {
 
@@ -47,7 +48,7 @@ public final class ItemFrameData {
                     .create(Keys.ORIENTATION)
                         .get(h -> Orientation.fromAngle(Angle.fromDegrees(h.getRotation() * 45)).orElse(null))
                         .set((h, v) -> h.setRotation((int) v.angle().degrees() / 45))
-                    .create(Keys.FIXED)
+                    .create(ContentKeys.FIXED)
                         .get(h -> ((ItemFrameAccessor)h).accessor$fixed())
                         .set((h, v) -> ((ItemFrameAccessor)h).accessor$fixed(v));
     }

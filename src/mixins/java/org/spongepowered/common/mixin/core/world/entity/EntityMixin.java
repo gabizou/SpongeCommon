@@ -83,16 +83,16 @@ import org.spongepowered.api.event.Cause;
 import org.spongepowered.api.event.CauseStackManager;
 import org.spongepowered.api.event.EventContextKeys;
 import org.spongepowered.api.event.SpongeEventFactory;
-import org.spongepowered.api.event.cause.entity.DismountType;
-import org.spongepowered.api.event.cause.entity.DismountTypes;
-import org.spongepowered.api.event.cause.entity.MovementTypes;
+import org.spongepowered.api.content.event.cause.entity.DismountType;
+import org.spongepowered.api.content.event.cause.entity.DismountTypes;
+import org.spongepowered.api.content.event.cause.entity.MovementTypes;
 import org.spongepowered.api.event.data.ChangeDataHolderEvent;
 import org.spongepowered.api.event.entity.ChangeEntityWorldEvent;
 import org.spongepowered.api.event.entity.IgniteEntityEvent;
 import org.spongepowered.api.event.entity.MoveEntityEvent;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
 import org.spongepowered.api.util.Ticks;
-import org.spongepowered.api.world.portal.PortalLogic;
+import org.spongepowered.api.content.world.portal.PortalLogic;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.asm.mixin.Final;
@@ -135,6 +135,8 @@ import org.spongepowered.common.util.VecHelper;
 import org.spongepowered.math.vector.Vector3d;
 
 import java.util.*;
+import org.spongepowered.api.content.event.ContentEventContextKeys;
+import org.spongepowered.api.content.event.ContentEventFactory;
 
 @Mixin(Entity.class)
 public abstract class EntityMixin implements EntityBridge, PlatformEntityBridge, VanishableBridge, CommandSourceProviderBridge, DataCompoundHolder, TransientBridge {
@@ -237,7 +239,7 @@ public abstract class EntityMixin implements EntityBridge, PlatformEntityBridge,
 
         final PhaseTracker phaseTracker = PhaseTracker.getWorldInstance((ServerLevel) this.shadow$level());
         try (final CauseStackManager.StackFrame frame = phaseTracker.pushCauseFrame()) {
-            frame.addContext(EventContextKeys.MOVEMENT_TYPE, MovementTypes.PLUGIN);
+            frame.addContext(ContentEventContextKeys.MOVEMENT_TYPE, MovementTypes.PLUGIN);
             return this.shadow$teleportTo((ServerLevel) location.world(), location.x(), location.y(), location.z(), Relative.ROTATION, 0, 0, true);
         }
     }
@@ -256,7 +258,7 @@ public abstract class EntityMixin implements EntityBridge, PlatformEntityBridge,
         final Entity vehicle = this.shadow$getVehicle();
 
         try (final CauseStackManager.StackFrame frame = PhaseTracker.getInstance().pushCauseFrame()) {
-            frame.addContext(EventContextKeys.DISMOUNT_TYPE, type);
+            frame.addContext(ContentEventContextKeys.DISMOUNT_TYPE, type);
 
             this.shadow$stopRiding();
         }
@@ -376,7 +378,7 @@ public abstract class EntityMixin implements EntityBridge, PlatformEntityBridge,
             frame.pushCause(portal);
 
             final int portalTransitionTime = $$0.getPortalTransitionTime((ServerLevel) this.shadow$level(), (Entity) (Object) this);
-            var event = SpongeEventFactory.createInvokePortalEventEnter(frame.currentCause(),
+            var event = ContentEventFactory.createInvokePortalEventEnter(frame.currentCause(),
                     (org.spongepowered.api.entity.Entity) this,
                     Optional.empty(),
                     (PortalLogic) $$0,
@@ -410,9 +412,9 @@ public abstract class EntityMixin implements EntityBridge, PlatformEntityBridge,
             final var portal = ((PortalProcessorAccessor) this.portalProcess).accessor$portal();
             frame.pushCause(portal);
             var movementType = portal == Blocks.END_GATEWAY ? MovementTypes.END_GATEWAY : MovementTypes.PORTAL;
-            frame.addContext(EventContextKeys.MOVEMENT_TYPE, movementType);
-            frame.addContext(EventContextKeys.PORTAL_LOGIC, (PortalLogic) portal);
-            // TODO frame.addContext(EventContextKeys.PORTAL, transition);
+            frame.addContext(ContentEventContextKeys.MOVEMENT_TYPE, movementType);
+            frame.addContext(ContentEventContextKeys.PORTAL_LOGIC, (PortalLogic) portal);
+            // TODO frame.addContext(ContentEventContextKeys.PORTAL, transition);
             // TODO 2-dim portal?
             this.impl$skipTeleportCrossDimensionBefore = true;
             return instance.teleport(transition);
@@ -660,8 +662,8 @@ public abstract class EntityMixin implements EntityBridge, PlatformEntityBridge,
 
             try (final CauseStackManager.StackFrame frame = PhaseTracker.getInstance().pushCauseFrame()) {
                 frame.pushCause(this);
-                if (!frame.currentContext().containsKey(EventContextKeys.DISMOUNT_TYPE)) {
-                    frame.addContext(EventContextKeys.DISMOUNT_TYPE, vehicle.isRemoved()
+                if (!frame.currentContext().containsKey(ContentEventContextKeys.DISMOUNT_TYPE)) {
+                    frame.addContext(ContentEventContextKeys.DISMOUNT_TYPE, vehicle.isRemoved()
                         ? DismountTypes.DEATH.get()
                         : DismountTypes.PLAYER.get());
                 }
@@ -694,8 +696,8 @@ public abstract class EntityMixin implements EntityBridge, PlatformEntityBridge,
         final ServerLocation location = DamageEventUtil.findFirstMatchingBlock(instance, bb, block ->
             block.is(Blocks.LAVA) || block.getBlock() instanceof LavaCauldronBlock);
         if (location != null) {
-            var blockSource = org.spongepowered.api.event.cause.entity.damage.source.DamageSource.builder()
-                    .from((org.spongepowered.api.event.cause.entity.damage.source.DamageSource) source).block(location)
+            var blockSource = org.spongepowered.api.content.event.cause.entity.damage.source.DamageSource.builder()
+                    .from((org.spongepowered.api.content.event.cause.entity.damage.source.DamageSource) source).block(location)
                     .block(location.createSnapshot()).build();
             return instance.hurtServer(serverLevel, (DamageSource) blockSource, damage);
         }

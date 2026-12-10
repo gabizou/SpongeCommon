@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.level.levelgen;
 
 import net.minecraft.world.level.levelgen.NoiseSettings;
-import org.spongepowered.api.world.generation.config.noise.NoiseConfig;
+import org.spongepowered.api.content.world.generation.config.noise.NoiseConfig;
 import org.spongepowered.asm.mixin.Implements;
 import org.spongepowered.asm.mixin.Interface;
 import org.spongepowered.asm.mixin.Interface.Remap;

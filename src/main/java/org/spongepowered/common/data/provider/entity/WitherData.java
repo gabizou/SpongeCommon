@@ -33,6 +33,7 @@ import org.spongepowered.common.data.provider.DataProviderRegistrator;
 
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class WitherData {
 
@@ -43,7 +44,7 @@ public final class WitherData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(WitherBoss.class)
-                    .create(Keys.WITHER_TARGETS)
+                    .create(ContentKeys.WITHER_TARGETS)
                         .get(h -> Stream.of(h.getAlternativeTarget(0), h.getAlternativeTarget(1), h.getAlternativeTarget(2))
                                 .map(id -> h.level().getEntity(id))
                                 // TODO filter null?                .filter(Objects::nonNull)
@@ -60,7 +61,7 @@ public final class WitherData {
                             }
                         })
                 .asMutable(WitherBossAccessor.class)
-                    .create(Keys.BOSS_BAR)
+                    .create(ContentKeys.BOSS_BAR)
                         .get(h -> SpongeAdventure.asAdventure(h.accessor$bossEvent()));
     }
     // @formatter:on

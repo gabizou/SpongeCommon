@@ -28,7 +28,7 @@ import com.mojang.serialization.JavaOps;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
 import org.spongepowered.api.data.persistence.DataContainer;
 import org.spongepowered.api.registry.RegistryHolder;
-import org.spongepowered.api.world.generation.config.noise.Noise;
+import org.spongepowered.api.content.world.generation.config.noise.Noise;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.util.DataPackUtil;
 

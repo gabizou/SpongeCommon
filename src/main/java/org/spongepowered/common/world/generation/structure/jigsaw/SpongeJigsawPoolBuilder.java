@@ -30,8 +30,8 @@ import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.registry.RegistryReference;
-import org.spongepowered.api.world.generation.structure.jigsaw.JigsawPool;
-import org.spongepowered.api.world.generation.structure.jigsaw.JigsawPoolElement;
+import org.spongepowered.api.content.world.generation.structure.jigsaw.JigsawPool;
+import org.spongepowered.api.content.world.generation.structure.jigsaw.JigsawPoolElement;
 import org.spongepowered.common.accessor.world.level.levelgen.structure.pools.StructureTemplatePoolAccessor;
 
 import java.util.ArrayList;

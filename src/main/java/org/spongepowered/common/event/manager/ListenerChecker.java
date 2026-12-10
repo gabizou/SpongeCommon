@@ -40,6 +40,9 @@ import java.util.IdentityHashMap;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
+import org.spongepowered.api.content.event.ContentEventFactory;
+import java.util.Arrays;
+import java.util.stream.Stream;
 
 public final class ListenerChecker {
 
@@ -93,7 +96,10 @@ public final class ListenerChecker {
     private Class<?> getClassForField(final Field field) {
         final String name = field.getName();
 
-        final Method[] methods = SpongeEventFactory.class.getMethods();
+        // core and content events each have their own generated factory
+        final Method[] methods = Stream.of(SpongeEventFactory.class, ContentEventFactory.class)
+            .flatMap(factory -> Arrays.stream(factory.getMethods()))
+            .toArray(Method[]::new);
         for (final Method eventMethod : methods) {
             // Not all fields will directly correspond to an event in SpongeEventFactory.
             // For example, SpongeEventFactory has no method to create a ChangeBlockEvent,

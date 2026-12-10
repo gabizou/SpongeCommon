@@ -26,7 +26,7 @@ package org.spongepowered.common.adventure;
 
 import net.kyori.adventure.text.format.Style;
 import net.minecraft.network.chat.ChatTypeDecoration;
-import org.spongepowered.api.adventure.ChatType;
+import org.spongepowered.api.content.adventure.ChatType;
 
 import java.util.ArrayList;
 import java.util.List;

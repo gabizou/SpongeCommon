@@ -27,7 +27,7 @@ package org.spongepowered.common.inventory.adapter.impl.slots;
 import com.google.common.collect.ImmutableList;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import org.spongepowered.api.item.ItemType;
-import org.spongepowered.api.item.ItemTypes;
+import org.spongepowered.api.content.item.ItemTypes;
 import org.spongepowered.api.item.inventory.Inventory;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.api.item.inventory.ItemStackLike;

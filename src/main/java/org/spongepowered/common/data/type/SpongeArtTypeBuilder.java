@@ -28,7 +28,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.decoration.painting.PaintingVariant;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.ResourceKey;
-import org.spongepowered.api.data.type.ArtType;
+import org.spongepowered.api.content.data.type.ArtType;
 import org.spongepowered.common.util.Preconditions;
 
 import java.util.Objects;

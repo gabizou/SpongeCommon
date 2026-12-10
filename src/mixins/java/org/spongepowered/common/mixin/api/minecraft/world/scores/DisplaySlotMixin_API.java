@@ -31,7 +31,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import java.util.Optional;
 
 @Mixin(DisplaySlot.class)
-public abstract class DisplaySlotMixin_API implements org.spongepowered.api.scoreboard.displayslot.DisplaySlot {
+public abstract class DisplaySlotMixin_API implements org.spongepowered.api.content.scoreboard.displayslot.DisplaySlot {
 
     @Override
     public Optional<NamedTextColor> teamColor() {

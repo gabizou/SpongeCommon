@@ -30,6 +30,7 @@ import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.accessor.world.level.BaseCommandBlockAccessor;
 import org.spongepowered.common.adventure.SpongeAdventure;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class CommandBlockData {
 
@@ -40,20 +41,20 @@ public final class CommandBlockData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(CommandBlockEntity.class)
-                    .create(Keys.COMMAND)
+                    .create(ContentKeys.COMMAND)
                         .get(h -> h.getCommandBlock().getCommand())
                         .set((h, v) -> ((BaseCommandBlockAccessor) h.getCommandBlock()).accessor$command(v))
-                    .create(Keys.LAST_COMMAND_OUTPUT)
+                    .create(ContentKeys.LAST_COMMAND_OUTPUT)
                         .get(h -> {
                             final Component component = ((BaseCommandBlockAccessor) h.getCommandBlock()).accessor$lastOutput();
                             return component == null ? null : SpongeAdventure.asAdventure(component);
                         })
                         .set((h, v) -> h.getCommandBlock().setLastOutput(SpongeAdventure.asVanilla(v)))
                         .delete(h -> h.getCommandBlock().setLastOutput(null))
-                    .create(Keys.SUCCESS_COUNT)
+                    .create(ContentKeys.SUCCESS_COUNT)
                         .get(h -> h.getCommandBlock().getSuccessCount())
                         .set((h, v) -> ((BaseCommandBlockAccessor) h.getCommandBlock()).accessor$successCount(v))
-                    .create(Keys.TRACKS_OUTPUT)
+                    .create(ContentKeys.TRACKS_OUTPUT)
                         .get(h -> h.getCommandBlock().isTrackOutput())
                         .set((h, v) -> h.getCommandBlock().setTrackOutput(v));
     }

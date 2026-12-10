@@ -54,7 +54,7 @@ import org.spongepowered.api.world.HeightType;
 import org.spongepowered.api.world.World;
 import org.spongepowered.api.world.biome.Biome;
 import org.spongepowered.api.world.chunk.ChunkState;
-import org.spongepowered.api.world.chunk.ChunkStates;
+import org.spongepowered.api.content.world.chunk.ChunkStates;
 import org.spongepowered.api.world.chunk.WorldChunk;
 import org.spongepowered.api.world.schematic.Palette;
 import org.spongepowered.api.world.volume.stream.StreamOptions;

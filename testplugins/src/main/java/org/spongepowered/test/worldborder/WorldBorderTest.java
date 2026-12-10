@@ -38,12 +38,14 @@ import org.spongepowered.api.command.parameter.Parameter;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.event.Listener;
 import org.spongepowered.api.event.lifecycle.RegisterCommandEvent;
-import org.spongepowered.api.world.border.WorldBorder;
+import org.spongepowered.api.content.world.border.WorldBorder;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.plugin.PluginContainer;
 import org.spongepowered.plugin.builtin.jvm.Plugin;
 import org.spongepowered.test.LoadableModule;
+import org.spongepowered.api.content.world.volume.game.ContentRegion;
+import org.spongepowered.api.content.entity.living.player.server.ContentServerPlayer;
 
 @Plugin("worldbordertest")
 public final class WorldBorderTest implements LoadableModule {
@@ -91,8 +93,8 @@ public final class WorldBorderTest implements LoadableModule {
                     final ServerLocation loc = ctx.requireOne(location);
                     final int dia = ctx.requireOne(diameter);
                     final ServerWorld world = loc.world();
-                    final WorldBorder worldBorder = world.border();
-                    world.setBorder(worldBorder.toBuilder().center(loc.x(), loc.z()).initialDiameter(dia).build());
+                    final WorldBorder worldBorder = ContentRegion.of(world).border();
+                    ContentRegion.of(world).setBorder(worldBorder.toBuilder().center(loc.x(), loc.z()).initialDiameter(dia).build());
                     ctx.sendMessage(Identity.nil(),
                             Component.text().content("World border changed for " + loc.worldKey().asString()).build());
                     return CommandResult.success();
@@ -121,7 +123,7 @@ public final class WorldBorderTest implements LoadableModule {
                             .center(ctx.requireOne(centerX), ctx.requireOne(centerZ))
                             .targetDiameter(ctx.requireOne(diameter))
                             .build();
-                    player.setWorldBorder(border);
+                    ContentServerPlayer.of(player).setWorldBorder(border);
                     ctx.sendMessage(Identity.nil(),
                             Component.text().content("World border set for player " + player.name())
                                     .color(NamedTextColor.GREEN).build());
@@ -135,7 +137,7 @@ public final class WorldBorderTest implements LoadableModule {
                 .addParameter(CommonParameters.PLAYER)
                 .executor(ctx -> {
                     final ServerPlayer player = ctx.requireOne(CommonParameters.PLAYER);
-                    player.setWorldBorder(null);
+                    ContentServerPlayer.of(player).setWorldBorder(null);
                     ctx.sendMessage(Identity.nil(),
                             Component.text().content("World border removed for player " + player.name())
                                     .color(NamedTextColor.GREEN).build());

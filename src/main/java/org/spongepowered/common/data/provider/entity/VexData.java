@@ -30,6 +30,7 @@ import org.spongepowered.api.util.Ticks;
 import org.spongepowered.common.accessor.world.entity.monster.VexAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.SpongeTicks;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class VexData {
 
@@ -40,7 +41,7 @@ public final class VexData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(Vex.class)
-                    .create(Keys.LIFE_TICKS)
+                    .create(ContentKeys.LIFE_TICKS)
                         .get(h -> ((VexAccessor) h).accessor$hasLimitedLife()
                                 ? Ticks.of(((VexAccessor) h).accessor$limitedLifeTicks())
                                 : Ticks.infinite())

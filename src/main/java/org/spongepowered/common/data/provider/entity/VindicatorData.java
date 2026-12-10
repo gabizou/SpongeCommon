@@ -27,6 +27,7 @@ package org.spongepowered.common.data.provider.entity;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.accessor.world.entity.monster.illager.VindicatorAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class VindicatorData {
 
@@ -37,7 +38,7 @@ public final class VindicatorData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(VindicatorAccessor.class)
-                    .create(Keys.IS_JOHNNY)
+                    .create(ContentKeys.IS_JOHNNY)
                         .get(VindicatorAccessor::accessor$isJohnny)
                         .set(VindicatorAccessor::accessor$isJohnny);
     }

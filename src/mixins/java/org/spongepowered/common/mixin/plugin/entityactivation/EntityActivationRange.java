@@ -57,7 +57,7 @@ import net.minecraft.world.level.entity.EntitySectionStorage;
 import net.minecraft.world.level.entity.PersistentEntitySectionManager;
 import net.minecraft.world.phys.AABB;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.entity.explosive.fused.FusedExplosive;
+import org.spongepowered.api.content.entity.explosive.fused.FusedExplosive;
 import org.spongepowered.api.entity.projectile.Projectile;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.common.SpongeCommon;
@@ -80,6 +80,8 @@ import org.spongepowered.common.config.inheritable.WorldConfig;
 
 import java.util.HashMap;
 import java.util.Map;
+import org.spongepowered.api.content.data.ContentKeys;
+import org.spongepowered.api.content.world.server.storage.ContentServerWorldProperties;
 
 public final class EntityActivationRange {
 
@@ -232,7 +234,7 @@ public final class EntityActivationRange {
                 }
             }
 
-            maxRange = Math.min((((ServerWorld) world).properties().viewDistance() << 4) - 8, maxRange);
+            maxRange = Math.min((ContentServerWorldProperties.of(((ServerWorld) world).properties()).viewDistance() << 4) - 8, maxRange);
             ((ActivationCapabilityBridge) player).activation$setActivatedTick(SpongeCommon.server().getTickCount());
             final AABB aabb = EntityActivationRange.maxBB;
             EntityActivationRange.growBb(aabb, player.getBoundingBox(), maxRange, 256, maxRange);
@@ -350,7 +352,7 @@ public final class EntityActivationRange {
                 }
             }
 
-            return entity instanceof FusedExplosive && ((FusedExplosive) entity).get(Keys.IS_PRIMED).orElse(false);
+            return entity instanceof FusedExplosive && ((FusedExplosive) entity).get(ContentKeys.IS_PRIMED).orElse(false);
         }
         return false;
     }

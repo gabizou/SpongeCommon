@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.level.block.state.properties;
 
 import net.minecraft.world.level.block.state.properties.BellAttachType;
-import org.spongepowered.api.data.type.BellAttachmentType;
+import org.spongepowered.api.content.data.type.BellAttachmentType;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(BellAttachType.class)

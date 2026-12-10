@@ -31,8 +31,8 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.apache.logging.log4j.Logger;
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.block.BlockTypes;
-import org.spongepowered.api.block.entity.Banner;
+import org.spongepowered.api.content.block.BlockTypes;
+import org.spongepowered.api.content.block.entity.Banner;
 import org.spongepowered.api.command.Command;
 import org.spongepowered.api.command.CommandExecutor;
 import org.spongepowered.api.command.CommandResult;
@@ -42,27 +42,27 @@ import org.spongepowered.api.command.parameter.Parameter;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.persistence.DataQuery;
 import org.spongepowered.api.data.persistence.DataView;
-import org.spongepowered.api.data.type.HandTypes;
+import org.spongepowered.api.content.data.type.HandTypes;
 import org.spongepowered.api.entity.living.player.Player;
 import org.spongepowered.api.event.Listener;
-import org.spongepowered.api.event.action.CreateMapEvent;
+import org.spongepowered.api.content.event.action.CreateMapEvent;
 import org.spongepowered.api.event.filter.Getter;
 import org.spongepowered.api.event.filter.data.Supports;
 import org.spongepowered.api.event.lifecycle.RegisterCommandEvent;
-import org.spongepowered.api.item.ItemTypes;
+import org.spongepowered.api.content.item.ItemTypes;
 import org.spongepowered.api.item.inventory.ItemStack;
-import org.spongepowered.api.map.MapCanvas;
-import org.spongepowered.api.map.MapInfo;
-import org.spongepowered.api.map.MapStorage;
-import org.spongepowered.api.map.color.MapColor;
-import org.spongepowered.api.map.color.MapColorType;
-import org.spongepowered.api.map.color.MapColorTypes;
-import org.spongepowered.api.map.color.MapShade;
-import org.spongepowered.api.map.decoration.MapDecoration;
-import org.spongepowered.api.map.decoration.MapDecorationType;
-import org.spongepowered.api.map.decoration.MapDecorationTypes;
-import org.spongepowered.api.map.decoration.orientation.MapDecorationOrientation;
-import org.spongepowered.api.map.decoration.orientation.MapDecorationOrientations;
+import org.spongepowered.api.content.map.MapCanvas;
+import org.spongepowered.api.content.map.MapInfo;
+import org.spongepowered.api.content.map.MapStorage;
+import org.spongepowered.api.content.map.color.MapColor;
+import org.spongepowered.api.content.map.color.MapColorType;
+import org.spongepowered.api.content.map.color.MapColorTypes;
+import org.spongepowered.api.content.map.color.MapShade;
+import org.spongepowered.api.content.map.decoration.MapDecoration;
+import org.spongepowered.api.content.map.decoration.MapDecorationType;
+import org.spongepowered.api.content.map.decoration.MapDecorationTypes;
+import org.spongepowered.api.content.map.decoration.orientation.MapDecorationOrientation;
+import org.spongepowered.api.content.map.decoration.orientation.MapDecorationOrientations;
 import org.spongepowered.api.registry.RegistryEntry;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.api.util.blockray.RayTrace;
@@ -96,6 +96,9 @@ import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 
 import javax.imageio.ImageIO;
+import org.spongepowered.api.content.data.ContentKeys;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
+import org.spongepowered.api.content.ContentServer;
 
 @Plugin("maptest")
 public class MapTest implements LoadableModule {
@@ -146,9 +149,9 @@ public class MapTest implements LoadableModule {
         final Player player = this.requirePlayer(ctx);
         final UUID uuid = ctx.one(uuidParameter).get();
         final ItemStack itemStack = ItemStack.of(ItemTypes.FILLED_MAP, 1);
-        final MapInfo mapInfo = Sponge.server().mapStorage().mapInfo(uuid)
+        final MapInfo mapInfo = ContentServer.of(Sponge.server()).mapStorage().mapInfo(uuid)
                 .orElseThrow(() -> new CommandException(Component.text("UUID " + uuid + " was not a valid map uuid!")));
-        itemStack.offer(Keys.MAP_INFO, mapInfo);
+        itemStack.offer(ContentKeys.MAP_INFO, mapInfo);
         player.inventory().offer(itemStack);
         return CommandResult.success();
     }
@@ -159,10 +162,10 @@ public class MapTest implements LoadableModule {
         if (heldMap.type() != ItemTypes.FILLED_MAP.get()) {
             throw new CommandException(Component.text("You must hold a map in your hand"));
         }
-        final MapInfo mapInfo = heldMap.require(Keys.MAP_INFO);
+        final MapInfo mapInfo = heldMap.require(ContentKeys.MAP_INFO);
         final ServerWorld serverWorld = (ServerWorld) player.location().world();
-        mapInfo.offer(Keys.MAP_WORLD, serverWorld.key());
-        player.sendMessage(Component.text("New map world: " + mapInfo.require(Keys.MAP_WORLD)));
+        mapInfo.offer(ContentKeys.MAP_WORLD, serverWorld.key());
+        player.sendMessage(Component.text("New map world: " + mapInfo.require(ContentKeys.MAP_WORLD)));
 
         return CommandResult.success();
     }
@@ -173,9 +176,9 @@ public class MapTest implements LoadableModule {
         if (heldMap.type() != ItemTypes.FILLED_MAP.get()) {
             throw new CommandException(Component.text("You must hold a map in your hand"));
         }
-        final MapInfo mapInfo = heldMap.require(Keys.MAP_INFO);
-        mapInfo.offer(Keys.MAP_LOCATION, player.location().blockPosition().toVector2(true));
-        player.sendMessage(Component.text("New center " + mapInfo.require(Keys.MAP_LOCATION)));
+        final MapInfo mapInfo = heldMap.require(ContentKeys.MAP_INFO);
+        mapInfo.offer(ContentKeys.MAP_LOCATION, player.location().blockPosition().toVector2(true));
+        player.sendMessage(Component.text("New center " + mapInfo.require(ContentKeys.MAP_LOCATION)));
 
         return CommandResult.success();
     }
@@ -186,7 +189,7 @@ public class MapTest implements LoadableModule {
         if (heldMap.type() != ItemTypes.FILLED_MAP.get()) {
             throw new CommandException(Component.text("You must hold a map in your hand"));
         }
-        final MapInfo mapInfo = heldMap.require(Keys.MAP_INFO);
+        final MapInfo mapInfo = heldMap.require(ContentKeys.MAP_INFO);
         final RayTraceResult<LocatableBlock> hit = RayTrace.block()
                 .sourcePosition(player)
                 .direction(player)
@@ -213,7 +216,7 @@ public class MapTest implements LoadableModule {
                 .customName(Component.text("I AM A ").color(NamedTextColor.BLUE).append(BlockTypes.BLUE_BANNER.get()))
                 .rotation(MapDecorationOrientations.NORTH)
                 .build();
-        heldMap.require(Keys.MAP_INFO).offer(Keys.MAP_DECORATIONS, Set.of(decoration));
+        heldMap.require(ContentKeys.MAP_INFO).offer(ContentKeys.MAP_DECORATIONS, Set.of(decoration));
         return CommandResult.success();
     }
 
@@ -224,26 +227,26 @@ public class MapTest implements LoadableModule {
         if (heldMap.type() != ItemTypes.FILLED_MAP.get()) {
             throw new CommandException(Component.text("You must hold a map in your hand"));
         }
-        heldMap.require(Keys.MAP_INFO).offer(Keys.MAP_UNLIMITED_TRACKING, true);
+        heldMap.require(ContentKeys.MAP_INFO).offer(ContentKeys.MAP_UNLIMITED_TRACKING, true);
         return CommandResult.success();
     }
 
     private CommandResult testMapShades(final CommandContext ctx) throws CommandException {
         final Player player = this.requirePlayer(ctx);
         final Collection<RegistryEntry<MapShade>> mapShades = Sponge.game()
-                .registry(RegistryTypes.MAP_SHADE)
+                .registry(ContentRegistryTypes.MAP_SHADE)
                 .streamEntries()
                 .collect(Collectors.toList());
         for (final RegistryEntry<MapShade> entry : mapShades) {
             final MapColor mapColor = MapColor.of(MapColorTypes.COLOR_GREEN.get(), entry.value());
             final MapCanvas mapCanvas = MapCanvas.builder().paintAll(mapColor).build();
-            final MapInfo mapInfo = Sponge.server().mapStorage()
+            final MapInfo mapInfo = ContentServer.of(Sponge.server()).mapStorage()
                     .createNewMapInfo()
                     .orElseThrow(() -> new CommandException(Component.text("Unable to create new map!")));
-            mapInfo.offer(Keys.MAP_LOCKED, true);
-            mapInfo.offer(Keys.MAP_CANVAS, mapCanvas);
+            mapInfo.offer(ContentKeys.MAP_LOCKED, true);
+            mapInfo.offer(ContentKeys.MAP_CANVAS, mapCanvas);
             final ItemStack itemStack = ItemStack.of(ItemTypes.FILLED_MAP);
-            itemStack.offer(Keys.MAP_INFO, mapInfo);
+            itemStack.offer(ContentKeys.MAP_INFO, mapInfo);
             itemStack.offer(Keys.CUSTOM_NAME, Component.text(entry.key().formatted()));
 
             player.inventory().primary().offer(itemStack);
@@ -253,17 +256,17 @@ public class MapTest implements LoadableModule {
 
     private CommandResult create(final CommandContext ctx) throws CommandException {
         final Player player = this.requirePlayer(ctx);
-        final MapInfo mapInfo = Sponge.server().mapStorage()
+        final MapInfo mapInfo = ContentServer.of(Sponge.server()).mapStorage()
                 .createNewMapInfo()
                 .orElseThrow(() -> new CommandException(Component.text("Map creation was cancelled!")));
         final ItemStack itemStack = ItemStack.of(ItemTypes.FILLED_MAP, 1);
         final MapCanvas canvas = MapCanvas.builder()
                 .paintAll(MapColor.of(MapColorTypes.COLOR_RED))
                 .build();
-        mapInfo.offer(Keys.MAP_CANVAS, canvas);
-        mapInfo.offer(Keys.MAP_LOCKED, true);
-        mapInfo.offer(Keys.MAP_LOCATION, player.position().toInt().toVector2(true));
-        itemStack.offer(Keys.MAP_INFO, mapInfo);
+        mapInfo.offer(ContentKeys.MAP_CANVAS, canvas);
+        mapInfo.offer(ContentKeys.MAP_LOCKED, true);
+        mapInfo.offer(ContentKeys.MAP_LOCATION, player.position().toInt().toVector2(true));
+        itemStack.offer(ContentKeys.MAP_INFO, mapInfo);
         player.inventory().offer(itemStack);
         return CommandResult.success();
     }
@@ -273,10 +276,10 @@ public class MapTest implements LoadableModule {
         final Audience audience = ctx.cause().audience();
         if (audience instanceof Player) {
             final Player player = (Player) audience;
-            mapInfo = player.itemInHand(HandTypes.MAIN_HAND).get(Keys.MAP_INFO)
+            mapInfo = player.itemInHand(HandTypes.MAIN_HAND).get(ContentKeys.MAP_INFO)
                     .orElse(null);
         }
-        final MapStorage mapStorage = Sponge.server().mapStorage();
+        final MapStorage mapStorage = ContentServer.of(Sponge.server()).mapStorage();
         if (mapInfo == null) {
             mapInfo = mapStorage.allMapInfos()
                     .stream().findAny()
@@ -322,7 +325,7 @@ public class MapTest implements LoadableModule {
         if (map.type() != ItemTypes.FILLED_MAP.get()) {
             throw new CommandException(Component.text("You must hold a map in your hand!"));
         }
-        final Component uuid = Component.text(map.require(Keys.MAP_INFO).uniqueId().toString());
+        final Component uuid = Component.text(map.require(ContentKeys.MAP_INFO).uniqueId().toString());
         player.sendMessage(uuid);
         this.logger.info("map uuid: " + uuid);
         return CommandResult.success();
@@ -334,7 +337,7 @@ public class MapTest implements LoadableModule {
         if (heldMap.type() != ItemTypes.FILLED_MAP.get()) {
             throw new CommandException(Component.text("You must hold a map in your hand"));
         }
-        heldMap.require(Keys.MAP_INFO).require(Keys.MAP_DECORATIONS).forEach(decoration -> decoration.setRotation(MapDecorationOrientations.SOUTH));
+        heldMap.require(ContentKeys.MAP_INFO).require(ContentKeys.MAP_DECORATIONS).forEach(decoration -> decoration.setRotation(MapDecorationOrientations.SOUTH));
         return CommandResult.success();
     }
 
@@ -345,16 +348,16 @@ public class MapTest implements LoadableModule {
             throw new CommandException(Component.text("You must hold a map in your hand"));
         }
         player.sendMessage(Component.text("Getting mapInfo"));
-        final MapInfo mapInfo = heldMap.require(Keys.MAP_INFO);
-        mapInfo.offer(Keys.MAP_TRACKS_PLAYERS, true);
+        final MapInfo mapInfo = heldMap.require(ContentKeys.MAP_INFO);
+        mapInfo.offer(ContentKeys.MAP_TRACKS_PLAYERS, true);
         final Set<MapDecoration> decorations = new HashSet<>();
         int x = Byte.MIN_VALUE;
         int y = Byte.MIN_VALUE;
 
-        final List<MapDecorationType> types = RegistryTypes.MAP_DECORATION_TYPE.get().stream().collect(Collectors.toList());
-        final Collection<MapDecorationOrientation> orientations = Sponge.game().registry(RegistryTypes.MAP_DECORATION_ORIENTATION).stream().collect(Collectors.toList());
+        final List<MapDecorationType> types = ContentRegistryTypes.MAP_DECORATION_TYPE.get().stream().collect(Collectors.toList());
+        final Collection<MapDecorationOrientation> orientations = Sponge.game().registry(ContentRegistryTypes.MAP_DECORATION_ORIENTATION).stream().collect(Collectors.toList());
         player.sendMessage(Component.text("Number of orientations: " + orientations.size()));
-        player.sendMessage(Component.text("EAST: " + MapDecorationOrientations.EAST.get().key(RegistryTypes.MAP_DECORATION_ORIENTATION).toString()));
+        player.sendMessage(Component.text("EAST: " + MapDecorationOrientations.EAST.get().key(ContentRegistryTypes.MAP_DECORATION_ORIENTATION).toString()));
         for (final MapDecorationOrientation dir : orientations) {
             decorations.add(
                     MapDecoration.builder()
@@ -362,29 +365,29 @@ public class MapTest implements LoadableModule {
                             .rotation(dir)
                             .position(Vector2i.from(x, y))
                             .build());
-            player.sendMessage(Component.text(dir.key(RegistryTypes.MAP_DECORATION_ORIENTATION).value()).append(Component.text("x: " + x)).append(Component.text("y: " + y)));
+            player.sendMessage(Component.text(dir.key(ContentRegistryTypes.MAP_DECORATION_ORIENTATION).value()).append(Component.text("x: " + x)).append(Component.text("y: " + y)));
             x += 16;
             if (x > Byte.MAX_VALUE) {
                 y += 16;
                 x = Byte.MIN_VALUE;
                 if (y > Byte.MAX_VALUE) {
                     player.sendMessage(Component.text("out of room, stopping"));
-                    mapInfo.offer(Keys.MAP_DECORATIONS, decorations);
+                    mapInfo.offer(ContentKeys.MAP_DECORATIONS, decorations);
                     return CommandResult.success();
                 }
             }
         }
-        mapInfo.offer(Keys.MAP_DECORATIONS, decorations);
+        mapInfo.offer(ContentKeys.MAP_DECORATIONS, decorations);
         return CommandResult.success();
     }
 
     private CommandResult listMaps(final CommandContext ctx) {
-        final Collection<MapInfo> mapInfos = Sponge.server().mapStorage().allMapInfos();
+        final Collection<MapInfo> mapInfos = ContentServer.of(Sponge.server()).mapStorage().allMapInfos();
         ctx.sendMessage(Identity.nil(), Component.text(mapInfos.size()));
         final List<MapInfo> list = new ArrayList<>(mapInfos);
         list.sort(Comparator.comparingInt(info -> info.toContainer().getInt(DataQuery.of("UnsafeMapId")).get()));
         for (final MapInfo mapInfo : list) {
-            ctx.sendMessage(Identity.nil(), Component.text("id: " + mapInfo.toContainer().getInt(DataQuery.of("UnsafeMapId")).get() + " loc: " + mapInfo.get(Keys.MAP_LOCATION).get()));
+            ctx.sendMessage(Identity.nil(), Component.text("id: " + mapInfo.toContainer().getInt(DataQuery.of("UnsafeMapId")).get() + " loc: " + mapInfo.get(ContentKeys.MAP_LOCATION).get()));
         }
         return CommandResult.success();
     }
@@ -412,11 +415,11 @@ public class MapTest implements LoadableModule {
         final MapCanvas canvas = MapCanvas.builder()
                 .fromImage(image)
                 .build();
-        final MapInfo mapInfo = map.require(Keys.MAP_INFO);
-        mapInfo.offer(Keys.MAP_TRACKS_PLAYERS, false);
-        mapInfo.offer(Keys.MAP_DECORATIONS, Collections.emptySet());
-        mapInfo.offer(Keys.MAP_LOCKED, true);
-        mapInfo.offer(Keys.MAP_CANVAS, canvas);
+        final MapInfo mapInfo = map.require(ContentKeys.MAP_INFO);
+        mapInfo.offer(ContentKeys.MAP_TRACKS_PLAYERS, false);
+        mapInfo.offer(ContentKeys.MAP_DECORATIONS, Collections.emptySet());
+        mapInfo.offer(ContentKeys.MAP_LOCKED, true);
+        mapInfo.offer(ContentKeys.MAP_CANVAS, canvas);
         return CommandResult.success();
     }
 
@@ -429,7 +432,7 @@ public class MapTest implements LoadableModule {
             final MapCanvas.Builder builder = MapCanvas.builder();
 
             final List<MapColor[]> mapColors = new ArrayList<>();
-            for (final MapColorType mapColorType : Sponge.game().registry(RegistryTypes.MAP_COLOR_TYPE).stream().collect(Collectors.toList())) {
+            for (final MapColorType mapColorType : Sponge.game().registry(ContentRegistryTypes.MAP_COLOR_TYPE).stream().collect(Collectors.toList())) {
                 final MapColor[] colors = new MapColor[] {
                         MapColor.of(mapColorType),
                         MapColor.builder().baseColor(mapColorType).darkest().build(),
@@ -467,7 +470,7 @@ public class MapTest implements LoadableModule {
         if (map.type() != ItemTypes.FILLED_MAP.get()) {
             throw new CommandException(Component.text("You must hold a map in your hand"));
         }
-        final Image image = map.require(Keys.MAP_INFO).require(Keys.MAP_CANVAS).toImage();
+        final Image image = map.require(ContentKeys.MAP_INFO).require(ContentKeys.MAP_CANVAS).toImage();
         final Path p = Path.of("map.png");
         if (!Files.isRegularFile(p)) {
             try {
@@ -492,12 +495,12 @@ public class MapTest implements LoadableModule {
         if (map.type() != ItemTypes.FILLED_MAP.get()) {
             throw new CommandException(Component.text("You must hold a map in your hand"));
         }
-        //map.offer(Keys.MAP_LOCATION, new Vector2i(10000,10000));
+        //map.offer(ContentKeys.MAP_LOCATION, new Vector2i(10000,10000));
         final MapColor color = MapColor.of(MapColorTypes.TERRACOTTA_BLACK);
-        final MapInfo mapInfo = map.require(Keys.MAP_INFO);
-        mapInfo.offer(Keys.MAP_LOCKED, true);
-        mapInfo.offer(Keys.MAP_CANVAS, MapCanvas.builder().paintAll(color).build());
-        player.sendMessage(Component.text(mapInfo.require(Keys.MAP_CANVAS).color(0,0).toContainer().toString()));
+        final MapInfo mapInfo = map.require(ContentKeys.MAP_INFO);
+        mapInfo.offer(ContentKeys.MAP_LOCKED, true);
+        mapInfo.offer(ContentKeys.MAP_CANVAS, MapCanvas.builder().paintAll(color).build());
+        player.sendMessage(Component.text(mapInfo.require(ContentKeys.MAP_CANVAS).color(0,0).toContainer().toString()));
         return CommandResult.success();
     }
 
@@ -523,7 +526,7 @@ public class MapTest implements LoadableModule {
             });
             throw new CommandException(Component.text("No nether loaded, trying to load now, please wait"));
         }
-        map.require(Keys.MAP_INFO).offer(Keys.MAP_WORLD, nether.get().key());
+        map.require(ContentKeys.MAP_INFO).offer(ContentKeys.MAP_WORLD, nether.get().key());
         return CommandResult.success();
     }
 
@@ -533,7 +536,7 @@ public class MapTest implements LoadableModule {
         if (itemStack.type() != ItemTypes.FILLED_MAP.get()) {
             throw new CommandException(Component.text("You must hold a map in your hand"));
         }
-        final MapInfo mapInfo = itemStack.require(Keys.MAP_INFO);
+        final MapInfo mapInfo = itemStack.require(ContentKeys.MAP_INFO);
         final Audience console = Sponge.systemSubject();
 
         console.sendMessage(Component.text("the mapdata contains: " + mapInfo.toContainer()));
@@ -568,8 +571,8 @@ public class MapTest implements LoadableModule {
         Sponge.scheduler()
                 .createSyncExecutor(this)
                 .scheduleAtFixedRate(() -> Sponge.getServer().player("tyhdefu").ifPresent(player -> player.getItemInHand(HandTypes.MAIN_HAND).filter(itemStack -> itemStack.getType() == ItemTypes.FILLED_MAP)
-                        .map(itemStack -> itemStack.require(Keys.MAP_INFO))
-                        .map(mapInfo -> mapInfo.require(Keys.MAP_DECORATIONS))
+                        .map(itemStack -> itemStack.require(ContentKeys.MAP_INFO))
+                        .map(mapInfo -> mapInfo.require(ContentKeys.MAP_DECORATIONS))
                         .ifPresent(mapDecorations -> mapDecorations.forEach(dec -> player.sendMessage(Text.of(dec.toContainer()))))
                 ), 0, 1, TimeUnit.SECONDS);
     }*/
@@ -611,12 +614,12 @@ public class MapTest implements LoadableModule {
         }
 
         @Listener
-        private void onMapCreate(final CreateMapEvent event, @Supports("MAP_CANVAS") @Getter("mapInfo") final MapInfo mapInfo) {
+        private void onMapCreate(final CreateMapEvent event, @Supports(container = ContentKeys.class, value = "MAP_CANVAS") @Getter("mapInfo") final MapInfo mapInfo) {
             this.logger.info("ON MAP CREATE EVENT");
-            mapInfo.offer(Keys.MAP_CANVAS, MapCanvas.builder()
+            mapInfo.offer(ContentKeys.MAP_CANVAS, MapCanvas.builder()
                     .paintAll(MapColor.of(MapColorTypes.COLOR_BLUE))
                     .build());
-            // mapInfo.offer(Keys.MAP_LOCKED, true); // to make the color apply even when held by a player
+            // mapInfo.offer(ContentKeys.MAP_LOCKED, true); // to make the color apply even when held by a player
         }
     }
 

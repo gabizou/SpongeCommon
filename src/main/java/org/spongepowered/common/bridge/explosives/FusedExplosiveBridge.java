@@ -25,12 +25,13 @@
 package org.spongepowered.common.bridge.explosives;
 
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.entity.explosive.fused.FusedExplosive;
+import org.spongepowered.api.content.entity.explosive.fused.FusedExplosive;
 import org.spongepowered.api.event.SpongeEventFactory;
-import org.spongepowered.api.event.entity.explosive.DefuseExplosiveEvent;
-import org.spongepowered.api.event.entity.explosive.PrimeExplosiveEvent;
+import org.spongepowered.api.content.event.entity.explosive.DefuseExplosiveEvent;
+import org.spongepowered.api.content.event.entity.explosive.PrimeExplosiveEvent;
 import org.spongepowered.common.event.ShouldFire;
 import org.spongepowered.common.event.tracking.PhaseTracker;
+import org.spongepowered.api.content.event.ContentEventFactory;
 
 public interface FusedExplosiveBridge {
 
@@ -46,7 +47,7 @@ public interface FusedExplosiveBridge {
 
     default boolean bridge$shouldPrime() {
         if (ShouldFire.PRIME_EXPLOSIVE_EVENT_PRE) {
-            final PrimeExplosiveEvent.Pre event = SpongeEventFactory.createPrimeExplosiveEventPre(
+            final PrimeExplosiveEvent.Pre event = ContentEventFactory.createPrimeExplosiveEventPre(
                 PhaseTracker.getInstance().currentCause(), (FusedExplosive) this);
             return !Sponge.eventManager().post(event);
         }
@@ -55,7 +56,7 @@ public interface FusedExplosiveBridge {
 
     default void bridge$postPrime() {
         if (ShouldFire.PRIME_EXPLOSIVE_EVENT_POST) {
-            final PrimeExplosiveEvent.Post event = SpongeEventFactory.createPrimeExplosiveEventPost(
+            final PrimeExplosiveEvent.Post event = ContentEventFactory.createPrimeExplosiveEventPost(
                 PhaseTracker.getInstance().currentCause(), (FusedExplosive) this);
             Sponge.eventManager().post(event);
         }
@@ -63,7 +64,7 @@ public interface FusedExplosiveBridge {
 
     default boolean bridge$shouldDefuse() {
         if (ShouldFire.DEFUSE_EXPLOSIVE_EVENT_PRE) {
-            final DefuseExplosiveEvent.Pre event = SpongeEventFactory.createDefuseExplosiveEventPre(
+            final DefuseExplosiveEvent.Pre event = ContentEventFactory.createDefuseExplosiveEventPre(
                 PhaseTracker.getInstance().currentCause(), (FusedExplosive) this);
             return !Sponge.eventManager().post(event);
         }
@@ -72,7 +73,7 @@ public interface FusedExplosiveBridge {
 
     default void bridge$postDefuse() {
         if (ShouldFire.DEFUSE_EXPLOSIVE_EVENT_POST) {
-            final DefuseExplosiveEvent.Post event = SpongeEventFactory.createDefuseExplosiveEventPost(
+            final DefuseExplosiveEvent.Post event = ContentEventFactory.createDefuseExplosiveEventPost(
                 PhaseTracker.getInstance().currentCause(), (FusedExplosive) this);
             Sponge.eventManager().post(event);
         }

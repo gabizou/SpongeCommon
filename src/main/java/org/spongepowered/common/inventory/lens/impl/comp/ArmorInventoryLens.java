@@ -27,7 +27,7 @@ package org.spongepowered.common.inventory.lens.impl.comp;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.item.inventory.ArmorEquipable;
 import org.spongepowered.api.item.inventory.Inventory;
-import org.spongepowered.api.item.inventory.equipment.EquipmentTypes;
+import org.spongepowered.api.content.item.inventory.equipment.EquipmentTypes;
 import org.spongepowered.api.item.inventory.type.CarriedInventory;
 import org.spongepowered.common.inventory.adapter.impl.comp.EquipmentInventoryAdapter;
 import org.spongepowered.common.inventory.fabric.Fabric;
@@ -36,6 +36,7 @@ import org.spongepowered.common.inventory.lens.impl.slot.SlotLensProvider;
 import org.spongepowered.common.inventory.property.KeyValuePair;
 
 import java.util.Optional;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public class ArmorInventoryLens extends SlotBasedLens {
 
@@ -51,24 +52,24 @@ public class ArmorInventoryLens extends SlotBasedLens {
     private void initInventory(SlotLensProvider slots) {
         int index = this.base;
 
-        this.addChild(slots.getSlotLens(index), KeyValuePair.of(Keys.EQUIPMENT_TYPE, EquipmentTypes.FEET.get()));
+        this.addChild(slots.getSlotLens(index), KeyValuePair.of(ContentKeys.EQUIPMENT_TYPE, EquipmentTypes.FEET.get()));
         index += this.stride;
-        this.addChild(slots.getSlotLens(index), KeyValuePair.of(Keys.EQUIPMENT_TYPE, EquipmentTypes.LEGS.get()));
+        this.addChild(slots.getSlotLens(index), KeyValuePair.of(ContentKeys.EQUIPMENT_TYPE, EquipmentTypes.LEGS.get()));
         index += this.stride;
-        this.addChild(slots.getSlotLens(index), KeyValuePair.of(Keys.EQUIPMENT_TYPE, EquipmentTypes.CHEST.get()));
+        this.addChild(slots.getSlotLens(index), KeyValuePair.of(ContentKeys.EQUIPMENT_TYPE, EquipmentTypes.CHEST.get()));
         index += this.stride;
-        this.addChild(slots.getSlotLens(index), KeyValuePair.of(Keys.EQUIPMENT_TYPE, EquipmentTypes.HEAD.get()));
+        this.addChild(slots.getSlotLens(index), KeyValuePair.of(ContentKeys.EQUIPMENT_TYPE, EquipmentTypes.HEAD.get()));
     }
 
     private void initContainer(SlotLensProvider slots) {
         int index = this.base;
-        this.addChild(slots.getSlotLens(index), KeyValuePair.of(Keys.EQUIPMENT_TYPE, EquipmentTypes.HEAD.get()));
+        this.addChild(slots.getSlotLens(index), KeyValuePair.of(ContentKeys.EQUIPMENT_TYPE, EquipmentTypes.HEAD.get()));
         index += this.stride;
-        this.addChild(slots.getSlotLens(index), KeyValuePair.of(Keys.EQUIPMENT_TYPE, EquipmentTypes.CHEST.get()));
+        this.addChild(slots.getSlotLens(index), KeyValuePair.of(ContentKeys.EQUIPMENT_TYPE, EquipmentTypes.CHEST.get()));
         index += this.stride;
-        this.addChild(slots.getSlotLens(index), KeyValuePair.of(Keys.EQUIPMENT_TYPE, EquipmentTypes.LEGS.get()));
+        this.addChild(slots.getSlotLens(index), KeyValuePair.of(ContentKeys.EQUIPMENT_TYPE, EquipmentTypes.LEGS.get()));
         index += this.stride;
-        this.addChild(slots.getSlotLens(index), KeyValuePair.of(Keys.EQUIPMENT_TYPE, EquipmentTypes.FEET.get()));
+        this.addChild(slots.getSlotLens(index), KeyValuePair.of(ContentKeys.EQUIPMENT_TYPE, EquipmentTypes.FEET.get()));
     }
 
     @SuppressWarnings("rawtypes")

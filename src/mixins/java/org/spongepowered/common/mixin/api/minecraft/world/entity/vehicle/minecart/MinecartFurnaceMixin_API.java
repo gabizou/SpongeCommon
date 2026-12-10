@@ -27,10 +27,11 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.vehicle.mineca
 import net.minecraft.world.entity.vehicle.minecart.MinecartFurnace;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.vehicle.minecart.FurnaceMinecart;
+import org.spongepowered.api.content.entity.vehicle.minecart.FurnaceMinecart;
 import org.spongepowered.asm.mixin.Mixin;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(MinecartFurnace.class)
 public abstract class MinecartFurnaceMixin_API extends AbstractMinecartMixin_API implements FurnaceMinecart {
@@ -39,7 +40,7 @@ public abstract class MinecartFurnaceMixin_API extends AbstractMinecartMixin_API
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.FUEL).asImmutable());
+        values.add(this.requireValue(ContentKeys.FUEL).asImmutable());
 
         return values;
     }

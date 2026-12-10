@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.item;
 
 import net.minecraft.world.item.component.FireworkExplosion;
-import org.spongepowered.api.item.FireworkShape;
+import org.spongepowered.api.content.item.FireworkShape;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(FireworkExplosion.Shape.class)

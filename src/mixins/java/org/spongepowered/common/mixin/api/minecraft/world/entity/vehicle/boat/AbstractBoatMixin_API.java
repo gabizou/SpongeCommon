@@ -26,13 +26,14 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.vehicle.boat;
 
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.vehicle.Boat;
+import org.spongepowered.api.content.entity.vehicle.Boat;
 import org.spongepowered.asm.mixin.Implements;
 import org.spongepowered.asm.mixin.Interface;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.EntityMixin_API;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(net.minecraft.world.entity.vehicle.boat.AbstractBoat.class)
 @Implements(@Interface(iface = Boat.class, prefix = "apiBoat$"))
@@ -42,11 +43,11 @@ public abstract class AbstractBoatMixin_API extends EntityMixin_API implements B
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.CAN_MOVE_ON_LAND).asImmutable());
-        values.add(this.requireValue(Keys.IS_IN_WATER).asImmutable());
-        values.add(this.requireValue(Keys.MAX_SPEED).asImmutable());
-        values.add(this.requireValue(Keys.OCCUPIED_DECELERATION).asImmutable());
-        values.add(this.requireValue(Keys.UNOCCUPIED_DECELERATION).asImmutable());
+        values.add(this.requireValue(ContentKeys.CAN_MOVE_ON_LAND).asImmutable());
+        values.add(this.requireValue(ContentKeys.IS_IN_WATER).asImmutable());
+        values.add(this.requireValue(ContentKeys.MAX_SPEED).asImmutable());
+        values.add(this.requireValue(ContentKeys.OCCUPIED_DECELERATION).asImmutable());
+        values.add(this.requireValue(ContentKeys.UNOCCUPIED_DECELERATION).asImmutable());
 
         return values;
     }

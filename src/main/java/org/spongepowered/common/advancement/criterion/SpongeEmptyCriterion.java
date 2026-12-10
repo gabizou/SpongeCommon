@@ -24,8 +24,8 @@
  */
 package org.spongepowered.common.advancement.criterion;
 
-import org.spongepowered.api.advancement.criteria.trigger.FilteredTrigger;
-import org.spongepowered.api.advancement.criteria.trigger.Trigger;
+import org.spongepowered.api.content.advancement.criteria.trigger.FilteredTrigger;
+import org.spongepowered.api.content.advancement.criteria.trigger.Trigger;
 
 import java.util.Optional;
 

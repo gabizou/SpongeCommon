@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.mixin.api.minecraft.world.entity.projectile.throwableitemprojectile;
 
-import org.spongepowered.api.entity.projectile.Snowball;
+import org.spongepowered.api.content.entity.projectile.Snowball;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball.class)

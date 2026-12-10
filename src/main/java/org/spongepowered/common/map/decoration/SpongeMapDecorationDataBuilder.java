@@ -27,7 +27,7 @@ package org.spongepowered.common.map.decoration;
 import org.spongepowered.api.data.persistence.AbstractDataBuilder;
 import org.spongepowered.api.data.persistence.DataView;
 import org.spongepowered.api.data.persistence.InvalidDataException;
-import org.spongepowered.api.map.decoration.MapDecoration;
+import org.spongepowered.api.content.map.decoration.MapDecoration;
 import org.spongepowered.common.util.Constants;
 
 import java.util.Optional;

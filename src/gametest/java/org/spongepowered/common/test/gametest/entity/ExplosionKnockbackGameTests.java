@@ -28,13 +28,14 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.animal.pig.Pig;
 import net.minecraft.world.phys.Vec3;
-import org.spongepowered.api.world.explosion.Explosion;
-import org.spongepowered.api.world.explosion.ExplosionBlockInteractions;
+import org.spongepowered.api.content.world.explosion.Explosion;
+import org.spongepowered.api.content.world.explosion.ExplosionBlockInteractions;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.common.test.gametest.GameTest;
 import org.spongepowered.common.test.gametest.GameTestAssertions;
 import org.spongepowered.common.test.gametest.GameTestGroup;
 import org.spongepowered.math.vector.Vector3d;
+import org.spongepowered.api.content.world.server.ContentServerWorld;
 
 /**
  * Tests that an explosion pushes entities using the knockback set on its {@link Explosion}. We use a pig because
@@ -72,7 +73,7 @@ public final class ExplosionKnockbackGameTests {
 
         final Vec3 blast = helper.absoluteVec(ExplosionKnockbackGameTests.BLAST);
         final ServerWorld world = (ServerWorld) helper.getLevel();
-        world.triggerExplosion(Explosion.builder()
+        ContentServerWorld.of(world).triggerExplosion(Explosion.builder()
             .location(world.location(Vector3d.from(blast.x, blast.y, blast.z)))
             .radius(1.5F)
             .blockInteraction(ExplosionBlockInteractions.KEEP.get())

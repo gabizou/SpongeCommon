@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.bridge.world.storage;
 
-import org.spongepowered.api.map.decoration.MapDecoration;
+import org.spongepowered.api.content.map.decoration.MapDecoration;
 
 import java.util.Set;
 import java.util.UUID;

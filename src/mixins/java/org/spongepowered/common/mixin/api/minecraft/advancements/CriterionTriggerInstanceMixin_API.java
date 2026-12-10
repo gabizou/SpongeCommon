@@ -25,8 +25,8 @@
 package org.spongepowered.common.mixin.api.minecraft.advancements;
 
 import net.minecraft.advancements.CriterionTriggerInstance;
-import org.spongepowered.api.advancement.criteria.trigger.FilteredTrigger;
-import org.spongepowered.api.advancement.criteria.trigger.FilteredTriggerConfiguration;
+import org.spongepowered.api.content.advancement.criteria.trigger.FilteredTrigger;
+import org.spongepowered.api.content.advancement.criteria.trigger.FilteredTriggerConfiguration;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.advancement.UnknownFilteredTriggerConfiguration;
 

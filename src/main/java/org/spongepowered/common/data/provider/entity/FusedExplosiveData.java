@@ -25,10 +25,11 @@
 package org.spongepowered.common.data.provider.entity;
 
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.entity.explosive.fused.FusedExplosive;
+import org.spongepowered.api.content.entity.explosive.fused.FusedExplosive;
 import org.spongepowered.common.bridge.explosives.FusedExplosiveBridge;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.SpongeTicks;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class FusedExplosiveData {
 
@@ -39,9 +40,9 @@ public final class FusedExplosiveData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(FusedExplosive.class)
-                    .create(Keys.IS_PRIMED)
+                    .create(ContentKeys.IS_PRIMED)
                         .get(h -> ((FusedExplosiveBridge) h).bridge$isPrimed())
-                    .create(Keys.FUSE_DURATION)
+                    .create(ContentKeys.FUSE_DURATION)
                         .get(h -> new SpongeTicks(((FusedExplosiveBridge) h).bridge$getFuseDuration()))
                         .setAnd((h, v) -> {
                             final int ticks = SpongeTicks.toSaturatedIntOrInfinite(v);
@@ -51,7 +52,7 @@ public final class FusedExplosiveData {
                             ((FusedExplosiveBridge) h).bridge$setFuseDuration(ticks);
                             return true;
                         })
-                    .create(Keys.TICKS_REMAINING)
+                    .create(ContentKeys.TICKS_REMAINING)
                         .get(h -> new SpongeTicks(((FusedExplosiveBridge) h).bridge$getFuseTicksRemaining()))
                         .setAnd((h, v) -> {
                             final int ticks = SpongeTicks.toSaturatedIntOrInfinite(v);

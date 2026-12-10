@@ -32,9 +32,9 @@ import net.minecraft.world.level.block.NoteBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.InstrumentType;
-import org.spongepowered.api.data.type.NotePitch;
-import org.spongepowered.api.event.sound.PlaySoundEvent;
+import org.spongepowered.api.content.data.type.InstrumentType;
+import org.spongepowered.api.content.data.type.NotePitch;
+import org.spongepowered.api.content.event.sound.PlaySoundEvent;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.asm.mixin.Mixin;
@@ -45,6 +45,8 @@ import org.spongepowered.common.event.ShouldFire;
 import org.spongepowered.common.event.SpongeCommonEventFactory;
 import org.spongepowered.common.event.tracking.PhaseTracker;
 import org.spongepowered.common.mixin.core.block.BlockMixin;
+import org.spongepowered.api.content.data.ContentKeys;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 
 @Mixin(NoteBlock.class)
 public abstract class NoteBlockMixin extends BlockMixin {
@@ -68,7 +70,7 @@ public abstract class NoteBlockMixin extends BlockMixin {
         }
 
         //InstrumentProperty doesn't return what we wan't for the noteblock directly, so we have to check the block under it.
-        InstrumentType instrumentType = ((ServerWorld) worldIn).block(pos.getX(), pos.getY() - 1, pos.getZ()).get(Keys.REPRESENTED_INSTRUMENT).orElse(null);
+        InstrumentType instrumentType = ((ServerWorld) worldIn).block(pos.getX(), pos.getY() - 1, pos.getZ()).get(ContentKeys.REPRESENTED_INSTRUMENT).orElse(null);
         if (instrumentType == null) {
             return;
         }
@@ -76,7 +78,7 @@ public abstract class NoteBlockMixin extends BlockMixin {
         float pitch = (float) Math.pow(2.0D, (double) (param - 12) / 12.0D);
 
         final MappedRegistry<NotePitch> registry =
-                (MappedRegistry<NotePitch>) (Object) Sponge.game().registry(RegistryTypes.NOTE_PITCH);
+                (MappedRegistry<NotePitch>) (Object) Sponge.game().registry(ContentRegistryTypes.NOTE_PITCH);
         // TODO byStateAbove
         final PlaySoundEvent.NoteBlock event = SpongeCommonEventFactory.callPlaySoundNoteBlockEvent(
                 PhaseTracker.getInstance().currentCause(), (ServerWorld) worldIn, pos,

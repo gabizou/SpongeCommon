@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.core.world.level;
 
 import net.minecraft.world.level.Explosion;
-import org.spongepowered.api.world.explosion.ExplosionBlockInteraction;
+import org.spongepowered.api.content.world.explosion.ExplosionBlockInteraction;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(Explosion.BlockInteraction.class)

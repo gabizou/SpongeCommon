@@ -29,16 +29,17 @@ import net.minecraft.world.level.block.entity.BannerPattern;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.data.meta.BannerPatternLayer;
+import org.spongepowered.api.content.data.meta.BannerPatternLayer;
 import org.spongepowered.api.data.persistence.DataContainer;
 import org.spongepowered.api.data.persistence.Queries;
-import org.spongepowered.api.data.type.BannerPatternShape;
-import org.spongepowered.api.data.type.DyeColor;
+import org.spongepowered.api.content.data.type.BannerPatternShape;
+import org.spongepowered.api.content.data.type.DyeColor;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.common.util.Constants;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 
 @Mixin(BannerPatternLayers.Layer.class)
 public abstract class BannerPatternLayers_LayerMixin_API implements BannerPatternLayer {
@@ -64,8 +65,8 @@ public abstract class BannerPatternLayers_LayerMixin_API implements BannerPatter
 
     @Override
     public DataContainer toContainer() {
-        final ResourceKey idKey = Sponge.game().registry(RegistryTypes.BANNER_PATTERN_SHAPE).valueKey(this.shape());
-        final ResourceKey colorKey = Sponge.game().registry(RegistryTypes.DYE_COLOR).valueKey(this.color());
+        final ResourceKey idKey = Sponge.game().registry(ContentRegistryTypes.BANNER_PATTERN_SHAPE).valueKey(this.shape());
+        final ResourceKey colorKey = Sponge.game().registry(ContentRegistryTypes.DYE_COLOR).valueKey(this.color());
         return DataContainer.createNew()
                 .set(Queries.CONTENT_VERSION, this.contentVersion())
                 .set(Constants.TileEntity.Banner.SHAPE, idKey)

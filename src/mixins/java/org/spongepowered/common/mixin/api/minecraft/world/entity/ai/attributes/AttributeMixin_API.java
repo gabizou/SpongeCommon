@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.entity.ai.attributes;
 
 import net.minecraft.world.entity.ai.attributes.Attribute;
-import org.spongepowered.api.entity.attribute.type.AttributeType;
+import org.spongepowered.api.content.entity.attribute.type.AttributeType;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 

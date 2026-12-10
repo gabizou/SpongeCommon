@@ -25,9 +25,9 @@
 package org.spongepowered.common.world.biome;
 
 import org.spongepowered.api.registry.RegistryReference;
-import org.spongepowered.api.world.biome.AttributedBiome;
+import org.spongepowered.api.content.world.biome.AttributedBiome;
 import org.spongepowered.api.world.biome.Biome;
-import org.spongepowered.api.world.biome.BiomeAttributes;
+import org.spongepowered.api.content.world.biome.BiomeAttributes;
 
 import java.util.Objects;
 

@@ -78,7 +78,7 @@ import org.spongepowered.api.event.EventContext;
 import org.spongepowered.api.event.SpongeEventFactory;
 import org.spongepowered.api.event.entity.RotateEntityEvent;
 import org.spongepowered.api.event.entity.living.player.RespawnPlayerEvent;
-import org.spongepowered.api.event.message.PlayerChatEvent;
+import org.spongepowered.api.content.event.message.PlayerChatEvent;
 import org.spongepowered.api.event.message.SystemMessageEvent;
 import org.spongepowered.api.event.network.ServerSideConnectionEvent;
 import org.spongepowered.api.network.ServerSideConnection;
@@ -146,6 +146,9 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Function;
 import java.util.function.Predicate;
+import org.spongepowered.api.content.event.ContentEventFactory;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
+import org.spongepowered.api.content.entity.living.player.server.ContentServerPlayer;
 
 @Mixin(PlayerList.class)
 public abstract class PlayerListMixin implements PlayerListBridge {
@@ -462,7 +465,7 @@ public abstract class PlayerListMixin implements PlayerListBridge {
 
     @Inject(method = "remove", at = @At("HEAD"))
     private void impl$RemovePlayerReferenceFromScoreboard(final net.minecraft.server.level.ServerPlayer player, final CallbackInfo ci) {
-        ((ServerScoreboardBridge) ((ServerPlayer) player).scoreboard()).bridge$removePlayer(player, false);
+        ((ServerScoreboardBridge) ((ContentServerPlayer) player).scoreboard()).bridge$removePlayer(player, false);
         SpongeAdventure.forEachBossBar(bar -> bar.removePlayer(player));
         ((ServerPlayer) player).offer(Keys.LAST_DATE_PLAYED, Instant.now());
     }
@@ -596,14 +599,14 @@ public abstract class PlayerListMixin implements PlayerListBridge {
         final Component sender = SpongeAdventure.asAdventure(boundChatType.name());
         final Optional<Component> target = boundChatType.targetName().map(SpongeAdventure::asAdventure);
         final Registry<ChatType> chatTypeRegistry = SpongeCommon.vanillaRegistry(Registries.CHAT_TYPE);
-        final var chatType = RegistryTypes.CHAT_TYPE.defaultReferenced((org.spongepowered.api.ResourceKey) (Object) chatTypeRegistry.getKey(boundChatType.chatType().value()));
+        final var chatType = ContentRegistryTypes.CHAT_TYPE.defaultReferenced((org.spongepowered.api.ResourceKey) (Object) chatTypeRegistry.getKey(boundChatType.chatType().value()));
 
         try (final CauseStackManager.StackFrame frame = PhaseTracker.getServerInstanceExplicitly().pushCauseFrame()) {
             if (player != null) {
                 frame.pushCause(player);
             }
 
-            final PlayerChatEvent.Submit event = SpongeEventFactory.createPlayerChatEventSubmit(frame.currentCause(), content, content, chatType,
+            final PlayerChatEvent.Submit event = ContentEventFactory.createPlayerChatEventSubmit(frame.currentCause(), content, content, chatType,
                     Optional.empty(), Optional.ofNullable((ServerPlayer) player), sender, target, isTrusted);
             if (SpongeCommon.post(event)) {
                 return;

@@ -28,11 +28,11 @@ import net.kyori.adventure.text.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.scores.ScoreHolder;
-import org.spongepowered.api.scoreboard.Score;
-import org.spongepowered.api.scoreboard.Team;
-import org.spongepowered.api.scoreboard.criteria.Criterion;
-import org.spongepowered.api.scoreboard.displayslot.DisplaySlot;
-import org.spongepowered.api.scoreboard.objective.Objective;
+import org.spongepowered.api.content.scoreboard.Score;
+import org.spongepowered.api.content.scoreboard.Team;
+import org.spongepowered.api.content.scoreboard.criteria.Criterion;
+import org.spongepowered.api.content.scoreboard.displayslot.DisplaySlot;
+import org.spongepowered.api.content.scoreboard.objective.Objective;
 
 import java.util.Optional;
 import java.util.Set;
@@ -65,9 +65,9 @@ public interface ServerScoreboardBridge {
 
     void bridge$registerTeam(Team spongeTeam);
 
-    Set<org.spongepowered.api.scoreboard.Score> bridge$getScores();
+    Set<org.spongepowered.api.content.scoreboard.Score> bridge$getScores();
 
-    Set<org.spongepowered.api.scoreboard.Score> bridge$getScores(Component name);
+    Set<org.spongepowered.api.content.scoreboard.Score> bridge$getScores(Component name);
 
     void bridge$removeScores(Component name);
 

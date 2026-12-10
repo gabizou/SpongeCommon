@@ -31,8 +31,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import org.spongepowered.api.data.persistence.DataFormats;
 import org.spongepowered.api.data.persistence.DataView;
-import org.spongepowered.api.world.generation.feature.PlacementModifier;
-import org.spongepowered.api.world.generation.feature.PlacementModifierType;
+import org.spongepowered.api.content.world.generation.feature.PlacementModifier;
+import org.spongepowered.api.content.world.generation.feature.PlacementModifierType;
 
 import java.io.IOException;
 

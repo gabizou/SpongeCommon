@@ -30,13 +30,14 @@ import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 import org.apache.logging.log4j.LogManager;
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.map.MapInfo;
+import org.spongepowered.api.content.map.MapInfo;
 import org.spongepowered.common.accessor.world.level.saveddata.maps.MapItemSavedDataAccessor;
 import org.spongepowered.common.bridge.world.storage.MapItemSavedDataBridge;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.map.canvas.SpongeMapByteCanvas;
 import org.spongepowered.common.map.canvas.SpongeMapCanvas;
 import org.spongepowered.math.vector.Vector2i;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class MapInfoData {
 
@@ -47,44 +48,44 @@ public final class MapInfoData {
 	public static void register(final DataProviderRegistrator registrator) {
 		// todo: does this want to become immutable?
 		registrator.asMutable(MapItemSavedData.class)
-				.create(Keys.MAP_CANVAS)
+				.create(ContentKeys.MAP_CANVAS)
 					.get(mapData -> new SpongeMapByteCanvas(mapData.colors))
 					.set((mapData, mapCanvas) -> {
 						((SpongeMapCanvas)mapCanvas).applyToMapData(mapData);
 						((MapItemSavedDataBridge)mapData).bridge$updateWholeMap();
 					})
-				.create(Keys.MAP_LOCATION)
+				.create(ContentKeys.MAP_LOCATION)
 					.get(mapData -> Vector2i.from(mapData.centerX, mapData.centerZ))
 					.set((mapData, vector2i) -> {
 						((MapItemSavedDataBridge) mapData).bridge$setOrigin(vector2i.x(), vector2i.y(), mapData.scale);
 						mapData.setDirty();
 					})
-				.create(Keys.MAP_LOCKED)
+				.create(ContentKeys.MAP_LOCKED)
 					.get(mapData -> mapData.locked)
 					.set((mapData, locked) -> {
 						((MapItemSavedDataAccessor) mapData).accessor$locked(locked);
 						mapData.setDirty();
 					})
-				.create(Keys.MAP_SCALE)
+				.create(ContentKeys.MAP_SCALE)
 					.get(mapData -> (int) mapData.scale)
 					.set((mapData, scale) -> {
 						((MapItemSavedDataAccessor) mapData).accessor$scale(scale.byteValue());
 						((MapItemSavedDataBridge) mapData).bridge$setOrigin(mapData.centerX, mapData.centerZ, mapData.scale);
 						mapData.setDirty();
 					})
-				.create(Keys.MAP_TRACKS_PLAYERS)
+				.create(ContentKeys.MAP_TRACKS_PLAYERS)
 					.get(mapData -> ((MapItemSavedDataAccessor) mapData).accessor$trackingPosition())
 					.set((mapData, tracksPlayers) -> {
 						((MapItemSavedDataAccessor) mapData).accessor$trackingPosition(tracksPlayers);
 						mapData.setDirty();
 					})
-				.create(Keys.MAP_UNLIMITED_TRACKING)
+				.create(ContentKeys.MAP_UNLIMITED_TRACKING)
 					.get(mapData -> ((MapItemSavedDataAccessor) mapData).accessor$unlimitedTracking())
 					.set((mapData, unlimitedTracking) -> {
 						((MapItemSavedDataAccessor) mapData).accessor$unlimitedTracking(unlimitedTracking);
 						mapData.setDirty();
 					})
-				.create(Keys.MAP_WORLD)
+				.create(ContentKeys.MAP_WORLD)
 					.get(mapData -> {
 						final int id = ((MapItemSavedDataBridge)mapData).bridge$getMapId();
 						if (mapData.dimension == null) {
@@ -99,11 +100,11 @@ public final class MapInfoData {
 						mapData.setDirty();
 					})
 			.asMutable(MapItemSavedDataBridge.class)
-					.create(Keys.MAP_DECORATIONS)
+					.create(ContentKeys.MAP_DECORATIONS)
 					.get(MapItemSavedDataBridge::bridge$getDecorations)
 					.set(MapItemSavedDataBridge::bridge$setDecorations);
 
-		registrator.spongeDataStore(ResourceKey.sponge("map-data"), MapInfo.class, Keys.MAP_DECORATIONS);
+		registrator.spongeDataStore(ResourceKey.sponge("map-data"), MapInfo.class, ContentKeys.MAP_DECORATIONS);
 	}
 	// @formatter:on
 }

@@ -26,7 +26,7 @@ package org.spongepowered.common.test.gametest.entity;
 
 import net.minecraft.gametest.framework.GameTestHelper;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.entity.living.monster.Creeper;
+import org.spongepowered.api.content.entity.living.monster.Creeper;
 import org.spongepowered.common.test.gametest.GameTest;
 import org.spongepowered.common.test.gametest.GameTestAssertions;
 import org.spongepowered.common.test.gametest.GameTestGroup;
@@ -34,7 +34,7 @@ import org.spongepowered.common.test.gametest.GameTestGroup;
 /**
  * Whether a creeper's explosion breaks blocks while the {@code mobGriefing} rule allows it, which is the rule's
  * default. A plugin can still keep blocks from one creeper with {@link Keys#CAN_GRIEF}, or from one explosion through
- * its {@link org.spongepowered.api.event.entity.explosive.DetonateExplosiveEvent}.
+ * its {@link org.spongepowered.api.content.event.entity.explosive.DetonateExplosiveEvent}.
  *
  * @see CreeperNoMobGriefingGameTests
  */

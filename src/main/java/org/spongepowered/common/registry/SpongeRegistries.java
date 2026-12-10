@@ -25,8 +25,8 @@
 package org.spongepowered.common.registry;
 
 import net.minecraft.world.flag.FeatureFlagSet;
-import org.spongepowered.api.advancement.Advancement;
-import org.spongepowered.api.item.recipe.Recipe;
+import org.spongepowered.api.content.advancement.Advancement;
+import org.spongepowered.api.content.item.recipe.Recipe;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.api.service.economy.Currency;
 import org.spongepowered.common.registry.loader.CommandRegistryLoader;
@@ -34,6 +34,7 @@ import org.spongepowered.common.registry.loader.DynamicSpongeRegistryLoader;
 import org.spongepowered.common.registry.loader.SpongeCommonRegistryLoader;
 import org.spongepowered.common.registry.loader.SpongeRegistryLoader;
 import org.spongepowered.common.registry.loader.VanillaRegistryLoader;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 
 
 public final class SpongeRegistries {
@@ -60,28 +61,28 @@ public final class SpongeRegistries {
         holder.createFrozenRegistry(RegistryTypes.BODY_PART, SpongeRegistryLoader.bodyPart());
         holder.createFrozenRegistry(RegistryTypes.CLICK_TYPE, SpongeRegistryLoader.clickType());
         holder.createFrozenRegistry(RegistryTypes.CHUNK_REGENERATE_FLAG, SpongeRegistryLoader.chunkRegenerateFlag());
-        holder.createFrozenRegistry(RegistryTypes.DISMOUNT_TYPE, SpongeRegistryLoader.dismountType());
-        holder.createFrozenRegistry(RegistryTypes.GOAL_EXECUTOR_TYPE, SpongeRegistryLoader.goalExecutorType());
-        holder.createFrozenRegistry(RegistryTypes.GOAL_TYPE, SpongeRegistryLoader.goalType());
-        holder.createFrozenRegistry(RegistryTypes.MATTER_TYPE, SpongeRegistryLoader.matterType());
-        holder.createFrozenRegistry(RegistryTypes.MOVEMENT_TYPE, SpongeRegistryLoader.movementType());
-        holder.createFrozenRegistry(RegistryTypes.NOTE_PITCH, SpongeRegistryLoader.notePitch());
+        holder.createFrozenRegistry(ContentRegistryTypes.DISMOUNT_TYPE, SpongeRegistryLoader.dismountType());
+        holder.createFrozenRegistry(ContentRegistryTypes.GOAL_EXECUTOR_TYPE, SpongeRegistryLoader.goalExecutorType());
+        holder.createFrozenRegistry(ContentRegistryTypes.GOAL_TYPE, SpongeRegistryLoader.goalType());
+        holder.createFrozenRegistry(ContentRegistryTypes.MATTER_TYPE, SpongeRegistryLoader.matterType());
+        holder.createFrozenRegistry(ContentRegistryTypes.MOVEMENT_TYPE, SpongeRegistryLoader.movementType());
+        holder.createFrozenRegistry(ContentRegistryTypes.NOTE_PITCH, SpongeRegistryLoader.notePitch());
         holder.createFrozenRegistry(RegistryTypes.OPERATION, SpongeRegistryLoader.operation());
         holder.createFrozenRegistry(RegistryTypes.ORIENTATION, SpongeRegistryLoader.orientation());
         holder.createFrozenRegistry(RegistryTypes.PALETTE_TYPE, SpongeRegistryLoader.paletteType());
-        holder.createFrozenRegistry(RegistryTypes.PARTICLE_OPTION, SpongeRegistryLoader.particleOption());
+        holder.createFrozenRegistry(ContentRegistryTypes.PARTICLE_OPTION, SpongeRegistryLoader.particleOption());
         holder.createFrozenRegistry(RegistryTypes.QUERY_TYPE, SpongeRegistryLoader.queryType());
         holder.createFrozenRegistry(RegistryTypes.RESOLVE_OPERATION, SpongeRegistryLoader.resolveOperation());
         holder.createFrozenRegistry(RegistryTypes.SIGNAL_TYPE, SpongeRegistryLoader.signalType());
         holder.createFrozenRegistry(RegistryTypes.SKIN_PART, SpongeRegistryLoader.skinPart());
         holder.createFrozenRegistry(RegistryTypes.SPAWN_TYPE, SpongeRegistryLoader.spawnType());
         holder.createFrozenRegistry(RegistryTypes.TRANSACTION_TYPE, SpongeRegistryLoader.transactionType());
-        holder.createFrozenRegistry(RegistryTypes.WEATHER_TYPE, SpongeRegistryLoader.weather());
+        holder.createFrozenRegistry(ContentRegistryTypes.WEATHER_TYPE, SpongeRegistryLoader.weather());
         holder.createFrozenRegistry(RegistryTypes.DATA_FORMAT, SpongeRegistryLoader.dataFormat());
-        holder.createFrozenRegistry(RegistryTypes.MAP_COLOR_TYPE, SpongeRegistryLoader.mapColorType());
-        holder.createFrozenRegistry(RegistryTypes.MAP_DECORATION_ORIENTATION, SpongeRegistryLoader.mapDecorationOrientation());
-        holder.createFrozenRegistry(RegistryTypes.MAP_SHADE, SpongeRegistryLoader.mapShade());
-        holder.createFrozenRegistry(RegistryTypes.NOISE_CONFIG, SpongeRegistryLoader.noiseConfig());
+        holder.createFrozenRegistry(ContentRegistryTypes.MAP_COLOR_TYPE, SpongeRegistryLoader.mapColorType());
+        holder.createFrozenRegistry(ContentRegistryTypes.MAP_DECORATION_ORIENTATION, SpongeRegistryLoader.mapDecorationOrientation());
+        holder.createFrozenRegistry(ContentRegistryTypes.MAP_SHADE, SpongeRegistryLoader.mapShade());
+        holder.createFrozenRegistry(ContentRegistryTypes.NOISE_CONFIG, SpongeRegistryLoader.noiseConfig());
         holder.createFrozenRegistry(RegistryTypes.REGISTRY_KEYED_VALUE_PARAMETER, CommandRegistryLoader.valueParameter());
 
         SpongeRegistries.registerEarlyDynamicRegistries(holder);
@@ -100,13 +101,13 @@ public final class SpongeRegistries {
         holder.createFrozenRegistry(RegistryTypes.COMMAND_TREE_NODE_TYPE, (h) ->
             CommandRegistryLoader.clientCompletionKey(), RegistryTypes.WORLD_ARCHETYPE_TYPE);
 
-        holder.createFrozenRegistry(RegistryTypes.FLAT_GENERATOR_CONFIG, SpongeRegistryLoader::flatGeneratorConfig, RegistryTypes.WORLD_ARCHETYPE_TYPE);
+        holder.createFrozenRegistry(ContentRegistryTypes.FLAT_GENERATOR_CONFIG, SpongeRegistryLoader::flatGeneratorConfig, RegistryTypes.WORLD_ARCHETYPE_TYPE);
 
         SpongeRegistries.registerDynamicServerRegistries(holder);
     }
 
     private static void registerDynamicServerRegistries(final SpongeRegistryHolder holder) {
-        holder.createRegistry(RegistryTypes.ADVANCEMENT, (RegistryLoader<Advancement>) null, true);
-        holder.createRegistry(RegistryTypes.RECIPE, (RegistryLoader<Recipe<?>>) null, true);
+        holder.createRegistry(ContentRegistryTypes.ADVANCEMENT, (RegistryLoader<Advancement>) null, true);
+        holder.createRegistry(ContentRegistryTypes.RECIPE, (RegistryLoader<Recipe<?>>) null, true);
     }
 }

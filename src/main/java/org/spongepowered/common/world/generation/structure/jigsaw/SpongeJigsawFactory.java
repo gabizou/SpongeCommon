@@ -29,9 +29,9 @@ import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList;
 import org.spongepowered.api.ResourceKey;
-import org.spongepowered.api.world.generation.feature.PlacedFeature;
-import org.spongepowered.api.world.generation.structure.jigsaw.JigsawPoolElement;
-import org.spongepowered.api.world.generation.structure.jigsaw.ProcessorList;
+import org.spongepowered.api.content.world.generation.feature.PlacedFeature;
+import org.spongepowered.api.content.world.generation.structure.jigsaw.JigsawPoolElement;
+import org.spongepowered.api.content.world.generation.structure.jigsaw.ProcessorList;
 
 import java.util.List;
 import java.util.function.Function;

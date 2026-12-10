@@ -26,7 +26,7 @@ package org.spongepowered.common.world;
 
 import net.minecraft.world.level.dimension.DimensionType;
 import org.spongepowered.api.ResourceKey;
-import org.spongepowered.api.world.WorldTypeEffect;
+import org.spongepowered.api.content.world.WorldTypeEffect;
 import org.spongepowered.common.AbstractResourceKeyed;
 import org.spongepowered.common.registry.provider.DimensionEffectProvider;
 import org.spongepowered.common.util.AbstractResourceKeyedBuilder;

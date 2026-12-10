@@ -28,10 +28,11 @@ import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.level.dimension.end.EnderDragonFight;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.entity.explosive.EndCrystal;
+import org.spongepowered.api.content.entity.explosive.EndCrystal;
 import org.spongepowered.common.accessor.world.level.dimension.end.EnderDragonFightAccessor;
 import org.spongepowered.common.adventure.SpongeAdventure;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class EnderDragonData {
 
@@ -42,10 +43,10 @@ public final class EnderDragonData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(EnderDragon.class)
-                    .create(Keys.HEALING_CRYSTAL)
+                    .create(ContentKeys.HEALING_CRYSTAL)
                         .get(h -> (EndCrystal) h.nearestCrystal)
                         .set((h, v) -> h.nearestCrystal = (net.minecraft.world.entity.boss.enderdragon.EndCrystal) v)
-                    .create(Keys.BOSS_BAR)
+                    .create(ContentKeys.BOSS_BAR)
                         .get(h -> {
                             final @Nullable EnderDragonFight fight = h.getDragonFight();
                             if (fight != null) {

@@ -27,12 +27,13 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.item;
 import net.minecraft.world.entity.item.PrimedTnt;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.explosive.fused.PrimedTNT;
+import org.spongepowered.api.content.entity.explosive.fused.PrimedTNT;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.EntityMixin_API;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(PrimedTnt.class)
 public abstract class PrimedTntMixin_API extends EntityMixin_API implements PrimedTNT {
@@ -51,12 +52,12 @@ public abstract class PrimedTntMixin_API extends EntityMixin_API implements Prim
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.FUSE_DURATION).asImmutable());
-        values.add(this.requireValue(Keys.IS_PRIMED).asImmutable());
-        values.add(this.requireValue(Keys.TICKS_REMAINING).asImmutable());
+        values.add(this.requireValue(ContentKeys.FUSE_DURATION).asImmutable());
+        values.add(this.requireValue(ContentKeys.IS_PRIMED).asImmutable());
+        values.add(this.requireValue(ContentKeys.TICKS_REMAINING).asImmutable());
 
-        this.getValue(Keys.DETONATOR).map(Value::asImmutable).ifPresent(values::add);
-        this.getValue(Keys.EXPLOSION_RADIUS).map(Value::asImmutable).ifPresent(values::add);
+        this.getValue(ContentKeys.DETONATOR).map(Value::asImmutable).ifPresent(values::add);
+        this.getValue(ContentKeys.EXPLOSION_RADIUS).map(Value::asImmutable).ifPresent(values::add);
 
         return values;
     }

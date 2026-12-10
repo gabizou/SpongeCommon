@@ -26,9 +26,9 @@ package org.spongepowered.common.advancement.criterion;
 
 
 import org.checkerframework.checker.nullness.qual.Nullable;
-import org.spongepowered.api.advancement.AdvancementProgress;
-import org.spongepowered.api.advancement.criteria.AdvancementCriterion;
-import org.spongepowered.api.advancement.criteria.CriterionProgress;
+import org.spongepowered.api.content.advancement.AdvancementProgress;
+import org.spongepowered.api.content.advancement.criteria.AdvancementCriterion;
+import org.spongepowered.api.content.advancement.criteria.CriterionProgress;
 
 import java.time.Instant;
 import java.util.Objects;

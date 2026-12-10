@@ -28,6 +28,7 @@ import net.minecraft.world.entity.EntityReference;
 import net.minecraft.world.entity.TamableAnimal;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class TameableData {
 
@@ -38,13 +39,13 @@ public final class TameableData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(TamableAnimal.class)
-                    .create(Keys.IS_SITTING)
+                    .create(ContentKeys.IS_SITTING)
                         .get(TamableAnimal::isInSittingPose)
                         .set(TamableAnimal::setInSittingPose)
-                    .create(Keys.IS_TAMED)
+                    .create(ContentKeys.IS_TAMED)
                         .get(TamableAnimal::isTame)
                         .set((h, v) -> h.setTame(v, true))
-                    .create(Keys.OWNER)
+                    .create(ContentKeys.OWNER)
                         .get(t -> {
                             if (t.getOwnerReference() == null) {
                                 return null;

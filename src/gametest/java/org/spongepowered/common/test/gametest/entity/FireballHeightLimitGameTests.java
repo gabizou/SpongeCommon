@@ -35,7 +35,7 @@ import net.minecraft.world.phys.Vec3;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.event.EventContextKeys;
 import org.spongepowered.api.event.EventListener;
-import org.spongepowered.api.event.world.ExplosionEvent;
+import org.spongepowered.api.content.event.world.ExplosionEvent;
 import org.spongepowered.api.projectile.source.ProjectileSource;
 import org.spongepowered.common.test.gametest.GameTest;
 import org.spongepowered.common.test.gametest.GameTestAssertions;

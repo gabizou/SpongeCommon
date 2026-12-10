@@ -26,7 +26,7 @@ package org.spongepowered.common.entity.ai.goal.builtin;
 
 
 import net.minecraft.world.entity.Mob;
-import org.spongepowered.api.entity.ai.goal.builtin.SwimGoal;
+import org.spongepowered.api.content.entity.ai.goal.builtin.SwimGoal;
 import org.spongepowered.api.entity.living.Agent;
 
 import java.util.Objects;

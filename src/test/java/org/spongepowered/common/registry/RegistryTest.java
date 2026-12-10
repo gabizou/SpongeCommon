@@ -33,17 +33,17 @@ import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.data.type.CopperGolemPoses;
-import org.spongepowered.api.data.type.CopperOxidations;
-import org.spongepowered.api.data.type.SideChains;
-import org.spongepowered.api.data.type.WolfSoundVariants;
+import org.spongepowered.api.content.data.type.CopperGolemPoses;
+import org.spongepowered.api.content.data.type.CopperOxidations;
+import org.spongepowered.api.content.data.type.SideChains;
+import org.spongepowered.api.content.data.type.WolfSoundVariants;
 import org.spongepowered.api.registry.DefaultedRegistryReference;
 import org.spongepowered.api.registry.Registry;
 import org.spongepowered.api.registry.RegistryEntry;
 import org.spongepowered.api.registry.RegistryRoots;
 import org.spongepowered.api.registry.RegistryTypes;
-import org.spongepowered.api.scoreboard.CollisionRules;
-import org.spongepowered.api.scoreboard.Visibilities;
+import org.spongepowered.api.content.scoreboard.CollisionRules;
+import org.spongepowered.api.content.scoreboard.Visibilities;
 import org.spongepowered.api.util.annotation.CatalogedBy;
 
 import java.lang.reflect.Field;
@@ -55,6 +55,15 @@ import java.util.LinkedHashSet;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Stream;
+import org.spongepowered.api.content.block.BlockTypes;
+import org.spongepowered.api.content.data.ContentKeys;
+import org.spongepowered.api.util.annotation.CatalogFor;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.jar.JarEntry;
+import java.util.jar.JarFile;
 
 public class RegistryTest {
 
@@ -99,12 +108,59 @@ public class RegistryTest {
                 .filter(field -> isPublicStatic(field) && DefaultedRegistryReference.class.isAssignableFrom(field.getType()));
     }
 
+    /**
+     * Catalogs in content modules point at their value types with {@link CatalogFor} (a core value type can't name a
+     * content catalog), so they are found by walking the content classes next to a known catalog of each module.
+     * A content value type with its catalog in the same module keeps {@link CatalogedBy}, which is followed too.
+     */
+    private static Stream<Field> streamContentCatalogFields() {
+        final Set<Class<?>> holders = new LinkedHashSet<>();
+        for (final Class<?> anchor : List.of(BlockTypes.class, ContentKeys.class)) {
+            try {
+                final Path location = Path.of(anchor.getProtectionDomain().getCodeSource().getLocation().toURI());
+                final List<String> names = new ArrayList<>();
+                if (Files.isDirectory(location)) {
+                    final Path base = location.resolve("org/spongepowered/api/content");
+                    try (final Stream<Path> files = Files.walk(base)) {
+                        files.map(p -> location.relativize(p).toString().replace('\\', '/')).forEach(names::add);
+                    }
+                } else {
+                    try (final JarFile jar = new JarFile(location.toFile())) {
+                        jar.stream().map(JarEntry::getName).filter(n -> n.startsWith("org/spongepowered/api/content/")).forEach(names::add);
+                    }
+                }
+                for (final String name : names) {
+                    if (name.endsWith(".class") && !name.contains("$") && !name.endsWith("package-info.class")) {
+                        final Class<?> type = Class.forName(name.substring(0, name.length() - 6).replace('/', '.'), false,
+                            RegistryTest.class.getClassLoader());
+                        if (type.isAnnotationPresent(CatalogFor.class)) {
+                            holders.add(type);
+                        }
+                        // a content value type whose catalog is in the same module keeps a plain @CatalogedBy
+                        final CatalogedBy catalogedBy = type.getAnnotation(CatalogedBy.class);
+                        if (catalogedBy != null) {
+                            holders.addAll(Arrays.asList(catalogedBy.value()));
+                        }
+                    }
+                }
+            } catch (final Exception e) {
+                throw new IllegalStateException("Could not list the content catalogs next to " + anchor, e);
+            }
+        }
+        assertFalse(holders.isEmpty(), "No @CatalogFor catalogs found: the content modules are not on the test class path");
+        return holders.stream()
+                .flatMap(container -> Arrays.stream(container.getDeclaredFields()))
+                .filter(field -> isPublicStatic(field) && DefaultedRegistryReference.class.isAssignableFrom(field.getType()));
+    }
+
     @TestFactory
     public Stream<DynamicTest> generateDefaultedReferenceTests() {
         final Set<Class<?>> ignored = Set.of(
             CollisionRules.class, CopperGolemPoses.class, CopperOxidations.class,
             SideChains.class, Visibilities.class, WolfSoundVariants.class); // TODO fix
-        return RegistryTest.streamDefaultedReferenceFields().map(field -> {
+        return Stream.concat(RegistryTest.streamDefaultedReferenceFields(), RegistryTest.streamContentCatalogFields())
+                .distinct()
+                .map(field -> {
             final String name = "Field " + field.getDeclaringClass().getSimpleName() + "#" + field.getName();
             return dynamicTest(name, () -> {
                 Assumptions.assumeFalse(ignored.contains(field.getDeclaringClass()));

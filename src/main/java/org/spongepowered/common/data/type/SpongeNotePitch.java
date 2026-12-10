@@ -26,15 +26,16 @@ package org.spongepowered.common.data.type;
 
 import net.minecraft.core.MappedRegistry;
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.data.type.NotePitch;
-import org.spongepowered.api.data.type.NotePitches;
+import org.spongepowered.api.content.data.type.NotePitch;
+import org.spongepowered.api.content.data.type.NotePitches;
 import org.spongepowered.api.registry.RegistryTypes;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 
 public final class SpongeNotePitch implements NotePitch {
 
     @Override
     public NotePitch cycleNext() {
-        final MappedRegistry<NotePitch> registry = (MappedRegistry<NotePitch>) (Object) Sponge.game().registry(RegistryTypes.NOTE_PITCH);
+        final MappedRegistry<NotePitch> registry = (MappedRegistry<NotePitch>) (Object) Sponge.game().registry(ContentRegistryTypes.NOTE_PITCH);
         final int value = registry.getId(this) + 1;
         NotePitch next = registry.byId(value);
         if (next == null) {

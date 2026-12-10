@@ -50,14 +50,14 @@ import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.block.entity.BlockEntity;
 import org.spongepowered.api.data.persistence.DataContainer;
-import org.spongepowered.api.effect.sound.music.MusicDisc;
+import org.spongepowered.api.content.effect.sound.music.MusicDisc;
 import org.spongepowered.api.entity.Entity;
 import org.spongepowered.api.entity.EntityType;
 import org.spongepowered.api.entity.living.player.Player;
 import org.spongepowered.api.service.context.Context;
 import org.spongepowered.api.util.AABB;
 import org.spongepowered.api.util.Tuple;
-import org.spongepowered.api.world.HeightTypes;
+import org.spongepowered.api.content.world.HeightTypes;
 import org.spongepowered.api.world.LightType;
 import org.spongepowered.api.world.Location;
 import org.spongepowered.api.world.World;
@@ -72,7 +72,7 @@ import org.spongepowered.api.world.volume.stream.VolumeApplicators;
 import org.spongepowered.api.world.volume.stream.VolumeCollectors;
 import org.spongepowered.api.world.volume.stream.VolumePositionTranslators;
 import org.spongepowered.api.world.volume.stream.VolumeStream;
-import org.spongepowered.api.world.weather.Weather;
+import org.spongepowered.api.content.world.weather.Weather;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -103,9 +103,10 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
+import org.spongepowered.api.content.world.storage.ContentWorldProperties;
 
 @Mixin(net.minecraft.world.level.Level.class)
-public abstract class LevelMixin_API<W extends World<W, L>, L extends Location<W, L>> implements World<W, L>, SpongeRegistryHolder, SpongeForwardingViewer, AutoCloseable {
+public abstract class LevelMixin_API<W extends World<W, L>, L extends Location<W, L>> implements World<W, L>, SpongeRegistryHolder, SpongeForwardingViewer, AutoCloseable, org.spongepowered.api.content.world.ContentWorld<W, L> {
 
     // @formatter:off
     @Shadow public @Final net.minecraft.util.RandomSource random;
@@ -466,7 +467,7 @@ public abstract class LevelMixin_API<W extends World<W, L>, L extends Location<W
 
     @Override
     public Weather weather() {
-        return ((WorldProperties) this.shadow$getLevelData()).weather();
+        return ContentWorldProperties.of((WorldProperties) this.shadow$getLevelData()).weather();
     }
 
     // EnvironmentalVolume

@@ -27,13 +27,14 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.animal;
 import net.minecraft.server.level.ServerLevel;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.animal.Animal;
+import org.spongepowered.api.content.entity.living.animal.Animal;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.AgeableMobMixin_API;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(net.minecraft.world.entity.animal.Animal.class)
 public abstract class AnimalMixin_API extends AgeableMobMixin_API implements Animal {
@@ -48,7 +49,7 @@ public abstract class AnimalMixin_API extends AgeableMobMixin_API implements Ani
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        this.getValue(Keys.BREEDER).map(Value::asImmutable).ifPresent(values::add);
+        this.getValue(ContentKeys.BREEDER).map(Value::asImmutable).ifPresent(values::add);
 
         return values;
     }

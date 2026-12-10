@@ -31,9 +31,10 @@ import net.minecraft.world.entity.animal.pig.PigVariant;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.PigType;
+import org.spongepowered.api.content.data.type.PigType;
 import org.spongepowered.common.accessor.world.entity.animal.pig.PigAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class PigData {
 
@@ -44,7 +45,7 @@ public final class PigData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(Pig.class)
-                    .create(Keys.IS_SADDLED)
+                    .create(ContentKeys.IS_SADDLED)
                         .get(Pig::isSaddled)
                         .set((h, v) -> {
                             if (v) {
@@ -53,7 +54,7 @@ public final class PigData {
                                 h.setItemSlot(EquipmentSlot.SADDLE, ItemStack.EMPTY);
                             }
                         })
-                    .create(Keys.PIG_TYPE)
+                    .create(ContentKeys.PIG_TYPE)
                         .get(p -> (PigType) (Object) p.getVariant().value())
                         .setAnd((h, v) -> h.level().registryAccess().lookup(Registries.PIG_VARIANT)
                             .map(r -> {

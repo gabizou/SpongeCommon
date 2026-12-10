@@ -31,45 +31,45 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.block.BlockTypes;
+import org.spongepowered.api.content.block.BlockTypes;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.ArtTypes;
-import org.spongepowered.api.data.type.BodyParts;
-import org.spongepowered.api.data.type.CatTypes;
-import org.spongepowered.api.data.type.DyeColors;
-import org.spongepowered.api.data.type.FoxTypes;
-import org.spongepowered.api.data.type.HandTypes;
-import org.spongepowered.api.data.type.HorseColors;
-import org.spongepowered.api.data.type.HorseStyles;
-import org.spongepowered.api.data.type.LlamaTypes;
-import org.spongepowered.api.data.type.MooshroomTypes;
-import org.spongepowered.api.data.type.PandaGenes;
-import org.spongepowered.api.data.type.ParrotTypes;
-import org.spongepowered.api.data.type.PhantomPhases;
-import org.spongepowered.api.data.type.ProfessionTypes;
-import org.spongepowered.api.data.type.RabbitTypes;
-import org.spongepowered.api.data.type.SpellTypes;
-import org.spongepowered.api.data.type.TropicalFishShapes;
-import org.spongepowered.api.data.type.VillagerTypes;
-import org.spongepowered.api.effect.particle.ParticleEffect;
-import org.spongepowered.api.effect.particle.ParticleTypes;
+import org.spongepowered.api.content.data.type.ArtTypes;
+import org.spongepowered.api.content.data.type.BodyParts;
+import org.spongepowered.api.content.data.type.CatTypes;
+import org.spongepowered.api.content.data.type.DyeColors;
+import org.spongepowered.api.content.data.type.FoxTypes;
+import org.spongepowered.api.content.data.type.HandTypes;
+import org.spongepowered.api.content.data.type.HorseColors;
+import org.spongepowered.api.content.data.type.HorseStyles;
+import org.spongepowered.api.content.data.type.LlamaTypes;
+import org.spongepowered.api.content.data.type.MooshroomTypes;
+import org.spongepowered.api.content.data.type.PandaGenes;
+import org.spongepowered.api.content.data.type.ParrotTypes;
+import org.spongepowered.api.content.data.type.PhantomPhases;
+import org.spongepowered.api.content.data.type.ProfessionTypes;
+import org.spongepowered.api.content.data.type.RabbitTypes;
+import org.spongepowered.api.content.data.type.SpellTypes;
+import org.spongepowered.api.content.data.type.TropicalFishShapes;
+import org.spongepowered.api.content.data.type.VillagerTypes;
+import org.spongepowered.api.content.effect.particle.ParticleEffect;
+import org.spongepowered.api.content.effect.particle.ParticleTypes;
 import org.spongepowered.api.entity.Entity;
 import org.spongepowered.api.entity.EntityArchetype;
 import org.spongepowered.api.entity.EntitySnapshot;
-import org.spongepowered.api.entity.EntityTypes;
-import org.spongepowered.api.entity.Mannequin;
-import org.spongepowered.api.entity.living.ArmorStand;
+import org.spongepowered.api.content.entity.EntityTypes;
+import org.spongepowered.api.content.entity.Mannequin;
+import org.spongepowered.api.content.entity.living.ArmorStand;
 import org.spongepowered.api.entity.living.Living;
-import org.spongepowered.api.entity.living.animal.Sheep;
-import org.spongepowered.api.entity.living.monster.raider.illager.Pillager;
-import org.spongepowered.api.entity.living.player.gamemode.GameModes;
-import org.spongepowered.api.item.FireworkEffect;
-import org.spongepowered.api.item.FireworkShapes;
-import org.spongepowered.api.item.ItemTypes;
+import org.spongepowered.api.content.entity.living.animal.Sheep;
+import org.spongepowered.api.content.entity.living.monster.raider.illager.Pillager;
+import org.spongepowered.api.content.entity.living.player.gamemode.GameModes;
+import org.spongepowered.api.content.item.FireworkEffect;
+import org.spongepowered.api.content.item.FireworkShapes;
+import org.spongepowered.api.content.item.ItemTypes;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
-import org.spongepowered.api.item.inventory.equipment.EquipmentTypes;
-import org.spongepowered.api.item.merchant.TradeOffer;
+import org.spongepowered.api.content.item.inventory.equipment.EquipmentTypes;
+import org.spongepowered.api.content.item.merchant.TradeOffer;
 import org.spongepowered.api.util.Color;
 import org.spongepowered.api.util.Direction;
 import org.spongepowered.api.util.Ticks;
@@ -80,6 +80,7 @@ import org.spongepowered.math.vector.Vector3d;
 import org.spongepowered.math.vector.Vector3i;
 
 import java.util.*;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class EntityDataTest {
     private ServerLocation location;
@@ -97,19 +98,19 @@ public final class EntityDataTest {
         DataTest.checkGetData(sheep, Keys.AGE, 0);
         DataTest.checkOfferData(sheep, Keys.AGE, 10);
 
-        DataTest.checkOfferData(sheep, Keys.BABY_TICKS, Ticks.ofWallClockSeconds(Sponge.server(), 1));
-        DataTest.checkOfferData(sheep, Keys.BABY_TICKS, Ticks.zero());
+        DataTest.checkOfferData(sheep, ContentKeys.BABY_TICKS, Ticks.ofWallClockSeconds(Sponge.server(), 1));
+        DataTest.checkOfferData(sheep, ContentKeys.BABY_TICKS, Ticks.zero());
 
         DataTest.checkGetData(sheep, Keys.BASE_SIZE, (double) 0.9f);
 
-        DataTest.checkGetData(sheep, Keys.BREEDER, null);
-        DataTest.checkOfferData(sheep, Keys.BREEDER, playerId);
+        DataTest.checkGetData(sheep, ContentKeys.BREEDER, null);
+        DataTest.checkOfferData(sheep, ContentKeys.BREEDER, playerId);
 
-        DataTest.checkGetData(sheep, Keys.BREEDING_COOLDOWN, Ticks.zero());
-        DataTest.checkOfferData(sheep, Keys.BREEDING_COOLDOWN, Ticks.of(100));
+        DataTest.checkGetData(sheep, ContentKeys.BREEDING_COOLDOWN, Ticks.zero());
+        DataTest.checkOfferData(sheep, ContentKeys.BREEDING_COOLDOWN, Ticks.of(100));
 
-        DataTest.checkGetData(sheep, Keys.CAN_BREED, false);
-        DataTest.checkOfferData(sheep, Keys.CAN_BREED, true);
+        DataTest.checkGetData(sheep, ContentKeys.CAN_BREED, false);
+        DataTest.checkOfferData(sheep, ContentKeys.CAN_BREED, true);
 
         DataTest.checkGetData(sheep, Keys.CUSTOM_NAME, null);
         DataTest.checkOfferData(sheep, Keys.CUSTOM_NAME, Component.text("A sheep"));
@@ -140,7 +141,7 @@ public final class EntityDataTest {
         DataTest.checkOfferData(sheep, Keys.IS_GLOWING, true);
         DataTest.checkOfferData(sheep, Keys.IS_GRAVITY_AFFECTED, false);
         DataTest.checkOfferData(sheep, Keys.IS_PERSISTENT, true);
-        DataTest.checkOfferData(sheep, Keys.IS_SHEARED, true);
+        DataTest.checkOfferData(sheep, ContentKeys.IS_SHEARED, true);
         DataTest.checkOfferData(sheep, Keys.IS_SILENT, true);
         DataTest.checkGetData(sheep, Keys.IS_WET, false);
 
@@ -148,7 +149,7 @@ public final class EntityDataTest {
         DataTest.checkOfferData(sheep, Keys.NOTIFIER, playerId);
         DataTest.checkGetData(sheep, Keys.ON_GROUND, false);
         DataTest.checkOfferData(sheep, Keys.REMAINING_AIR, 1);
-        DataTest.checkGetData(sheep, Keys.SCALE, 1.0);
+        DataTest.checkGetData(sheep, ContentKeys.SCALE, 1.0);
         DataTest.checkOfferData(sheep, Keys.STUCK_ARROWS, 10);
         DataTest.checkOfferData(sheep, Keys.VELOCITY, Vector3d.UP.mul(0.1));
 
@@ -164,13 +165,13 @@ public final class EntityDataTest {
     @Test
     public void testMinecart() {
         final Entity minecart = this.location.createEntity(EntityTypes.MINECART.get());
-        DataTest.checkOfferData(minecart, Keys.AIRBORNE_VELOCITY_MODIFIER, new Vector3d(2, 0.5, 2)); // falls at ~50% flies at -200%
+        DataTest.checkOfferData(minecart, ContentKeys.AIRBORNE_VELOCITY_MODIFIER, new Vector3d(2, 0.5, 2)); // falls at ~50% flies at -200%
         DataTest.checkOfferData(minecart, Keys.BLOCK_STATE, BlockTypes.COBBLESTONE.get().defaultState());
-        DataTest.checkOfferData(minecart, Keys.DERAILED_VELOCITY_MODIFIER, Vector3d.RIGHT);
-        DataTest.checkGetData(minecart, Keys.IS_ON_RAIL, false);
-        DataTest.checkOfferData(minecart, Keys.MINECART_BLOCK_OFFSET, 1);
-        DataTest.checkOfferData(minecart, Keys.POTENTIAL_MAX_SPEED, 20.0);
-        DataTest.checkOfferData(minecart, Keys.SLOWS_UNOCCUPIED, false);
+        DataTest.checkOfferData(minecart, ContentKeys.DERAILED_VELOCITY_MODIFIER, Vector3d.RIGHT);
+        DataTest.checkGetData(minecart, ContentKeys.IS_ON_RAIL, false);
+        DataTest.checkOfferData(minecart, ContentKeys.MINECART_BLOCK_OFFSET, 1);
+        DataTest.checkOfferData(minecart, ContentKeys.POTENTIAL_MAX_SPEED, 20.0);
+        DataTest.checkOfferData(minecart, ContentKeys.SLOWS_UNOCCUPIED, false);
         DataTest.checkOfferData(minecart, Keys.VELOCITY, Vector3d.FORWARD);
         DataTest.checkOfferData(minecart, Keys.SWIFTNESS, 2.0);
     }
@@ -180,8 +181,8 @@ public final class EntityDataTest {
         final Entity zombifiedPiglin = this.location.createEntity(EntityTypes.ZOMBIFIED_PIGLIN.get());
         final Entity pig = this.location.createEntity(EntityTypes.PIG.get());
 
-        DataTest.checkGetData(zombifiedPiglin, Keys.ANGER_LEVEL, 0l);
-        DataTest.checkOfferData(zombifiedPiglin, Keys.ANGER_LEVEL, 10l);
+        DataTest.checkGetData(zombifiedPiglin, ContentKeys.ANGER_LEVEL, 0l);
+        DataTest.checkOfferData(zombifiedPiglin, ContentKeys.ANGER_LEVEL, 10l);
         DataTest.checkOfferData(zombifiedPiglin, Keys.TARGET_ENTITY, pig);
     }
 
@@ -189,7 +190,7 @@ public final class EntityDataTest {
     @Test
     public void testPainting() {
         final Entity painting = this.location.createEntity(EntityTypes.PAINTING.get());
-        DataTest.checkGetData(painting, Keys.ART_TYPE, ArtTypes.KEBAB.get());
+        DataTest.checkGetData(painting, ContentKeys.ART_TYPE, ArtTypes.KEBAB.get());
 
         DataTest.checkGetData(painting, Keys.DIRECTION, Direction.SOUTH);
         DataTest.checkOfferData(painting, Keys.DIRECTION, Direction.NORTH);
@@ -199,21 +200,21 @@ public final class EntityDataTest {
     public void testRavager() {
         final Entity ravager = this.location.createEntity(EntityTypes.RAVAGER.get());
 
-        DataTest.checkGetData(ravager, Keys.ATTACK_TIME, Ticks.zero());
-        DataTest.checkOfferData(ravager, Keys.ATTACK_TIME, Ticks.of(200));
+        DataTest.checkGetData(ravager, ContentKeys.ATTACK_TIME, Ticks.zero());
+        DataTest.checkOfferData(ravager, ContentKeys.ATTACK_TIME, Ticks.of(200));
 
-        DataTest.checkOfferData(ravager, Keys.CAN_JOIN_RAID, true);
-        DataTest.checkOfferData(ravager, Keys.CAN_JOIN_RAID, false);
+        DataTest.checkOfferData(ravager, ContentKeys.CAN_JOIN_RAID, true);
+        DataTest.checkOfferData(ravager, ContentKeys.CAN_JOIN_RAID, false);
 
-        DataTest.checkOfferData(ravager, Keys.IS_CELEBRATING, true);
-        DataTest.checkGetData(ravager, Keys.IS_IMMOBILIZED, true);
-        DataTest.checkGetData(ravager, Keys.IS_ROARING, false);
-        DataTest.checkGetData(ravager, Keys.IS_STUNNED, false);
+        DataTest.checkOfferData(ravager, ContentKeys.IS_CELEBRATING, true);
+        DataTest.checkGetData(ravager, ContentKeys.IS_IMMOBILIZED, true);
+        DataTest.checkGetData(ravager, ContentKeys.IS_ROARING, false);
+        DataTest.checkGetData(ravager, ContentKeys.IS_STUNNED, false);
 
-        DataTest.checkOfferData(ravager, Keys.ROARING_TIME, Ticks.of(20));
+        DataTest.checkOfferData(ravager, ContentKeys.ROARING_TIME, Ticks.of(20));
 
-        DataTest.checkOfferData(ravager, Keys.STUNNED_TIME, Ticks.of(20));
-        DataTest.checkOfferData(ravager, Keys.TARGET_POSITION, Vector3i.ONE);
+        DataTest.checkOfferData(ravager, ContentKeys.STUNNED_TIME, Ticks.of(20));
+        DataTest.checkOfferData(ravager, ContentKeys.TARGET_POSITION, Vector3i.ONE);
     }
 
     @Disabled
@@ -230,9 +231,9 @@ public final class EntityDataTest {
         DataTest.checkOfferData(human, Keys.FOOD_LEVEL, 0);
         DataTest.checkOfferData(human, Keys.FOOD_LEVEL, 20);
 
-        DataTest.checkOfferData(human, Keys.GAME_MODE, GameModes.SURVIVAL.get());
-        DataTest.checkOfferData(human, Keys.GAME_MODE, GameModes.ADVENTURE.get());
-        DataTest.checkOfferData(human, Keys.GAME_MODE, GameModes.CREATIVE.get());
+        DataTest.checkOfferData(human, ContentKeys.GAME_MODE, GameModes.SURVIVAL.get());
+        DataTest.checkOfferData(human, ContentKeys.GAME_MODE, GameModes.ADVENTURE.get());
+        DataTest.checkOfferData(human, ContentKeys.GAME_MODE, GameModes.CREATIVE.get());
 
         DataTest.checkGetData(human, Keys.HEIGHT, (double) 1.8f);
 
@@ -259,7 +260,7 @@ public final class EntityDataTest {
     public void testGuardian() {
         final Entity guardian = this.location.createEntity(EntityTypes.GUARDIAN.get());
         final Living fish = this.location.createEntity(EntityTypes.TROPICAL_FISH.get());
-        DataTest.checkOfferData(guardian, Keys.BEAM_TARGET_ENTITY, fish);
+        DataTest.checkOfferData(guardian, ContentKeys.BEAM_TARGET_ENTITY, fish);
     }
 
     @Test
@@ -268,25 +269,25 @@ public final class EntityDataTest {
 
         DataTest.checkOfferData(fallingBlock, Keys.BLOCK_STATE, BlockTypes.SAND.get().defaultState());
 
-        DataTest.checkGetData(fallingBlock, Keys.CAN_DROP_AS_ITEM, true);
-        DataTest.checkOfferData(fallingBlock, Keys.CAN_DROP_AS_ITEM, false);
+        DataTest.checkGetData(fallingBlock, ContentKeys.CAN_DROP_AS_ITEM, true);
+        DataTest.checkOfferData(fallingBlock, ContentKeys.CAN_DROP_AS_ITEM, false);
 
-        DataTest.checkGetData(fallingBlock, Keys.CAN_HURT_ENTITIES, false);
-        DataTest.checkOfferData(fallingBlock, Keys.CAN_HURT_ENTITIES, true);
+        DataTest.checkGetData(fallingBlock, ContentKeys.CAN_HURT_ENTITIES, false);
+        DataTest.checkOfferData(fallingBlock, ContentKeys.CAN_HURT_ENTITIES, true);
 
-        DataTest.checkGetData(fallingBlock, Keys.CAN_PLACE_AS_BLOCK, true);
-        DataTest.checkOfferData(fallingBlock, Keys.CAN_PLACE_AS_BLOCK, false);
+        DataTest.checkGetData(fallingBlock, ContentKeys.CAN_PLACE_AS_BLOCK, true);
+        DataTest.checkOfferData(fallingBlock, ContentKeys.CAN_PLACE_AS_BLOCK, false);
 
-        DataTest.checkGetData(fallingBlock, Keys.DAMAGE_PER_BLOCK, 0.0);
-        DataTest.checkOfferData(fallingBlock, Keys.DAMAGE_PER_BLOCK, 5.0);
+        DataTest.checkGetData(fallingBlock, ContentKeys.DAMAGE_PER_BLOCK, 0.0);
+        DataTest.checkOfferData(fallingBlock, ContentKeys.DAMAGE_PER_BLOCK, 5.0);
 
         DataTest.checkGetData(fallingBlock, Keys.FALL_DISTANCE, 0.0);
         DataTest.checkOfferData(fallingBlock, Keys.FALL_DISTANCE, 20.0);
 
-        DataTest.checkGetData(fallingBlock, Keys.FALL_TIME, Ticks.of(0));
-        DataTest.checkOfferData(fallingBlock, Keys.FALL_TIME, Ticks.of(20));
+        DataTest.checkGetData(fallingBlock, ContentKeys.FALL_TIME, Ticks.of(0));
+        DataTest.checkOfferData(fallingBlock, ContentKeys.FALL_TIME, Ticks.of(20));
 
-        DataTest.checkOfferData(fallingBlock, Keys.MAX_FALL_DAMAGE, 50.0);
+        DataTest.checkOfferData(fallingBlock, ContentKeys.MAX_FALL_DAMAGE, 50.0);
     }
 
     @Test
@@ -300,24 +301,24 @@ public final class EntityDataTest {
         armorStand.equip(EquipmentTypes.MAINHAND.get(), ItemStack.of(ItemTypes.DIAMOND));
         armorStand.equip(EquipmentTypes.OFFHAND.get(), ItemStack.of(ItemTypes.DIAMOND));
 
-        DataTest.checkOfferData(armorStand, Keys.HAS_ARMS, false);
-        DataTest.checkOfferData(armorStand, Keys.HAS_ARMS, true);
+        DataTest.checkOfferData(armorStand, ContentKeys.HAS_ARMS, false);
+        DataTest.checkOfferData(armorStand, ContentKeys.HAS_ARMS, true);
 
-        DataTest.checkOfferData(armorStand, Keys.HAS_BASE_PLATE, false);
-        DataTest.checkOfferData(armorStand, Keys.HAS_BASE_PLATE, true);
+        DataTest.checkOfferData(armorStand, ContentKeys.HAS_BASE_PLATE, false);
+        DataTest.checkOfferData(armorStand, ContentKeys.HAS_BASE_PLATE, true);
 
-        DataTest.checkOfferData(armorStand, Keys.HAS_MARKER, true);
-        DataTest.checkOfferData(armorStand, Keys.HAS_MARKER, false);
+        DataTest.checkOfferData(armorStand, ContentKeys.HAS_MARKER, true);
+        DataTest.checkOfferData(armorStand, ContentKeys.HAS_MARKER, false);
 
-        DataTest.checkOfferData(armorStand, Keys.IS_SMALL, true);
-        DataTest.checkOfferData(armorStand, Keys.IS_SMALL, false);
+        DataTest.checkOfferData(armorStand, ContentKeys.IS_SMALL, true);
+        DataTest.checkOfferData(armorStand, ContentKeys.IS_SMALL, false);
 
         DataTest.checkOfferData(armorStand, Keys.HEAD_ROTATION, new Vector3d(0, 90, 0));
         DataTest.checkOfferData(armorStand, Keys.CHEST_ROTATION, new Vector3d(0, 90, 0));
-        DataTest.checkOfferData(armorStand, Keys.LEFT_ARM_ROTATION, new Vector3d(0, -90, -90));
-        DataTest.checkOfferData(armorStand, Keys.RIGHT_ARM_ROTATION, new Vector3d(0, 90, 90));
-        DataTest.checkOfferData(armorStand, Keys.LEFT_LEG_ROTATION, new Vector3d(0, -90, -45));
-        DataTest.checkOfferData(armorStand, Keys.RIGHT_LEG_ROTATION, new Vector3d(0, 90, 45));
+        DataTest.checkOfferData(armorStand, ContentKeys.LEFT_ARM_ROTATION, new Vector3d(0, -90, -90));
+        DataTest.checkOfferData(armorStand, ContentKeys.RIGHT_ARM_ROTATION, new Vector3d(0, 90, 90));
+        DataTest.checkOfferData(armorStand, ContentKeys.LEFT_LEG_ROTATION, new Vector3d(0, -90, -45));
+        DataTest.checkOfferData(armorStand, ContentKeys.RIGHT_LEG_ROTATION, new Vector3d(0, 90, 45));
 
         DataTest.checkOfferData(armorStand, Keys.BODY_ROTATIONS, Map.of(
             BodyParts.HEAD.get(), new Vector3d(0, -90, 0),
@@ -348,49 +349,49 @@ public final class EntityDataTest {
         DataTest.checkGetData(creeper, Keys.CAN_GRIEF, true);
         DataTest.checkOfferData(creeper, Keys.CAN_GRIEF, false);
 
-        DataTest.checkOfferData(creeper, Keys.IS_CHARGED, false);
-        DataTest.checkOfferData(creeper, Keys.IS_CHARGED, true);
+        DataTest.checkOfferData(creeper, ContentKeys.IS_CHARGED, false);
+        DataTest.checkOfferData(creeper, ContentKeys.IS_CHARGED, true);
     }
 
     @Test
     public void testBoat() {
         final Entity boat = this.location.createEntity(EntityTypes.OAK_BOAT.get());
 
-        DataTest.checkOfferData(boat, Keys.CAN_MOVE_ON_LAND, true);
-        DataTest.checkOfferData(boat, Keys.CAN_MOVE_ON_LAND, false);
+        DataTest.checkOfferData(boat, ContentKeys.CAN_MOVE_ON_LAND, true);
+        DataTest.checkOfferData(boat, ContentKeys.CAN_MOVE_ON_LAND, false);
 
-        DataTest.checkGetData(boat, Keys.IS_IN_WATER, false);
-        DataTest.checkOfferData(boat, Keys.MAX_SPEED, 1.0);
+        DataTest.checkGetData(boat, ContentKeys.IS_IN_WATER, false);
+        DataTest.checkOfferData(boat, ContentKeys.MAX_SPEED, 1.0);
 
-        DataTest.checkOfferData(boat, Keys.OCCUPIED_DECELERATION, 2.0);
-        DataTest.checkOfferData(boat, Keys.UNOCCUPIED_DECELERATION, 2.0);
+        DataTest.checkOfferData(boat, ContentKeys.OCCUPIED_DECELERATION, 2.0);
+        DataTest.checkOfferData(boat, ContentKeys.UNOCCUPIED_DECELERATION, 2.0);
     }
 
     @Test
     public void testIllusioner() {
         final Entity illusioner = this.location.createEntity(EntityTypes.ILLUSIONER.get());
 
-        DataTest.checkGetData(illusioner, Keys.CASTING_TIME, 0);
+        DataTest.checkGetData(illusioner, ContentKeys.CASTING_TIME, 0);
 
-        DataTest.checkGetData(illusioner, Keys.CURRENT_SPELL, SpellTypes.NONE.get());
-        DataTest.checkOfferData(illusioner, Keys.CURRENT_SPELL, SpellTypes.BLINDNESS.get());
+        DataTest.checkGetData(illusioner, ContentKeys.CURRENT_SPELL, SpellTypes.NONE.get());
+        DataTest.checkOfferData(illusioner, ContentKeys.CURRENT_SPELL, SpellTypes.BLINDNESS.get());
     }
 
     @Test
     public void testCat() {
         final Entity cat = this.location.createEntity(EntityTypes.CAT.get());
 
-        DataTest.checkOfferData(cat, Keys.CAT_TYPE, CatTypes.ALL_BLACK.get());
-        DataTest.checkOfferData(cat, Keys.CAT_TYPE, CatTypes.JELLIE.get());
-        DataTest.checkOfferData(cat, Keys.CAT_TYPE, CatTypes.WHITE.get());
+        DataTest.checkOfferData(cat, ContentKeys.CAT_TYPE, CatTypes.ALL_BLACK.get());
+        DataTest.checkOfferData(cat, ContentKeys.CAT_TYPE, CatTypes.JELLIE.get());
+        DataTest.checkOfferData(cat, ContentKeys.CAT_TYPE, CatTypes.WHITE.get());
 
-        DataTest.checkOfferData(cat, Keys.DYE_COLOR, DyeColors.LIME.get());
+        DataTest.checkOfferData(cat, ContentKeys.DYE_COLOR, DyeColors.LIME.get());
 
-        DataTest.checkOfferData(cat, Keys.IS_LYING_DOWN, true);
-        DataTest.checkOfferData(cat, Keys.IS_RELAXED, true);
-        DataTest.checkOfferData(cat, Keys.IS_SITTING, true);
+        DataTest.checkOfferData(cat, ContentKeys.IS_LYING_DOWN, true);
+        DataTest.checkOfferData(cat, ContentKeys.IS_RELAXED, true);
+        DataTest.checkOfferData(cat, ContentKeys.IS_SITTING, true);
 
-        DataTest.checkOfferData(cat, Keys.IS_TAMED, true);
+        DataTest.checkOfferData(cat, ContentKeys.IS_TAMED, true);
     }
 
     @Test
@@ -422,11 +423,11 @@ public final class EntityDataTest {
         final Entity tnt = this.location.createEntity(EntityTypes.TNT.get());
         final Living evilChicken = this.location.createEntity(EntityTypes.CHICKEN.get());
 
-        DataTest.checkGetData(tnt, Keys.DETONATOR, null);
-        DataTest.checkOfferData(tnt, Keys.DETONATOR, evilChicken);
-        DataTest.checkOfferData(tnt, Keys.EXPLOSION_RADIUS, 1f);
-        DataTest.checkOfferData(tnt, Keys.FUSE_DURATION, Ticks.of(10));
-        DataTest.checkGetData(tnt, Keys.IS_PRIMED, true);
+        DataTest.checkGetData(tnt, ContentKeys.DETONATOR, null);
+        DataTest.checkOfferData(tnt, ContentKeys.DETONATOR, evilChicken);
+        DataTest.checkOfferData(tnt, ContentKeys.EXPLOSION_RADIUS, 1f);
+        DataTest.checkOfferData(tnt, ContentKeys.FUSE_DURATION, Ticks.of(10));
+        DataTest.checkGetData(tnt, ContentKeys.IS_PRIMED, true);
     }
 
     @Test
@@ -442,51 +443,51 @@ public final class EntityDataTest {
     public void testAreaEffectCloud() {
         final Entity areaEffectCloud = this.location.createEntity(EntityTypes.AREA_EFFECT_CLOUD.get());
 
-        DataTest.checkOfferData(areaEffectCloud, Keys.DURATION, Ticks.of(50));
-        DataTest.checkOfferData(areaEffectCloud, Keys.DURATION_ON_USE, Ticks.zero());
+        DataTest.checkOfferData(areaEffectCloud, ContentKeys.DURATION, Ticks.of(50));
+        DataTest.checkOfferData(areaEffectCloud, ContentKeys.DURATION_ON_USE, Ticks.zero());
 
-        DataTest.checkOfferData(areaEffectCloud, Keys.PARTICLE_EFFECT, ParticleEffect.builder().type(ParticleTypes.BUBBLE.get()).build());
+        DataTest.checkOfferData(areaEffectCloud, ContentKeys.PARTICLE_EFFECT, ParticleEffect.builder().type(ParticleTypes.BUBBLE.get()).build());
 
-        DataTest.checkOfferData(areaEffectCloud, Keys.RADIUS, 20.0);
-        DataTest.checkOfferData(areaEffectCloud, Keys.RADIUS_ON_USE, -1.0);
-        DataTest.checkOfferData(areaEffectCloud, Keys.RADIUS_PER_TICK, 0.0);
-        DataTest.checkOfferData(areaEffectCloud, Keys.RADIUS_PER_TICK, 0.0);
+        DataTest.checkOfferData(areaEffectCloud, ContentKeys.RADIUS, 20.0);
+        DataTest.checkOfferData(areaEffectCloud, ContentKeys.RADIUS_ON_USE, -1.0);
+        DataTest.checkOfferData(areaEffectCloud, ContentKeys.RADIUS_PER_TICK, 0.0);
+        DataTest.checkOfferData(areaEffectCloud, ContentKeys.RADIUS_PER_TICK, 0.0);
 
-        DataTest.checkOfferData(areaEffectCloud, Keys.REAPPLICATION_DELAY, Ticks.single());
-        DataTest.checkOfferData(areaEffectCloud, Keys.WAIT_TIME, Ticks.single());
+        DataTest.checkOfferData(areaEffectCloud, ContentKeys.REAPPLICATION_DELAY, Ticks.single());
+        DataTest.checkOfferData(areaEffectCloud, ContentKeys.WAIT_TIME, Ticks.single());
     }
 
     @Test
     public void testTropicalFish() {
         final Entity tropicalFish = this.location.createEntity(EntityTypes.TROPICAL_FISH.get());
-        DataTest.checkOfferData(tropicalFish, Keys.DYE_COLOR, DyeColors.CYAN.get());
-        DataTest.checkOfferData(tropicalFish, Keys.PATTERN_COLOR, DyeColors.CYAN.get());
-        DataTest.checkOfferData(tropicalFish, Keys.TROPICAL_FISH_SHAPE, TropicalFishShapes.BETTY.get());
+        DataTest.checkOfferData(tropicalFish, ContentKeys.DYE_COLOR, DyeColors.CYAN.get());
+        DataTest.checkOfferData(tropicalFish, ContentKeys.PATTERN_COLOR, DyeColors.CYAN.get());
+        DataTest.checkOfferData(tropicalFish, ContentKeys.TROPICAL_FISH_SHAPE, TropicalFishShapes.BETTY.get());
     }
 
     @Test
     public void testPanda() {
         final Entity panda = this.location.createEntity(EntityTypes.PANDA.get());
 
-        DataTest.checkOfferData(panda, Keys.EATING_TIME, Ticks.of(10));
-        DataTest.checkOfferData(panda, Keys.HIDDEN_GENE, PandaGenes.WEAK.get());
-        DataTest.checkOfferData(panda, Keys.KNOWN_GENE, PandaGenes.AGGRESSIVE.get());
+        DataTest.checkOfferData(panda, ContentKeys.EATING_TIME, Ticks.of(10));
+        DataTest.checkOfferData(panda, ContentKeys.HIDDEN_GENE, PandaGenes.WEAK.get());
+        DataTest.checkOfferData(panda, ContentKeys.KNOWN_GENE, PandaGenes.AGGRESSIVE.get());
 
-        DataTest.checkOfferData(panda, Keys.IS_EATING, true);
-        DataTest.checkGetData(panda, Keys.IS_FRIGHTENED, false);
-        DataTest.checkOfferData(panda, Keys.IS_ROLLING_AROUND, true);
-        DataTest.checkOfferData(panda, Keys.IS_SNEEZING, true);
+        DataTest.checkOfferData(panda, ContentKeys.IS_EATING, true);
+        DataTest.checkGetData(panda, ContentKeys.IS_FRIGHTENED, false);
+        DataTest.checkOfferData(panda, ContentKeys.IS_ROLLING_AROUND, true);
+        DataTest.checkOfferData(panda, ContentKeys.IS_SNEEZING, true);
 
-        DataTest.checkOfferData(panda, Keys.SNEEZING_TIME, Ticks.of(2));
-        DataTest.checkOfferData(panda, Keys.UNHAPPY_TIME, Ticks.of(20));
-        DataTest.checkGetData(panda, Keys.IS_UNHAPPY, true);
+        DataTest.checkOfferData(panda, ContentKeys.SNEEZING_TIME, Ticks.of(2));
+        DataTest.checkOfferData(panda, ContentKeys.UNHAPPY_TIME, Ticks.of(20));
+        DataTest.checkGetData(panda, ContentKeys.IS_UNHAPPY, true);
     }
 
     @Test
     public void testChicken() {
         final Entity chicken = this.location.createEntity(EntityTypes.CHICKEN.get());
-        DataTest.checkOfferData(chicken, Keys.EGG_TIME, Ticks.of(0));
-        DataTest.checkOfferData(chicken, Keys.EGG_TIME, Ticks.of(5000));
+        DataTest.checkOfferData(chicken, ContentKeys.EGG_TIME, Ticks.of(0));
+        DataTest.checkOfferData(chicken, ContentKeys.EGG_TIME, Ticks.of(5000));
     }
 
     @Disabled
@@ -496,10 +497,10 @@ public final class EntityDataTest {
         final ItemStack fireworkRocket = ItemStack.of(ItemTypes.FIREWORK_ROCKET);
         final Entity rocket = this.location.createEntity(EntityTypes.FIREWORK_ROCKET.get());
         final List<FireworkEffect> fireworkEffects = Collections.singletonList(FireworkEffect.builder().shape(FireworkShapes.CREEPER).color(Color.RED).build());
-        DataTest.checkOfferData(fireworkStar, Keys.FIREWORK_EFFECTS, fireworkEffects);
-        DataTest.checkOfferData(fireworkRocket, Keys.FIREWORK_EFFECTS, fireworkEffects);
-        DataTest.checkOfferData(rocket, Keys.FIREWORK_EFFECTS, fireworkEffects);
-        DataTest.checkOfferData(rocket, Keys.FIREWORK_FLIGHT_MODIFIER, Ticks.of(5));
+        DataTest.checkOfferData(fireworkStar, ContentKeys.FIREWORK_EFFECTS, fireworkEffects);
+        DataTest.checkOfferData(fireworkRocket, ContentKeys.FIREWORK_EFFECTS, fireworkEffects);
+        DataTest.checkOfferData(rocket, ContentKeys.FIREWORK_EFFECTS, fireworkEffects);
+        DataTest.checkOfferData(rocket, ContentKeys.FIREWORK_FLIGHT_MODIFIER, Ticks.of(5));
     }
 
     @Test
@@ -507,52 +508,52 @@ public final class EntityDataTest {
         final Entity fox = this.location.createEntity(EntityTypes.FOX.get());
         final UUID playerId = UUID.randomUUID();
 
-        DataTest.checkOfferData(fox, Keys.FIRST_TRUSTED, playerId);
-        DataTest.checkOfferData(fox, Keys.SECOND_TRUSTED, playerId);
+        DataTest.checkOfferData(fox, ContentKeys.FIRST_TRUSTED, playerId);
+        DataTest.checkOfferData(fox, ContentKeys.SECOND_TRUSTED, playerId);
 
-        DataTest.checkOfferData(fox, Keys.FOX_TYPE, FoxTypes.RED.get());
-        DataTest.checkOfferData(fox, Keys.FOX_TYPE, FoxTypes.SNOW.get());
+        DataTest.checkOfferData(fox, ContentKeys.FOX_TYPE, FoxTypes.RED.get());
+        DataTest.checkOfferData(fox, ContentKeys.FOX_TYPE, FoxTypes.SNOW.get());
 
-        DataTest.checkOfferData(fox, Keys.IS_CROUCHING, true);
-        DataTest.checkOfferData(fox, Keys.IS_DEFENDING, true);
+        DataTest.checkOfferData(fox, ContentKeys.IS_CROUCHING, true);
+        DataTest.checkOfferData(fox, ContentKeys.IS_DEFENDING, true);
 
-        DataTest.checkOfferData(fox, Keys.IS_FACEPLANTED, false);
-        DataTest.checkOfferData(fox, Keys.IS_FACEPLANTED, true);
+        DataTest.checkOfferData(fox, ContentKeys.IS_FACEPLANTED, false);
+        DataTest.checkOfferData(fox, ContentKeys.IS_FACEPLANTED, true);
 
-        DataTest.checkOfferData(fox, Keys.IS_INTERESTED, true);
-        DataTest.checkOfferData(fox, Keys.IS_POUNCING, true);
+        DataTest.checkOfferData(fox, ContentKeys.IS_INTERESTED, true);
+        DataTest.checkOfferData(fox, ContentKeys.IS_POUNCING, true);
         DataTest.checkOfferData(fox, Keys.IS_SLEEPING, true);
     }
 
     @Test
     public void testFurnaceMinecart() {
         final Entity furnaceMinecart = this.location.createEntity(EntityTypes.FURNACE_MINECART.get());
-        DataTest.checkOfferData(furnaceMinecart, Keys.FUEL, 10);
-        DataTest.checkGetData(furnaceMinecart, Keys.IS_ON_RAIL, false);
+        DataTest.checkOfferData(furnaceMinecart, ContentKeys.FUEL, 10);
+        DataTest.checkGetData(furnaceMinecart, ContentKeys.IS_ON_RAIL, false);
     }
 
     @Test
     public void testDonkey() {
         final Entity donkey = this.location.createEntity(EntityTypes.DONKEY.get());
-        DataTest.checkGetData(donkey, Keys.HAS_CHEST, false);
-        DataTest.checkOfferData(donkey, Keys.HAS_CHEST, true);
+        DataTest.checkGetData(donkey, ContentKeys.HAS_CHEST, false);
+        DataTest.checkOfferData(donkey, ContentKeys.HAS_CHEST, true);
     }
 
     @Test
     public void testTurtle() {
         final Entity turtle = this.location.createEntity(EntityTypes.TURTLE.get());
-        DataTest.checkOfferData(turtle, Keys.HAS_EGG, true);
-        DataTest.checkOfferData(turtle, Keys.HOME_POSITION, new Vector3i(0, 0, 10));
-        DataTest.checkOfferData(turtle, Keys.IS_GOING_HOME, true);
-        DataTest.checkOfferData(turtle, Keys.IS_LAYING_EGG, true);
-        DataTest.checkOfferData(turtle, Keys.TARGET_POSITION, Vector3i.ONE);
+        DataTest.checkOfferData(turtle, ContentKeys.HAS_EGG, true);
+        DataTest.checkOfferData(turtle, ContentKeys.HOME_POSITION, new Vector3i(0, 0, 10));
+        DataTest.checkOfferData(turtle, ContentKeys.IS_GOING_HOME, true);
+        DataTest.checkOfferData(turtle, ContentKeys.IS_LAYING_EGG, true);
+        DataTest.checkOfferData(turtle, ContentKeys.TARGET_POSITION, Vector3i.ONE);
     }
 
     @Test
     public void testDolphin() {
         final Entity dolphin = this.location.createEntity(EntityTypes.DOLPHIN.get());
-        DataTest.checkOfferData(dolphin, Keys.HAS_FISH, true);
-        DataTest.checkOfferData(dolphin, Keys.SKIN_MOISTURE, 1);
+        DataTest.checkOfferData(dolphin, ContentKeys.HAS_FISH, true);
+        DataTest.checkOfferData(dolphin, ContentKeys.SKIN_MOISTURE, 1);
     }
 
     @Disabled
@@ -561,31 +562,31 @@ public final class EntityDataTest {
         final Entity horse = this.location.createEntity(EntityTypes.HORSE.get());
         final UUID playerId = UUID.randomUUID();
 
-        DataTest.checkOfferData(horse, Keys.HORSE_COLOR, HorseColors.BLACK.get());
-        DataTest.checkOfferData(horse, Keys.HORSE_STYLE, HorseStyles.WHITE.get());
+        DataTest.checkOfferData(horse, ContentKeys.HORSE_COLOR, HorseColors.BLACK.get());
+        DataTest.checkOfferData(horse, ContentKeys.HORSE_STYLE, HorseStyles.WHITE.get());
 
-        DataTest.checkOfferData(horse, Keys.HORSE_COLOR, HorseColors.DARK_BROWN.get());
-        DataTest.checkOfferData(horse, Keys.HORSE_STYLE, HorseStyles.NONE.get());
+        DataTest.checkOfferData(horse, ContentKeys.HORSE_COLOR, HorseColors.DARK_BROWN.get());
+        DataTest.checkOfferData(horse, ContentKeys.HORSE_STYLE, HorseStyles.NONE.get());
 
-        DataTest.checkOfferData(horse, Keys.HORSE_COLOR, HorseColors.WHITE.get());
-        DataTest.checkOfferData(horse, Keys.HORSE_STYLE, HorseStyles.BLACK_DOTS.get());
+        DataTest.checkOfferData(horse, ContentKeys.HORSE_COLOR, HorseColors.WHITE.get());
+        DataTest.checkOfferData(horse, ContentKeys.HORSE_STYLE, HorseStyles.BLACK_DOTS.get());
 
-        DataTest.checkOfferData(horse, Keys.IS_SADDLED, true);
-        DataTest.checkOfferData(horse, Keys.OWNER, playerId);
+        DataTest.checkOfferData(horse, ContentKeys.IS_SADDLED, true);
+        DataTest.checkOfferData(horse, ContentKeys.OWNER, playerId);
     }
 
     @Test
     public void testSnowball() {
         final ItemStack snowball = ItemStack.of(ItemTypes.SNOWBALL, 16);
-        DataTest.checkGetData(snowball, Keys.INACCURACY, 1.0);
-        DataTest.checkOfferData(snowball, Keys.INACCURACY, 10.0);
+        DataTest.checkGetData(snowball, ContentKeys.INACCURACY, 1.0);
+        DataTest.checkOfferData(snowball, ContentKeys.INACCURACY, 10.0);
     }
 
     @Test
     public void testBlaze() {
         final Entity blaze = this.location.createEntity(EntityTypes.BLAZE.get());
-        DataTest.checkOfferData(blaze, Keys.IS_AFLAME, false);
-        DataTest.checkOfferData(blaze, Keys.IS_AFLAME, true);
+        DataTest.checkOfferData(blaze, ContentKeys.IS_AFLAME, false);
+        DataTest.checkOfferData(blaze, ContentKeys.IS_AFLAME, true);
 
         DataTest.checkOfferData(blaze, Keys.IS_AI_ENABLED, true);
         DataTest.checkOfferData(blaze, Keys.IS_AI_ENABLED, false);
@@ -596,49 +597,49 @@ public final class EntityDataTest {
         final Entity wolf = this.location.createEntity(EntityTypes.WOLF.get());
         final UUID playerId = UUID.randomUUID();
 
-        DataTest.checkOfferData(wolf, Keys.IS_ANGRY, true);
-        DataTest.checkOfferData(wolf, Keys.IS_ANGRY, false);
-        DataTest.checkOfferData(wolf, Keys.IS_BEGGING_FOR_FOOD, true);
-        DataTest.checkOfferData(wolf, Keys.IS_SITTING, true);
-        DataTest.checkOfferData(wolf, Keys.IS_TAMED, true);
+        DataTest.checkOfferData(wolf, ContentKeys.IS_ANGRY, true);
+        DataTest.checkOfferData(wolf, ContentKeys.IS_ANGRY, false);
+        DataTest.checkOfferData(wolf, ContentKeys.IS_BEGGING_FOR_FOOD, true);
+        DataTest.checkOfferData(wolf, ContentKeys.IS_SITTING, true);
+        DataTest.checkOfferData(wolf, ContentKeys.IS_TAMED, true);
         DataTest.checkOfferData(wolf, Keys.IS_WET, true);
 
-        DataTest.checkOfferData(wolf, Keys.OWNER, playerId);
+        DataTest.checkOfferData(wolf, ContentKeys.OWNER, playerId);
     }
 
     @Test
     public void testPillager() {
         final Pillager pillager = this.location.createEntity(EntityTypes.PILLAGER.get());
         pillager.setItemInHand(HandTypes.MAIN_HAND, ItemStack.of(ItemTypes.CROSSBOW));
-        DataTest.checkOfferData(pillager, Keys.IS_CHARGING_CROSSBOW, false);
-        DataTest.checkOfferData(pillager, Keys.IS_CHARGING_CROSSBOW, true);
+        DataTest.checkOfferData(pillager, ContentKeys.IS_CHARGING_CROSSBOW, false);
+        DataTest.checkOfferData(pillager, ContentKeys.IS_CHARGING_CROSSBOW, true);
     }
 
     @Test
     public void testSpider() {
         final Entity spider = this.location.createEntity(EntityTypes.SPIDER.get());
-        DataTest.checkOfferData(spider, Keys.IS_CLIMBING, true);
+        DataTest.checkOfferData(spider, ContentKeys.IS_CLIMBING, true);
     }
 
     @Test
     public void testVindicator() {
         final Entity vindicator = this.location.createEntity(EntityTypes.VINDICATOR.get());
-        DataTest.checkOfferData(vindicator, Keys.IS_JOHNNY, true);
-        DataTest.checkOfferData(vindicator, Keys.IS_LEADER, true);
-        DataTest.checkOfferData(vindicator, Keys.IS_PATROLLING, true);
+        DataTest.checkOfferData(vindicator, ContentKeys.IS_JOHNNY, true);
+        DataTest.checkOfferData(vindicator, ContentKeys.IS_LEADER, true);
+        DataTest.checkOfferData(vindicator, ContentKeys.IS_PATROLLING, true);
         DataTest.checkOfferData(vindicator, Keys.IS_PERSISTENT, true);
     }
 
     @Test
     public void testIronGolem() {
         final Entity ironGolem = this.location.createEntity(EntityTypes.IRON_GOLEM.get());
-        DataTest.checkOfferData(ironGolem, Keys.IS_PLAYER_CREATED, true);
+        DataTest.checkOfferData(ironGolem, ContentKeys.IS_PLAYER_CREATED, true);
     }
 
     @Test
     public void testEnderman() {
         final Entity enderman = this.location.createEntity(EntityTypes.ENDERMAN.get());
-        DataTest.checkOfferData(enderman, Keys.IS_SCREAMING, true);
+        DataTest.checkOfferData(enderman, ContentKeys.IS_SCREAMING, true);
     }
 
     @Test
@@ -650,7 +651,7 @@ public final class EntityDataTest {
     @Test
     public void testPolarBear() {
         final Entity polarBear = this.location.createEntity(EntityTypes.POLAR_BEAR.get());
-        DataTest.checkOfferData(polarBear, Keys.IS_STANDING, true);
+        DataTest.checkOfferData(polarBear, ContentKeys.IS_STANDING, true);
     }
 
     @Test
@@ -658,29 +659,29 @@ public final class EntityDataTest {
         final Entity villager = this.location.createEntity(EntityTypes.VILLAGER.get());
         final Entity zombieVillager = this.location.createEntity(EntityTypes.ZOMBIE_VILLAGER.get());
 
-        DataTest.checkGetData(villager, Keys.CUSTOMER, null);
-        DataTest.checkOfferData(villager, Keys.PROFESSION_TYPE, ProfessionTypes.ARMORER.get());
-        DataTest.checkOfferData(villager, Keys.PROFESSION_LEVEL, 4);
+        DataTest.checkGetData(villager, ContentKeys.CUSTOMER, null);
+        DataTest.checkOfferData(villager, ContentKeys.PROFESSION_TYPE, ProfessionTypes.ARMORER.get());
+        DataTest.checkOfferData(villager, ContentKeys.PROFESSION_LEVEL, 4);
 
-        DataTest.checkOfferData(zombieVillager, Keys.PROFESSION_TYPE, ProfessionTypes.CLERIC.get());
-        DataTest.checkOfferData(zombieVillager, Keys.PROFESSION_LEVEL, 1);
+        DataTest.checkOfferData(zombieVillager, ContentKeys.PROFESSION_TYPE, ProfessionTypes.CLERIC.get());
+        DataTest.checkOfferData(zombieVillager, ContentKeys.PROFESSION_LEVEL, 1);
 
         final TradeOffer tradeOffer = TradeOffer.builder()
             .firstBuyingItem(ItemStack.of(ItemTypes.EMERALD))
             .sellingItem(ItemStack.of(ItemTypes.DIAMOND))
             .build();
-        DataTest.checkOfferData(villager, Keys.TRADE_OFFERS, List.of(tradeOffer));
+        DataTest.checkOfferData(villager, ContentKeys.TRADE_OFFERS, List.of(tradeOffer));
 
         DataTest.checkOfferData(villager, Keys.TRANSIENT, true);
 
-        DataTest.checkOfferData(villager, Keys.VILLAGER_TYPE, VillagerTypes.SWAMP.get());
-        DataTest.checkOfferData(zombieVillager, Keys.VILLAGER_TYPE, VillagerTypes.SWAMP.get());
+        DataTest.checkOfferData(villager, ContentKeys.VILLAGER_TYPE, VillagerTypes.SWAMP.get());
+        DataTest.checkOfferData(zombieVillager, ContentKeys.VILLAGER_TYPE, VillagerTypes.SWAMP.get());
     }
 
     @Test
     public void testOcelot() {
         final Entity ocelot = this.location.createEntity(EntityTypes.OCELOT.get());
-        DataTest.checkOfferData(ocelot, Keys.IS_TRUSTING, true);
+        DataTest.checkOfferData(ocelot, ContentKeys.IS_TRUSTING, true);
     }
 
     @Disabled
@@ -708,21 +709,21 @@ public final class EntityDataTest {
     @Test
     public void testVex() {
         final Entity vex = this.location.createEntity(EntityTypes.VEX.get());
-        DataTest.checkOfferData(vex, Keys.LIFE_TICKS, Ticks.of(10));
+        DataTest.checkOfferData(vex, ContentKeys.LIFE_TICKS, Ticks.of(10));
     }
 
     @Test
     public void testLlama() {
         final Entity llama = this.location.createEntity(EntityTypes.LLAMA.get());
-        DataTest.checkOfferData(llama, Keys.LLAMA_TYPE, LlamaTypes.BROWN.get());
-        DataTest.checkOfferData(llama, Keys.STRENGTH, 3);
+        DataTest.checkOfferData(llama, ContentKeys.LLAMA_TYPE, LlamaTypes.BROWN.get());
+        DataTest.checkOfferData(llama, ContentKeys.STRENGTH, 3);
     }
 
     @Test
     public void testMooshroom() {
         final Entity mooshroom = this.location.createEntity(EntityTypes.MOOSHROOM.get());
-        DataTest.checkOfferData(mooshroom, Keys.MOOSHROOM_TYPE, MooshroomTypes.BROWN.get());
-        DataTest.checkOfferData(mooshroom, Keys.MOOSHROOM_TYPE, MooshroomTypes.RED.get());
+        DataTest.checkOfferData(mooshroom, ContentKeys.MOOSHROOM_TYPE, MooshroomTypes.BROWN.get());
+        DataTest.checkOfferData(mooshroom, ContentKeys.MOOSHROOM_TYPE, MooshroomTypes.RED.get());
     }
 
     @Disabled
@@ -731,41 +732,41 @@ public final class EntityDataTest {
         final Entity parrot = this.location.createEntity(EntityTypes.PARROT.get());
         final UUID playerId = UUID.randomUUID();
 
-        DataTest.checkOfferData(parrot, Keys.PARROT_TYPE, ParrotTypes.RED_BLUE.get());
+        DataTest.checkOfferData(parrot, ContentKeys.PARROT_TYPE, ParrotTypes.RED_BLUE.get());
 
-        DataTest.checkOfferData(parrot, Keys.OWNER, playerId);
-        DataTest.checkOfferData(parrot, Keys.OWNER, null);
+        DataTest.checkOfferData(parrot, ContentKeys.OWNER, playerId);
+        DataTest.checkOfferData(parrot, ContentKeys.OWNER, null);
     }
 
     @Test
     public void testPhantom() {
         final Entity phantom = this.location.createEntity(EntityTypes.PHANTOM.get());
-        DataTest.checkOfferData(phantom, Keys.PHANTOM_PHASE, PhantomPhases.CIRCLE.get());
-        DataTest.checkOfferData(phantom, Keys.PHANTOM_PHASE, PhantomPhases.SWOOP.get());
+        DataTest.checkOfferData(phantom, ContentKeys.PHANTOM_PHASE, PhantomPhases.CIRCLE.get());
+        DataTest.checkOfferData(phantom, ContentKeys.PHANTOM_PHASE, PhantomPhases.SWOOP.get());
     }
 
     @Test
     public void testRabbit() {
         final Entity rabbit = this.location.createEntity(EntityTypes.RABBIT.get());
-        DataTest.checkOfferData(rabbit, Keys.RABBIT_TYPE, RabbitTypes.GOLD.get());
+        DataTest.checkOfferData(rabbit, ContentKeys.RABBIT_TYPE, RabbitTypes.GOLD.get());
     }
 
     @Test
     public void testEndCrystal() {
         final Entity endCrystal = this.location.createEntity(EntityTypes.END_CRYSTAL.get());
-        DataTest.checkOfferData(endCrystal, Keys.SHOW_BOTTOM, true);
-        DataTest.checkOfferData(endCrystal, Keys.TARGET_POSITION, Vector3i.ONE);
+        DataTest.checkOfferData(endCrystal, ContentKeys.SHOW_BOTTOM, true);
+        DataTest.checkOfferData(endCrystal, ContentKeys.TARGET_POSITION, Vector3i.ONE);
     }
 
     @Test
     public void testSlime() {
         final Entity slime = this.location.createEntity(EntityTypes.SLIME.get());
-        DataTest.checkOfferData(slime, Keys.SIZE, 10);
+        DataTest.checkOfferData(slime, ContentKeys.SIZE, 10);
     }
 
     @Test
     public void testWillShatter() {
-        DataTest.checkOfferData(this.location.createEntity(EntityTypes.EYE_OF_ENDER.get()), Keys.WILL_SHATTER, true);
+        DataTest.checkOfferData(this.location.createEntity(EntityTypes.EYE_OF_ENDER.get()), ContentKeys.WILL_SHATTER, true);
     }
 
     @Disabled
@@ -773,13 +774,13 @@ public final class EntityDataTest {
     public void testWither() {
         final Entity wither = this.location.createEntity(EntityTypes.WITHER.get());
         final Entity pig = this.location.createEntity(EntityTypes.PIG.get());
-        DataTest.checkOfferData(wither, Keys.WITHER_TARGETS, List.of(pig));
+        DataTest.checkOfferData(wither, ContentKeys.WITHER_TARGETS, List.of(pig));
     }
 
     @Test
     public void testEvoker() {
         final Entity evoker = this.location.createEntity(EntityTypes.EVOKER.get());
         final Sheep sheep = this.location.createEntity(EntityTypes.SHEEP.get());
-        DataTest.checkOfferData(evoker, Keys.WOLOLO_TARGET, sheep);
+        DataTest.checkOfferData(evoker, ContentKeys.WOLOLO_TARGET, sheep);
     }
 }

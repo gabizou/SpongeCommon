@@ -45,18 +45,18 @@ import org.spongepowered.api.data.DataManipulator;
 import org.spongepowered.api.data.Key;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.effect.sound.SoundType;
+import org.spongepowered.api.content.effect.sound.SoundType;
 import org.spongepowered.api.entity.EntityCategory;
 import org.spongepowered.api.entity.EntityType;
 import org.spongepowered.api.world.biome.Biome;
-import org.spongepowered.api.world.biome.ambient.SoundConfig;
-import org.spongepowered.api.world.biome.climate.GrassColorModifiers;
-import org.spongepowered.api.world.biome.climate.TemperatureModifiers;
-import org.spongepowered.api.world.biome.spawner.NaturalSpawnCost;
-import org.spongepowered.api.world.biome.spawner.NaturalSpawner;
-import org.spongepowered.api.world.generation.carver.Carver;
-import org.spongepowered.api.world.generation.feature.DecorationStep;
-import org.spongepowered.api.world.generation.feature.PlacedFeature;
+import org.spongepowered.api.content.world.biome.ambient.SoundConfig;
+import org.spongepowered.api.content.world.biome.climate.GrassColorModifiers;
+import org.spongepowered.api.content.world.biome.climate.TemperatureModifiers;
+import org.spongepowered.api.content.world.biome.spawner.NaturalSpawnCost;
+import org.spongepowered.api.content.world.biome.spawner.NaturalSpawner;
+import org.spongepowered.api.content.world.generation.carver.Carver;
+import org.spongepowered.api.content.world.generation.feature.DecorationStep;
+import org.spongepowered.api.content.world.generation.feature.PlacedFeature;
 import org.spongepowered.common.data.SpongeDataManager;
 import org.spongepowered.common.data.provider.DataProviderLookup;
 import org.spongepowered.common.data.provider.world.biome.BiomeData;
@@ -64,6 +64,7 @@ import org.spongepowered.common.data.provider.world.biome.BiomeData;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class SpongeBiomeBuilder implements Biome.Builder {
 
@@ -98,30 +99,30 @@ public final class SpongeBiomeBuilder implements Biome.Builder {
 
     @Override
     public Biome build() {
-        final var precipitation = this.manipulator.require(Keys.HAS_PRECIPITATION);
-        final Double temperature = this.manipulator.require(Keys.BIOME_TEMPERATURE);
-        final Double downfall = this.manipulator.require(Keys.HUMIDITY);
-        final var temperatureModifier = this.manipulator.getOrElse(Keys.TEMPERATURE_MODIFIER, TemperatureModifiers.NONE.get());
+        final var precipitation = this.manipulator.require(ContentKeys.HAS_PRECIPITATION);
+        final Double temperature = this.manipulator.require(ContentKeys.BIOME_TEMPERATURE);
+        final Double downfall = this.manipulator.require(ContentKeys.HUMIDITY);
+        final var temperatureModifier = this.manipulator.getOrElse(ContentKeys.TEMPERATURE_MODIFIER, TemperatureModifiers.NONE.get());
 
-        final var fogColor = this.manipulator.require(Keys.FOG_COLOR);
-        final var waterColor = this.manipulator.require(Keys.WATER_COLOR);
-        final var waterFogColor = this.manipulator.require(Keys.WATER_FOG_COLOR);
-        final var skyColor = this.manipulator.require(Keys.SKY_COLOR);
-        final var foliageColor = this.manipulator.get(Keys.FOLIAGE_COLOR);
-        final var grassColor = this.manipulator.get(Keys.GRASS_COLOR);
-        final var grassColorModifier = this.manipulator.getOrElse(Keys.GRASS_COLOR_MODIFIER, GrassColorModifiers.NONE.get());
-        final var particleSettings = this.manipulator.get(Keys.AMBIENT_PARTICLE);
-        final Optional<SoundType> ambientSound = this.manipulator.get(Keys.AMBIENT_SOUND);
-        final Optional<SoundConfig.Mood> ambientMood = this.manipulator.get(Keys.AMBIENT_MOOD);
-        final Optional<SoundConfig.Additional> additionalSound = this.manipulator.get(Keys.AMBIENT_ADDITIONAL_SOUND);
-        final Optional<SoundConfig.BackgroundMusic> backgroundMusic = this.manipulator.get(Keys.BACKGROUND_MUSIC);
+        final var fogColor = this.manipulator.require(ContentKeys.FOG_COLOR);
+        final var waterColor = this.manipulator.require(ContentKeys.WATER_COLOR);
+        final var waterFogColor = this.manipulator.require(ContentKeys.WATER_FOG_COLOR);
+        final var skyColor = this.manipulator.require(ContentKeys.SKY_COLOR);
+        final var foliageColor = this.manipulator.get(ContentKeys.FOLIAGE_COLOR);
+        final var grassColor = this.manipulator.get(ContentKeys.GRASS_COLOR);
+        final var grassColorModifier = this.manipulator.getOrElse(ContentKeys.GRASS_COLOR_MODIFIER, GrassColorModifiers.NONE.get());
+        final var particleSettings = this.manipulator.get(ContentKeys.AMBIENT_PARTICLE);
+        final Optional<SoundType> ambientSound = this.manipulator.get(ContentKeys.AMBIENT_SOUND);
+        final Optional<SoundConfig.Mood> ambientMood = this.manipulator.get(ContentKeys.AMBIENT_MOOD);
+        final Optional<SoundConfig.Additional> additionalSound = this.manipulator.get(ContentKeys.AMBIENT_ADDITIONAL_SOUND);
+        final Optional<SoundConfig.BackgroundMusic> backgroundMusic = this.manipulator.get(ContentKeys.BACKGROUND_MUSIC);
 
-        final Double spawnChance = this.manipulator.require(Keys.SPAWN_CHANCE);
-        final Map<EntityCategory, List<NaturalSpawner>> spawners = this.manipulator.getOrElse(Keys.NATURAL_SPAWNERS, Map.of());
-        final Map<EntityType<?>, NaturalSpawnCost> spawnerCosts = this.manipulator.getOrElse(Keys.NATURAL_SPAWNER_COST, Map.of());
+        final Double spawnChance = this.manipulator.require(ContentKeys.SPAWN_CHANCE);
+        final Map<EntityCategory, List<NaturalSpawner>> spawners = this.manipulator.getOrElse(ContentKeys.NATURAL_SPAWNERS, Map.of());
+        final Map<EntityType<?>, NaturalSpawnCost> spawnerCosts = this.manipulator.getOrElse(ContentKeys.NATURAL_SPAWNER_COST, Map.of());
 
-        final Map<DecorationStep, List<PlacedFeature>> features = this.manipulator.getOrElse(Keys.FEATURES, Map.of());
-        final List<Carver> carvers = this.manipulator.getOrElse(Keys.CARVERS, List.of());
+        final Map<DecorationStep, List<PlacedFeature>> features = this.manipulator.getOrElse(ContentKeys.FEATURES, Map.of());
+        final List<Carver> carvers = this.manipulator.getOrElse(ContentKeys.CARVERS, List.of());
 
         final var attributes = EnvironmentAttributeMap.builder();
         attributes.set(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(fogColor.rgb()))

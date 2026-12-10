@@ -25,8 +25,8 @@
 package org.spongepowered.common.mixin.api.minecraft.world.scores.criteria;
 
 import net.minecraft.world.scores.criteria.ObjectiveCriteria;
-import org.spongepowered.api.scoreboard.criteria.Criterion;
-import org.spongepowered.api.scoreboard.objective.displaymode.ObjectiveDisplayMode;
+import org.spongepowered.api.content.scoreboard.criteria.Criterion;
+import org.spongepowered.api.content.scoreboard.objective.displaymode.ObjectiveDisplayMode;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 

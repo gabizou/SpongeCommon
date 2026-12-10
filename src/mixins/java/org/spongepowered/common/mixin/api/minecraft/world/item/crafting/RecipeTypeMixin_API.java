@@ -24,8 +24,8 @@
  */
 package org.spongepowered.common.mixin.api.minecraft.world.item.crafting;
 
-import org.spongepowered.api.item.recipe.Recipe;
-import org.spongepowered.api.item.recipe.RecipeType;
+import org.spongepowered.api.content.item.recipe.Recipe;
+import org.spongepowered.api.content.item.recipe.RecipeType;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(net.minecraft.world.item.crafting.RecipeType.class)

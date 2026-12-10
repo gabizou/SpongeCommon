@@ -27,7 +27,7 @@ package org.spongepowered.common.world.generation.config.noise;
 import it.unimi.dsi.fastutil.doubles.DoubleArrayList;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
 import org.checkerframework.checker.nullness.qual.Nullable;
-import org.spongepowered.api.world.generation.config.noise.Noise;
+import org.spongepowered.api.content.world.generation.config.noise.Noise;
 
 import java.util.List;
 import java.util.Objects;

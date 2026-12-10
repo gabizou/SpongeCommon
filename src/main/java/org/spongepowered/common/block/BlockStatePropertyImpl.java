@@ -29,9 +29,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.Property;
 import org.checkerframework.checker.nullness.qual.Nullable;
-import org.spongepowered.api.state.BooleanStateProperty;
-import org.spongepowered.api.state.EnumStateProperty;
-import org.spongepowered.api.state.IntegerStateProperty;
+import org.spongepowered.api.content.state.BooleanStateProperty;
+import org.spongepowered.api.content.state.EnumStateProperty;
+import org.spongepowered.api.content.state.IntegerStateProperty;
 import org.spongepowered.common.SpongeCommon;
 
 import java.lang.reflect.Field;

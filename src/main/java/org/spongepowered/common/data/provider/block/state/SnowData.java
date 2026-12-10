@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.BoundedUtil;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class SnowData {
 
@@ -39,8 +40,8 @@ public final class SnowData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.LAYER)
-                        .constructValue((h, v) -> BoundedUtil.constructImmutableValueInteger(v, Keys.LAYER, SnowLayerBlock.LAYERS))
+                    .create(ContentKeys.LAYER)
+                        .constructValue((h, v) -> BoundedUtil.constructImmutableValueInteger(v, ContentKeys.LAYER, SnowLayerBlock.LAYERS))
                         .get(h -> h.getValue(SnowLayerBlock.LAYERS))
                         .set((h, v) -> BoundedUtil.setInteger(h, v, SnowLayerBlock.LAYERS))
                         .supports(h -> h.getBlock() instanceof SnowLayerBlock);

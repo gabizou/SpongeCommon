@@ -29,7 +29,7 @@ import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import org.spongepowered.api.entity.EntityType;
-import org.spongepowered.api.world.biome.spawner.NaturalSpawner;
+import org.spongepowered.api.content.world.biome.spawner.NaturalSpawner;
 import org.spongepowered.common.data.provider.world.biome.BiomeData;
 
 public class SpongeNaturalSpawnerFactory implements NaturalSpawner.Factory {

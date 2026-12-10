@@ -30,8 +30,8 @@ import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import net.minecraft.world.scores.PlayerTeam;
 import net.minecraft.world.scores.Scoreboard;
 import org.checkerframework.checker.nullness.qual.Nullable;
-import org.spongepowered.api.scoreboard.Team;
-import org.spongepowered.api.scoreboard.Visibility;
+import org.spongepowered.api.content.scoreboard.Team;
+import org.spongepowered.api.content.scoreboard.Visibility;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Implements;
 import org.spongepowered.asm.mixin.Interface;
@@ -161,13 +161,13 @@ public abstract class PlayerTeamMixin_API implements Team {
 
     @SuppressWarnings("ConstantConditions")
     @Override
-    public org.spongepowered.api.scoreboard.CollisionRule collisionRule() {
-        return (org.spongepowered.api.scoreboard.CollisionRule) (Object) this.shadow$getCollisionRule();
+    public org.spongepowered.api.content.scoreboard.CollisionRule collisionRule() {
+        return (org.spongepowered.api.content.scoreboard.CollisionRule) (Object) this.shadow$getCollisionRule();
     }
 
     @SuppressWarnings("ConstantConditions")
     @Override
-    public void setCollisionRule(final org.spongepowered.api.scoreboard.CollisionRule rule) {
+    public void setCollisionRule(final org.spongepowered.api.content.scoreboard.CollisionRule rule) {
         this.shadow$setCollisionRule((net.minecraft.world.scores.Team.CollisionRule) (Object) rule);
     }
 
@@ -207,8 +207,8 @@ public abstract class PlayerTeamMixin_API implements Team {
     }
 
     @Override
-    public Optional<org.spongepowered.api.scoreboard.Scoreboard> scoreboard() {
-        return Optional.ofNullable((org.spongepowered.api.scoreboard.Scoreboard) this.scoreboard);
+    public Optional<org.spongepowered.api.content.scoreboard.Scoreboard> scoreboard() {
+        return Optional.ofNullable((org.spongepowered.api.content.scoreboard.Scoreboard) this.scoreboard);
     }
 
     @Override

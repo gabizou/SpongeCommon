@@ -35,13 +35,14 @@ import net.minecraft.world.level.block.Block;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.block.BlockType;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.ToolRule;
+import org.spongepowered.api.content.data.type.ToolRule;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class ToolItemStackData {
 
@@ -52,7 +53,7 @@ public final class ToolItemStackData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(ItemStack.class)
-                    .create(Keys.EFFICIENCY)
+                    .create(ContentKeys.EFFICIENCY)
                         .get(h -> {
                             final @Nullable Tool tool = h.get(DataComponents.TOOL);
                             if (tool != null) {
@@ -69,7 +70,7 @@ public final class ToolItemStackData {
                             h.set(DataComponents.TOOL, new Tool(List.of(), v.floatValue(), 1, true));
                         })
                         .delete(h -> h.remove(DataComponents.TOOL))
-                .create(Keys.TOOL_DAMAGE_PER_BLOCK)
+                .create(ContentKeys.TOOL_DAMAGE_PER_BLOCK)
                     .get(h -> {
                         final @Nullable Tool tool = h.get(DataComponents.TOOL);
                         if (tool != null) {
@@ -85,7 +86,7 @@ public final class ToolItemStackData {
                         }
                         h.set(DataComponents.TOOL, new Tool(List.of(), 1f, v, true));
                     })
-                .create(Keys.TOOL_RULES)
+                .create(ContentKeys.TOOL_RULES)
                     .get(h -> {
                         final @Nullable Tool tool = h.get(DataComponents.TOOL);
                         if (tool == null) {
@@ -108,7 +109,7 @@ public final class ToolItemStackData {
                             h.set(DataComponents.TOOL, new Tool(List.of(), tool.defaultMiningSpeed(), tool.damagePerBlock(), tool.canDestroyBlocksInCreative()));
                         }
                     })
-                .create(Keys.CAN_HARVEST)
+                .create(ContentKeys.CAN_HARVEST)
                     .get(h -> {
                         final Registry<Block> blockRegistry = SpongeCommon.vanillaRegistry(Registries.BLOCK);
                         final Tool tool = h.get(DataComponents.TOOL);

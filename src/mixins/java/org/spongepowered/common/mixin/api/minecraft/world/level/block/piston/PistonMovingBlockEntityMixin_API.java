@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.level.block.piston;
 
 import net.minecraft.world.level.block.piston.PistonMovingBlockEntity;
-import org.spongepowered.api.block.entity.Piston;
+import org.spongepowered.api.content.block.entity.Piston;
 import org.spongepowered.api.data.value.Value;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.level.block.entity.BlockEntityMixin_API;

@@ -36,16 +36,17 @@ import org.spongepowered.api.entity.living.player.Player;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.event.Listener;
 import org.spongepowered.api.event.lifecycle.RegisterCommandEvent;
-import org.spongepowered.api.scoreboard.Score;
-import org.spongepowered.api.scoreboard.ScoreFormat;
-import org.spongepowered.api.scoreboard.Scoreboard;
-import org.spongepowered.api.scoreboard.criteria.Criteria;
-import org.spongepowered.api.scoreboard.displayslot.DisplaySlots;
-import org.spongepowered.api.scoreboard.objective.Objective;
+import org.spongepowered.api.content.scoreboard.Score;
+import org.spongepowered.api.content.scoreboard.ScoreFormat;
+import org.spongepowered.api.content.scoreboard.Scoreboard;
+import org.spongepowered.api.content.scoreboard.criteria.Criteria;
+import org.spongepowered.api.content.scoreboard.displayslot.DisplaySlots;
+import org.spongepowered.api.content.scoreboard.objective.Objective;
 import org.spongepowered.plugin.PluginContainer;
 import org.spongepowered.plugin.builtin.jvm.Plugin;
 
 import java.util.List;
+import org.spongepowered.api.content.entity.living.player.server.ContentServerPlayer;
 
 @Plugin("scoreboardtest")
 public final class ScoreboardTest {
@@ -69,7 +70,7 @@ public final class ScoreboardTest {
     public CommandResult doScoreboardStuff(final CommandContext ctx, final boolean fresh) {
         try {
             ctx.cause().first(ServerPlayer.class).ifPresent(player -> {
-                final Scoreboard scoreboard = player.scoreboard();
+                final Scoreboard scoreboard = ContentServerPlayer.of(player).scoreboard();
                 scoreboard.objective("testObjective").ifPresentOrElse(o -> {
                     scoreboard.removeObjective(o);
                     ctx.sendMessage(Component.text("Objective removed"));
@@ -116,13 +117,13 @@ public final class ScoreboardTest {
                                 .build();
                         freshScoreboard.updateDisplaySlot(test, DisplaySlots.SIDEBAR);
 
-                        player.setScoreboard(freshScoreboard);
+                        ContentServerPlayer.of(player).setScoreboard(freshScoreboard);
                     }
 
                     ctx.sendMessage(Component.text("Objective set"));
                 });
                 if (!fresh) {
-                    player.setScoreboard(scoreboard);
+                    ContentServerPlayer.of(player).setScoreboard(scoreboard);
                 }
             });
         } catch (Exception e) {

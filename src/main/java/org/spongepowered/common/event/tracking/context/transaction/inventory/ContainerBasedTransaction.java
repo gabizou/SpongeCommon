@@ -43,15 +43,15 @@ import org.spongepowered.api.event.Cause;
 import org.spongepowered.api.event.CauseStackManager;
 import org.spongepowered.api.event.SpongeEventFactory;
 import org.spongepowered.api.event.entity.SpawnEntityEvent;
-import org.spongepowered.api.event.item.inventory.CraftItemEvent;
-import org.spongepowered.api.event.item.inventory.container.ClickContainerEvent;
+import org.spongepowered.api.content.event.item.inventory.CraftItemEvent;
+import org.spongepowered.api.content.event.item.inventory.container.ClickContainerEvent;
 import org.spongepowered.api.item.inventory.Container;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
 import org.spongepowered.api.item.inventory.Slot;
 import org.spongepowered.api.item.inventory.crafting.CraftingInventory;
 import org.spongepowered.api.item.inventory.crafting.CraftingOutput;
 import org.spongepowered.api.item.inventory.transaction.SlotTransaction;
-import org.spongepowered.api.item.recipe.crafting.CraftingRecipe;
+import org.spongepowered.api.content.item.recipe.crafting.CraftingRecipe;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.bridge.world.inventory.container.TrackedContainerBridge;
 import org.spongepowered.common.entity.EntityUtil;
@@ -73,6 +73,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.stream.Collectors;
+import org.spongepowered.api.content.event.ContentEventFactory;
 
 abstract class ContainerBasedTransaction extends MenuBasedTransaction<ClickContainerEvent> {
     private static Set<Class<?>> containersFailedCapture = new ReferenceOpenHashSet<>();
@@ -270,7 +271,7 @@ abstract class ContainerBasedTransaction extends MenuBasedTransaction<ClickConta
             }
 
             final CraftItemEvent.Craft craftEvent =
-                    SpongeEventFactory.createCraftItemEventCraft(PhaseTracker.getInstance().currentCause(),
+                    ContentEventFactory.createCraftItemEventCraft(PhaseTracker.getInstance().currentCause(),
                             ContainerUtil.fromNative(this.menu), craftedItem, this.craftingInventory, event.cursorTransaction(),
                             Optional.ofNullable(this.onTakeRecipe).map(r -> (CraftingRecipe) r.value()),
                             Optional.ofNullable(this.onTakeRecipe).map(r -> (ResourceKey) (Object) r.id().identifier()),
@@ -289,7 +290,7 @@ abstract class ContainerBasedTransaction extends MenuBasedTransaction<ClickConta
             // TODO prevent event when there is no preview?
             final SlotTransaction previewTransaction = this.getPreviewTransaction(this.craftingInventory.result(), event.transactions());
             final var recipe = sp.level().recipeAccess().getRecipeFor(RecipeType.CRAFTING, this.craftingContainer.asCraftInput(), player.level());
-            final CraftItemEvent.Preview previewEvent = SpongeEventFactory.createCraftItemEventPreview(event.cause(), (Container) this.menu, this.craftingInventory, event.cursorTransaction(), previewTransaction,
+            final CraftItemEvent.Preview previewEvent = ContentEventFactory.createCraftItemEventPreview(event.cause(), (Container) this.menu, this.craftingInventory, event.cursorTransaction(), previewTransaction,
                     recipe.map(RecipeHolder::value).map(CraftingRecipe.class::cast), recipe.map(r -> (ResourceKey) (Object) r.id().identifier()), Optional.empty(), event.transactions());
             SpongeCommon.post(previewEvent);
             this.handleEventResults(player, previewEvent);

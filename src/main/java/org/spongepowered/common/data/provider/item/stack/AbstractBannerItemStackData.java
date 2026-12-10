@@ -27,8 +27,9 @@ package org.spongepowered.common.data.provider.item.stack;
 import net.minecraft.world.item.BannerItem;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.DyeColor;
+import org.spongepowered.api.content.data.type.DyeColor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class AbstractBannerItemStackData {
 
@@ -39,7 +40,7 @@ public final class AbstractBannerItemStackData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(ItemStack.class)
-                    .create(Keys.DYE_COLOR)
+                    .create(ContentKeys.DYE_COLOR)
                         .get(h -> (DyeColor) (Object) ((BannerItem) h.getItem()).getColor())
                         .supports(h -> h.getItem() instanceof BannerItem);
     }

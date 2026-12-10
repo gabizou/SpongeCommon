@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.BoundedUtil;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class DaylightDetectorData {
 
@@ -39,12 +40,12 @@ public final class DaylightDetectorData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.INVERTED)
+                    .create(ContentKeys.INVERTED)
                         .get(h -> h.getValue(DaylightDetectorBlock.INVERTED))
                         .set((h, v) -> h.setValue(DaylightDetectorBlock.INVERTED, v))
                         .supports(h -> h.getBlock() instanceof DaylightDetectorBlock)
-                    .create(Keys.POWER)
-                        .constructValue((h, v) -> BoundedUtil.constructImmutableValueInteger(v, Keys.POWER, DaylightDetectorBlock.POWER))
+                    .create(ContentKeys.POWER)
+                        .constructValue((h, v) -> BoundedUtil.constructImmutableValueInteger(v, ContentKeys.POWER, DaylightDetectorBlock.POWER))
                         .get(h -> h.getValue(DaylightDetectorBlock.POWER))
                         .set((h, v) -> BoundedUtil.setInteger(h, v, DaylightDetectorBlock.POWER))
                         .supports(h -> h.getBlock() instanceof DaylightDetectorBlock);

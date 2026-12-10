@@ -34,8 +34,8 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.api.event.Cause;
 import org.spongepowered.api.event.SpongeEventFactory;
-import org.spongepowered.api.event.world.ExplosionEvent;
-import org.spongepowered.api.world.explosion.Explosion;
+import org.spongepowered.api.content.event.world.ExplosionEvent;
+import org.spongepowered.api.content.world.explosion.Explosion;
 import org.spongepowered.api.world.server.ServerLocation;
 import org.spongepowered.api.world.server.ServerWorld;
 import org.spongepowered.asm.mixin.Final;
@@ -51,6 +51,7 @@ import org.spongepowered.common.util.VecHelper;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
+import org.spongepowered.api.content.event.ContentEventFactory;
 
 @Mixin(ServerExplosion.class)
 public abstract class ServerExplosionMixin_NeoForge {
@@ -92,7 +93,7 @@ public abstract class ServerExplosionMixin_NeoForge {
             final var apiEntities = entities.stream().map(org.spongepowered.api.entity.Entity.class::cast).collect(Collectors.toCollection(ArrayList::new));
             final var apiBlockPositions = this.impl$affectedBlocks.stream().map(bp -> ServerLocation.of(apiWorld, VecHelper.toVector3i(bp))).toList();
             final Cause cause = PhaseTracker.getInstance().currentCause();
-            final ExplosionEvent.Detonate event = SpongeEventFactory.createExplosionEventDetonate(cause, apiBlockPositions, apiEntities, (Explosion) this, apiWorld);
+            final ExplosionEvent.Detonate event = ContentEventFactory.createExplosionEventDetonate(cause, apiBlockPositions, apiEntities, (Explosion) this, apiWorld);
             if (SpongeCommon.post(event)) {
                 this.impl$affectedBlocks.clear(); // no blocks affected
                 return new ArrayList<>(); // no entities affected

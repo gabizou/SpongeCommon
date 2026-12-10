@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.DirectionUtil;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class EndPortalFrameData {
 
@@ -43,7 +44,7 @@ public final class EndPortalFrameData {
                         .get(h -> DirectionUtil.getFor(h.getValue(EndPortalFrameBlock.FACING)))
                         .set((h, v) -> DirectionUtil.set(h, v, EndPortalFrameBlock.FACING))
                         .supports(h -> h.getBlock() instanceof EndPortalFrameBlock)
-                    .create(Keys.IS_FILLED)
+                    .create(ContentKeys.IS_FILLED)
                         .get(h -> h.getValue(EndPortalFrameBlock.HAS_EYE))
                         .set((h, v) -> h.setValue(EndPortalFrameBlock.HAS_EYE, v))
                         .supports(h -> h.getBlock() instanceof EndPortalFrameBlock);

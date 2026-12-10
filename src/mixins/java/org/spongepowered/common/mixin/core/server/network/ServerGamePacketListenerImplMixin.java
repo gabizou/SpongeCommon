@@ -69,7 +69,7 @@ import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.block.BlockSnapshot;
-import org.spongepowered.api.block.entity.Sign;
+import org.spongepowered.api.content.block.entity.Sign;
 import org.spongepowered.api.command.CommandCause;
 import org.spongepowered.api.command.manager.CommandMapping;
 import org.spongepowered.api.data.Keys;
@@ -82,8 +82,8 @@ import org.spongepowered.api.event.CauseStackManager;
 import org.spongepowered.api.event.EventContextKeys;
 import org.spongepowered.api.event.SpongeEventFactory;
 import org.spongepowered.api.event.block.InteractBlockEvent;
-import org.spongepowered.api.event.block.entity.ChangeSignEvent;
-import org.spongepowered.api.event.cause.entity.MovementTypes;
+import org.spongepowered.api.content.event.block.entity.ChangeSignEvent;
+import org.spongepowered.api.content.event.cause.entity.MovementTypes;
 import org.spongepowered.api.event.entity.InteractEntityEvent;
 import org.spongepowered.api.event.entity.living.AnimateHandEvent;
 import org.spongepowered.api.event.network.ServerSideConnectionEvent;
@@ -125,6 +125,9 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
+import org.spongepowered.api.content.data.ContentKeys;
+import org.spongepowered.api.content.event.ContentEventContextKeys;
+import org.spongepowered.api.content.event.ContentEventFactory;
 
 @Mixin(ServerGamePacketListenerImpl.class)
 public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPacketListenerImplMixin implements ServerGamePacketListenerImplBridge {
@@ -239,7 +242,7 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
         // common checks and throws are done here.
         final @Nullable Vector3d toPosition;
         try (final CauseStackManager.StackFrame frame = PhaseTracker.getInstance().pushCauseFrame()) {
-            frame.addContext(EventContextKeys.MOVEMENT_TYPE, MovementTypes.NATURAL);
+            frame.addContext(ContentEventContextKeys.MOVEMENT_TYPE, MovementTypes.NATURAL);
             toPosition = SpongeCommonEventFactory.callMoveEvent(
                     player,
                     fromPosition,
@@ -486,8 +489,8 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
 
         try (final CauseStackManager.StackFrame frame = PhaseTracker.getInstance().pushCauseFrame()) {
             frame.pushCause(this.player);
-            final ListValue.Mutable<Component> newLinesValue = ListValue.mutableOf(Keys.SIGN_LINES, newLines);
-            final ChangeSignEvent event = SpongeEventFactory.createChangeSignEvent(PhaseTracker.getInstance().currentCause(),
+            final ListValue.Mutable<Component> newLinesValue = ListValue.mutableOf(ContentKeys.SIGN_LINES, newLines);
+            final ChangeSignEvent event = ContentEventFactory.createChangeSignEvent(PhaseTracker.getInstance().currentCause(),
                     originalLines, newLinesValue,
                     (Sign) sign,
                     slot == SignTextSlot.FRONT);

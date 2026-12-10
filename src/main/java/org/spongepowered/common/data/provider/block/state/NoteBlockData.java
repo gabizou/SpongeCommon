@@ -30,10 +30,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.type.InstrumentType;
-import org.spongepowered.api.data.type.NotePitch;
+import org.spongepowered.api.content.data.type.InstrumentType;
+import org.spongepowered.api.content.data.type.NotePitch;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 
 public final class NoteBlockData {
 
@@ -44,17 +46,17 @@ public final class NoteBlockData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.INSTRUMENT_TYPE)
+                    .create(ContentKeys.INSTRUMENT_TYPE)
                         .get(h -> (InstrumentType) (Object) h.getValue(NoteBlock.INSTRUMENT))
                         .set((h, v) -> h.setValue(NoteBlock.INSTRUMENT, (NoteBlockInstrument) (Object) v))
                         .supports(h -> h.getBlock() instanceof NoteBlock)
-                    .create(Keys.NOTE_PITCH)
+                    .create(ContentKeys.NOTE_PITCH)
                         .get(h -> {
-                            final MappedRegistry<NotePitch> registry = (MappedRegistry<NotePitch>) (Object) Sponge.game().registry(RegistryTypes.NOTE_PITCH);
+                            final MappedRegistry<NotePitch> registry = (MappedRegistry<NotePitch>) (Object) Sponge.game().registry(ContentRegistryTypes.NOTE_PITCH);
                             return registry.byId(h.getValue(NoteBlock.NOTE));
                         })
                         .set((h, v) -> {
-                            final MappedRegistry<NotePitch> registry = (MappedRegistry<NotePitch>) (Object) Sponge.game().registry(RegistryTypes.NOTE_PITCH);
+                            final MappedRegistry<NotePitch> registry = (MappedRegistry<NotePitch>) (Object) Sponge.game().registry(ContentRegistryTypes.NOTE_PITCH);
                             return h.setValue(NoteBlock.NOTE, registry.getId(v));
                         })
                         .supports(h -> h.getBlock() instanceof NoteBlock);

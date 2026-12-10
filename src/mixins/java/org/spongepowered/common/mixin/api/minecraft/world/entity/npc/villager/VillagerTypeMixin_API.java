@@ -28,5 +28,5 @@ import net.minecraft.world.entity.npc.villager.VillagerType;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(VillagerType.class)
-public abstract class VillagerTypeMixin_API implements org.spongepowered.api.data.type.VillagerType {
+public abstract class VillagerTypeMixin_API implements org.spongepowered.api.content.data.type.VillagerType {
 }

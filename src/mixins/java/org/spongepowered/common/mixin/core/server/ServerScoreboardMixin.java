@@ -37,11 +37,11 @@ import net.minecraft.world.scores.ScoreAccess;
 import net.minecraft.world.scores.ScoreHolder;
 import net.minecraft.world.scores.Scoreboard;
 import net.minecraft.world.scores.criteria.ObjectiveCriteria;
-import org.spongepowered.api.scoreboard.Score;
-import org.spongepowered.api.scoreboard.Team;
-import org.spongepowered.api.scoreboard.criteria.Criterion;
-import org.spongepowered.api.scoreboard.displayslot.DisplaySlot;
-import org.spongepowered.api.scoreboard.objective.Objective;
+import org.spongepowered.api.content.scoreboard.Score;
+import org.spongepowered.api.content.scoreboard.Team;
+import org.spongepowered.api.content.scoreboard.criteria.Criterion;
+import org.spongepowered.api.content.scoreboard.displayslot.DisplaySlot;
+import org.spongepowered.api.content.scoreboard.objective.Objective;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -133,7 +133,7 @@ public abstract class ServerScoreboardMixin extends Scoreboard implements Server
 
     @Override
     public void bridge$removeAPIObjective(final Objective objective) {
-        for (final org.spongepowered.api.scoreboard.Score score : objective.scores().values()) {
+        for (final org.spongepowered.api.content.scoreboard.Score score : objective.scores().values()) {
             objective.removeScore(score);
         }
 
@@ -154,7 +154,7 @@ public abstract class ServerScoreboardMixin extends Scoreboard implements Server
         }
 
         final SpongeObjective objective = ((ObjectiveBridge) mcObjective).bridge$getSpongeObjective();
-        for (final org.spongepowered.api.scoreboard.Score score : objective.scores().values()) {
+        for (final org.spongepowered.api.content.scoreboard.Score score : objective.scores().values()) {
             objective.removeScore(score);
         }
         objective.unregister(this);

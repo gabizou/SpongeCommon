@@ -28,6 +28,7 @@ import net.minecraft.world.level.block.entity.PotentSulfurBlockEntity;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.SpongeTicks;
+import org.spongepowered.api.content.data.MinecraftKeys;
 
 public final class PotentSulfurData {
 
@@ -38,7 +39,7 @@ public final class PotentSulfurData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(PotentSulfurBlockEntity.class)
-                    .create(Keys.ERUPTION_COUNTDOWN)
+                    .create(MinecraftKeys.ERUPTION_COUNTDOWN)
                         .get(h -> h.waitingCountdown < 0 ? null : new SpongeTicks(h.waitingCountdown))
                         .setAnd((h, v) -> {
                             if (v.isInfinite()) {

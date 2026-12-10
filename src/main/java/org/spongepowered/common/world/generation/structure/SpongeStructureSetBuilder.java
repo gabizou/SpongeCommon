@@ -27,8 +27,8 @@ package org.spongepowered.common.world.generation.structure;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
 import org.checkerframework.checker.nullness.qual.Nullable;
-import org.spongepowered.api.world.generation.structure.Structure;
-import org.spongepowered.api.world.generation.structure.StructureSet;
+import org.spongepowered.api.content.world.generation.structure.Structure;
+import org.spongepowered.api.content.world.generation.structure.StructureSet;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -45,7 +45,7 @@ public final class SpongeStructureSetBuilder implements StructureSet.Builder {
     }
 
     @Override
-    public StructureSet.Builder from(final org.spongepowered.api.world.generation.structure.StructureSet structureSet) {
+    public StructureSet.Builder from(final org.spongepowered.api.content.world.generation.structure.StructureSet structureSet) {
         var mcSet = (net.minecraft.world.level.levelgen.structure.StructureSet) (Object) structureSet;
         this.structureSelectionEntries = mcSet.structures();
         this.placement = mcSet.placement();
@@ -53,7 +53,7 @@ public final class SpongeStructureSetBuilder implements StructureSet.Builder {
     }
 
     @Override
-    public StructureSet.Builder placement(final org.spongepowered.api.world.generation.structure.StructurePlacement placement) {
+    public StructureSet.Builder placement(final org.spongepowered.api.content.world.generation.structure.StructurePlacement placement) {
         this.placement = (StructurePlacement) placement;
         return this;
     }

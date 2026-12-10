@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.level.levelgen;
 
 import net.minecraft.world.level.levelgen.VerticalAnchor;
-import org.spongepowered.api.world.generation.config.SurfaceRule;
+import org.spongepowered.api.content.world.generation.config.SurfaceRule;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(VerticalAnchor.class)

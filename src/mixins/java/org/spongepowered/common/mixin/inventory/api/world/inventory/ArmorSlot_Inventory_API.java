@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.inventory.api.world.inventory;
 
 import net.minecraft.world.inventory.ArmorSlot;
-import org.spongepowered.api.item.inventory.slot.EquipmentSlot;
+import org.spongepowered.api.content.item.inventory.slot.EquipmentSlot;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(ArmorSlot.class)

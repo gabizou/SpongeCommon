@@ -32,27 +32,27 @@ import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.command.parameter.CommandContext;
 import org.spongepowered.api.data.Keys;
-import org.spongepowered.api.data.meta.BannerPatternLayer;
-import org.spongepowered.api.data.type.BannerPatternShapes;
-import org.spongepowered.api.data.type.DyeColor;
+import org.spongepowered.api.content.data.meta.BannerPatternLayer;
+import org.spongepowered.api.content.data.type.BannerPatternShapes;
+import org.spongepowered.api.content.data.type.DyeColor;
 import org.spongepowered.api.entity.living.player.server.ServerPlayer;
 import org.spongepowered.api.event.Listener;
 import org.spongepowered.api.event.lifecycle.RegisterRegistryValueEvent;
 import org.spongepowered.api.item.ItemType;
-import org.spongepowered.api.item.ItemTypes;
+import org.spongepowered.api.content.item.ItemTypes;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.api.item.inventory.ItemStackLike;
 import org.spongepowered.api.item.inventory.Slot;
 import org.spongepowered.api.item.inventory.query.QueryTypes;
-import org.spongepowered.api.item.recipe.RecipeTypes;
-import org.spongepowered.api.item.recipe.cooking.CookingRecipe;
-import org.spongepowered.api.item.recipe.crafting.CraftingRecipe;
-import org.spongepowered.api.item.recipe.crafting.Ingredient;
-import org.spongepowered.api.item.recipe.crafting.ShapedCraftingRecipe;
-import org.spongepowered.api.item.recipe.crafting.ShapelessCraftingRecipe;
-import org.spongepowered.api.item.recipe.crafting.SpecialCraftingRecipe;
-import org.spongepowered.api.item.recipe.single.StoneCutterRecipe;
-import org.spongepowered.api.item.recipe.smithing.SmithingRecipe;
+import org.spongepowered.api.content.item.recipe.RecipeTypes;
+import org.spongepowered.api.content.item.recipe.cooking.CookingRecipe;
+import org.spongepowered.api.content.item.recipe.crafting.CraftingRecipe;
+import org.spongepowered.api.content.item.recipe.crafting.Ingredient;
+import org.spongepowered.api.content.item.recipe.crafting.ShapedCraftingRecipe;
+import org.spongepowered.api.content.item.recipe.crafting.ShapelessCraftingRecipe;
+import org.spongepowered.api.content.item.recipe.crafting.SpecialCraftingRecipe;
+import org.spongepowered.api.content.item.recipe.single.StoneCutterRecipe;
+import org.spongepowered.api.content.item.recipe.smithing.SmithingRecipe;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.api.util.Ticks;
 import org.spongepowered.api.world.biome.Biome;
@@ -65,6 +65,8 @@ import java.util.Optional;
 import java.util.Random;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
+import org.spongepowered.api.content.data.ContentKeys;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 
 @Plugin("recipetest")
 public final class RecipeTest implements LoadableModule {
@@ -97,7 +99,7 @@ public final class RecipeTest implements LoadableModule {
             return;
         }
         // Standard recipes and ItemStack(with nbt) ingredient and results
-        event.registry(RegistryTypes.RECIPE, registry -> {
+        event.registry(ContentRegistryTypes.RECIPE, registry -> {
             final Ingredient whiteRock = Ingredient.of(ItemTypes.POLISHED_DIORITE.get());
             final Ingredient whiteBed = Ingredient.of(ItemTypes.WHITE_BED.get());
             final ItemStack bedrock = ItemStack.of(ItemTypes.BEDROCK);
@@ -230,7 +232,7 @@ public final class RecipeTest implements LoadableModule {
 
             // Predicate Ingredients
 
-            final Predicate<? super ItemStackLike> hardnessPredicate = stack -> stack.type().block().map(b -> b.defaultState().get(Keys.DESTROY_SPEED).orElse(0d) > 20).orElse(false); // e.g. obsidian
+            final Predicate<? super ItemStackLike> hardnessPredicate = stack -> stack.type().block().map(b -> b.defaultState().get(ContentKeys.DESTROY_SPEED).orElse(0d) > 20).orElse(false); // e.g. obsidian
             final Ingredient hardBlock = Ingredient.of(ResourceKey.of(this.plugin, "hardblock"), hardnessPredicate, ItemStack.of(ItemTypes.OBSIDIAN));
             final CraftingRecipe hardblockToWool =
                 ShapelessCraftingRecipe.builder().addIngredients(hardBlock).result(ItemStack.of(ItemTypes.WHITE_WOOL))
@@ -257,7 +259,7 @@ public final class RecipeTest implements LoadableModule {
 
             final ItemStack writtenBook = ItemStack.of(ItemTypes.WRITTEN_BOOK);
             writtenBook.offer(Keys.CUSTOM_NAME, Component.text("Biome Data"));
-            writtenBook.offer(Keys.AUTHOR, Component.text("Herobrine"));
+            writtenBook.offer(ContentKeys.AUTHOR, Component.text("Herobrine"));
             final CraftingRecipe biomeDetectorRecipe = ShapedCraftingRecipe.builder()
                 .aisle("d", "b")
                 .where('d', Ingredient.of(ItemTypes.DAYLIGHT_DETECTOR))
@@ -266,13 +268,13 @@ public final class RecipeTest implements LoadableModule {
                     final Optional<ServerPlayer> player = Sponge.server().causeStackManager().currentCause().first(ServerPlayer.class);
                     final Optional<Biome> biome = player.map(p -> p.world().biome(p.blockPosition()));
                     final String name = biome.map(present -> RegistryTypes.BIOME.keyFor(player.get().world(), present)).map(ResourceKey::toString).orElse("Unknown");
-                    final Integer biomeTemperature = biome.map(Biome::temperature).map(d -> (int) (d * 10)).orElse(0);
-                    final Integer biomeHumidity = biome.map(Biome::humidity).map(d -> (int) (d * 10)).orElse(0);
+                    final Integer biomeTemperature = biome.map(b -> b.require(ContentKeys.BIOME_TEMPERATURE)).map(d -> (int) (d * 10)).orElse(0);
+                    final Integer biomeHumidity = biome.map(b -> b.require(ContentKeys.HUMIDITY)).map(d -> (int) (d * 10)).orElse(0);
                     final TextComponent temperature = Component.text("Temperature: ").append(Component.text(biomeTemperature));
                     final TextComponent humidity = Component.text("Humidity: ").append(Component.text(biomeHumidity));
                     writtenBook.offer(Keys.CUSTOM_NAME, Component.text("Biome Data: " + name));
-                    writtenBook.offer(Keys.PAGES, Arrays.asList(temperature, humidity));
-                    writtenBook.offer(Keys.AUTHOR, Component.text(player.map(ServerPlayer::name).orElse("Herobrine")));
+                    writtenBook.offer(ContentKeys.PAGES, Arrays.asList(temperature, humidity));
+                    writtenBook.offer(ContentKeys.AUTHOR, Component.text(player.map(ServerPlayer::name).orElse("Herobrine")));
                     return writtenBook.copy();
                 }, writtenBook.copy())
                 .build();
@@ -332,7 +334,7 @@ public final class RecipeTest implements LoadableModule {
 
                     if (type00 == type01 && type01 == type20 && type20 == type21 && type10 == type11) {
                         if (type00.isAnyOf(ItemTypes.WHITE_WOOL)) {
-                            if (middleItem.get(Keys.DYE_COLOR).isPresent()) {
+                            if (middleItem.get(ContentKeys.DYE_COLOR).isPresent()) {
                                 return true;
                             }
                         }
@@ -341,10 +343,10 @@ public final class RecipeTest implements LoadableModule {
                     return false;
                 })
                 .result((inv -> {
-                    final DyeColor dyeColor = inv.peekAt(1).get().get(Keys.DYE_COLOR).get();
+                    final DyeColor dyeColor = inv.peekAt(1).get().get(ContentKeys.DYE_COLOR).get();
                     final ItemStack banner = ItemStack.of(ItemTypes.WHITE_BANNER);
                     final BannerPatternLayer pattern = BannerPatternLayer.of(BannerPatternShapes.STRIPE_CENTER, dyeColor);
-                    banner.offer(Keys.BANNER_PATTERN_LAYERS, Arrays.asList(pattern));
+                    banner.offer(ContentKeys.BANNER_PATTERN_LAYERS, Arrays.asList(pattern));
                     return banner;
                 }))
                 .build();

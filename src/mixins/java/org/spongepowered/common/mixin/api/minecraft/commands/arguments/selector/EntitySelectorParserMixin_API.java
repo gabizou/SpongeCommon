@@ -40,17 +40,17 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.advancement.criteria.AdvancementCriterion;
+import org.spongepowered.api.content.advancement.criteria.AdvancementCriterion;
 import org.spongepowered.api.command.selector.Selector;
 import org.spongepowered.api.command.selector.SelectorSortAlgorithm;
 import org.spongepowered.api.command.selector.SelectorType;
 import org.spongepowered.api.data.persistence.DataFormats;
 import org.spongepowered.api.data.persistence.DataView;
 import org.spongepowered.api.entity.EntityType;
-import org.spongepowered.api.entity.living.player.gamemode.GameMode;
+import org.spongepowered.api.content.entity.living.player.gamemode.GameMode;
 import org.spongepowered.api.registry.RegistryTypes;
-import org.spongepowered.api.scoreboard.Team;
-import org.spongepowered.api.scoreboard.objective.Objective;
+import org.spongepowered.api.content.scoreboard.Team;
+import org.spongepowered.api.content.scoreboard.objective.Objective;
 import org.spongepowered.api.util.Range;
 import org.spongepowered.api.util.Tristate;
 import org.spongepowered.asm.mixin.Final;
@@ -74,9 +74,10 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 
 @Mixin(EntitySelectorParser.class)
-public abstract class EntitySelectorParserMixin_API implements Selector.Builder {
+public abstract class EntitySelectorParserMixin_API implements Selector.Builder, org.spongepowered.api.content.command.selector.ContentSelectorBuilder {
 
     // @formatter:off
     @Shadow @Final private StringReader reader;
@@ -286,7 +287,7 @@ public abstract class EntitySelectorParserMixin_API implements Selector.Builder 
 
     @Override
     public Selector.@NonNull Builder addGameMode(final @NonNull GameMode mode) {
-        final ResourceKey key = Sponge.game().registry(RegistryTypes.GAME_MODE).valueKey(mode);
+        final ResourceKey key = Sponge.game().registry(ContentRegistryTypes.GAME_MODE).valueKey(mode);
         this.api$handle("gamemode", key.value(), Tristate.FALSE);
         return this;
     }
@@ -298,7 +299,7 @@ public abstract class EntitySelectorParserMixin_API implements Selector.Builder 
 
     @Override
     public Selector.@NonNull Builder addNotGameMode(final @NonNull GameMode mode) {
-        final ResourceKey key = Sponge.game().registry(RegistryTypes.GAME_MODE).valueKey(mode);
+        final ResourceKey key = Sponge.game().registry(ContentRegistryTypes.GAME_MODE).valueKey(mode);
         this.api$handle("gamemode", key.value(), Tristate.TRUE);
         return this;
     }

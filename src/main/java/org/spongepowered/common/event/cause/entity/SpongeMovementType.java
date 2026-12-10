@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.event.cause.entity;
 
-import org.spongepowered.api.event.cause.entity.MovementType;
+import org.spongepowered.api.content.event.cause.entity.MovementType;
 
 public final class SpongeMovementType implements MovementType {
 }

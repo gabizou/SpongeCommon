@@ -29,11 +29,11 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.FireworkRocketEntity;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.spongepowered.api.Sponge;
-import org.spongepowered.api.entity.projectile.explosive.FireworkRocket;
+import org.spongepowered.api.content.entity.projectile.explosive.FireworkRocket;
 import org.spongepowered.api.event.CauseStackManager;
 import org.spongepowered.api.event.EventContextKeys;
 import org.spongepowered.api.event.SpongeEventFactory;
-import org.spongepowered.api.world.explosion.Explosion;
+import org.spongepowered.api.content.world.explosion.Explosion;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -46,6 +46,7 @@ import org.spongepowered.common.event.tracking.PhaseTracker;
 import org.spongepowered.common.util.Constants;
 
 import java.util.Optional;
+import org.spongepowered.api.content.event.ContentEventFactory;
 
 @Mixin(FireworkRocketEntity.class)
 public abstract class FireworkRocketEntityMixin extends ProjectileMixin implements FusedExplosiveBridge, ExplosiveBridge {
@@ -109,7 +110,7 @@ public abstract class FireworkRocketEntityMixin extends ProjectileMixin implemen
                 .location(((FireworkRocket) this).serverLocation())
                 .radius(this.impl$explosionRadius);
 
-            final var detonateEvent = SpongeEventFactory.createDetonateExplosiveEvent(PhaseTracker.getInstance().currentCause(),
+            final var detonateEvent = ContentEventFactory.createDetonateExplosiveEvent(PhaseTracker.getInstance().currentCause(),
                 explosionBuilder, (FireworkRocket) this, explosionBuilder.build());
             if (Sponge.eventManager().post(detonateEvent)) {
                 return;

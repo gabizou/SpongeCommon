@@ -26,9 +26,9 @@ package org.spongepowered.common.scoreboard.builder;
 
 
 import net.minecraft.server.ServerScoreboard;
-import org.spongepowered.api.scoreboard.Scoreboard;
-import org.spongepowered.api.scoreboard.Team;
-import org.spongepowered.api.scoreboard.objective.Objective;
+import org.spongepowered.api.content.scoreboard.Scoreboard;
+import org.spongepowered.api.content.scoreboard.Team;
+import org.spongepowered.api.content.scoreboard.objective.Objective;
 import org.spongepowered.common.SpongeCommon;
 
 import java.util.ArrayList;

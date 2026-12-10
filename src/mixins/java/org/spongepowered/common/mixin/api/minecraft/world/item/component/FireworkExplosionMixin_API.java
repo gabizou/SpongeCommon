@@ -30,8 +30,8 @@ import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.data.persistence.DataContainer;
 import org.spongepowered.api.data.persistence.Queries;
-import org.spongepowered.api.item.FireworkEffect;
-import org.spongepowered.api.item.FireworkShape;
+import org.spongepowered.api.content.item.FireworkEffect;
+import org.spongepowered.api.content.item.FireworkShape;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.api.util.Color;
 import org.spongepowered.asm.mixin.Final;
@@ -40,6 +40,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.common.util.Constants;
 
 import java.util.List;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 
 @Mixin(FireworkExplosion.class)
 public abstract class FireworkExplosionMixin_API implements FireworkEffect {
@@ -84,7 +85,7 @@ public abstract class FireworkExplosionMixin_API implements FireworkEffect {
 
     @Override
     public DataContainer toContainer() {
-        final ResourceKey resourceKey = Sponge.game().registry(RegistryTypes.FIREWORK_SHAPE).valueKey((FireworkShape) (Object) this.shape);
+        final ResourceKey resourceKey = Sponge.game().registry(ContentRegistryTypes.FIREWORK_SHAPE).valueKey((FireworkShape) (Object) this.shape);
 
         return DataContainer.createNew()
                 .set(Queries.CONTENT_VERSION, this.contentVersion())

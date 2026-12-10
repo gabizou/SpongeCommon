@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.PortionTypeUtil;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class DoublePlantData {
 
@@ -39,7 +40,7 @@ public final class DoublePlantData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asImmutable(BlockState.class)
-                    .create(Keys.PORTION_TYPE)
+                    .create(ContentKeys.PORTION_TYPE)
                         .get(h -> PortionTypeUtil.getFromDoubleBlock(h, DoublePlantBlock.HALF))
                         .set((h, v) -> PortionTypeUtil.setForDoubleBlock(h, v, DoublePlantBlock.HALF))
                         .supports(h -> h.getBlock() instanceof DoublePlantBlock);

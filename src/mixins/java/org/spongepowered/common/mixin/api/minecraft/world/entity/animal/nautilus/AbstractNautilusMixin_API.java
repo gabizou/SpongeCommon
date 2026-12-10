@@ -28,7 +28,7 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.animal.nautilus.AbstractNautilus;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.animal.NautilusLike;
+import org.spongepowered.api.content.entity.living.animal.NautilusLike;
 import org.spongepowered.api.item.inventory.Carrier;
 import org.spongepowered.api.item.inventory.type.CarriedInventory;
 import org.spongepowered.asm.mixin.Mixin;
@@ -37,6 +37,7 @@ import org.spongepowered.common.inventory.util.InventoryUtil;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.TamableAnimalMixin_API;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(AbstractNautilus.class)
 public abstract class AbstractNautilusMixin_API extends TamableAnimalMixin_API implements NautilusLike {
@@ -48,9 +49,9 @@ public abstract class AbstractNautilusMixin_API extends TamableAnimalMixin_API i
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
         values.add(this.requireValue(Keys.MAX_HEALTH).asImmutable());
-        values.add(this.requireValue(Keys.IS_TAMED).asImmutable());
+        values.add(this.requireValue(ContentKeys.IS_TAMED).asImmutable());
 
-        this.getValue(Keys.OWNER).map(Value::asImmutable).ifPresent(values::add);
+        this.getValue(ContentKeys.OWNER).map(Value::asImmutable).ifPresent(values::add);
 
         return values;
     }

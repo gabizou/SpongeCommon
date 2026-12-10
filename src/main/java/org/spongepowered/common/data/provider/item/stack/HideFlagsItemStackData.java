@@ -33,6 +33,7 @@ import org.spongepowered.api.data.Key;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class HideFlagsItemStackData {
 
@@ -42,20 +43,20 @@ public final class HideFlagsItemStackData {
     // @formatter:off
     public static void register(final DataProviderRegistrator registrator) {
         final ImmutableMap<Key<Value<Boolean>>, DataComponentType<?>> keyToComponentMapping = new ImmutableMap.Builder<Key<Value<Boolean>>, DataComponentType<?>>()
-            .put(Keys.HIDE_ARMOR_TRIM, DataComponents.TRIM)
-            .put(Keys.HIDE_ATTRIBUTES, DataComponents.ATTRIBUTE_MODIFIERS)
-            .put(Keys.HIDE_BANNER_PATTERNS, DataComponents.BANNER_PATTERNS)
-            .put(Keys.HIDE_BUNDLE_CONTENTS, DataComponents.BUNDLE_CONTENTS)
-            .put(Keys.HIDE_CAN_DESTROY, DataComponents.CAN_BREAK)
-            .put(Keys.HIDE_CAN_PLACE, DataComponents.CAN_PLACE_ON)
-            .put(Keys.HIDE_COLOR, DataComponents.DYED_COLOR)
-            .put(Keys.HIDE_ENCHANTMENTS, DataComponents.ENCHANTMENTS)
-            .put(Keys.HIDE_INSTRUMENT, DataComponents.INSTRUMENT)
-            .put(Keys.HIDE_MISCELLANEOUS, DataComponents.CUSTOM_DATA)
-            .put(Keys.HIDE_MUSIC_DISC, DataComponents.JUKEBOX_PLAYABLE)
-            .put(Keys.HIDE_POTION_EFFECTS, DataComponents.POTION_CONTENTS)
-            .put(Keys.HIDE_STORED_ENCHANTMENTS, DataComponents.STORED_ENCHANTMENTS)
-            .put(Keys.HIDE_UNBREAKABLE, DataComponents.UNBREAKABLE)
+            .put(ContentKeys.HIDE_ARMOR_TRIM, DataComponents.TRIM)
+            .put(ContentKeys.HIDE_ATTRIBUTES, DataComponents.ATTRIBUTE_MODIFIERS)
+            .put(ContentKeys.HIDE_BANNER_PATTERNS, DataComponents.BANNER_PATTERNS)
+            .put(ContentKeys.HIDE_BUNDLE_CONTENTS, DataComponents.BUNDLE_CONTENTS)
+            .put(ContentKeys.HIDE_CAN_DESTROY, DataComponents.CAN_BREAK)
+            .put(ContentKeys.HIDE_CAN_PLACE, DataComponents.CAN_PLACE_ON)
+            .put(ContentKeys.HIDE_COLOR, DataComponents.DYED_COLOR)
+            .put(ContentKeys.HIDE_ENCHANTMENTS, DataComponents.ENCHANTMENTS)
+            .put(ContentKeys.HIDE_INSTRUMENT, DataComponents.INSTRUMENT)
+            .put(ContentKeys.HIDE_MISCELLANEOUS, DataComponents.CUSTOM_DATA)
+            .put(ContentKeys.HIDE_MUSIC_DISC, DataComponents.JUKEBOX_PLAYABLE)
+            .put(ContentKeys.HIDE_POTION_EFFECTS, DataComponents.POTION_CONTENTS)
+            .put(ContentKeys.HIDE_STORED_ENCHANTMENTS, DataComponents.STORED_ENCHANTMENTS)
+            .put(ContentKeys.HIDE_UNBREAKABLE, DataComponents.UNBREAKABLE)
             .build();
 
         final var mutableItem = registrator
@@ -67,7 +68,7 @@ public final class HideFlagsItemStackData {
                         .set((h, v) -> h.update(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT, p -> p.withHidden(entry.getValue(), v)));
         }
         mutableItem
-                    .create(Keys.HIDE_TOOLTIP)
+                    .create(ContentKeys.HIDE_TOOLTIP)
                         .get(h -> h.getOrDefault(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT).hideTooltip())
                         .set((h, v) -> h.update(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT, p -> new TooltipDisplay(p.splitLines(), v, p.hiddenComponents())))
         ;

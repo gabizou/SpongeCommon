@@ -33,9 +33,10 @@ import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.test.gametest.GameTest;
 import org.spongepowered.common.test.gametest.GameTestAssertions;
 import org.spongepowered.common.test.gametest.GameTestGroup;
+import org.spongepowered.api.content.data.ContentKeys;
 
 /**
- * {@link Keys#HIDE_TOOLTIP} only changes one field of the tooltip display component. We check that setting it
+ * {@link ContentKeys#HIDE_TOOLTIP} only changes one field of the tooltip display component. We check that setting it
  * doesn't reset the other fields.
  */
 @GameTestGroup("tooltip_display")
@@ -47,7 +48,7 @@ public final class TooltipDisplayGameTests {
         final ItemStack stack = new ItemStack(Items.DIAMOND);
         stack.set(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(splitLines, false, TooltipDisplay.DEFAULT.hiddenComponents()));
 
-        ((org.spongepowered.api.item.inventory.ItemStack) (Object) stack).offer(Keys.HIDE_TOOLTIP, true);
+        ((org.spongepowered.api.item.inventory.ItemStack) (Object) stack).offer(ContentKeys.HIDE_TOOLTIP, true);
 
         final TooltipDisplay display = stack.get(DataComponents.TOOLTIP_DISPLAY);
         GameTestAssertions.assertTrue(helper, display.hideTooltip(), "The tooltip is not hidden");

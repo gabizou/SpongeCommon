@@ -26,7 +26,7 @@ package org.spongepowered.common.mixin.api.minecraft.world.item;
 
 import net.kyori.adventure.text.format.TextColor;
 import net.minecraft.ChatFormatting;
-import org.spongepowered.api.item.ItemRarity;
+import org.spongepowered.api.content.item.ItemRarity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;

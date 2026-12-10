@@ -26,11 +26,12 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.monster;
 
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.monster.raider.Ravager;
+import org.spongepowered.api.content.entity.living.monster.raider.Ravager;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.raid.RaiderMixin_API;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(net.minecraft.world.entity.monster.Ravager.class)
 public abstract class RavagerMixin_API extends RaiderMixin_API implements Ravager {
@@ -39,12 +40,12 @@ public abstract class RavagerMixin_API extends RaiderMixin_API implements Ravage
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.ATTACK_TIME).asImmutable());
-        values.add(this.requireValue(Keys.IS_IMMOBILIZED).asImmutable());
-        values.add(this.requireValue(Keys.IS_ROARING).asImmutable());
-        values.add(this.requireValue(Keys.IS_STUNNED).asImmutable());
-        values.add(this.requireValue(Keys.ROARING_TIME).asImmutable());
-        values.add(this.requireValue(Keys.STUNNED_TIME).asImmutable());
+        values.add(this.requireValue(ContentKeys.ATTACK_TIME).asImmutable());
+        values.add(this.requireValue(ContentKeys.IS_IMMOBILIZED).asImmutable());
+        values.add(this.requireValue(ContentKeys.IS_ROARING).asImmutable());
+        values.add(this.requireValue(ContentKeys.IS_STUNNED).asImmutable());
+        values.add(this.requireValue(ContentKeys.ROARING_TIME).asImmutable());
+        values.add(this.requireValue(ContentKeys.STUNNED_TIME).asImmutable());
 
         return values;
     }

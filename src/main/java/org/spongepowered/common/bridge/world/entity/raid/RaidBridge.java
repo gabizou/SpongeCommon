@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.bridge.world.entity.raid;
 
-import org.spongepowered.api.raid.RaidWave;
+import org.spongepowered.api.content.raid.RaidWave;
 
 import java.util.Map;
 

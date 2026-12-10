@@ -26,11 +26,12 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.animal.wolf;
 
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.animal.Wolf;
+import org.spongepowered.api.content.entity.living.animal.Wolf;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.mixin.api.minecraft.world.entity.TamableAnimalMixin_API;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(net.minecraft.world.entity.animal.wolf.Wolf.class)
 public abstract class WolfMixin_API extends TamableAnimalMixin_API implements Wolf {
@@ -39,9 +40,9 @@ public abstract class WolfMixin_API extends TamableAnimalMixin_API implements Wo
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.DYE_COLOR).asImmutable());
-        values.add(this.requireValue(Keys.IS_ANGRY).asImmutable());
-        values.add(this.requireValue(Keys.IS_BEGGING_FOR_FOOD).asImmutable());
+        values.add(this.requireValue(ContentKeys.DYE_COLOR).asImmutable());
+        values.add(this.requireValue(ContentKeys.IS_ANGRY).asImmutable());
+        values.add(this.requireValue(ContentKeys.IS_BEGGING_FOR_FOOD).asImmutable());
         values.add(this.requireValue(Keys.IS_WET).asImmutable());
 
         return values;

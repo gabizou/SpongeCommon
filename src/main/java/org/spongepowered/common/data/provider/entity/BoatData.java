@@ -35,45 +35,46 @@ import org.spongepowered.common.data.ByteToBooleanContentUpdater;
 import org.spongepowered.common.data.SpongeDataManager;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.Constants;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class BoatData {
 
     private BoatData() {
     }
 
-    private static final DataContentUpdater BOAT_UPDATER_BYTE_TO_BOOL_FIX = new ByteToBooleanContentUpdater(1, 2, Keys.CAN_MOVE_ON_LAND);
+    private static final DataContentUpdater BOAT_UPDATER_BYTE_TO_BOOL_FIX = new ByteToBooleanContentUpdater(1, 2, ContentKeys.CAN_MOVE_ON_LAND);
 
     // @formatter:off
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(AbstractBoat.class)
                 .asMutable(AbstractBoatAccessor.class)
-                    .create(Keys.IS_IN_WATER)
+                    .create(ContentKeys.IS_IN_WATER)
                         .get(h -> h.accessor$status() == Boat.Status.IN_WATER)
                 .asMutable(AbstractBoatBridge.class)
-                    .create(Keys.CAN_MOVE_ON_LAND)
+                    .create(ContentKeys.CAN_MOVE_ON_LAND)
                         .get(AbstractBoatBridge::bridge$getMoveOnLand)
                         .set(AbstractBoatBridge::bridge$setMoveOnLand)
                 .asMutable(AbstractBoatBridge.class)
-                    .create(Keys.OCCUPIED_DECELERATION)
+                    .create(ContentKeys.OCCUPIED_DECELERATION)
                         .get(AbstractBoatBridge::bridge$getOccupiedDecelerationSpeed)
                         .set(AbstractBoatBridge::bridge$setOccupiedDecelerationSpeed)
                 .asMutable(AbstractBoatBridge.class)
-                    .create(Keys.MAX_SPEED)
+                    .create(ContentKeys.MAX_SPEED)
                         .get(AbstractBoatBridge::bridge$getMaxSpeed)
                         .set(AbstractBoatBridge::bridge$setMaxSpeed)
                 .asMutable(AbstractBoatBridge.class)
-                    .create(Keys.UNOCCUPIED_DECELERATION)
+                    .create(ContentKeys.UNOCCUPIED_DECELERATION)
                         .get(AbstractBoatBridge::bridge$getUnoccupiedDecelerationSpeed)
                         .set(AbstractBoatBridge::bridge$setUnoccupiedDecelerationSpeed)
         ;
         final ResourceKey boatDataStoreKey = ResourceKey.sponge("boat");
         registrator.spongeDataStore(boatDataStoreKey, 2, new DataContentUpdater[]{BoatData.BOAT_UPDATER_BYTE_TO_BOOL_FIX}, AbstractBoatBridge.class,
-                Keys.MAX_SPEED, Keys.CAN_MOVE_ON_LAND, Keys.OCCUPIED_DECELERATION, Keys.UNOCCUPIED_DECELERATION);
-        SpongeDataManager.INSTANCE.registerLegacySpongeData(Constants.Entity.Boat.BOAT_MAX_SPEED, boatDataStoreKey, Keys.MAX_SPEED);
-        SpongeDataManager.INSTANCE.registerLegacySpongeData(Constants.Entity.Boat.BOAT_MOVE_ON_LAND, boatDataStoreKey, Keys.CAN_MOVE_ON_LAND);
-        SpongeDataManager.INSTANCE.registerLegacySpongeData(Constants.Entity.Boat.BOAT_OCCUPIED_DECELERATION_SPEED, boatDataStoreKey, Keys.OCCUPIED_DECELERATION);
-        SpongeDataManager.INSTANCE.registerLegacySpongeData(Constants.Entity.Boat.BOAT_UNOCCUPIED_DECELERATION_SPEED, boatDataStoreKey, Keys.UNOCCUPIED_DECELERATION);
+                ContentKeys.MAX_SPEED, ContentKeys.CAN_MOVE_ON_LAND, ContentKeys.OCCUPIED_DECELERATION, ContentKeys.UNOCCUPIED_DECELERATION);
+        SpongeDataManager.INSTANCE.registerLegacySpongeData(Constants.Entity.Boat.BOAT_MAX_SPEED, boatDataStoreKey, ContentKeys.MAX_SPEED);
+        SpongeDataManager.INSTANCE.registerLegacySpongeData(Constants.Entity.Boat.BOAT_MOVE_ON_LAND, boatDataStoreKey, ContentKeys.CAN_MOVE_ON_LAND);
+        SpongeDataManager.INSTANCE.registerLegacySpongeData(Constants.Entity.Boat.BOAT_OCCUPIED_DECELERATION_SPEED, boatDataStoreKey, ContentKeys.OCCUPIED_DECELERATION);
+        SpongeDataManager.INSTANCE.registerLegacySpongeData(Constants.Entity.Boat.BOAT_UNOCCUPIED_DECELERATION_SPEED, boatDataStoreKey, ContentKeys.UNOCCUPIED_DECELERATION);
     }
     // @formatter:on
 }

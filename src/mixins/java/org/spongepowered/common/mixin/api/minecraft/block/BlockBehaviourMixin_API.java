@@ -30,7 +30,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import org.spongepowered.api.block.BlockSoundGroup;
+import org.spongepowered.api.content.block.BlockSoundGroup;
 import org.spongepowered.api.block.BlockType;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -41,7 +41,7 @@ import org.spongepowered.common.block.SpongeBlockSoundGroup;
 import java.util.Optional;
 
 @Mixin(value = BlockBehaviour.class)
-public abstract class BlockBehaviourMixin_API implements BlockType {
+public abstract class BlockBehaviourMixin_API implements BlockType, org.spongepowered.api.content.block.ContentBlockType {
 
     // @formatter:off
     @Shadow @Final @org.spongepowered.asm.mixin.Mutable protected boolean isRandomlyTicking;

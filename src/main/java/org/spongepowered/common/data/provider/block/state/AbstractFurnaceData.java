@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
 import org.spongepowered.common.util.DirectionUtil;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class AbstractFurnaceData {
 
@@ -43,7 +44,7 @@ public final class AbstractFurnaceData {
                         .get(h -> DirectionUtil.getFor(h.getValue(AbstractFurnaceBlock.FACING)))
                         .set((h, v) -> DirectionUtil.set(h, v, AbstractFurnaceBlock.FACING))
                         .supports(h -> h.getBlock() instanceof AbstractFurnaceBlock)
-                    .create(Keys.IS_LIT)
+                    .create(ContentKeys.IS_LIT)
                         .get(h -> h.getValue(AbstractFurnaceBlock.LIT))
                         .set((h, v) -> h.setValue(AbstractFurnaceBlock.LIT, v))
                         .supports(h -> h.getBlock() instanceof AbstractFurnaceBlock);

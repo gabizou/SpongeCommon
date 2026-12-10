@@ -47,12 +47,13 @@ import org.spongepowered.api.tag.Tag;
 import org.spongepowered.api.util.MinecraftDayTime;
 import org.spongepowered.api.util.Range;
 import org.spongepowered.api.world.WorldType;
-import org.spongepowered.api.world.WorldTypeEffect;
+import org.spongepowered.api.content.world.WorldTypeEffect;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.bridge.tags.TagBridge;
 import org.spongepowered.common.bridge.world.level.dimension.DimensionTypeBridge;
 import org.spongepowered.common.data.SpongeDataManager;
 import org.spongepowered.common.data.provider.DataProviderLookup;
+import org.spongepowered.api.content.data.ContentKeys;
 
 
 public final class SpongeWorldTypeBuilder implements WorldType.Builder {
@@ -88,26 +89,26 @@ public final class SpongeWorldTypeBuilder implements WorldType.Builder {
 
     @Override
     public @NonNull WorldType build() {
-        @Nullable final WorldTypeEffect effect = this.data.getOrNull(Keys.WORLD_TYPE_EFFECT);
-        final boolean scorching = this.data.require(Keys.SCORCHING);
-        final boolean natural = this.data.require(Keys.NATURAL_WORLD_TYPE);
-        final double coordinateMultiplier = this.data.require(Keys.COORDINATE_MULTIPLIER);
-        final boolean hasSkylight = this.data.require(Keys.HAS_SKYLIGHT);
-        final boolean hasCeiling = this.data.require(Keys.HAS_CEILING);
-        final float ambientLighting = this.data.require(Keys.AMBIENT_LIGHTING);
-        @Nullable final MinecraftDayTime fixedTime = this.data.getOrNull(Keys.FIXED_TIME);
-        final boolean bedsUsable = this.data.require(Keys.BEDS_USABLE);
-        final boolean respawnAnchorsUsable = this.data.require(Keys.RESPAWN_ANCHOR_USABLE);
-        final int floor = this.data.require(Keys.WORLD_FLOOR);
-        final int height = this.data.require(Keys.WORLD_HEIGHT);
-        final int logicalHeight = this.data.require(Keys.WORLD_LOGICAL_HEIGHT);
-        @Nullable final Tag<BlockType> infiniburn = this.data.getOrNull(Keys.INFINIBURN);
+        @Nullable final WorldTypeEffect effect = this.data.getOrNull(ContentKeys.WORLD_TYPE_EFFECT);
+        final boolean scorching = this.data.require(ContentKeys.SCORCHING);
+        final boolean natural = this.data.require(ContentKeys.NATURAL_WORLD_TYPE);
+        final double coordinateMultiplier = this.data.require(ContentKeys.COORDINATE_MULTIPLIER);
+        final boolean hasSkylight = this.data.require(ContentKeys.HAS_SKYLIGHT);
+        final boolean hasCeiling = this.data.require(ContentKeys.HAS_CEILING);
+        final float ambientLighting = this.data.require(ContentKeys.AMBIENT_LIGHTING);
+        @Nullable final MinecraftDayTime fixedTime = this.data.getOrNull(ContentKeys.FIXED_TIME);
+        final boolean bedsUsable = this.data.require(ContentKeys.BEDS_USABLE);
+        final boolean respawnAnchorsUsable = this.data.require(ContentKeys.RESPAWN_ANCHOR_USABLE);
+        final int floor = this.data.require(ContentKeys.WORLD_FLOOR);
+        final int height = this.data.require(ContentKeys.WORLD_HEIGHT);
+        final int logicalHeight = this.data.require(ContentKeys.WORLD_LOGICAL_HEIGHT);
+        @Nullable final Tag<BlockType> infiniburn = this.data.getOrNull(ContentKeys.INFINIBURN);
 
-        final boolean piglinSafe = this.data.require(Keys.PIGLIN_SAFE);
-        final boolean hasRaids = this.data.require(Keys.HAS_RAIDS);
-        final int monsterSpawnBlockLightLimit = this.data.getOrElse(Keys.SPAWN_LIGHT_LIMIT, 0);
-        final Range<Integer> lightRange = this.data.getOrElse(Keys.SPAWN_LIGHT_RANGE, Range.intRange(0, 7));
-        final boolean createDragonFight = this.data.getOrElse(Keys.CREATE_DRAGON_FIGHT, false);
+        final boolean piglinSafe = this.data.require(ContentKeys.PIGLIN_SAFE);
+        final boolean hasRaids = this.data.require(ContentKeys.HAS_RAIDS);
+        final int monsterSpawnBlockLightLimit = this.data.getOrElse(ContentKeys.SPAWN_LIGHT_LIMIT, 0);
+        final Range<Integer> lightRange = this.data.getOrElse(ContentKeys.SPAWN_LIGHT_RANGE, Range.intRange(0, 7));
+        final boolean createDragonFight = this.data.getOrElse(ContentKeys.CREATE_DRAGON_FIGHT, false);
         final UniformInt monsterSpawnLightTest = UniformInt.of(lightRange.min(), lightRange.max());
 
         final SpongeDimensionTypes.SpongeDataSection spongeData = new SpongeDimensionTypes.SpongeDataSection(createDragonFight);

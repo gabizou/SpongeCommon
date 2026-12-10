@@ -44,8 +44,8 @@ import org.spongepowered.api.data.SerializableDataHolder;
 import org.spongepowered.api.data.persistence.DataContainer;
 import org.spongepowered.api.data.persistence.DataView;
 import org.spongepowered.api.data.persistence.InvalidDataException;
-import org.spongepowered.api.entity.attribute.AttributeModifier;
-import org.spongepowered.api.entity.attribute.type.AttributeType;
+import org.spongepowered.api.content.entity.attribute.AttributeModifier;
+import org.spongepowered.api.content.entity.attribute.type.AttributeType;
 import org.spongepowered.api.item.ItemType;
 import org.spongepowered.api.item.inventory.ItemStack;
 import org.spongepowered.api.item.inventory.ItemStackSnapshot;
@@ -144,32 +144,7 @@ public abstract class ItemStackMixin_API implements SerializableDataHolder.Mutab
         return (ItemStack) (Object) this.shadow$copy();
     }
 
-    public Collection<AttributeModifier> itemStack$attributeModifiers(final AttributeType attributeType, final EquipmentType equipmentType) {
-        Objects.requireNonNull(attributeType, "Attribute type cannot be null");
-        Objects.requireNonNull(equipmentType, "Equipment type cannot be null");
 
-        final ImmutableList.Builder<AttributeModifier> builder = ImmutableList.builder();
-
-        final var modifiers = ((net.minecraft.world.item.ItemStack) (Object) this).getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
-        for (final ItemAttributeModifiers.Entry entry : modifiers.modifiers()) {
-            if (entry.attribute().value().equals(attributeType) && entry.slot().test(((EquipmentSlot) (Object) equipmentType))) {
-                builder.add((AttributeModifier) (Object) entry.modifier());
-            }
-        }
-
-        return builder.build();
-    }
-
-    public void itemStack$addAttributeModifier(final AttributeType attributeType, final AttributeModifier modifier, final EquipmentType equipmentType) {
-        Objects.requireNonNull(attributeType, "Attribute type cannot be null");
-        Objects.requireNonNull(modifier, "Attribute modifier cannot be null");
-        Objects.requireNonNull(equipmentType, "Equipment type cannot be null");
-
-        this.shadow$update(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY, component ->
-                component.withModifierAdded(BuiltInRegistries.ATTRIBUTE.wrapAsHolder((Attribute) attributeType),
-                                            (net.minecraft.world.entity.ai.attributes.AttributeModifier) (Object) modifier,
-                                            SpongeItemStack.asEquipmentSlotGroup(equipmentType)));
-    }
 
     @Override
     public int contentVersion() {

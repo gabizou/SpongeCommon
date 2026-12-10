@@ -29,8 +29,8 @@ import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.CriterionProgress;
 import net.minecraft.resources.Identifier;
 import org.checkerframework.checker.nullness.qual.Nullable;
-import org.spongepowered.api.advancement.AdvancementProgress;
-import org.spongepowered.api.advancement.criteria.AdvancementCriterion;
+import org.spongepowered.api.content.advancement.AdvancementProgress;
+import org.spongepowered.api.content.advancement.criteria.AdvancementCriterion;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.common.bridge.advancements.AdvancementProgressBridge;
@@ -40,7 +40,7 @@ import java.time.Instant;
 import java.util.Optional;
 
 @Mixin(CriterionProgress.class)
-public abstract class CriterionProgressMixin_API implements org.spongepowered.api.advancement.criteria.CriterionProgress {
+public abstract class CriterionProgressMixin_API implements org.spongepowered.api.content.advancement.criteria.CriterionProgress {
 
     @Shadow @Nullable private Instant obtained;
 
@@ -66,7 +66,7 @@ public abstract class CriterionProgressMixin_API implements org.spongepowered.ap
         }
         final AdvancementProgress advancementProgress = ((CriterionProgressBridge) this).bridge$getAdvancementProgress();
         final Identifier key = ((AdvancementProgressBridge) advancementProgress).bridge$getAdvancementKey();
-        final org.spongepowered.api.advancement.Advancement advancement = advancementProgress.advancement();
+        final org.spongepowered.api.content.advancement.Advancement advancement = advancementProgress.advancement();
         final AdvancementHolder holder = new AdvancementHolder(key, (Advancement) (Object) advancement);
         ((AdvancementProgressBridge) advancementProgress).bridge$getPlayerAdvancements().award(holder, this.criterion().name());
         return this.obtained;
@@ -80,7 +80,7 @@ public abstract class CriterionProgressMixin_API implements org.spongepowered.ap
         final Instant instant = this.obtained;
         final AdvancementProgress advancementProgress = ((CriterionProgressBridge) this).bridge$getAdvancementProgress();
         final Identifier key = ((AdvancementProgressBridge) advancementProgress).bridge$getAdvancementKey();
-        final org.spongepowered.api.advancement.Advancement advancement = advancementProgress.advancement();
+        final org.spongepowered.api.content.advancement.Advancement advancement = advancementProgress.advancement();
         final AdvancementHolder holder = new AdvancementHolder(key, (Advancement) (Object) advancement);
         ((AdvancementProgressBridge) advancementProgress).bridge$getPlayerAdvancements().revoke(holder, this.criterion().name());
         return Optional.of(instant);

@@ -28,10 +28,11 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.type.HandPreference;
-import org.spongepowered.api.data.type.HandPreferences;
+import org.spongepowered.api.content.data.type.HandPreferences;
 import org.spongepowered.api.entity.living.Living;
 import org.spongepowered.common.accessor.world.entity.MobAccessor;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class MobData {
 
@@ -55,7 +56,7 @@ public final class MobData {
                             return true;
                         })
                         .delete(h -> h.setTarget(null))
-                    .create(Keys.CAN_PICK_UP_LOOT)
+                    .create(ContentKeys.CAN_PICK_UP_LOOT)
                         .get(Mob::canPickUpLoot)
                         .set(Mob::setCanPickUpLoot)
                 .asMutable(MobAccessor.class)

@@ -32,7 +32,7 @@ import org.spongepowered.api.entity.EntityArchetype;
 import org.spongepowered.api.fluid.FluidState;
 import org.spongepowered.api.util.Axis;
 import org.spongepowered.api.util.mirror.Mirror;
-import org.spongepowered.api.util.mirror.Mirrors;
+import org.spongepowered.api.content.util.mirror.Mirrors;
 import org.spongepowered.api.util.rotation.Rotation;
 import org.spongepowered.api.util.transformation.Transformation;
 import org.spongepowered.api.world.biome.Biome;

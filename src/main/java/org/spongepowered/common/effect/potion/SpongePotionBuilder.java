@@ -36,8 +36,8 @@ import org.spongepowered.api.Sponge;
 import org.spongepowered.api.data.persistence.AbstractDataBuilder;
 import org.spongepowered.api.data.persistence.DataView;
 import org.spongepowered.api.data.persistence.InvalidDataException;
-import org.spongepowered.api.effect.potion.PotionEffect;
-import org.spongepowered.api.effect.potion.PotionEffectType;
+import org.spongepowered.api.content.effect.potion.PotionEffect;
+import org.spongepowered.api.content.effect.potion.PotionEffectType;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.api.util.Ticks;
 import org.spongepowered.common.util.Constants;
@@ -46,6 +46,7 @@ import org.spongepowered.common.util.SpongeTicks;
 
 import java.util.Objects;
 import java.util.Optional;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 
 @DefaultQualifier(NonNull.class)
 public final class SpongePotionBuilder extends AbstractDataBuilder<PotionEffect> implements PotionEffect.Builder {
@@ -82,7 +83,7 @@ public final class SpongePotionBuilder extends AbstractDataBuilder<PotionEffect>
             return Optional.empty();
         }
         final String effectName = container.getString(Constants.Item.Potions.POTION_TYPE).get();
-        final Optional<PotionEffectType> optional = Sponge.game().registry(RegistryTypes.POTION_EFFECT_TYPE).findValue(ResourceKey.resolve(effectName));
+        final Optional<PotionEffectType> optional = Sponge.game().registry(ContentRegistryTypes.POTION_EFFECT_TYPE).findValue(ResourceKey.resolve(effectName));
         if (!optional.isPresent()) {
             throw new InvalidDataException("The container has an invalid potion type name: " + effectName);
         }

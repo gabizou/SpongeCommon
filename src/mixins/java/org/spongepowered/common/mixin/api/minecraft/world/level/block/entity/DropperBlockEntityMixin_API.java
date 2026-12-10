@@ -25,7 +25,7 @@
 package org.spongepowered.common.mixin.api.minecraft.world.level.block.entity;
 
 import net.minecraft.world.level.block.entity.DropperBlockEntity;
-import org.spongepowered.api.block.entity.carrier.Dropper;
+import org.spongepowered.api.content.block.entity.carrier.Dropper;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(DropperBlockEntity.class)

@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.bridge.world.level.block.entity;
 
-import org.spongepowered.api.data.meta.BannerPatternLayer;
+import org.spongepowered.api.content.data.meta.BannerPatternLayer;
 
 import java.util.List;
 

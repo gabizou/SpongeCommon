@@ -32,14 +32,15 @@ import org.spongepowered.api.ResourceKey;
 import org.spongepowered.api.Sponge;
 import org.spongepowered.api.data.persistence.DataContainer;
 import org.spongepowered.api.data.persistence.Queries;
-import org.spongepowered.api.item.enchantment.EnchantmentType;
+import org.spongepowered.api.content.item.enchantment.EnchantmentType;
 import org.spongepowered.api.registry.RegistryTypes;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.adventure.SpongeAdventure;
 
 import java.util.Objects;
+import org.spongepowered.api.content.registry.ContentRegistryTypes;
 
-public final class SpongeEnchantment implements org.spongepowered.api.item.enchantment.Enchantment {
+public final class SpongeEnchantment implements org.spongepowered.api.content.item.enchantment.Enchantment {
 
     private final EnchantmentType enchantmentType;
     private final int level;
@@ -61,7 +62,7 @@ public final class SpongeEnchantment implements org.spongepowered.api.item.encha
 
     @Override
     public Component asComponent() {
-        final Registry<Enchantment> registry = (Registry<Enchantment>) SpongeCommon.scopedHolder().registry(RegistryTypes.ENCHANTMENT_TYPE);
+        final Registry<Enchantment> registry = (Registry<Enchantment>) SpongeCommon.scopedHolder().registry(ContentRegistryTypes.ENCHANTMENT_TYPE);
         final Holder<Enchantment> holder = registry.wrapAsHolder((Enchantment) (Object) this.enchantmentType);
         return SpongeAdventure.asAdventure(Enchantment.getFullname(holder, this.level));
     }
@@ -73,7 +74,7 @@ public final class SpongeEnchantment implements org.spongepowered.api.item.encha
 
     @Override
     public DataContainer toContainer() {
-        final ResourceKey resourceKey = Sponge.game().registry(RegistryTypes.ENCHANTMENT_TYPE).valueKey(this.enchantmentType);
+        final ResourceKey resourceKey = Sponge.game().registry(ContentRegistryTypes.ENCHANTMENT_TYPE).valueKey(this.enchantmentType);
 
         return DataContainer.createNew()
                 .set(Queries.CONTENT_VERSION, this.contentVersion())

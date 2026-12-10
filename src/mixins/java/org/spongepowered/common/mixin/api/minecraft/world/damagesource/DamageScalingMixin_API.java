@@ -24,7 +24,7 @@
  */
 package org.spongepowered.common.mixin.api.minecraft.world.damagesource;
 
-import org.spongepowered.api.event.cause.entity.damage.DamageScaling;
+import org.spongepowered.api.content.event.cause.entity.damage.DamageScaling;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(value = net.minecraft.world.damagesource.DamageScaling.class)

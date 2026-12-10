@@ -27,6 +27,7 @@ package org.spongepowered.common.data.provider.entity;
 import net.minecraft.world.entity.monster.spider.Spider;
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.common.data.provider.DataProviderRegistrator;
+import org.spongepowered.api.content.data.ContentKeys;
 
 public final class SpiderData {
 
@@ -37,7 +38,7 @@ public final class SpiderData {
     public static void register(final DataProviderRegistrator registrator) {
         registrator
                 .asMutable(Spider.class)
-                    .create(Keys.IS_CLIMBING)
+                    .create(ContentKeys.IS_CLIMBING)
                         .get(Spider::isClimbing)
                         .set(Spider::setClimbing);
     }

@@ -28,7 +28,7 @@ import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
 import org.spongepowered.api.entity.Entity;
 import org.spongepowered.api.entity.EntityType;
-import org.spongepowered.api.entity.living.golem.Shulker;
+import org.spongepowered.api.content.entity.living.golem.Shulker;
 import org.spongepowered.api.entity.projectile.Projectile;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.common.entity.projectile.ProjectileUtil;
@@ -37,6 +37,7 @@ import org.spongepowered.common.mixin.api.minecraft.world.entity.animal.golem.Ab
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(net.minecraft.world.entity.monster.Shulker.class)
 public abstract class ShulkerMixin_API extends AbstractGolemMixin_API implements Shulker {
@@ -47,7 +48,7 @@ public abstract class ShulkerMixin_API extends AbstractGolemMixin_API implements
 
         values.add(this.requireValue(Keys.DIRECTION).asImmutable());
 
-        this.getValue(Keys.DYE_COLOR).map(Value::asImmutable).ifPresent(values::add);
+        this.getValue(ContentKeys.DYE_COLOR).map(Value::asImmutable).ifPresent(values::add);
 
         return values;
     }

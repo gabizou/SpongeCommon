@@ -26,8 +26,8 @@ package org.spongepowered.common.mixin.api.minecraft.world.item.consume_effects;
 
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
-import org.spongepowered.api.data.type.ItemAction;
-import org.spongepowered.api.effect.potion.PotionEffect;
+import org.spongepowered.api.content.data.type.ItemAction;
+import org.spongepowered.api.content.effect.potion.PotionEffect;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Implements;
 import org.spongepowered.asm.mixin.Interface;

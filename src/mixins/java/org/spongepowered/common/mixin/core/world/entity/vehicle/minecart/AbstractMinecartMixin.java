@@ -38,6 +38,7 @@ import org.spongepowered.common.bridge.world.entity.vehicle.AbstractMinecartBrid
 import org.spongepowered.common.mixin.core.world.entity.vehicle.VehicleEntityMixin;
 import org.spongepowered.common.util.Constants;
 import org.spongepowered.math.vector.Vector3d;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(AbstractMinecart.class)
 public abstract class AbstractMinecartMixin extends VehicleEntityMixin implements AbstractMinecartBridge {
@@ -99,9 +100,9 @@ public abstract class AbstractMinecartMixin extends VehicleEntityMixin implement
     public void bridge$setMaxSpeed(double impl$maxSpeed) {
         this.impl$maxSpeed = impl$maxSpeed;
         if (impl$maxSpeed == Constants.Entity.Minecart.DEFAULT_MAX_SPEED) {
-            ((SpongeDataHolderBridge) this).bridge$remove(Keys.POTENTIAL_MAX_SPEED);
+            ((SpongeDataHolderBridge) this).bridge$remove(ContentKeys.POTENTIAL_MAX_SPEED);
         } else {
-            ((SpongeDataHolderBridge) this).bridge$offer(Keys.POTENTIAL_MAX_SPEED, impl$maxSpeed);
+            ((SpongeDataHolderBridge) this).bridge$offer(ContentKeys.POTENTIAL_MAX_SPEED, impl$maxSpeed);
         }
     }
 
@@ -114,9 +115,9 @@ public abstract class AbstractMinecartMixin extends VehicleEntityMixin implement
     public void bridge$setSlowWhenEmpty(final boolean impl$slowWhenEmpty) {
         this.impl$slowWhenEmpty = impl$slowWhenEmpty;
         if (impl$slowWhenEmpty) {
-            ((SpongeDataHolderBridge) this).bridge$remove(Keys.SLOWS_UNOCCUPIED);
+            ((SpongeDataHolderBridge) this).bridge$remove(ContentKeys.SLOWS_UNOCCUPIED);
         } else {
-            ((SpongeDataHolderBridge) this).bridge$offer(Keys.SLOWS_UNOCCUPIED, false);
+            ((SpongeDataHolderBridge) this).bridge$offer(ContentKeys.SLOWS_UNOCCUPIED, false);
         }
     }
 
@@ -131,9 +132,9 @@ public abstract class AbstractMinecartMixin extends VehicleEntityMixin implement
         if (impl$airborneMod.equals(new Vector3d(Constants.Entity.Minecart.DEFAULT_AIRBORNE_MOD,
                                                  Constants.Entity.Minecart.DEFAULT_AIRBORNE_MOD,
                                                  Constants.Entity.Minecart.DEFAULT_AIRBORNE_MOD))) {
-            ((SpongeDataHolderBridge) this).bridge$remove(Keys.AIRBORNE_VELOCITY_MODIFIER);
+            ((SpongeDataHolderBridge) this).bridge$remove(ContentKeys.AIRBORNE_VELOCITY_MODIFIER);
         } else {
-            ((SpongeDataHolderBridge) this).bridge$offer(Keys.AIRBORNE_VELOCITY_MODIFIER, impl$airborneMod);
+            ((SpongeDataHolderBridge) this).bridge$offer(ContentKeys.AIRBORNE_VELOCITY_MODIFIER, impl$airborneMod);
         }
     }
 
@@ -148,9 +149,9 @@ public abstract class AbstractMinecartMixin extends VehicleEntityMixin implement
         if (impl$derailedMod.equals(new Vector3d(Constants.Entity.Minecart.DEFAULT_DERAILED_MOD,
                                                  Constants.Entity.Minecart.DEFAULT_DERAILED_MOD,
                                                  Constants.Entity.Minecart.DEFAULT_DERAILED_MOD))) {
-            ((SpongeDataHolderBridge) this).bridge$remove(Keys.DERAILED_VELOCITY_MODIFIER);
+            ((SpongeDataHolderBridge) this).bridge$remove(ContentKeys.DERAILED_VELOCITY_MODIFIER);
         } else {
-            ((SpongeDataHolderBridge) this).bridge$offer(Keys.DERAILED_VELOCITY_MODIFIER, impl$derailedMod);
+            ((SpongeDataHolderBridge) this).bridge$offer(ContentKeys.DERAILED_VELOCITY_MODIFIER, impl$derailedMod);
         }
     }
 }

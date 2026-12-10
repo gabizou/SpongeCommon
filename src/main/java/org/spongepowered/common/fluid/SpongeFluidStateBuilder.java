@@ -43,7 +43,7 @@ import org.spongepowered.api.data.persistence.DataView;
 import org.spongepowered.api.data.persistence.InvalidDataException;
 import org.spongepowered.api.data.value.Value;
 import org.spongepowered.api.fluid.FluidType;
-import org.spongepowered.api.fluid.FluidTypes;
+import org.spongepowered.api.content.fluid.FluidTypes;
 import org.spongepowered.common.SpongeCommon;
 import org.spongepowered.common.util.Constants;
 

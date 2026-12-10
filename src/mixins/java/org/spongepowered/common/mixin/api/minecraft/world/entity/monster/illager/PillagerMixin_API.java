@@ -26,10 +26,11 @@ package org.spongepowered.common.mixin.api.minecraft.world.entity.monster.illage
 
 import org.spongepowered.api.data.Keys;
 import org.spongepowered.api.data.value.Value;
-import org.spongepowered.api.entity.living.monster.raider.illager.Pillager;
+import org.spongepowered.api.content.entity.living.monster.raider.illager.Pillager;
 import org.spongepowered.asm.mixin.Mixin;
 
 import java.util.Set;
+import org.spongepowered.api.content.data.ContentKeys;
 
 @Mixin(net.minecraft.world.entity.monster.illager.Pillager.class)
 public abstract class PillagerMixin_API extends AbstractIllagerMixin_API implements Pillager {
@@ -38,7 +39,7 @@ public abstract class PillagerMixin_API extends AbstractIllagerMixin_API impleme
     protected Set<Value.Immutable<?>> api$getVanillaValues() {
         final Set<Value.Immutable<?>> values = super.api$getVanillaValues();
 
-        values.add(this.requireValue(Keys.IS_CHARGING_CROSSBOW).asImmutable());
+        values.add(this.requireValue(ContentKeys.IS_CHARGING_CROSSBOW).asImmutable());
 
         return values;
     }

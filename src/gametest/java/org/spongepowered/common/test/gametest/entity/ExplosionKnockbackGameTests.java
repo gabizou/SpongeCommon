@@ -73,7 +73,7 @@ public final class ExplosionKnockbackGameTests {
 
         final Vec3 blast = helper.absoluteVec(ExplosionKnockbackGameTests.BLAST);
         final ServerWorld world = (ServerWorld) helper.getLevel();
-        ContentServerWorld.of(world).triggerExplosion(Explosion.builder()
+        world.<ContentServerWorld>content().triggerExplosion(Explosion.builder()
             .location(world.location(Vector3d.from(blast.x, blast.y, blast.z)))
             .radius(1.5F)
             .blockInteraction(ExplosionBlockInteractions.KEEP.get())

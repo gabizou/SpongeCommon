@@ -234,7 +234,7 @@ public final class EntityActivationRange {
                 }
             }
 
-            maxRange = Math.min((ContentServerWorldProperties.of(((ServerWorld) world).properties()).viewDistance() << 4) - 8, maxRange);
+            maxRange = Math.min((((ServerWorld) world).properties().<ContentServerWorldProperties>content().viewDistance() << 4) - 8, maxRange);
             ((ActivationCapabilityBridge) player).activation$setActivatedTick(SpongeCommon.server().getTickCount());
             final AABB aabb = EntityActivationRange.maxBB;
             EntityActivationRange.growBb(aabb, player.getBoundingBox(), maxRange, 256, maxRange);

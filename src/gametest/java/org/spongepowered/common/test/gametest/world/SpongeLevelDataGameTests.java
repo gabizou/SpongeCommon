@@ -135,7 +135,7 @@ public final class SpongeLevelDataGameTests {
         final ServerWorldProperties.LoadOptions create = ServerWorldProperties.LoadOptions.builder()
             .load()
             .create(WorldArchetype.of(overworld.properties().worldArchetypeType()))
-            .createCallback(properties -> ContentServerWorldProperties.of(properties).setPerformsSpawnLogic(false))
+            .createCallback(properties -> properties.<ContentServerWorldProperties>content().setPerformsSpawnLogic(false))
             .build();
 
         final CompletableFuture<UUID[]> ids = manager.loadWorld(key, create)
@@ -199,10 +199,10 @@ public final class SpongeLevelDataGameTests {
                 server.saveAllChunks(true, true, true);
                 defaultWorld[0] = SpongeLevelDataGameTests.defaultWorld(levelDat);
                 SpongeLevelDataGameTests.change(properties);
-                gameModes[0] = ContentServerWorldProperties.of(properties).gameMode().equals(GameModes.ADVENTURE.get())
+                gameModes[0] = properties.<ContentServerWorldProperties>content().gameMode().equals(GameModes.ADVENTURE.get())
                     ? GameModes.SURVIVAL.get()
                     : GameModes.ADVENTURE.get();
-                ContentServerWorldProperties.of(properties).setGameMode(gameModes[0]);
+                properties.<ContentServerWorldProperties>content().setGameMode(gameModes[0]);
                 return manager.saveProperties(properties).thenApply(ok -> {
                     if (!ok) {
                         throw new IllegalStateException("The properties of " + key + " were not saved");
@@ -212,7 +212,7 @@ public final class SpongeLevelDataGameTests {
                 });
             }, server)
             .thenCompose(properties -> SpongeLevelDataGameTests.loadProperties(key).thenApply(again -> {
-                gameModes[1] = ContentServerWorldProperties.of(again).gameMode();
+                gameModes[1] = again.<ContentServerWorldProperties>content().gameMode();
                 return properties;
             }))
             .thenCompose(properties -> SpongeLevelDataGameTests.load(key).thenApply($ -> properties))
@@ -574,7 +574,7 @@ public final class SpongeLevelDataGameTests {
         return manager.deleteWorld(key)
             .thenCompose($ -> manager.loadWorld(
                 key,
-                ServerWorldProperties.LoadOptions.create(archetype, p -> ContentServerWorldProperties.of(p).setPerformsSpawnLogic(false))
+                ServerWorldProperties.LoadOptions.create(archetype, p -> p.<ContentServerWorldProperties>content().setPerformsSpawnLogic(false))
             ))
             .thenApply(world -> world.orElseThrow(() -> new IllegalStateException(key + " was not created")));
     }
@@ -614,13 +614,13 @@ public final class SpongeLevelDataGameTests {
 
     // Changes each property to something the created world doesn't have, since it copies them from the default world
     private static void change(final ServerWorldProperties properties) {
-        ContentServerWorldProperties.of(properties).setSpawnPosition(SpongeLevelDataGameTests.SPAWN);
+        properties.<ContentServerWorldProperties>content().setSpawnPosition(SpongeLevelDataGameTests.SPAWN);
         ((ServerLevelData) properties).setGameTime(SpongeLevelDataGameTests.GAME_TIME);
-        ContentServerWorldProperties.of(properties).setDifficulty(
-            ContentServerWorldProperties.of(properties).difficulty().equals(Difficulties.HARD.get()) ? Difficulties.EASY.get() : Difficulties.HARD.get()
+        properties.<ContentServerWorldProperties>content().setDifficulty(
+            properties.<ContentServerWorldProperties>content().difficulty().equals(Difficulties.HARD.get()) ? Difficulties.EASY.get() : Difficulties.HARD.get()
         );
-        ContentServerWorldProperties.of(properties).setCommands(!ContentServerWorldProperties.of(properties).commands());
-        ContentServerWorldProperties.of(properties).setPvp(!ContentServerWorldProperties.of(properties).pvp());
+        properties.<ContentServerWorldProperties>content().setCommands(!properties.<ContentServerWorldProperties>content().commands());
+        properties.<ContentServerWorldProperties>content().setPvp(!properties.<ContentServerWorldProperties>content().pvp());
         properties.setDisplayName(Component.text("gametest"));
         properties.offer(CustomData.KEY, "gametest");
     }
@@ -726,11 +726,11 @@ public final class SpongeLevelDataGameTests {
             return new Properties(
                 properties.uniqueId(),
                 properties.worldGenerationConfig().seed(),
-                ContentServerWorldProperties.of(properties).spawnPosition(),
+                properties.<ContentServerWorldProperties>content().spawnPosition(),
                 ((LevelData) properties).getGameTime(),
-                ContentServerWorldProperties.of(properties).difficulty(),
-                ContentServerWorldProperties.of(properties).commands(),
-                ContentServerWorldProperties.of(properties).pvp(),
+                properties.<ContentServerWorldProperties>content().difficulty(),
+                properties.<ContentServerWorldProperties>content().commands(),
+                properties.<ContentServerWorldProperties>content().pvp(),
                 properties.displayName(),
                 properties.get(CustomData.KEY)
             );

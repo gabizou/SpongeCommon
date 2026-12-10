@@ -65,7 +65,7 @@ public final class SpongeSpawnPortalFinder implements PortalLogic.PortalExitCalc
         final var spawnPos = ((net.minecraft.world.entity.Entity) entity).adjustSpawnLocation(toLevel, sharedSpawnPos).getBottomCenter();
         return ServerLocation.of((ServerWorld) toLevel, VecHelper.toVector3d(spawnPos));
         */
-        return Sponge.server().worldManager().world(this.target).map(world -> world.location(ContentServerWorldProperties.of(world.properties()).spawnPosition()));
+        return Sponge.server().worldManager().world(this.target).map(world -> world.location(world.properties().<ContentServerWorldProperties>content().spawnPosition()));
     }
 
 

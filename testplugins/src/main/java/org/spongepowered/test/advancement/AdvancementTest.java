@@ -247,7 +247,7 @@ public final class AdvancementTest implements LoadableModule {
         this.enabled = true;
         Sponge.eventManager().registerListeners(this.plugin, this.listeners);
         Sponge.server().dataPackManager().reload().join();
-        ctx.cause().first(ServerPlayer.class).map(player -> ContentServerPlayer.of(player).progress(Advancements.ROOT_ADVANCEMENT.get()).grant());
+        ctx.cause().first(ServerPlayer.class).map(player -> player.<ContentServerPlayer>content().progress(Advancements.ROOT_ADVANCEMENT.get()).grant());
     }
 
     @Override
@@ -310,9 +310,9 @@ public final class AdvancementTest implements LoadableModule {
         @Listener
         private void onConainterEvent(final InteractContainerEvent.Open event, @First final ServerPlayer player) {
 
-            final AdvancementProgress progress1 = ContentServerPlayer.of(player).progress(Advancements.COUNTER_1.get());
+            final AdvancementProgress progress1 = player.<ContentServerPlayer>content().progress(Advancements.COUNTER_1.get());
             if (progress1.achieved()) {
-                final AdvancementProgress progress2 = ContentServerPlayer.of(player).progress(Advancements.COUNTER_2.get());
+                final AdvancementProgress progress2 = player.<ContentServerPlayer>content().progress(Advancements.COUNTER_2.get());
                 progress2.require(AdvancementCriteria.COUNTER_2).add(1);
 
             } else {

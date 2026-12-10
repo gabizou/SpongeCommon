@@ -90,7 +90,7 @@ public final class DamageEntityEventGameTests {
         };
         SpongeGameTests.listen(type, onDamage);
         try {
-            ContentEntity.of(pig).damage(DamageEntityEventGameTests.DAMAGE, DamageSources.GENERIC);
+            pig.<ContentEntity>content().damage(DamageEntityEventGameTests.DAMAGE, DamageSources.GENERIC);
         } finally {
             Sponge.eventManager().unregisterListeners(onDamage);
         }

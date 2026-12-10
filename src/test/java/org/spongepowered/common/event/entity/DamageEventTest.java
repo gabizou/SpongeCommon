@@ -62,7 +62,7 @@ public class DamageEventTest {
 
         eventManager.registerListeners(plugin, listener);
 
-        ContentEntity.of(sheep).damage(15, damageSource);
+        sheep.<ContentEntity>content().damage(15, damageSource);
 
         // There's a Pre and Post
         assertEquals(2, listener.events, "events count");

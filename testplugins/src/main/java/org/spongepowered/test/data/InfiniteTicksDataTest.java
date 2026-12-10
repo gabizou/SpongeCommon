@@ -234,7 +234,7 @@ public final class InfiniteTicksDataTest implements LoadableModule {
                     if (!(entity instanceof Agent agent)) {
                         return CommandResult.error(Component.text("Entity is not agent: " + entity.type().findKey(RegistryTypes.ENTITY_TYPE).get()));
                     }
-                    final List<? super Goal<?>> goals = ContentAgent.of(agent).goal(GoalExecutorTypes.NORMAL.get())
+                    final List<? super Goal<?>> goals = agent.<ContentAgent>content().goal(GoalExecutorTypes.NORMAL.get())
                             .map(e -> e.tasksByType(GoalTypes.RANGED_ATTACK_AGAINST_AGENT.get()))
                             .orElse(Collections.emptyList());
                     if (goals.isEmpty()) {
@@ -263,8 +263,8 @@ public final class InfiniteTicksDataTest implements LoadableModule {
                 .executor(context -> {
                     final ServerPlayer player = context.cause().first(ServerPlayer.class).get();
                     final WeatherType weatherType = context.requireOne(weatherTypeParameter);
-                    ContentServerWorld.of(player.world()).setWeather(weatherType, Ticks.infinite());
-                    final Weather weather = ContentServerWorld.of(player.world()).weather();
+                    player.world().<ContentServerWorld>content().setWeather(weatherType, Ticks.infinite());
+                    final Weather weather = player.world().<ContentServerWorld>content().weather();
                     if (weather.type() == weatherType && weather.remainingDuration().isInfinite()) {
                         context.sendMessage(Component.text("Applied! ", NamedTextColor.GREEN));
                     } else {
@@ -276,8 +276,8 @@ public final class InfiniteTicksDataTest implements LoadableModule {
         event.register(this.plugin, Command.builder()
                 .executor(context -> {
                     final ServerPlayer player = context.cause().first(ServerPlayer.class).get();
-                    ContentServerWorldProperties.of(player.world().properties()).setWanderingTraderSpawnDelay(Ticks.infinite());
-                    if (ContentServerWorldProperties.of(player.world().properties()).wanderingTraderSpawnDelay() == Ticks.infinite()) {
+                    player.world().properties().<ContentServerWorldProperties>content().setWanderingTraderSpawnDelay(Ticks.infinite());
+                    if (player.world().properties().<ContentServerWorldProperties>content().wanderingTraderSpawnDelay() == Ticks.infinite()) {
                         context.sendMessage(Component.text("Applied! ", NamedTextColor.GREEN));
                     } else {
                         return CommandResult.error(Component.text("Failed to apply!"));

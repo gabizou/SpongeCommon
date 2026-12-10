@@ -67,12 +67,12 @@ public abstract class GameRulesEnvironment implements GameTestEnvironment {
 
     @Override
     public final void setup(final ServerWorld world) {
-        this.rules().forEach((rule, value) -> GameRulesEnvironment.set(ContentServerWorldProperties.of(world.properties()), rule, value));
+        this.rules().forEach((rule, value) -> GameRulesEnvironment.set(world.properties().<ContentServerWorldProperties>content(), rule, value));
     }
 
     @Override
     public final void teardown(final ServerWorld world) {
-        this.rules().keySet().forEach(rule -> GameRulesEnvironment.set(ContentServerWorldProperties.of(world.properties()), rule, rule.defaultValue()));
+        this.rules().keySet().forEach(rule -> GameRulesEnvironment.set(world.properties().<ContentServerWorldProperties>content(), rule, rule.defaultValue()));
     }
 
     @SuppressWarnings("unchecked")

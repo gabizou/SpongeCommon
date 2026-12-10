@@ -37,15 +37,15 @@ public class WorldBorderTest {
     @Test
     public void testBorderIsApplied() {
         final ServerWorld world = Sponge.server().worldManager().world(DefaultWorldKeys.DEFAULT).get();
-        final WorldBorder worldBorder = ContentRegion.of(world).border();
+        final WorldBorder worldBorder = world.<ContentRegion<?>>content().border();
         final WorldBorder border = WorldBorder.builder().center(1, 1).initialDiameter(1).build();
 
         try {
-            ContentRegion.of(world).setBorder(border);
+            world.<ContentRegion<?>>content().setBorder(border);
 
-            Assertions.assertEquals(border, ContentRegion.of(world).border());
+            Assertions.assertEquals(border, world.<ContentRegion<?>>content().border());
         } finally {
-            ContentRegion.of(world).setBorder(worldBorder);
+            world.<ContentRegion<?>>content().setBorder(worldBorder);
         }
     }
 
@@ -54,21 +54,21 @@ public class WorldBorderTest {
         final ServerWorld world = Sponge.server().worldManager().world(DefaultWorldKeys.DEFAULT).get();
         final ServerWorld nether = Sponge.server().worldManager().world(DefaultWorldKeys.THE_NETHER).get();
 
-        final WorldBorder worldBorder = ContentRegion.of(world).border();
-        final WorldBorder worldBorderNether = ContentRegion.of(nether).border();
+        final WorldBorder worldBorder = world.<ContentRegion<?>>content().border();
+        final WorldBorder worldBorderNether = nether.<ContentRegion<?>>content().border();
 
         final WorldBorder border = WorldBorder.builder().center(1, 1).initialDiameter(1).build();
         final WorldBorder netherBorder = WorldBorder.builder().center(2, 2).initialDiameter(2).build();
 
         try {
-            ContentRegion.of(world).setBorder(border);
-            ContentRegion.of(nether).setBorder(netherBorder);
+            world.<ContentRegion<?>>content().setBorder(border);
+            nether.<ContentRegion<?>>content().setBorder(netherBorder);
 
-            Assertions.assertEquals(border, ContentRegion.of(world).border());
-            Assertions.assertEquals(netherBorder, ContentRegion.of(nether).border());
+            Assertions.assertEquals(border, world.<ContentRegion<?>>content().border());
+            Assertions.assertEquals(netherBorder, nether.<ContentRegion<?>>content().border());
         } finally {
-            ContentRegion.of(world).setBorder(worldBorder);
-            ContentRegion.of(nether).setBorder(worldBorderNether);
+            world.<ContentRegion<?>>content().setBorder(worldBorder);
+            nether.<ContentRegion<?>>content().setBorder(worldBorderNether);
         }
     }
 

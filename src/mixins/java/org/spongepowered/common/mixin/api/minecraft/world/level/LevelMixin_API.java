@@ -467,7 +467,7 @@ public abstract class LevelMixin_API<W extends World<W, L>, L extends Location<W
 
     @Override
     public Weather weather() {
-        return ContentWorldProperties.of((WorldProperties) this.shadow$getLevelData()).weather();
+        return ((WorldProperties) this.shadow$getLevelData()).<ContentWorldProperties>content().weather();
     }
 
     // EnvironmentalVolume

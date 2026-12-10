@@ -149,7 +149,7 @@ public class MapTest implements LoadableModule {
         final Player player = this.requirePlayer(ctx);
         final UUID uuid = ctx.one(uuidParameter).get();
         final ItemStack itemStack = ItemStack.of(ItemTypes.FILLED_MAP, 1);
-        final MapInfo mapInfo = ContentServer.of(Sponge.server()).mapStorage().mapInfo(uuid)
+        final MapInfo mapInfo = Sponge.server().<ContentServer>content().mapStorage().mapInfo(uuid)
                 .orElseThrow(() -> new CommandException(Component.text("UUID " + uuid + " was not a valid map uuid!")));
         itemStack.offer(ContentKeys.MAP_INFO, mapInfo);
         player.inventory().offer(itemStack);
@@ -240,7 +240,7 @@ public class MapTest implements LoadableModule {
         for (final RegistryEntry<MapShade> entry : mapShades) {
             final MapColor mapColor = MapColor.of(MapColorTypes.COLOR_GREEN.get(), entry.value());
             final MapCanvas mapCanvas = MapCanvas.builder().paintAll(mapColor).build();
-            final MapInfo mapInfo = ContentServer.of(Sponge.server()).mapStorage()
+            final MapInfo mapInfo = Sponge.server().<ContentServer>content().mapStorage()
                     .createNewMapInfo()
                     .orElseThrow(() -> new CommandException(Component.text("Unable to create new map!")));
             mapInfo.offer(ContentKeys.MAP_LOCKED, true);
@@ -256,7 +256,7 @@ public class MapTest implements LoadableModule {
 
     private CommandResult create(final CommandContext ctx) throws CommandException {
         final Player player = this.requirePlayer(ctx);
-        final MapInfo mapInfo = ContentServer.of(Sponge.server()).mapStorage()
+        final MapInfo mapInfo = Sponge.server().<ContentServer>content().mapStorage()
                 .createNewMapInfo()
                 .orElseThrow(() -> new CommandException(Component.text("Map creation was cancelled!")));
         final ItemStack itemStack = ItemStack.of(ItemTypes.FILLED_MAP, 1);
@@ -279,7 +279,7 @@ public class MapTest implements LoadableModule {
             mapInfo = player.itemInHand(HandTypes.MAIN_HAND).get(ContentKeys.MAP_INFO)
                     .orElse(null);
         }
-        final MapStorage mapStorage = ContentServer.of(Sponge.server()).mapStorage();
+        final MapStorage mapStorage = Sponge.server().<ContentServer>content().mapStorage();
         if (mapInfo == null) {
             mapInfo = mapStorage.allMapInfos()
                     .stream().findAny()
@@ -382,7 +382,7 @@ public class MapTest implements LoadableModule {
     }
 
     private CommandResult listMaps(final CommandContext ctx) {
-        final Collection<MapInfo> mapInfos = ContentServer.of(Sponge.server()).mapStorage().allMapInfos();
+        final Collection<MapInfo> mapInfos = Sponge.server().<ContentServer>content().mapStorage().allMapInfos();
         ctx.sendMessage(Identity.nil(), Component.text(mapInfos.size()));
         final List<MapInfo> list = new ArrayList<>(mapInfos);
         list.sort(Comparator.comparingInt(info -> info.toContainer().getInt(DataQuery.of("UnsafeMapId")).get()));

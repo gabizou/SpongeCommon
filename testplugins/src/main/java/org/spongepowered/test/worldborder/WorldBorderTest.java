@@ -93,8 +93,8 @@ public final class WorldBorderTest implements LoadableModule {
                     final ServerLocation loc = ctx.requireOne(location);
                     final int dia = ctx.requireOne(diameter);
                     final ServerWorld world = loc.world();
-                    final WorldBorder worldBorder = ContentRegion.of(world).border();
-                    ContentRegion.of(world).setBorder(worldBorder.toBuilder().center(loc.x(), loc.z()).initialDiameter(dia).build());
+                    final WorldBorder worldBorder = world.<ContentRegion<?>>content().border();
+                    world.<ContentRegion<?>>content().setBorder(worldBorder.toBuilder().center(loc.x(), loc.z()).initialDiameter(dia).build());
                     ctx.sendMessage(Identity.nil(),
                             Component.text().content("World border changed for " + loc.worldKey().asString()).build());
                     return CommandResult.success();
@@ -123,7 +123,7 @@ public final class WorldBorderTest implements LoadableModule {
                             .center(ctx.requireOne(centerX), ctx.requireOne(centerZ))
                             .targetDiameter(ctx.requireOne(diameter))
                             .build();
-                    ContentServerPlayer.of(player).setWorldBorder(border);
+                    player.<ContentServerPlayer>content().setWorldBorder(border);
                     ctx.sendMessage(Identity.nil(),
                             Component.text().content("World border set for player " + player.name())
                                     .color(NamedTextColor.GREEN).build());
@@ -137,7 +137,7 @@ public final class WorldBorderTest implements LoadableModule {
                 .addParameter(CommonParameters.PLAYER)
                 .executor(ctx -> {
                     final ServerPlayer player = ctx.requireOne(CommonParameters.PLAYER);
-                    ContentServerPlayer.of(player).setWorldBorder(null);
+                    player.<ContentServerPlayer>content().setWorldBorder(null);
                     ctx.sendMessage(Identity.nil(),
                             Component.text().content("World border removed for player " + player.name())
                                     .color(NamedTextColor.GREEN).build());

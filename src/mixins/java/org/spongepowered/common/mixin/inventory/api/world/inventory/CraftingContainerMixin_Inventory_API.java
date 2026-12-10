@@ -64,7 +64,7 @@ public interface CraftingContainerMixin_Inventory_API extends CraftingGridInvent
 
     @Override
     default Optional<CraftingRecipe> recipe(ServerWorld world) {
-        return ContentServer.of(Sponge.server()).recipeManager().findMatchingRecipe(RecipeTypes.CRAFTING, this.asRecipeInput(), Objects.requireNonNull(world, "world")).map(CraftingRecipe.class::cast);
+        return Sponge.server().<ContentServer>content().recipeManager().findMatchingRecipe(RecipeTypes.CRAFTING, this.asRecipeInput(), Objects.requireNonNull(world, "world")).map(CraftingRecipe.class::cast);
     }
 
 }

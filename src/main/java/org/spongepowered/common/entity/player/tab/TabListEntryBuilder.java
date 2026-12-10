@@ -105,7 +105,7 @@ public final class TabListEntryBuilder implements TabListEntry.Builder, org.spon
         this.profile = Objects.requireNonNull(value.profile(), "profile");
         this.displayName = value.displayName().orElse(null);
         this.latency = value.latency();
-        this.gameMode = Objects.requireNonNull(ContentTabListEntry.of(value).gameMode(), "game mode");
+        this.gameMode = Objects.requireNonNull(value.<ContentTabListEntry>content().gameMode(), "game mode");
         this.weight = value.weight();
         return this;
     }

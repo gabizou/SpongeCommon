@@ -58,7 +58,7 @@ public abstract class DifficultyCommandMixin {
             throw DifficultyCommandMixin.ERROR_ALREADY_SAME_DIFFICULTY.create(difficulty.getSerializedName());
         } else {
             final LevelData levelData = source.getLevel().getLevelData();
-            ContentServerWorldProperties.of((ServerWorldProperties) levelData).setDifficulty((org.spongepowered.api.content.world.difficulty.Difficulty) (Object) difficulty);
+            ((ServerWorldProperties) levelData).<ContentServerWorldProperties>content().setDifficulty((org.spongepowered.api.content.world.difficulty.Difficulty) (Object) difficulty);
             source.getLevel().setSpawnSettings(SpongeCommon.server().getGameRules().get(GameRules.SPAWN_MONSTERS));
             source.getLevel().getPlayers(p -> true).forEach(p -> p.connection.send(new ClientboundChangeDifficultyPacket(levelData.getDifficulty(),
                     levelData.isDifficultyLocked())));

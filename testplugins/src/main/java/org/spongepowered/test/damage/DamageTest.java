@@ -123,7 +123,7 @@ public class DamageTest implements LoadableModule {
                         .executor(context -> {
                             final DamageType value = DamageTypes.registry().value(EXHAUSTING_DAMAGE);
                             final DamageSource source = DamageSource.builder().type(value).build();
-                            ContentEntity.of(context.cause().first(ServerPlayer.class).get()).damage(1, source);
+                            context.cause().first(ServerPlayer.class).get().<ContentEntity>content().damage(1, source);
                             return CommandResult.success();
                         })
                         .build(),

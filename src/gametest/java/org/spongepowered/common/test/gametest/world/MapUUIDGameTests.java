@@ -66,7 +66,7 @@ public final class MapUUIDGameTests {
     @GameTest(maxTicks = 1)
     void createdMapUuidIsSaved(final GameTestHelper helper) {
         final MinecraftServer server = helper.getLevel().getServer();
-        final MapStorage maps = ContentServer.of(Sponge.server()).mapStorage();
+        final MapStorage maps = Sponge.server().<ContentServer>content().mapStorage();
         // Have the map UUIDs' saved data made and saved first, so the next save only writes it because of the new UUID
         maps.mapInfo(UUID.randomUUID());
         server.saveAllChunks(true, true, true);

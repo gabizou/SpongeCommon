@@ -46,7 +46,7 @@ public final class CreeperNoMobGriefingGameTests {
 
     @GameTest(structure = CreeperExplosions.STONE_RING, maxTicks = CreeperExplosions.MAX_TICKS)
     void keepsBlocks(final GameTestHelper helper) {
-        GameTestAssertions.assertFalse(helper, ContentServerWorldProperties.of(((ServerWorld) helper.getLevel()).properties()).gameRule(GameRules.MOB_GRIEFING.get()), "mobGriefing is still on");
+        GameTestAssertions.assertFalse(helper, ((ServerWorld) helper.getLevel()).properties().<ContentServerWorldProperties>content().gameRule(GameRules.MOB_GRIEFING.get()), "mobGriefing is still on");
 
         CreeperExplosions.detonate(CreeperExplosions.spawn(helper)).succeedWhenExploded(helper, false, false);
     }

@@ -184,7 +184,7 @@ public final class SpongeTabList implements TabList {
         final RemoteChatSession.Data chatSessionData = ((SpongeTabListEntry) entry).profilePublicKey() == null ? null : new RemoteChatSession.Data(entry.profile().uuid(), ((SpongeTabListEntry) entry).profilePublicKey());
         final net.minecraft.network.chat.Component displayName = entry.displayName().isPresent() ? SpongeAdventure.asVanilla(entry.displayName().get()) : null;
         final ClientboundPlayerInfoUpdatePacket.Entry data = new ClientboundPlayerInfoUpdatePacket.Entry(entry.profile().uniqueId(), SpongeGameProfile.toMcProfile(entry.profile()),
-            entry.listed(), entry.latency(), (GameType) (Object) ContentTabListEntry.of(entry).gameMode(), displayName, false, entry.weight(), chatSessionData);
+            entry.listed(), entry.latency(), (GameType) (Object) entry.<ContentTabListEntry>content().gameMode(), displayName, false, entry.weight(), chatSessionData);
         ((ClientboundPlayerInfoUpdatePacketAccessor) packet).accessor$entries(List.of(data));
         this.connection.send(packet);
     }
@@ -225,7 +225,7 @@ public final class SpongeTabList implements TabList {
                 }
                 if (actions.contains(ClientboundPlayerInfoUpdatePacket.Action.UPDATE_GAME_MODE)) {
                     ((SpongeTabListEntry) entry).updateWithoutSend();
-                    ContentTabListEntry.of(entry).setGameMode((GameMode) (Object) update.gameMode());
+                    entry.<ContentTabListEntry>content().setGameMode((GameMode) (Object) update.gameMode());
                 }
                 if (actions.contains(ClientboundPlayerInfoUpdatePacket.Action.UPDATE_LISTED)) {
                     ((SpongeTabListEntry) entry).updateWithoutSend();

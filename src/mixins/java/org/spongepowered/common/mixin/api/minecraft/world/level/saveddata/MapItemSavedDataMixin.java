@@ -137,7 +137,7 @@ public abstract class MapItemSavedDataMixin extends SavedData implements MapItem
     public void bridge$initMapId(final int id) {
         // TODO: Move this to Level#setMapData or MapItem#createAndStoreSavedData?
         this.impl$mapId = id;
-        final SpongeMapStorage mapStorage = (SpongeMapStorage) ContentServer.of(Sponge.server()).mapStorage();
+        final SpongeMapStorage mapStorage = (SpongeMapStorage) Sponge.server().<ContentServer>content().mapStorage();
         mapStorage.addMapInfo((MapInfo) this);
         this.impl$uuid = mapStorage.requestUUID(this.impl$mapId);
     }

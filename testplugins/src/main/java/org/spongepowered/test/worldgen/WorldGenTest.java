@@ -273,7 +273,7 @@ public final class WorldGenTest {
 
         if (player.world().key().equals(worldKey)) {
             final ServerWorld world = wm.world(DefaultWorldKeys.DEFAULT).get();
-            player.setLocation(ServerLocation.of(world, ContentServerWorldProperties.of(world.properties()).spawnPosition()));
+            player.setLocation(ServerLocation.of(world, world.properties().<ContentServerWorldProperties>content().spawnPosition()));
         }
         context.sendMessage(Identity.nil(), Component.text("Generating your world...").append(Component.newline())
                 .append(Component.text("with " + biomes.size() + " biomes")).append(Component.newline())

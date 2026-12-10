@@ -70,7 +70,7 @@ public final class ScoreboardTest {
     public CommandResult doScoreboardStuff(final CommandContext ctx, final boolean fresh) {
         try {
             ctx.cause().first(ServerPlayer.class).ifPresent(player -> {
-                final Scoreboard scoreboard = ContentServerPlayer.of(player).scoreboard();
+                final Scoreboard scoreboard = player.<ContentServerPlayer>content().scoreboard();
                 scoreboard.objective("testObjective").ifPresentOrElse(o -> {
                     scoreboard.removeObjective(o);
                     ctx.sendMessage(Component.text("Objective removed"));
@@ -117,13 +117,13 @@ public final class ScoreboardTest {
                                 .build();
                         freshScoreboard.updateDisplaySlot(test, DisplaySlots.SIDEBAR);
 
-                        ContentServerPlayer.of(player).setScoreboard(freshScoreboard);
+                        player.<ContentServerPlayer>content().setScoreboard(freshScoreboard);
                     }
 
                     ctx.sendMessage(Component.text("Objective set"));
                 });
                 if (!fresh) {
-                    ContentServerPlayer.of(player).setScoreboard(scoreboard);
+                    player.<ContentServerPlayer>content().setScoreboard(scoreboard);
                 }
             });
         } catch (Exception e) {

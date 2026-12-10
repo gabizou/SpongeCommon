@@ -318,12 +318,12 @@ public abstract class ServerLevelMixin_API extends LevelMixin_API<org.spongepowe
 
     @Override
     public void setWeather(final WeatherType type) {
-        ContentServerWorldProperties.of(this.properties()).setWeather(Objects.requireNonNull(type, "type"));
+        this.properties().<ContentServerWorldProperties>content().setWeather(Objects.requireNonNull(type, "type"));
     }
 
     @Override
     public void setWeather(final WeatherType type, final Ticks ticks) {
-        ContentServerWorldProperties.of(this.properties()).setWeather(Objects.requireNonNull(type, "type"), Objects.requireNonNull(ticks, "ticks"));
+        this.properties().<ContentServerWorldProperties>content().setWeather(Objects.requireNonNull(type, "type"), Objects.requireNonNull(ticks, "ticks"));
     }
 
     @Override

@@ -595,10 +595,10 @@ public abstract class ServerLevelMixin extends LevelMixin implements ServerLevel
     public void impl$onSetWeatherParameters(final CallbackInfo ci, final @Coerce boolean wasRaining) {
         final boolean isRaining = this.shadow$isRaining();
         if (this.oRainLevel != this.rainLevel || this.oThunderLevel != this.thunderLevel || wasRaining != isRaining) {
-            Weather newWeather = ContentServerWorldProperties.of(((ServerWorld) this).properties()).weather();
+            Weather newWeather = ((ServerWorld) this).properties().<ContentServerWorldProperties>content().weather();
             final Cause currentCause = PhaseTracker.getInstance().currentCause();
             final Transaction<Weather> weatherTransaction = new Transaction<>(this.impl$prevWeather, newWeather);
-            final ChangeWeatherEvent event = ContentEventFactory.createChangeWeatherEvent(currentCause, ContentServerWorld.of((ServerWorld) this), weatherTransaction);
+            final ChangeWeatherEvent event = ContentEventFactory.createChangeWeatherEvent(currentCause, ((ServerWorld) this).<ContentServerWorld>content(), weatherTransaction);
             if (Sponge.eventManager().post(event)) {
                 newWeather = event.weather().original();
             } else {

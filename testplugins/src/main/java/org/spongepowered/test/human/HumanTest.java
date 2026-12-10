@@ -99,12 +99,12 @@ public final class HumanTest {
     }
 
     public void initHumanGoals(Human human) {
-        final GoalExecutor<Agent> targetGoal = ContentAgent.of(human).goal(GoalExecutorTypes.TARGET.get()).orElse(null);
+        final GoalExecutor<Agent> targetGoal = human.<ContentAgent>content().goal(GoalExecutorTypes.TARGET.get()).orElse(null);
 //        targetGoal.addGoal(0, FindNearestAttackableTargetGoal.builder().chance(1).target(ServerPlayer.class).build(human));
 //        targetGoal.addGoal(0, FindNearestAttackableTargetGoal.builder().chance(1).target(Monster.class).build(human));
         targetGoal.addGoal(1, FindNearestAttackableTargetGoal.builder().chance(1).target(Human.class).build(human));
 
-        final GoalExecutor<Agent> normalGoal = ContentAgent.of(human).goal(GoalExecutorTypes.NORMAL.get()).orElse(null);
+        final GoalExecutor<Agent> normalGoal = human.<ContentAgent>content().goal(GoalExecutorTypes.NORMAL.get()).orElse(null);
         normalGoal.addGoal(0, SwimGoal.builder().swimChance(0.8f).build(human));
 //        normalGoal.addGoal(0, AvoidLivingGoal.builder().targetSelector(l -> l instanceof Creeper).searchDistance(5).closeRangeSpeed(7).farRangeSpeed(2).build(human));
         normalGoal.addGoal(1, AttackLivingGoal.builder().longMemory().speed(4).build(human));

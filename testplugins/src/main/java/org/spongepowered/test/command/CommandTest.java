@@ -211,9 +211,9 @@ public final class CommandTest implements LoadableModule {
                 this.plugin,
                 Command.builder()
                         .executor(x -> {
-                            final Collection<Entity> collection = ContentSelectorBuilder.of(Selector.builder()
+                            final Collection<Entity> collection = (Selector.builder()
                                     .applySelectorType(SelectorTypes.ALL_ENTITIES.get())
-                                    .addEntityType(EntityTypes.PLAYER.get(), false))
+                                    .addEntityType(EntityTypes.PLAYER.get(), false)).<ContentSelectorBuilder>content()
                                     .addGameMode(GameModes.CREATIVE.get())
                                     .limit(1)
                                     .includeSelf()

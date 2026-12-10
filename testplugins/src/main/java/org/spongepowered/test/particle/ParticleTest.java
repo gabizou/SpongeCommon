@@ -107,6 +107,6 @@ public final class ParticleTest {
             throw new IllegalStateException(e);
         }
 
-        ContentServerPlayer.of(serverPlayer).spawnParticles(effect, serverPlayer.position().add(-2, 1, -2));
+        serverPlayer.<ContentServerPlayer>content().spawnParticles(effect, serverPlayer.position().add(-2, 1, -2));
     }
 }

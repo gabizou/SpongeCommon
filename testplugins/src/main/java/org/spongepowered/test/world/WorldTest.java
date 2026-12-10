@@ -140,7 +140,7 @@ public final class WorldTest {
     private CommandResult changeEnvironement(final CommandContext context, final Parameter.Value<ServerPlayer> optPlayerParameter, final Parameter.Value<WorldType> worldTypeParameter) {
         final ServerPlayer player = context.one(optPlayerParameter).orElse(this.getSourcePlayer(context));
         final WorldType worldType = context.requireOne(worldTypeParameter);
-        ContentServerPlayer.of(player).sendWorldType(worldType);
+        player.<ContentServerPlayer>content().sendWorldType(worldType);
         return CommandResult.success();
     }
     private CommandResult changeworldType(final CommandContext context, final Parameter.Value<WorldType> worldTypeParameter) {
@@ -153,7 +153,7 @@ public final class WorldTest {
     private CommandResult changelocation(final CommandContext context, final Parameter.Value<ServerPlayer> optPlayerParameter, final Parameter.Value<ServerWorld> optWorldParameter, final Parameter.Value<Vector3d> optPositionParameter) {
         final ServerPlayer player = context.one(optPlayerParameter).orElse(this.getSourcePlayer(context));
         final ServerWorld world = context.one(optWorldParameter).orElse(player.world());
-        final Vector3d position = context.one(optPositionParameter).orElse(ContentServerWorldProperties.of(world.properties()).spawnPosition().toDouble());
+        final Vector3d position = context.one(optPositionParameter).orElse(world.properties().<ContentServerWorldProperties>content().spawnPosition().toDouble());
         return player.setLocation(ServerLocation.of(world, position)) ? CommandResult.success() : CommandResult.error(Component.text("Could not teleport!"));
     }
 
@@ -307,7 +307,7 @@ public final class WorldTest {
 
     public static void transportToWorld(final ServerPlayer player, final ServerWorld world) {
         player.sendMessage(Identity.nil(), Component.text("Teleporting..."));
-        final ServerLocation spawn = world.location(ContentServerWorldProperties.of(world.properties()).spawnPosition());
+        final ServerLocation spawn = world.location(world.properties().<ContentServerWorldProperties>content().spawnPosition());
         final Optional<ServerLocation> safeLoc = Sponge.server().teleportHelper().findSafeLocation(spawn);
         player.setLocation(safeLoc.orElse(spawn));
         player.showTitle(Title.title(Component.text("Welcome to your world"), Component.text(player.name() + " spawn" + spawn.blockPosition())));

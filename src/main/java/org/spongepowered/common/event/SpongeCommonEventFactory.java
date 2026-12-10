@@ -273,7 +273,7 @@ public final class SpongeCommonEventFactory {
         try (final CauseStackManager.StackFrame frame = PhaseTracker.getInstance().pushCauseFrame()) {
             SpongeCommonEventFactory.applyCommonInteractContext(player, stack, hand, null, entity, frame);
             final InteractEntityEvent.Primary event = SpongeEventFactory.createInteractEntityEventPrimary(frame.currentCause(), (Entity) entity);
-            if (entity instanceof Player && !ContentServerWorldProperties.of(((ServerWorld) player.level()).properties()).pvp()) {
+            if (entity instanceof Player && !((ServerWorld) player.level()).properties().<ContentServerWorldProperties>content().pvp()) {
                 event.setCancelled(true); // if PvP is disabled for world, cancel
             }
             SpongeCommon.post(event);
@@ -794,7 +794,7 @@ public final class SpongeCommonEventFactory {
         defaultWorld.setMapData(new MapId(id), mapData);
         ((MapItemSavedDataBridge) mapData).bridge$initMapId(id);
 
-        ((SpongeMapStorage) ContentServer.of(Sponge.server()).mapStorage()).addMapInfo(mapInfo);
+        ((SpongeMapStorage) Sponge.server().<ContentServer>content().mapStorage()).addMapInfo(mapInfo);
 
         return Optional.of(mapInfo);
     }

@@ -186,7 +186,7 @@ public abstract class ServerPlayerMixin extends PlayerMixin implements SubjectBr
 
     private net.minecraft.network.chat.@Nullable Component impl$connectionMessage;
     private Locale impl$language = Locales.DEFAULT;
-    private Scoreboard impl$scoreboard = ContentServer.of(Sponge.game().server()).serverScoreboard().get();
+    private Scoreboard impl$scoreboard = Sponge.game().server().<ContentServer>content().serverScoreboard().get();
     // Note that this field cannot be reset until the player has been respawned because
     // after death, the server player will remain in the death state, and only when the player
     // is actually respawned, will their inventory be transferred to the new player instance.
@@ -313,7 +313,7 @@ public abstract class ServerPlayerMixin extends PlayerMixin implements SubjectBr
     @Override
     public void bridge$replaceScoreboard(@org.checkerframework.checker.nullness.qual.Nullable Scoreboard scoreboard) {
         if (scoreboard == null) {
-            scoreboard = ContentServer.of(Sponge.game().server()).serverScoreboard()
+            scoreboard = Sponge.game().server().<ContentServer>content().serverScoreboard()
                 .orElseThrow(() -> new IllegalStateException("Server does not have a valid scoreboard"));
         }
         this.impl$scoreboard = scoreboard;
@@ -779,7 +779,7 @@ public abstract class ServerPlayerMixin extends PlayerMixin implements SubjectBr
      */
     @Overwrite
     private boolean isPvpAllowed() {
-        return ContentServerWorldProperties.of(((ServerWorld) this.shadow$level()).properties()).pvp();
+        return ((ServerWorld) this.shadow$level()).properties().<ContentServerWorldProperties>content().pvp();
     }
 
     @WrapOperation(method = "findRespawnPositionAndUseSpawnBlock",

@@ -66,6 +66,8 @@ jobs:
           mode: restore
           platform: ${{ matrix.project }}
           token: ${{ secrets.GITHUB_TOKEN }}
+      - name: trial / mark restore
+        run: touch "$RUNNER_TEMP/restored"; du -sh ~/.gradle/caches/modules-2 ~/.gradle/wrapper 2> /dev/null || true
       - name: setup / environment
         if: "!startsWith(github.ref, 'refs/heads/update/') || matrix.project == 'vanilla'"
         run: |
@@ -103,6 +105,12 @@ jobs:
         run: ./gradlew -Pprojects=${{ matrix.project }},testplugins :${{ matrix.gradleProject }}:gameTest --stacktrace
         env:
           CI_SYSTEM: Github Actions
+      - name: trial / count downloads
+        if: always()
+        run: |
+          echo "dependency files downloaded after restore: $(find ~/.gradle/caches/modules-2/files-2.1 -type f -newer "$RUNNER_TEMP/restored" | wc -l)"
+          echo "wrapper files created after restore: $(find ~/.gradle/wrapper -type f -newer "$RUNNER_TEMP/restored" | wc -l)"
+          du -sh ~/.gradle/caches/modules-2 ~/.gradle/wrapper
       - name: save prepared Minecraft
         # An image is an optimisation, so failing to save one must not fail the build
         continue-on-error: true
